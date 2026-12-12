@@ -412,194 +412,184 @@
 
   syncUI();
 
-  // ── 5. 3D INTERACTIVE H200 SXM + QUANTUM-2 INFINIBAND CONSTELLATION ───────
-  const c3d = document.getElementById('constellation-3d');
-  const ctx3 = c3d ? c3d.getContext('2d') : null;
-  const c3dModeEl = document.getElementById('c3d-mode');
-
-  if (c3d && ctx3) {
-    let yaw = 0.4;
-    let pitch = 0.32;
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
-
-    const resize3d = () => {
-      const rect = c3d.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      c3d.width = Math.max(320, Math.floor(rect.width * dpr));
-      c3d.height = Math.floor(440 * dpr);
-      ctx3.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // ── 5. IMAX 3D WEBGL CELESTIAL SPHERE (PORTED FROM GRAF.NIXNET.DEV) ───────
+  if (!window.GrafCharts) {
+    window.GrafCharts = {
+      fmtBytesRate(bps, asBits = true) {
+        const val = Math.max(0, Number(bps) || 0) * (asBits ? 8 : 1);
+        const u = asBits ? ['bps', 'Kbps', 'Mbps', 'Gbps'] : ['B/s', 'KB/s', 'MB/s', 'GB/s'];
+        let i = 0, v = val;
+        while (v >= 1000 && i < u.length - 1) { v /= 1000; i++; }
+        return `${v >= 100 ? Math.round(v) : v.toFixed(1)} ${u[i]}`;
+      },
     };
-    resize3d();
-    window.addEventListener('resize', resize3d);
+  }
 
-    c3d.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
-    window.addEventListener('pointerup', () => { dragging = false; });
-    window.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      yaw += (e.clientX - lastX) * 0.008;
-      pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.clientY - lastY) * 0.008));
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
+  const topoCanvas = document.getElementById('topology-canvas');
+  const topoTooltip = document.getElementById('topo-tooltip');
+  let webglTopo = null;
 
-    const project = (x, y, z, cx, cy) => {
-      const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
-      const cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const x1 = x * cyaw - z * syaw;
-      const z1 = x * syaw + z * cyaw;
-      const y2 = y * cp - z1 * sp;
-      const z2 = y * sp + z1 * cp;
-      const fov = 560;
-      const scale = fov / (fov + z2 + 240);
-      return { x: cx + x1 * scale, y: cy + y2 * scale, z: z2, s: scale };
-    };
-
-    const satellites = [
-      { label: 'Tier 0: Local hex', sub: '128 GB Sovereign', r: 195, ang: 0.2, y: -48, color: '#ffb347' },
-      { label: 'Tier 1: Token Factory', sub: 'Parked (Sep Billing)', r: 215, ang: 1.35, y: 52, color: '#38bdf8' },
-      { label: 'MK8s Control Plane', sub: 'v1.36.6 // NixNet', r: 185, ang: 2.45, y: -56, color: '#5ef2c0' },
-      { label: 'S3 Object Storage', sub: 'nixnet-customer-zero-2026', r: 210, ang: 3.55, y: 46, color: '#ffb347' },
-      { label: 'Grafana LGTM+P', sub: 'grafana.nixfred.com', r: 190, ang: 4.65, y: -36, color: '#ff6b00' },
-      { label: 'whi Infisical Vault', sub: '12 Keys SHA-256', r: 205, ang: 5.55, y: 40, color: '#a78bfa' },
+  function buildNebiusFleet(tick = 0) {
+    const is8x = state.gpus === 8;
+    const mult = is8x ? 8 : 1;
+    const wave = 1 + 0.08 * Math.sin(tick * 0.7);
+    return [
+      {
+        id: 'hex',
+        label: is8x ? '8x H200 HGX' : 'H200 SXM',
+        role: is8x ? '8x NVIDIA H200 SXM + 400G Quantum-2 IB' : 'NVIDIA H200 SXM (141 GB HBM3e · CUDA 13.0)',
+        tier: 'core',
+        accent: state.hostRebooted ? '#f87171' : '#a3e635',
+        cpuPct: is8x ? 96 : 91,
+        memPct: 90,
+        latencyMs: 0,
+        meshRxBps: 420_000_000 * mult * wave,
+        meshTxBps: 680_000_000 * mult * wave,
+        physRxBps: 180_000_000 * mult,
+        physTxBps: 240_000_000 * mult,
+      },
+      {
+        id: 'ai',
+        label: 'vllm-h200',
+        role: 'Qwen2.5-32B-AWQ · 1,505.2 tok/s @ c=32 ($0.997/1M)',
+        tier: 'workstation',
+        accent: '#5ef2c0',
+        cpuPct: 94,
+        memPct: 90,
+        latencyMs: 0.19,
+        meshRxBps: 310_000_000 * mult * wave,
+        meshTxBps: 540_000_000 * mult * wave,
+      },
+      {
+        id: 'graf',
+        label: 'grafana',
+        role: 'LGTM+P Stack · grafana.nixfred.com (62 H200 reqs live)',
+        tier: 'hex-guest',
+        accent: '#ff8a2b',
+        cpuPct: 48,
+        memPct: 62,
+        latencyMs: 1.8,
+        meshRxBps: 140_000_000 * wave,
+        meshTxBps: 95_000_000,
+      },
+      {
+        id: 'larry',
+        label: 'mk8s-cp',
+        role: 'Nebius MK8s v1.36.6 · Cilium + Hubble · 1m54s boot',
+        tier: 'hex-guest',
+        accent: '#38bdf8',
+        cpuPct: 64,
+        memPct: 54,
+        latencyMs: 0.65,
+        meshRxBps: 210_000_000 * wave,
+        meshTxBps: 175_000_000,
+      },
+      {
+        id: 'fnix',
+        label: 'tier0-hex',
+        role: 'Local Sovereign AI · 55.0 tok/s · PII Hard-Lock ($0 egress)',
+        tier: 'workstation',
+        accent: '#c084fc',
+        cpuPct: 72,
+        memPct: 68,
+        latencyMs: 1.2,
+        meshRxBps: 165_000_000,
+        meshTxBps: 195_000_000 * wave,
+      },
+      {
+        id: 'nixnet',
+        label: 's3-bucket',
+        role: 'nixnet-customer-zero-2026 · 500 GiB Cap · PUT/GET 200',
+        tier: 'hex-guest',
+        accent: '#ffb347',
+        cpuPct: 38,
+        memPct: 44,
+        latencyMs: 2.4,
+        meshRxBps: 120_000_000 * wave,
+        meshTxBps: 110_000_000,
+      },
+      {
+        id: 'whi',
+        label: 'infisical',
+        role: 'Secrets Vault · 12 Nebius Keys SHA-256 Verified (0 in Git)',
+        tier: 'hex-guest',
+        accent: '#a78bfa',
+        cpuPct: 24,
+        memPct: 35,
+        latencyMs: 3.1,
+        meshRxBps: 45_000_000,
+        meshTxBps: 38_000_000,
+      },
+      {
+        id: 'gus',
+        label: 'finops-guard',
+        role: '4-Layer $100 Cap · Failure-Safe Auto-Destroy Timer',
+        tier: 'workstation',
+        accent: state.hostRebooted ? '#f87171' : '#a3e635',
+        cpuPct: state.hostRebooted ? 98 : 31,
+        memPct: 28,
+        latencyMs: 1.5,
+        meshRxBps: 62_000_000,
+        meshTxBps: 54_000_000,
+      },
+      {
+        id: 'vic',
+        label: 'token-factory',
+        role: 'Tier 1 Serverless Burst · api.tokenfactory.nebius.com (Parked F4)',
+        tier: 'workstation',
+        accent: '#38bdf8',
+        cpuPct: 14,
+        memPct: 20,
+        latencyMs: 4.8,
+        meshRxBps: 28_000_000,
+        meshTxBps: 24_000_000,
+      },
+      {
+        id: 'nas',
+        label: 'ib-fabric',
+        role: 'Quantum-2 400 Gb/s InfiniBand · GPUDirect RDMA (us-central1-a)',
+        tier: 'hex-guest',
+        accent: '#5ef2c0',
+        cpuPct: is8x ? 88 : 42,
+        memPct: 50,
+        latencyMs: 0.42,
+        meshRxBps: (is8x ? 950_000_000 : 185_000_000) * wave,
+        meshTxBps: (is8x ? 950_000_000 : 185_000_000) * wave,
+      },
     ];
+  }
 
-    let t3 = 0;
-    const render3d = () => {
-      t3 += 0.008;
-      if (!dragging) yaw += 0.0045;
-
-      const W = c3d.getBoundingClientRect().width || 900;
-      const H = 440;
-      const cx = W / 2;
-      const cy = H / 2;
-      ctx3.clearRect(0, 0, W, H);
-
-      const is8x = state.gpus === 8;
-      const coreColor = state.hostRebooted ? '#f87171' : '#a3e635';
-      if (c3dModeEl) {
-        c3dModeEl.textContent = state.hostRebooted
-          ? 'ALERT: FINDING F3 — HOST REBOOTED, H200 CORE STILL LIT!'
-          : (is8x ? 'CORE: 8x H200 HGX + 400 Gb/s QUANTUM-2 INFINIBAND' : 'CORE: 1x H200 SXM (141 GB HBM3e)');
-        c3dModeEl.style.color = state.hostRebooted ? '#f87171' : '#bef264';
-      }
-
-      // Orbit rings
-      for (const ringR of [110, 195]) {
-        ctx3.beginPath();
-        for (let i = 0; i <= 72; i++) {
-          const a = (i / 72) * Math.PI * 2;
-          const p = project(Math.cos(a) * ringR, 0, Math.sin(a) * ringR, cx, cy);
-          if (i === 0) ctx3.moveTo(p.x, p.y); else ctx3.lineTo(p.x, p.y);
-        }
-        ctx3.strokeStyle = ringR === 110 ? 'rgba(167,139,250,0.22)' : 'rgba(56,189,248,0.14)';
-        ctx3.lineWidth = 1;
-        ctx3.stroke();
-      }
-
-      // Central H200 die(s): 1 glowing core or 8-GPU HGX ring wired with NVLink + IB filaments
-      const gpuPts = [];
-      if (is8x) {
-        for (let i = 0; i < 8; i++) {
-          const a = (i / 8) * Math.PI * 2 + t3 * 0.7;
-          const yOff = (i % 2 === 0 ? -24 : 24);
-          gpuPts.push(project(Math.cos(a) * 82, yOff, Math.sin(a) * 82, cx, cy));
-        }
-        // NVSwitch + Quantum-2 IB mesh edges between all 8 GPUs
-        for (let i = 0; i < 8; i++) {
-          for (let j = i + 1; j < 8; j++) {
-            const adj = (j - i === 1) || (i === 0 && j === 7) || (j - i === 4);
-            ctx3.beginPath();
-            ctx3.moveTo(gpuPts[i].x, gpuPts[i].y);
-            ctx3.lineTo(gpuPts[j].x, gpuPts[j].y);
-            ctx3.strokeStyle = adj ? 'rgba(167,139,250,0.65)' : 'rgba(56,189,248,0.20)';
-            ctx3.lineWidth = adj ? 1.8 : 0.8;
-            ctx3.stroke();
-          }
-        }
-      } else {
-        gpuPts.push(project(0, 0, 0, cx, cy));
-      }
-
-      // Orbiting satellites + glowing filaments to core
-      const satProj = satellites.map((sat, idx) => {
-        const a = sat.ang + t3 * 0.25;
-        const p = project(Math.cos(a) * sat.r, sat.y, Math.sin(a) * sat.r, cx, cy);
-        return { ...sat, p, idx };
-      });
-
-      const centerP = project(0, 0, 0, cx, cy);
-      for (const s of satProj) {
-        ctx3.beginPath();
-        ctx3.moveTo(centerP.x, centerP.y);
-        ctx3.lineTo(s.p.x, s.p.y);
-        ctx3.strokeStyle = s.color;
-        ctx3.globalAlpha = 0.28;
-        ctx3.lineWidth = 1.4;
-        ctx3.stroke();
-        ctx3.globalAlpha = 1;
-
-        // Animated telemetry comet along filament
-        const ct = (t3 * 1.4 + s.idx * 0.19) % 1;
-        const comX = centerP.x + (s.p.x - centerP.x) * ct;
-        const comY = centerP.y + (s.p.y - centerP.y) * ct;
-        ctx3.save();
-        ctx3.shadowColor = s.color;
-        ctx3.shadowBlur = 12;
-        ctx3.fillStyle = s.color;
-        ctx3.beginPath();
-        ctx3.arc(comX, comY, 3.2, 0, Math.PI * 2);
-        ctx3.fill();
-        ctx3.restore();
-      }
-
-      // Draw GPU core nodes
-      for (let i = 0; i < gpuPts.length; i++) {
-        const p = gpuPts[i];
-        const rad = is8x ? 14 * p.s : 28 * p.s;
-        ctx3.save();
-        ctx3.shadowColor = coreColor;
-        ctx3.shadowBlur = 24;
-        ctx3.fillStyle = state.hostRebooted ? 'rgba(248,113,113,0.32)' : 'rgba(163,230,53,0.28)';
-        ctx3.strokeStyle = coreColor;
-        ctx3.lineWidth = 2;
-        ctx3.beginPath();
-        ctx3.arc(p.x, p.y, rad, 0, Math.PI * 2);
-        ctx3.fill();
-        ctx3.stroke();
-        ctx3.restore();
-
-        ctx3.fillStyle = '#ffffff';
-        ctx3.font = `700 ${Math.max(9, Math.round(10 * p.s))}px "JetBrains Mono", monospace`;
-        ctx3.textAlign = 'center';
-        ctx3.fillText(is8x ? `H200-${i}` : 'H200 SXM', p.x, p.y + 3);
-      }
-
-      // Depth-sorted satellites
-      satProj.sort((a, b) => b.p.z - a.p.z);
-      for (const s of satProj) {
-        const r = Math.max(6, 10 * s.p.s);
-        ctx3.save();
-        ctx3.shadowColor = s.color;
-        ctx3.shadowBlur = 16;
-        ctx3.fillStyle = s.color;
-        ctx3.beginPath();
-        ctx3.arc(s.p.x, s.p.y, r, 0, Math.PI * 2);
-        ctx3.fill();
-        ctx3.restore();
-
-        ctx3.textAlign = 'left';
-        ctx3.fillStyle = '#eef3fb';
-        ctx3.font = `700 ${Math.max(10, Math.round(12 * s.p.s))}px "Kanit", sans-serif`;
-        ctx3.fillText(s.label, s.p.x + r + 8, s.p.y - 2);
-        ctx3.fillStyle = '#9eb0c9';
-        ctx3.font = `400 ${Math.max(9, Math.round(10 * s.p.s))}px "JetBrains Mono", monospace`;
-        ctx3.fillText(s.sub, s.p.x + r + 8, s.p.y + 12);
-      }
-
-      requestAnimationFrame(render3d);
+  function pushTopoUpdate(tick = 0) {
+    if (!webglTopo) return;
+    const is8x = state.gpus === 8;
+    const powerW = is8x ? 4696 : 587;
+    const tempC = is8x ? 62 : 35;
+    const unifiGate = {
+      available: true,
+      wan: {
+        rxBps: (is8x ? 620_000_000 : 145_000_000) * (1 + 0.06 * Math.sin(tick)),
+        txBps: (is8x ? 540_000_000 : 120_000_000) * (1 + 0.06 * Math.cos(tick)),
+        totalBps: (is8x ? 1_160_000_000 : 265_000_000),
+      },
+      lan: {
+        totalBps: is8x ? 50_000_000_000 : 1_250_000_000,
+      },
     };
-    render3d();
+    webglTopo.updateData(buildNebiusFleet(tick), powerW, tempC, unifiGate);
+  }
+
+  if (topoCanvas && window.THREE && window.TopologyConstellation) {
+    webglTopo = new window.TopologyConstellation(topoCanvas, topoTooltip, () => {});
+    let topoTick = 0;
+    pushTopoUpdate(0);
+    setInterval(() => {
+      topoTick += 1;
+      pushTopoUpdate(topoTick);
+    }, 2500);
+
+    // Re-sync 3D sphere immediately when 1x <-> 8x H200 or F3 Reboot toggles fire
+    document.querySelectorAll('#btn-toggle-scale, #btn-sim-reboot, [data-preset]').forEach((el) => {
+      el.addEventListener('click', () => setTimeout(() => pushTopoUpdate(topoTick + 1), 40));
+    });
   }
 })();

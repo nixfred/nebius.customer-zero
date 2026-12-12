@@ -1,5 +1,5 @@
 """
-Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.5)
+Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.6)
 - Visible slides: Clean, executive/external-ready for Nebius recruiter, Hiring Manager,
   and enterprise Customers (zero internal agent/host chatter).
 - Speaker notes: Full presenter coaching, exact talk tracks, Nebius vocabulary cues,
@@ -237,10 +237,51 @@ s3.notes(
 
 
 # =============================================================================
-# SLIDE 4: ARCHITECTURE DIAGRAM
+# SLIDE 4: LIVE INTERACTIVE MISSION CONTROL (WEBGL2 3D CONSTELLATION)
+# =============================================================================
+s4_portal = deck.add_slide(bg=C["bgDark"], anchor="portal")
+chrome(s4_portal, "Interactive Portal", "nebius.nixfred.com: WebGL2 3D H200 Celestial Telemetry Sphere", 4, dark=True)
+
+s4_portal.rect(0.45, 1.12, 6.20, 3.88, fill=C["bgDarkCard"], line=C["neon"], line_w=1.2)
+s4_portal.image(str(PROOFS / "nebius-3d-constellation.png"), 0.53, 1.20, w=6.04, h=3.40)
+s4_portal.text(
+    "LIVE: nebius.nixfred.com/#constellation | WebGL2 + GLSL",
+    0.55, 4.66, 6.00, 0.26, size=8.0, font=MONO, color=C["cyanBright"], anchor="middle",
+)
+
+portal_cards = [
+    ("globe", "IMAX 3D WEBGL2 ENGINE", C["neon"],
+     "Molten H200 SXM core (587W, 35C), Nebius us-central1 Warp-Gate, Saturn rings, Director Tour & Fullscreen."),
+    ("sliders", "COUPLED $100 FINOPS SIM", C["amber"],
+     "Toggle 1x <-> 8x H200 + 400G IB or Simulate Host Reboot (F3) to watch silicon power & telemetry morph live."),
+    ("chart-line", "LIVE GRAFANA + PROOFS", C["cyanBright"],
+     "Pairs with grafana.nixfred.com Prometheus metrics, raw H200 benchmark telemetry, and F1-F8 Product Feedback."),
+]
+for idx, (ic, head, col, desc) in enumerate(portal_cards):
+    py = 1.12 + idx * 1.33
+    s4_portal.rect(6.82, py, 2.73, 1.22, fill=C["bgDarkCard"], line="334155", line_w=1)
+    s4_portal.rect(6.82, py, 0.08, 1.22, fill=col)
+    s4_portal.icon(ic, 6.98, py + 0.14, 0.20, color=col)
+    s4_portal.text(head, 7.26, py + 0.12, 2.20, 0.26, size=9.2, font=TITLE, bold=True, color=C["white"], anchor="middle")
+    s4_portal.text(desc, 6.98, py + 0.42, 2.46, 0.74, size=8.6, font=BODY, color=C["slate200"])
+
+s4_portal.notes(
+    "LIVE VISUAL SHOWSTOPPER (FOR FRED - SCREEN-SHARE MOMENT): "
+    "Open `https://nebius.nixfred.com` live during the call with Jerrod and click into the 3D WebGL Celestial Sphere. "
+    "It runs the exact same hardware-accelerated Three.js + custom GLSL shader engine as `graf.nixnet.dev`: molten 3D fBm H200 SXM "
+    "core at 587W / 35C, swirling Nebius `us-central1` Hyperspace Warp-Gate, Saturn-ringed `vllm-h200` (1,505 tok/s) and `grafana` worlds, "
+    "volumetric plasma conduits, Director Tour camera choreography, and 3D Sphere / Galaxy Disk morphing. "
+    "DEMO MOVE (SAY BEFORE ANYONE COMMENTS ON THE SKY): 'This is the live map of the same stack as the next slides. I'll hover one "
+    "service, show the metric it is bound to, and flip the control that changes that metric.' Then click `Scale: 1x -> 8x H200 + IB` "
+    "to watch the H200 core surge from 587W to 4,696W and InfiniBand throughput jump live, then hit `Fullscreen` for a 5-second wow moment."
+)
+
+
+# =============================================================================
+# SLIDE 5: ARCHITECTURE DIAGRAM
 # =============================================================================
 s4 = deck.add_slide(bg=C["bgDark"], anchor="arch")
-chrome(s4, "Infrastructure Blueprint", "Modular OpenTofu landing zone + live observability", 4, dark=True)
+chrome(s4, "Infrastructure Blueprint", "Modular OpenTofu landing zone + live observability", 5, dark=True)
 
 s4.rect(0.45, 1.12, 9.1, 3.32, fill=C["bgDarkCard"], line="334155", line_w=1.2)
 s4.text(
@@ -321,7 +362,7 @@ s4.notes(
 # SLIDE 5: LIVE H200 SXM BENCHMARK & UNIT ECONOMICS (NEW!)
 # =============================================================================
 s5 = deck.add_slide(bg=C["bgDark"], anchor="bench")
-chrome(s5, "Live H200 SXM Telemetry", "1,505 tok/s on 1x H200 SXM ($0.997 / 1M output tokens)", 5, dark=True)
+chrome(s5, "Live H200 SXM Telemetry", "1,505 tok/s on 1x H200 SXM ($0.997 / 1M output tokens)", 6, dark=True)
 
 # Left panel: Concurrency scaling bars (visual proof!)
 s5.rect(0.45, 1.15, 5.55, 3.88, fill=C["bgDarkCard"], line="334155", line_w=1.2)
@@ -387,7 +428,7 @@ s5.notes(
 # SLIDE 6: LIVE NEBIUS CONSOLE & SILICON PROOF (REAL SCREENSHOTS!)
 # =============================================================================
 s6 = deck.add_slide(bg=C["bgLight"], anchor="proof")
-chrome(s6, "Verified Execution", "Live Nebius Console & H200 SXM silicon proof", 6)
+chrome(s6, "Verified Execution", "Live Nebius Console & H200 SXM silicon proof", 7)
 
 # Top-left: MK8s screenshot card
 s6.rect(0.45, 1.15, 4.45, 1.88, fill=C["bgDark"], line=C["slate200"], line_w=1, shadow=SHADOW)
@@ -436,7 +477,7 @@ s6.notes(
 # SLIDE 7: 1x H200 -> 8x H200 + INFINIBAND SCALE SWITCH
 # =============================================================================
 s7 = deck.add_slide(bg=C["bgLight"], anchor="scale")
-chrome(s7, "Hardware Presets", "Start on 1x H200; flip to 8x H200 + InfiniBand in 3 lines", 7)
+chrome(s7, "Hardware Presets", "Start on 1x H200; flip to 8x H200 + InfiniBand in 3 lines", 8)
 
 s7.rect(0.45, 1.18, 4.35, 3.82, fill=C["bgWhite"], line=C["greenBorder"], line_w=1.5, shadow=SHADOW)
 s7.rect(0.45, 1.18, 4.35, 0.56, fill=C["primary"])
@@ -487,7 +528,7 @@ s7.notes(
 # SLIDE 8: PREEMPTIBLE (SPOT) + PRICING POLICY GOTCHA
 # =============================================================================
 s8 = deck.add_slide(bg=C["bgLight"], anchor="spot")
-chrome(s8, "Pricing Controls", "Preemptible H200s + PricingPolicy (and the live lock)", 8)
+chrome(s8, "Pricing Controls", "Preemptible H200s + PricingPolicy (and the live lock)", 9)
 
 modes = [
     ("lock", "On-Demand (Default)", C["slate700"], C["bgWhite"], C["slate200"],
@@ -532,7 +573,7 @@ s8.notes(
 # SLIDE 9: FINOPS GUARDRAILS ($100 PREPAID PROTECTION)
 # =============================================================================
 s9 = deck.add_slide(bg=C["bgDark"], anchor="finops")
-chrome(s9, "FinOps Engineering", "4-layer cost guardrail protecting PoC & enterprise spend", 9, dark=True)
+chrome(s9, "FinOps Engineering", "4-layer cost guardrail protecting PoC & enterprise spend", 10, dark=True)
 
 layers = [
     ("calculator", "1. Cost Estimate + Anti-Bypass", C["neon"], [
@@ -588,7 +629,7 @@ s9.notes(
 # SLIDE 10: OPERATIONAL RUNBOOK (5 COMMANDS)
 # =============================================================================
 s10 = deck.add_slide(bg=C["bgLight"], anchor="runbook")
-chrome(s10, "Customer Runbook", "5 commands from zero to verified H200 teardown", 10)
+chrome(s10, "Customer Runbook", "5 commands from zero to verified H200 teardown", 11)
 
 steps = [
     ("1", "Source Auth + Preflight", "source ~/.nebius/nixnet-larry.env; make preflight",
@@ -629,7 +670,7 @@ s10.notes(
 # SLIDE 11: CUSTOMER ZERO PRODUCT FEEDBACK LOG (F1-F8)
 # =============================================================================
 s11 = deck.add_slide(bg=C["bgLight"], anchor="feedback")
-chrome(s11, "Closing the Loop to Product", "Customer Zero Product Feedback Log (8 real findings: F1-F8)", 11)
+chrome(s11, "Closing the Loop to Product", "Customer Zero Product Feedback Log (8 real findings: F1-F8)", 12)
 
 findings = [
     ("F1/F4", "OpenTofu Registry, Token Factory & CLI", C["cyan"],
@@ -667,7 +708,7 @@ s11.notes(
 # SLIDE 12: ENTERPRISE Q&A & CLOSING SUMMARY
 # =============================================================================
 s12 = deck.add_slide(bg=C["bgLight"], anchor="last")
-chrome(s12, "Enterprise Readiness", "Answering hard Customer questions (and live artifacts)", 12)
+chrome(s12, "Enterprise Readiness", "Answering hard Customer questions (and live artifacts)", 13)
 
 qas = [
     ("Why Nebius over hyperscalers?",

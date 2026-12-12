@@ -137,51 +137,85 @@
       </div>
     </section>
 
-    <!-- BIG VISUAL: 3D H200 SXM + QUANTUM-2 INFINIBAND CONSTELLATION -->
+    <!-- BIG VISUAL: IMAX 3D WEBGL NEBIUS CUSTOMER ZERO CELESTIAL SPHERE (PORTED FROM GRAF.NIXNET.DEV) -->
     <section id="constellation">
-      <div class="sec-kicker">3D Silicon &amp; Fabric Topology // Drag to Orbit</div>
-      <h2 class="sec-title">3D NVIDIA H200 SXM &amp; Quantum-2 InfiniBand Constellation</h2>
+      <div class="sec-kicker">Hardware-Accelerated WebGL2 // 3D Celestial Telemetry Sphere</div>
+      <h2 class="sec-title">3D NVIDIA H200 SXM &amp; Quantum-2 InfiniBand Universe</h2>
       <p class="sec-lead">
-        Real-time 3D projection of the Customer Zero universe: orbiting sovereign local <span class="mono">hex</span>, MK8s control plane (<span class="mono">v1.36.6</span>), S3 Object Storage, Grafana LGTM+P, and <span class="mono">whi</span> Infisical around a morphing <span class="mono">1x &harr; 8x H200 SXM</span> core. Toggle <span class="mono">8x H200 + IB</span> or <span class="mono">Simulate Host Reboot (F3)</span> above to watch the 3D silicon transform live.
+        Hardware-accelerated WebGL2 telemetry universe around the molten <span class="mono">H200 SXM</span> Dyson core (<span class="mono">587W</span> peak, <span class="mono">1,505.2 tok/s</span>). Features custom GLSL solar plasma &amp; magnetic prominences, rotating procedural 3D worlds with cloud decks, Saturn rings, orbiting moons, volumetric plasma conduits, a live <span class="mono">Nebius us-central1</span> Warp-Gate, and an autonomous Director Tour camera.
       </p>
 
-      <div class="glass-panel">
-        <div class="panel-head">
-          <div class="panel-head-title">
-            <span class="sig-dot"></span>
-            NEBIUS CUSTOMER ZERO // 3D CONSTELLATION (60 FPS CANVAS)
+      <div class="topo-stage glass-panel" id="topo-stage">
+        <div class="topo-viewport">
+          <div class="topo-hud-top">
+            <span class="topo-hud-pill mint" id="topo-cam-status">DIRECTOR &middot; CELESTIAL SPHERE</span>
+            <span class="topo-hud-pill flame" id="topo-topbw-badge">LARGEST WORLD: SYNCING...</span>
           </div>
-          <span class="mono" style="font-size:0.74rem; color:var(--muted);">Drag mouse to rotate &bull; Coupled with FinOps state</span>
+          <canvas id="topology-canvas" tabindex="0" aria-label="Interactive WebGL 3D Nebius Customer Zero Celestial Sphere. Use arrow keys to cycle worlds, 1 through 6 for camera views."></canvas>
+          <canvas id="topology-hud-canvas" aria-hidden="true"></canvas>
+          <div id="topo-tooltip" class="topo-tooltip" hidden></div>
+          <div class="topo-hud-bottom" id="topo-hud-bottom" aria-hidden="true">
+            <span class="topo-micro-pill" id="topo-stat-solar">H200 CORE: 587W &middot; 35&deg;C</span>
+            <span class="topo-micro-pill" id="topo-stat-gate">NEBIUS GATE: us-central1 LIVE</span>
+            <span class="topo-micro-pill topo-micro-secondary" id="topo-stat-speed">FASTEST ORBIT: --</span>
+            <span class="topo-micro-pill topo-micro-secondary" id="topo-stat-span">RTT SPAN: --</span>
+          </div>
+          <div class="topo-corner-key" id="topo-corner-key" aria-label="Constellation mapping key">
+            <span class="topo-key-full">size = throughput &middot; distance = latency to H200 &middot; speed = load</span>
+            <span class="topo-key-short" aria-hidden="true">size: bw &middot; dist: rtt &middot; speed: load</span>
+          </div>
+          <div class="topo-fs-actions">
+            <button type="button" class="topo-fs-exit-fab" id="topo-fs-exit-fab" title="Exit Fullscreen (Esc)" aria-label="Exit Fullscreen">
+              <span>Exit Fullscreen</span>
+            </button>
+          </div>
         </div>
-        <div class="constellation-wrap">
-          <canvas id="constellation-3d"></canvas>
-          <div class="constellation-hud">
-            <span class="constellation-badge" id="c3d-mode">CORE: 1x H200 SXM (141 GB HBM3e)</span>
-            <span class="constellation-badge" style="color:var(--cyan); border-color:rgba(56,189,248,0.4);">VERIFIED NODE: computeinstance-u00d0zgaqv9nt9k98j</span>
+        <div class="topo-dock" aria-label="Celestial Sphere camera controls">
+          <div class="topo-dock-row">
+            <div class="topo-dock-group">
+              <span class="topo-dock-lbl">VIEW</span>
+              <div class="pill-tabs" id="topo-cam-presets" role="group" aria-label="3D Camera Presets">
+                <button type="button" class="pill-tab active" data-preset="director" aria-pressed="true">Director Tour</button>
+                <button type="button" class="pill-tab" data-preset="orbit" aria-pressed="false">3D Fly</button>
+                <button type="button" class="pill-tab" data-preset="top" aria-pressed="false">North Pole</button>
+                <button type="button" class="pill-tab" data-preset="edge" aria-pressed="false">Horizon</button>
+                <button type="button" class="pill-tab" data-preset="topbw" aria-pressed="false">Track Top BW</button>
+                <button type="button" class="pill-tab" data-preset="warpgate" aria-pressed="false">Nebius Gate</button>
+              </div>
+            </div>
+            <div class="topo-cam-actions">
+              <button type="button" class="hud-btn topo-ctl active" id="topo-layout-btn" aria-pressed="true">3D Sphere</button>
+              <button type="button" class="hud-btn topo-ctl active" id="topo-auto-btn" aria-pressed="true">Auto-Cam: ON</button>
+              <button type="button" class="hud-btn topo-ctl" id="topo-orbit-pause" aria-pressed="false">Freeze Orbits</button>
+              <button type="button" class="hud-btn topo-ctl" id="topo-cam-reset">Reset Cam</button>
+              <button type="button" class="hud-btn topo-ctl topo-fs-btn" id="topo-fullscreen-btn" title="Toggle Fullscreen Constellation (Esc to exit)" aria-pressed="false">
+                <span id="topo-fs-label">Fullscreen</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="proof-grid">
         <div class="proof-tile">
-          <div class="proof-k">Live Provision &amp; Teardown</div>
-          <div class="proof-v">5 Added &rarr; Destroyed</div>
-          <div class="proof-s">13m01s apply &bull; ~11m H200 (~$1.00)</div>
+          <div class="proof-k">Peak H200 SXM Burst (c=32)</div>
+          <div class="proof-v">1,505.2 tok/s</div>
+          <div class="proof-s">$0.997 / 1M GPU-only &bull; 587W</div>
         </div>
         <div class="proof-tile cyan">
-          <div class="proof-k">Verified Live H200 Node</div>
-          <div class="proof-v">H200 SXM Ready</div>
-          <div class="proof-s">v1.36.6 &bull; 16 vCPU &bull; 206 GB RAM</div>
+          <div class="proof-k">Live H200 MK8s Silicon</div>
+          <div class="proof-v">Ready in 1m54s</div>
+          <div class="proof-s">v1.36.6 &bull; CUDA 13.0 &bull; 143.8 GiB</div>
         </div>
         <div class="proof-tile amber">
           <div class="proof-k">Verified S3 Object Storage</div>
           <div class="proof-v">PUT 200 / GET 200</div>
-          <div class="proof-s">nixnet-customer-zero-2026 &bull; DEL 204</div>
+          <div class="proof-s">5,631B SHA-256 &bull; DEL 204</div>
         </div>
         <div class="proof-tile violet">
           <div class="proof-k">Product Feedback Loop</div>
-          <div class="proof-v">7 Real Findings</div>
-          <div class="proof-s">F1-F4 Day-1 + F5-F7 Live Silicon</div>
+          <div class="proof-v">8 Real Findings</div>
+          <div class="proof-s">F1-F8 Reproducible + Patched</div>
         </div>
       </div>
     </section>
@@ -448,6 +482,8 @@
     "findings_logged": 8
   }
   </script>
+  <script src="vendor/three.bundle.min.js" defer></script>
+  <script src="js/topology.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

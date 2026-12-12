@@ -754,6 +754,240 @@ input[type="range"] {
 .proof-v { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--text); margin-top: 3px; }
 .proof-s { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
 
+/* ── 3D WEBGL CELESTIAL SPHERE (PORTED FROM GRAF.NIXNET.DEV) ──────────────── */
+:root {
+  --mint: #5ef2c0;
+  --flame: #ff6b00;
+  --cosmos-inner: #0c1732;
+  --cosmos-mid: #060b18;
+  --cosmos-deep: #02040a;
+  --surface-fs: #040710;
+  --line-hi: rgba(148, 163, 184, 0.28);
+}
+.topo-stage {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-color: rgba(255, 107, 0, 0.34);
+}
+.topo-stage.is-fullscreen,
+.topo-stage:fullscreen,
+.topo-stage:-webkit-full-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  background: var(--surface-fs);
+  display: flex;
+  flex-direction: column;
+}
+.topo-stage.is-fullscreen .topo-viewport,
+.topo-stage:fullscreen .topo-viewport,
+.topo-stage:-webkit-full-screen .topo-viewport {
+  flex: 1 1 100%;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 0;
+}
+.topo-stage.is-fullscreen .topo-dock,
+.topo-stage:fullscreen .topo-dock,
+.topo-stage:-webkit-full-screen .topo-dock {
+  display: none !important;
+}
+.topo-viewport {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  background: radial-gradient(circle at 50% 50%, var(--cosmos-inner) 0%, var(--cosmos-mid) 72%, var(--cosmos-deep) 100%);
+  overflow: hidden;
+}
+@media (max-width: 720px) { .topo-viewport { height: 460px; } }
+#topology-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  touch-action: pan-y;
+}
+#topology-hud-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+.topo-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.topo-hud-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(6, 10, 19, 0.84);
+  border: 1px solid var(--line-hi);
+  backdrop-filter: blur(8px);
+}
+.topo-hud-pill.mint { color: var(--mint); border-color: rgba(94, 242, 192, 0.42); }
+.topo-hud-pill.flame { color: var(--amber); border-color: rgba(255, 107, 0, 0.45); }
+.topo-hud-bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.topo-micro-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(226, 236, 250, 0.92);
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(5, 9, 18, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+.topo-corner-key {
+  position: absolute;
+  top: 46px;
+  right: 14px;
+  z-index: 5;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: rgba(5, 9, 18, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 6px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.topo-key-short { display: none; }
+@media (max-width: 680px) {
+  .topo-key-full { display: none; }
+  .topo-key-short { display: inline; }
+}
+.topo-fs-actions {
+  display: none;
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 8;
+}
+.topo-stage.is-fullscreen .topo-fs-actions,
+.topo-stage:fullscreen .topo-fs-actions { display: inline-flex; }
+.topo-fs-exit-fab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: rgba(6, 10, 19, 0.86);
+  border: 1px solid rgba(255, 138, 43, 0.55);
+  cursor: pointer;
+}
+.topo-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: rgba(7, 11, 21, 0.9);
+}
+.topo-dock-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.topo-dock-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.topo-dock-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.pill-tabs, .topo-cam-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pill-tab, .hud-btn.topo-ctl {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill-tab:hover, .hud-btn.topo-ctl:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+.pill-tab.active, .hud-btn.topo-ctl.active {
+  background: rgba(94, 242, 192, 0.16);
+  border-color: rgba(94, 242, 192, 0.55);
+  color: var(--mint);
+}
+.topo-tooltip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  max-width: 280px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(5, 9, 18, 0.94);
+  border: 1px solid rgba(94, 242, 192, 0.4);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+.topo-tooltip .tt-title { font-weight: 700; color: var(--mint); margin-bottom: 4px; font-size: 0.8rem; }
+.topo-tooltip .tt-sub { color: var(--muted); font-size: 0.7rem; margin-bottom: 6px; }
+.topo-tooltip .tt-row { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.topo-tooltip .tt-k { color: var(--dim); }
+.topo-tooltip .tt-v { color: var(--text); font-weight: 600; }
+
 /* ── FOOTER ───────────────────────────────────────────────────────────────── */
 footer {
   border-top: 1px solid var(--line);
