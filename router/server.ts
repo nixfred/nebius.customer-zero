@@ -3,7 +3,7 @@
  * Nebius Customer Zero — 3-Tier Hybrid AI OpenAI-Compatible Router + Prometheus Exporter
  *
  * Tier 0 (Sovereign Local): hex (https://hex.tail0940f.ts.net/v1) — $0 egress, PII hard-locked
- * Tier 1 (Serverless Burst): Nebius Token Factory (api.studio.nebius.ai) — parked unless key set
+ * Tier 1 (Serverless Burst): Nebius Token Factory (api.tokenfactory.nebius.com) — parked unless key set
  * Tier 2 (Dedicated Silicon): Nebius MK8s H200 vLLM (NEBIUS_VLLM_URL) — 141 GB HBM3e
  *
  * Exposes:
@@ -24,7 +24,7 @@ const HEX_DEFAULT_MODEL = process.env.HEX_DEFAULT_MODEL ?? "gemma4:26b-a4b-it-qa
 const NEBIUS_VLLM_URL = (process.env.NEBIUS_VLLM_URL ?? "").replace(/\/$/, "");
 const NEBIUS_VLLM_MODEL = process.env.NEBIUS_VLLM_MODEL ?? "Qwen/Qwen2.5-32B-Instruct-AWQ";
 
-const TOKEN_FACTORY_URL = (process.env.NEBIUS_TOKEN_FACTORY_URL ?? "https://api.studio.nebius.ai/v1").replace(/\/$/, "");
+const TOKEN_FACTORY_URL = (process.env.NEBIUS_TOKEN_FACTORY_URL ?? "https://api.tokenfactory.nebius.com/v1").replace(/\/$/, "");
 const TOKEN_FACTORY_KEY = process.env.NEBIUS_TOKEN_FACTORY_KEY ?? "";
 const TOKEN_FACTORY_MODEL = process.env.NEBIUS_TOKEN_FACTORY_MODEL ?? "meta-llama/Meta-Llama-3.1-70B-Instruct";
 
