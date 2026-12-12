@@ -127,6 +127,12 @@ kubectl get nodes
 make destroy
 ```
 
+## Living Demo Playbook (Google Slides)
+
+- **Google Slides URL:** https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit
+- **Drive path:** `gdrive:Nebius/Nebius-Customer-Zero-Demo-Playbook.pptx`
+- **Source script:** [`docs/demo_playbook_deck.py`](docs/demo_playbook_deck.py) (built with `super-preso`; update in place as we add live workloads, benchmarks, and screenshots, then re-upload via `rclone copyto ... --drive-import-formats pptx` to keep the same Slides URL).
+
 ## References
 
 - Official Nebius Terraform Provider Docs: https://docs.nebius.com/terraform-provider

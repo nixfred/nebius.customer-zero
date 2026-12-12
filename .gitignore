@@ -31,3 +31,7 @@ override.tf.json
 kubeconfig
 kubeconfig.*
 *.kubeconfig
+
+# Rendered slide QA images/PDFs and intermediate pptx
+docs/qa_playbook/
+docs/*.pptx
