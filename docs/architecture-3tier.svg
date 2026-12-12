@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="3-Tier Hybrid AI Economics & Nebius OpenTofu Landing Zone Architecture">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070c"/>
+      <stop offset="100%" stop-color="#0a1020"/>
+    </linearGradient>
+    <linearGradient id="accentA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a3e635"/>
+      <stop offset="50%" stop-color="#5ef2c0"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="16" fill="url(#bgA)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accentA)"/>
+
+  <!-- Header -->
+  <text x="36" y="38" fill="#a3e635" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">ARCHITECTURE // 3-TIER HYBRID AI ECONOMICS + OPENTOFU LANDING ZONE</text>
+  <text x="36" y="64" fill="#eef3fb" font-family="sans-serif" font-size="22" font-weight="800">From Local Sovereign Silicon to Nebius MK8s H200 SXM (us-central1)</text>
+
+  <!-- Left: Ingress Router -->
+  <g transform="translate(36, 138)">
+    <rect width="230" height="150" rx="12" fill="#0d1322" stroke="#5ef2c0" stroke-width="1.8"/>
+    <text x="16" y="28" fill="#5ef2c0" font-family="monospace" font-size="11" font-weight="700">INGRESS // POLICY</text>
+    <text x="16" y="54" fill="#eef3fb" font-family="sans-serif" font-size="18" font-weight="700">NixNet AI Router</text>
+    <text x="16" y="78" fill="#9eb0c9" font-family="sans-serif" font-size="12.5">Single OpenAI-compat API</text>
+    <text x="16" y="104" fill="#dce7f8" font-family="monospace" font-size="11">&bull; PII stays on-prem (T0)</text>
+    <text x="16" y="122" fill="#dce7f8" font-family="monospace" font-size="11">&bull; Spikes burst serverless (T1)</text>
+    <text x="16" y="140" fill="#dce7f8" font-family="monospace" font-size="11">&bull; Sustained -&gt; H200 MK8s (T2)</text>
+  </g>
+
+  <!-- Connectors -->
+  <g fill="none" stroke-width="2.2">
+    <path d="M266 185 C330 185, 330 120, 396 120" stroke="#ffb347"/>
+    <path d="M266 213 C330 213, 330 213, 396 213" stroke="#38bdf8"/>
+    <path d="M266 241 C330 241, 330 306, 396 306" stroke="#a3e635"/>
+  </g>
+  <circle cx="396" cy="120" r="4.5" fill="#ffb347"/>
+  <circle cx="396" cy="213" r="4.5" fill="#38bdf8"/>
+  <circle cx="396" cy="306" r="4.5" fill="#a3e635"/>
+
+  <!-- Tier 0 -->
+  <g transform="translate(404, 84)">
+    <rect width="340" height="74" rx="10" fill="#0d1322" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#ffb347" font-family="monospace" font-size="10.5" font-weight="700">TIER 0 // LOCAL SOVEREIGN ($0 EGRESS)</text>
+    <text x="16" y="45" fill="#eef3fb" font-family="sans-serif" font-size="15" font-weight="700">Local AI Box (hex &mdash; 128 GB Unified)</text>
+    <text x="16" y="63" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Regulated / PII prompts never leave the building</text>
+  </g>
+
+  <!-- Tier 1 -->
+  <g transform="translate(404, 176)">
+    <rect width="340" height="74" rx="10" fill="#0d1322" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#38bdf8" font-family="monospace" font-size="10.5" font-weight="700">TIER 1 // SERVERLESS BURST ARCHITECTURE</text>
+    <text x="16" y="45" fill="#eef3fb" font-family="sans-serif" font-size="15" font-weight="700">Nebius Token Factory (Pay-per-Token)</text>
+    <text x="16" y="63" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">$0 idle, zero cold-start; skipped in $100 run (sep. billing)</text>
+  </g>
+
+  <!-- Tier 2: Nebius Landing Zone -->
+  <g transform="translate(404, 268)">
+    <rect width="760" height="84" rx="10" fill="#0f1a16" stroke="#a3e635" stroke-width="1.8"/>
+    <text x="16" y="24" fill="#a3e635" font-family="monospace" font-size="10.5" font-weight="700">TIER 2 // NEBIUS AI CLOUD LANDING ZONE (PROJECT: NixNet // us-central1 // PLAN: 5 TO ADD)</text>
+    <g font-family="monospace" font-size="11.5" font-weight="700">
+      <rect x="16" y="36" width="165" height="36" rx="6" fill="#0d1322" stroke="#38bdf8"/>
+      <text x="28" y="59" fill="#eef3fb">modules/vpc</text>
+
+      <rect x="195" y="36" width="175" height="36" rx="6" fill="#0d1322" stroke="#a3e635"/>
+      <text x="207" y="59" fill="#eef3fb">modules/mk8s</text>
+
+      <rect x="384" y="36" width="185" height="36" rx="6" fill="#0d1322" stroke="#a78bfa"/>
+      <text x="396" y="59" fill="#eef3fb">gpu-node-group</text>
+
+      <rect x="583" y="36" width="160" height="36" rx="6" fill="#0d1322" stroke="#ffb347"/>
+      <text x="595" y="59" fill="#eef3fb">object-storage</text>
+    </g>
+  </g>
+
+  <!-- Right Top: Observability + Vault -->
+  <g transform="translate(774, 84)">
+    <rect width="390" height="166" rx="10" fill="#0d1322" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#c4b5fd" font-family="monospace" font-size="10.5" font-weight="700">CONTROL PLANE // OBSERVABILITY &amp; VAULT</text>
+    <text x="16" y="50" fill="#eef3fb" font-family="sans-serif" font-size="14" font-weight="700">nebius.nixfred.com (Interactive Cockpit)</text>
+    <text x="16" y="70" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">3-Tier Fabric Simulator + $100 FinOps Calculator</text>
+    <text x="16" y="98" fill="#eef3fb" font-family="sans-serif" font-size="14" font-weight="700">grafana.nixfred.com (LGTM+P Stack)</text>
+    <text x="16" y="118" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Prometheus, Loki &amp; Tempo telemetry plane</text>
+    <text x="16" y="146" fill="#5ef2c0" font-family="monospace" font-size="11.5" font-weight="700">whi Infisical Vault: 12 Nebius keys SHA-256 verified</text>
+  </g>
+
+  <!-- Footer bar -->
+  <text x="36" y="394" fill="#7c8ea8" font-family="monospace" font-size="11">Provider: registry.terraform.io/nebius/nebius v0.6.96  |  OpenTofu v1.13.11  |  Preset: 1gpu-16vcpu-200gb -&gt; 8gpu-128vcpu-1600gb + Quantum-2 IB</text>
+</svg>

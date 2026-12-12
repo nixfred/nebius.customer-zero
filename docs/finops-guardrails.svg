@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="4-Layer $100 Prepaid FinOps Guardrail Pipeline">
+  <defs>
+    <linearGradient id="bgF" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070c"/>
+      <stop offset="100%" stop-color="#0b1224"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="260" rx="16" fill="url(#bgF)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="#ffb347"/>
+
+  <text x="32" y="34" fill="#ffb347" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">FINOPS GUARDRAIL PIPELINE // PROTECTING A $100 PREPAID BALANCE</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(32, 54)">
+    <rect width="266" height="148" rx="10" fill="#0d1322" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="14" y="24" fill="#a3e635" font-family="monospace" font-size="11" font-weight="700">GATE 1 // ESTIMATE</text>
+    <text x="14" y="48" fill="#eef3fb" font-family="sans-serif" font-size="15" font-weight="700">Cost + Anti-Bypass</text>
+    <text x="14" y="72" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Reads pricing.json before plan.</text>
+    <text x="14" y="92" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Refuses TF_VAR_gpu_*, -var,</text>
+    <text x="14" y="110" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">and *.auto.tfvars* overrides.</text>
+    <text x="14" y="134" fill="#bef264" font-family="monospace" font-size="10.5">Uses autoscaling max_node_count</text>
+  </g>
+
+  <path d="M304 128 H324" stroke="#5ef2c0" stroke-width="2.5"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(328, 54)">
+    <rect width="266" height="148" rx="10" fill="#0d1322" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="14" y="24" fill="#ffb347" font-family="monospace" font-size="11" font-weight="700">GATE 2 // HARD CAP</text>
+    <text x="14" y="48" fill="#eef3fb" font-family="sans-serif" font-size="15" font-weight="700">HOURS + BUDGET_USD</text>
+    <text x="14" y="72" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">make apply refuses if HOURS</text>
+    <text x="14" y="92" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">is missing or hourly * HOURS</text>
+    <text x="14" y="110" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">exceeds BUDGET_USD ($100).</text>
+    <text x="14" y="134" fill="#ffb347" font-family="monospace" font-size="10.5">Blocks BEFORE tofu runs</text>
+  </g>
+
+  <path d="M600 128 H620" stroke="#5ef2c0" stroke-width="2.5"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(624, 54)">
+    <rect width="266" height="148" rx="10" fill="#0d1322" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="14" y="24" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">GATE 3 // PREFLIGHT</text>
+    <text x="14" y="48" fill="#eef3fb" font-family="sans-serif" font-size="15" font-weight="700">Auth &amp; Git Hygiene</text>
+    <text x="14" y="72" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Verifies 3-var SA creds (600),</text>
+    <text x="14" y="92" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">terraform.tfvars, zero tracked</text>
+    <text x="14" y="110" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">secrets/state, + S3 warn check.</text>
+    <text x="14" y="134" fill="#38bdf8" font-family="monospace" font-size="10.5">Never prints secret values</text>
+  </g>
+
+  <path d="M896 128 H916" stroke="#5ef2c0" stroke-width="2.5"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(920, 54)">
+    <rect width="248" height="148" rx="10" fill="#0d1322" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="14" y="24" fill="#c4b5fd" font-family="monospace" font-size="11" font-weight="700">GATE 4 // AUTO-TTL</text>
+    <text x="14" y="48" fill="#eef3fb" font-family="sans-serif" font-size="15" font-weight="700">Failure-Safe Destroy</text>
+    <text x="14" y="72" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Arms systemd-run timer with</text>
+    <text x="14" y="92" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">chmod 600 EnvironmentFile=.</text>
+    <text x="14" y="110" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Even failed partial applies arm</text>
+    <text x="14" y="134" fill="#c4b5fd" font-family="monospace" font-size="10.5">timer if state is non-empty</text>
+  </g>
+
+  <text x="32" y="234" fill="#7c8ea8" font-family="monospace" font-size="11">Honest caveat: Nebius Console budget alerts only email, and transient systemd-run timers reset on host reboot. Always run `make destroy` when done.</text>
+</svg>
