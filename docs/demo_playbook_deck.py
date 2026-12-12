@@ -78,7 +78,7 @@ def chrome(s, kicker, title, slide_num, dark=False):
         size=19.5, font=TITLE, bold=True, color=title_c, anchor="top",
     )
     s.text(
-        "NEBIUS CUSTOMER ZERO  |  nebius.nixfred.com  |  LIVE DEMO PLAYBOOK (v0.3.1)",
+        "NEBIUS CUSTOMER ZERO  |  nebius.nixfred.com  |  LIVE DEMO PLAYBOOK (v0.4)",
         0.45, 5.28, 7.6, 0.25,
         size=8, font=BODY, bold=True, char_spacing=1.3, color=foot_c,
     )
@@ -98,7 +98,7 @@ s1.rect(0, 0.10, 0.16, 5.525, fill=C["cyanBright"])
 
 s1.rect(0.65, 0.80, 4.65, 0.34, fill=C["bgDarkCard"], line=C["neon"], line_w=1)
 s1.text(
-    "LIVING PLAYBOOK  |  v0.3.1  |  GROK-HARDENED",
+    "LIVING PLAYBOOK  |  v0.4  |  LIVE H200 RUN PROVEN",
     0.75, 0.82, 4.45, 0.30,
     size=9, font=BODY, bold=True, char_spacing=1.5, color=C["neon"], anchor="middle",
 )
@@ -120,9 +120,9 @@ s1.text(
 )
 
 cover_tiles = [
-    ("server", "PROJECT & SILICON", "NixNet (us-central1) | 1x -> 8x H200"),
-    ("shield-halved", "LIVE SHOWPIECE + VAULT", "nebius.nixfred.com | 12 Infisical Keys"),
-    ("circle-check", "STEPS 1-2 DONE ($0)", "Router + Grafana Live | Plan: 5 to add"),
+    ("server", "LIVE H200 PROOF", "5 Added -> Destroyed (~$1.00)"),
+    ("shield-halved", "3D SHOWPIECE + VAULT", "nebius.nixfred.com | 12 Infisical Keys"),
+    ("circle-check", "FEEDBACK LOOP CLOSED", "7 Real Findings (F1-F7) + Fixes"),
 ]
 for (x, w), (ic, lbl, val) in zip(cols(3, 0.65, 8.7, gap=0.25), cover_tiles):
     y, h = 3.62, 1.15
@@ -504,17 +504,17 @@ s8.notes(
 # SLIDE 9: CUSTOMER ZERO PRODUCT FEEDBACK LOG (NEW IN v0.2!)
 # =============================================================================
 s9 = deck.add_slide(bg=C["bgLight"], anchor="feedback")
-chrome(s9, "Closing the Loop to Product", "Customer Zero Product Feedback Log (real Day-1 findings)", 9)
+chrome(s9, "Closing the Loop to Product", "Customer Zero Product Feedback Log (7 real findings: F1-F7)", 9)
 
 findings = [
-    ("F1", "OpenTofu Registry Gap", C["cyan"],
-     "`source = \"nebius/nebius\"` fails under OpenTofu (`registry.opentofu.org` has no mirror). Fix: publish to OpenTofu Registry or document `registry.terraform.io/nebius/nebius` prominently in Terraform docs."),
-    ("F2", "PricingPolicy Mutability Trap", C["amber"],
-     "`nebius_billing_v1_pricing_policy` throws `FAILED_PRECONDITION` if edited or deleted while `running_vm_count > 0`. Fix: surface a plan-time warning or support atomic policy rotation on node groups."),
-    ("F3", "No Native PoC Spend Cap / Auto-TTL", C["red"],
-     "Prepaid/PoC Customers only get email budget alerts, not an auto-stop TTL on MK8s GPU node groups. Fix: add optional `ttl` or budget-stop policy on GPU node groups so PoCs cannot accidentally burn overnight."),
-    ("F4", "Token Factory Billing + CLI Packaging", C["primary"],
-     "Separate billing boundary between AI Cloud prepaid balance and Token Factory adds PoC friction; also `nebius` CLI lacks native Debian/Arch packages for headless IaC boxes."),
+    ("F1", "OpenTofu Registry + Token Factory", C["cyan"],
+     "nebius/nebius absent from registry.opentofu.org (fixed via FQDN); Token Factory uses separate billing & api.tokenfactory.nebius.com; no apt/AUR CLI."),
+    ("F2", "PricingPolicy Lock + No PoC TTL (F3)", C["amber"],
+     "nebius_billing_v1_pricing_policy fails with FAILED_PRECONDITION if running_vm_count > 0; prepaid accounts only get email alerts, not cloud-side GPU TTL."),
+    ("F5", "Live Run: Endpoint URL + GPU Taint (F6)", C["red"],
+     "public_endpoint already includes https:// (docs say DNS/IP); single-node GPU NoSchedule taint deadlocks cilium-operator + coredns without a CPU pool."),
+    ("F7", "Live Run: Driverless H200 Boot", C["primary"],
+     "Omitting gpu_settings.drivers_preset boots H200 with 0 allocatable GPUs (no warning). Fixed to cuda12.8; tore down in ~11m (~$1.00)."),
 ]
 
 for (x, y, w, h), (fid, title, col, desc) in zip(grid(2, 2, 0.45, 1.18, 9.1, 3.82, gap_x=0.24, gap_y=0.22), findings):
@@ -583,26 +583,26 @@ chrome(s11, "Living Build Log", "Status today (green for live apply) and Monday 
 
 s11.rect(0.45, 1.18, 4.38, 3.82, fill=C["greenBg"], line=C["greenBorder"], line_w=1.5, shadow=SHADOW)
 s11.icon("circle-check", 0.65, 1.34, 0.28, color=C["primary"])
-s11.text("VERIFIED GREEN TODAY (v0.3.1 — $0 SPENT)", 1.04, 1.30, 3.65, 0.38, size=11, font=TITLE, bold=True, color="065F46", anchor="middle")
+s11.text("PROVEN LIVE TODAY (v0.4 — ~$1.00 SPENT)", 1.04, 1.30, 3.65, 0.38, size=11, font=TITLE, bold=True, color="065F46", anchor="middle")
 s11.bullets([
-    "https://nebius.nixfred.com LIVE (coupled fabric + F3 reboot sim)",
-    "Both PRIVATE repos synced (Forgejo + GitHub) with 3 SVG graphics",
-    "Router hardened: real 15s /health probes, 45s timeout, PII regex fixed",
-    "vLLM manifest hardened: 16Gi /dev/shm, AWQ fp16 (32B), startupProbe",
-    "Alloy scraping /metrics -> live Grafana dashboard (status + $100 bar)",
-    "make preflight + make plan PASSED (5 to add; 12 Infisical vault keys)",
+    "Live `make apply HOURS=1` -> H200 node Ready (`v1.36.6`, 206 GB RAM)",
+    "Live S3 bucket `nixnet-customer-zero-2026` passed PUT 200 / GET 200",
+    "Clean `tofu destroy` (5 destroyed, 0 state, 0 timers; ~$1.00 total)",
+    "Patched F5/F6/F7 (`https://`, `taints=[]`, `drivers_preset=cuda12.8`)",
+    "https://nebius.nixfred.com LIVE with 3D H200 Constellation + F1-F7",
+    "Router + Alloy + Grafana dashboard LIVE; both private repos synced",
 ], 0.65, 1.82, 3.98, 3.00, size=9.6, font=BODY, color=C["slate700"], bullet_color=C["primary"], space_after=7)
 
 s11.rect(5.17, 1.18, 4.38, 3.82, fill=C["bgWhite"], line=C["blueBorder"], line_w=1.5, shadow=SHADOW)
 s11.icon("forward-step", 5.37, 1.34, 0.28, color=C["cyan"])
-s11.text("STEPS 3-5 TO MONDAY 4PM EST", 5.76, 1.30, 3.65, 0.38, size=11.5, font=TITLE, bold=True, color=C["ink"], anchor="middle")
+s11.text("READY FOR MONDAY 4PM EST (JERROD)", 5.76, 1.30, 3.65, 0.38, size=11.5, font=TITLE, bold=True, color=C["ink"], anchor="middle")
 s11.bullets([
-    "Step 3 (~$4-$10.80, needs Fred's GO): `make apply HOURS=2` on 1x H200",
-    "Deploy `k8s/vllm-h200.yaml` on 141 GB HBM3e + test S3 bucket pull",
-    "Watch live Tier 2 H200 traffic + tok/s hit Grafana, then `make destroy`",
-    "Step 4 ($0): Fold real H200 screenshots + Day-2 Feedback into v0.4",
-    "Step 5 (~$5.40, Mon 3:45pm): Optional warm-up for Jerrod's 4pm call",
-    "Total target weekend + Monday burn: ~$10-$15 of $100 prepaid cap",
+    "Optional Step 3b (~$4): re-apply with `cuda12.8` -> live vLLM tok/s",
+    "Port-forward `vllm-h200` -> `router/server.ts` -> watch Tier 2 green",
+    "Monday 3:45pm EST: warm-up `make apply HOURS=1` ($5.40 cap) for call",
+    "Walk `nebius.nixfred.com` 3D Constellation + $100 FinOps + F1-F7",
+    "Show `grafana.nixfred.com` live telemetry + Google Slides Playbook",
+    "Run `make destroy` right after call — ~$90+ of $100 balance intact",
 ], 5.37, 1.82, 3.98, 3.00, size=9.6, font=BODY, color=C["slate700"], bullet_color=C["cyan"], space_after=7)
 
 s11.notes(

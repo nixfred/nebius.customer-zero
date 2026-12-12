@@ -122,9 +122,9 @@ variable "gpu_preemptible_max_price_usd" {
 }
 
 variable "gpu_drivers_preset" {
-  description = "Optional preinstalled NVIDIA driver preset for the node image."
+  description = "Preinstalled NVIDIA driver preset for the node image (e.g., \"cuda12.8\" or \"cuda13.0\" for K8s 1.31+). Set to null only if installing NVIDIA GPU Operator or DRA manually."
   type        = string
-  default     = null
+  default     = "cuda12.8"
 }
 
 variable "gpu_enable_dra" {

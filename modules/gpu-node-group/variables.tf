@@ -131,19 +131,13 @@ variable "node_labels" {
 }
 
 variable "taints" {
-  description = "Kubernetes node taints applied to GPU nodes."
+  description = "Kubernetes node taints applied to GPU nodes. Empty by default for single-node GPU-only demos (so cilium-operator and coredns can schedule); add nvidia.com/gpu=present:NO_SCHEDULE when pairing with a dedicated CPU system node group."
   type = list(object({
     key    = string
     value  = string
     effect = string
   }))
-  default = [
-    {
-      key    = "nvidia.com/gpu"
-      value  = "present"
-      effect = "NO_SCHEDULE"
-    }
-  ]
+  default = []
 }
 
 variable "labels" {

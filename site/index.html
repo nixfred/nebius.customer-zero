@@ -31,14 +31,15 @@
       </a>
 
       <nav class="hud-nav" aria-label="Primary navigation">
+        <a href="#constellation">3D H200 Core</a>
         <a href="#fabric">3-Tier Fabric</a>
         <a href="#finops">$100 FinOps</a>
-        <a href="#blueprint">OpenTofu Plan</a>
-        <a href="#feedback">Product Feedback</a>
+        <a href="#blueprint">Live Run Proof</a>
+        <a href="#feedback">Feedback (F1-F7)</a>
       </nav>
 
       <div class="hud-pills">
-        <span class="sig-pill"><span class="sig-dot"></span>PLAN VERIFIED: 5 TO ADD</span>
+        <span class="sig-pill"><span class="sig-dot"></span>LIVE H200 RUN VERIFIED (~$1.00)</span>
         <span class="sig-pill cyan" id="monday-countdown">MON 4PM EST</span>
       </div>
     </div>
@@ -79,7 +80,7 @@
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit" target="_blank" rel="noopener">
-              Open Live Google Slides Playbook (v0.2)
+              Open Live Google Slides Playbook (v0.4)
             </a>
             <a class="btn" href="https://grafana.nixfred.com" target="_blank" rel="noopener">
               Open Live Grafana Stack &rarr;
@@ -131,6 +132,55 @@
               <div class="ft-v" id="ft-routed">295 reqs (48% local)</div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIG VISUAL: 3D H200 SXM + QUANTUM-2 INFINIBAND CONSTELLATION -->
+    <section id="constellation">
+      <div class="sec-kicker">3D Silicon &amp; Fabric Topology // Drag to Orbit</div>
+      <h2 class="sec-title">3D NVIDIA H200 SXM &amp; Quantum-2 InfiniBand Constellation</h2>
+      <p class="sec-lead">
+        Real-time 3D projection of the Customer Zero universe: orbiting sovereign local <span class="mono">hex</span>, MK8s control plane (<span class="mono">v1.36.6</span>), S3 Object Storage, Grafana LGTM+P, and <span class="mono">whi</span> Infisical around a morphing <span class="mono">1x &harr; 8x H200 SXM</span> core. Toggle <span class="mono">8x H200 + IB</span> or <span class="mono">Simulate Host Reboot (F3)</span> above to watch the 3D silicon transform live.
+      </p>
+
+      <div class="glass-panel">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            NEBIUS CUSTOMER ZERO // 3D CONSTELLATION (60 FPS CANVAS)
+          </div>
+          <span class="mono" style="font-size:0.74rem; color:var(--muted);">Drag mouse to rotate &bull; Coupled with FinOps state</span>
+        </div>
+        <div class="constellation-wrap">
+          <canvas id="constellation-3d"></canvas>
+          <div class="constellation-hud">
+            <span class="constellation-badge" id="c3d-mode">CORE: 1x H200 SXM (141 GB HBM3e)</span>
+            <span class="constellation-badge" style="color:var(--cyan); border-color:rgba(56,189,248,0.4);">VERIFIED NODE: computeinstance-u00d0zgaqv9nt9k98j</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-tile">
+          <div class="proof-k">Live Provision &amp; Teardown</div>
+          <div class="proof-v">5 Added &rarr; Destroyed</div>
+          <div class="proof-s">13m01s apply &bull; ~11m H200 (~$1.00)</div>
+        </div>
+        <div class="proof-tile cyan">
+          <div class="proof-k">Verified Live H200 Node</div>
+          <div class="proof-v">H200 SXM Ready</div>
+          <div class="proof-s">v1.36.6 &bull; 16 vCPU &bull; 206 GB RAM</div>
+        </div>
+        <div class="proof-tile amber">
+          <div class="proof-k">Verified S3 Object Storage</div>
+          <div class="proof-v">PUT 200 / GET 200</div>
+          <div class="proof-s">nixnet-customer-zero-2026 &bull; DEL 204</div>
+        </div>
+        <div class="proof-tile violet">
+          <div class="proof-k">Product Feedback Loop</div>
+          <div class="proof-v">7 Real Findings</div>
+          <div class="proof-s">F1-F4 Day-1 + F5-F7 Live Silicon</div>
         </div>
       </div>
     </section>
@@ -277,10 +327,10 @@
 
     <!-- CUSTOMER ZERO PRODUCT FEEDBACK LOG -->
     <section id="feedback">
-      <div class="sec-kicker">Closing the Loop to Product // Day-1 Findings</div>
-      <h2 class="sec-title">Customer Zero Product Feedback Log</h2>
+      <div class="sec-kicker">Closing the Loop to Product // 7 Real Findings (Day-1 + Live H200 Run)</div>
+      <h2 class="sec-title">Customer Zero Product Feedback Log (F1&ndash;F7)</h2>
       <p class="sec-lead">
-        Real, reproducible engineering friction captured during first-time onboarding on Nebius AI Cloud, paired with our clean workarounds and constructive product proposals.
+        Real, reproducible engineering friction captured during first-time IaC onboarding and our live Dec 12 H200 MK8s run, paired with our fixes and constructive product proposals.
       </p>
 
       <div class="fb-grid">
@@ -326,6 +376,39 @@
           <p class="fb-row"><strong>Symptom:</strong> Token Factory uses a separate billing bucket from the AI Cloud prepaid balance, and <span class="mono">nebius</span> CLI lacks native Debian/Arch packages.</p>
           <p class="fb-row"><strong>Workaround:</strong> Focused live $100 spend on MK8s + H200 + S3 and backed cost-guard with <span class="mono">pricing.json</span>.</p>
           <p class="fb-row"><strong>Product Proposal:</strong> Unify prepaid credits across AI Cloud + Token Factory for PoCs and publish apt/AUR packages for <span class="mono">nebius</span> CLI.</p>
+        </article>
+
+        <article class="fb-card">
+          <div class="fb-head">
+            <span class="fb-id">FINDING F5 // LIVE RUN // PROVIDER DOCS</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">mk8s_v1_cluster</span>
+          </div>
+          <div class="fb-title">Control Plane Endpoint Already Includes https:// Scheme</div>
+          <p class="fb-row"><strong>Symptom:</strong> Provider schema describes <span class="mono">public_endpoint</span> as "DNS name or IP", but live apply returned <span class="mono">https://pu.mk8scluster-...:443</span>.</p>
+          <p class="fb-row"><strong>Workaround:</strong> Patched <span class="mono">outputs.tf</span> with <span class="mono">startswith(..., "https://")</span> so kubeconfig never double-prefixes.</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Update provider schema description to state full HTTPS URL format explicitly.</p>
+        </article>
+
+        <article class="fb-card">
+          <div class="fb-head">
+            <span class="fb-id high">FINDING F6 // LIVE RUN // MK8s CNI</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">Cilium + CoreDNS</span>
+          </div>
+          <div class="fb-title">Single-Node GPU Taint Deadlocks Cilium Operator &amp; CoreDNS</div>
+          <p class="fb-row"><strong>Symptom:</strong> Applying <span class="mono">nvidia.com/gpu=present:NoSchedule</span> on a GPU-only cluster left <span class="mono">cilium-operator</span> and <span class="mono">coredns</span> Pending.</p>
+          <p class="fb-row"><strong>Workaround:</strong> Defaulted <span class="mono">taints = []</span> for single-node demos; keep GPU taint when pairing with a CPU system pool.</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Add a control-plane preflight warning or auto-toleration option for single-node GPU PoCs.</p>
+        </article>
+
+        <article class="fb-card">
+          <div class="fb-head">
+            <span class="fb-id high">FINDING F7 // LIVE RUN // GPU DRIVERS</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">gpu_settings.drivers_preset</span>
+          </div>
+          <div class="fb-title">Unset drivers_preset Boots H200 Without NVIDIA Device Plugin</div>
+          <p class="fb-row"><strong>Symptom:</strong> Omitting <span class="mono">drivers_preset</span> booted an H200 node with <span class="mono">Insufficient nvidia.com/gpu</span> (0 allocatable GPUs) and zero plan warning.</p>
+          <p class="fb-row"><strong>Workaround:</strong> Set default <span class="mono">gpu_drivers_preset = "cuda12.8"</span> (verified for K8s 1.31+); tore down in ~11 min (~$1.00).</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Default <span class="mono">drivers_preset</span> to latest compatible CUDA on GPU node groups unless DRA/custom operator is opted in.</p>
         </article>
       </div>
     </section>

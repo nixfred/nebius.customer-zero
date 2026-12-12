@@ -48,7 +48,7 @@ output "kubeconfig_yaml" {
       {
         name = module.mk8s.cluster_name
         cluster = {
-          server                     = "https://${module.mk8s.control_plane_public_endpoint}"
+          server                     = startswith(module.mk8s.control_plane_public_endpoint, "https://") ? module.mk8s.control_plane_public_endpoint : "https://${module.mk8s.control_plane_public_endpoint}"
           certificate-authority-data = base64encode(module.mk8s.cluster_ca_certificate)
         }
       }
