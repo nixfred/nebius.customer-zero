@@ -1,0 +1,37 @@
+# Copy to terraform.tfvars (gitignored) and fill in your Nebius IDs.
+# NEVER commit terraform.tfvars or any service account key files.
+
+# Required: Nebius Project ID in us-central1 (find via `nebius iam project list`)
+project_id = "project-u00REPLACE_ME"
+
+# Required: Globally unique bucket name (lowercase letters, digits, hyphens)
+bucket_name = "nixfred-customer-zero-artifacts"
+
+# Region (project_id must live in this region)
+region      = "us-central1"
+name_prefix = "customer-zero"
+
+# Optional: lock Kubernetes API public endpoint to your IP(s)
+# control_plane_allowed_cidrs = ["203.0.113.10/32"]
+
+# --- GPU Node Group: Start small (1x H200) ---
+gpu_platform                  = "gpu-h200-sxm"
+gpu_preset                    = "1gpu-16vcpu-200gb"
+gpu_node_count                = 1
+enable_infiniband_gpu_cluster = false
+
+# --- To scale up to 8x H200 with InfiniBand GPU Cluster, swap the block above to: ---
+# gpu_preset                    = "8gpu-128vcpu-1600gb"
+# gpu_node_count                = 2
+# enable_infiniband_gpu_cluster = true
+# infiniband_fabric             = "us-central1-a"
+
+# --- Preemptible (Spot) Option with Max Price Cap ---
+# Set gpu_preemptible = true to run spot H200s.
+# Optionally set gpu_preemptible_max_price_usd (per-GPU USD/hr, 3 decimals) to create
+# a nebius_billing_v1_pricing_policy cap; leave null to follow live spot market price.
+gpu_preemptible               = false
+gpu_preemptible_max_price_usd = null # e.g. "2.500"
+
+# --- Budget Guard: Object Storage Cap (500 GiB default) ---
+bucket_max_size_bytes = 536870912000

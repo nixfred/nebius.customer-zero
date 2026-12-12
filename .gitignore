@@ -1,0 +1,32 @@
+# Local Terraform / OpenTofu state and cache
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local variable overrides (keep terraform.tfvars.example tracked)
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# Nebius service account keys, credentials, and env files - NEVER COMMIT
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*sa-key*.json
+.nebius/
+.env
+.env.*
+!.env.example
+
+# Generated kubeconfigs
+kubeconfig
+kubeconfig.*
+*.kubeconfig
