@@ -49,6 +49,8 @@ resource "nebius_mk8s_v1_node_group" "this" {
   autoscaling      = var.autoscaling
 
   template = {
+    os = var.node_os
+
     resources = {
       platform = var.platform
       preset   = var.preset

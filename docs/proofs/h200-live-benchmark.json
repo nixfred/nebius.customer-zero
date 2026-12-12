@@ -1,0 +1,74 @@
+{
+  "timestamp_utc": "2026-12-12T18:03:12Z",
+  "gpu": "NVIDIA H200 SXM (141 GB HBM3e)",
+  "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+  "h200_total_completion_tokens": 386,
+  "h200_total_seconds": 5.06,
+  "h200_avg_tok_per_sec": 76.3,
+  "runs": [
+    {
+      "test": "pii_hard_lock",
+      "tier": "tier0_hex_local",
+      "reason": "pii_hard_lock_ssn",
+      "latency_ms": 14801.0,
+      "usage": {
+        "prompt_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 32,
+        "total_tokens": 71
+      }
+    },
+    {
+      "test": "h200_run_1",
+      "tier": "tier2_nebius_h200",
+      "reason": "explicit_h200_tier",
+      "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+      "latency_ms": 1087.2,
+      "completion_tokens": 81,
+      "tok_per_sec": 74.5,
+      "sample": "The 141 GB HBM3e on NVIDIA H200 significantly enhances the efficiency and speed of inference for large language models l"
+    },
+    {
+      "test": "h200_run_2",
+      "tier": "tier2_nebius_h200",
+      "reason": "explicit_h200_tier",
+      "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+      "latency_ms": 979.5,
+      "completion_tokens": 75,
+      "tok_per_sec": 76.6,
+      "sample": "Quantum-2 400 Gb/s InfiniBand GPUDirect RDMA offers significantly lower latency and higher bandwidth compared to standar"
+    },
+    {
+      "test": "h200_run_3",
+      "tier": "tier2_nebius_h200",
+      "reason": "explicit_h200_tier",
+      "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+      "latency_ms": 1634.8,
+      "completion_tokens": 128,
+      "tok_per_sec": 78.3,
+      "sample": "When deploying Managed Kubernetes GPU clusters, enterprises need to implement several FinOps controls to ensure cost-eff"
+    },
+    {
+      "test": "h200_run_4",
+      "tier": "tier2_nebius_h200",
+      "reason": "explicit_h200_tier",
+      "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+      "latency_ms": 517.9,
+      "completion_tokens": 38,
+      "tok_per_sec": 73.4,
+      "sample": "vLLM PagedAttention minimizes KV-cache fragmentation by organizing keys and values into fixed-size pages, allowing for e"
+    },
+    {
+      "test": "h200_run_5",
+      "tier": "tier2_nebius_h200",
+      "reason": "explicit_h200_tier",
+      "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+      "latency_ms": 839.0,
+      "completion_tokens": 64,
+      "tok_per_sec": 76.3,
+      "sample": "Our 3-tier hybrid AI cloud architecture integrates edge computing, a robust central cloud platform, and on-premises infr"
+    }
+  ]
+}

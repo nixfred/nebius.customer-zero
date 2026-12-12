@@ -35,12 +35,12 @@
         <a href="#constellation">3D H200 Core</a>
         <a href="#fabric">3-Tier Fabric</a>
         <a href="#finops">$100 FinOps</a>
-        <a href="#blueprint">Live Run Proof</a>
-        <a href="#feedback">Feedback (F1-F7)</a>
+        <a href="#blueprint">Live H200 Proof</a>
+        <a href="#feedback">Feedback (F1-F8)</a>
       </nav>
 
       <div class="hud-pills">
-        <span class="sig-pill"><span class="sig-dot"></span>LIVE H200 RUN VERIFIED (~$1.00)</span>
+        <span class="sig-pill"><span class="sig-dot"></span>H200 SXM PROVEN: 1,505 TOK/S</span>
         <span class="sig-pill cyan" id="monday-countdown">MON 4PM EST</span>
       </div>
     </div>
@@ -63,25 +63,25 @@
 
           <div class="kpi-strip">
             <div class="kpi-box">
-              <div class="kpi-label">Prepaid Cap</div>
-              <div class="kpi-val amber">$100</div>
-              <div class="kpi-sub">Hard local guard + TTL</div>
+              <div class="kpi-label">Peak H200 SXM</div>
+              <div class="kpi-val">1,505 tok/s</div>
+              <div class="kpi-sub">c=32 // $0.997 / 1M out</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-label">Target Silicon</div>
-              <div class="kpi-val">H200 SXM</div>
-              <div class="kpi-sub">1x &rarr; 8x + 400G IB</div>
+              <div class="kpi-label">vLLM TTFT / TPOT</div>
+              <div class="kpi-val cyan">195 ms</div>
+              <div class="kpi-sub">14.7 ms/tok // 141 GB HBM3e</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-label">Vault Hygiene</div>
-              <div class="kpi-val cyan">12 Keys</div>
-              <div class="kpi-sub">whi Infisical SHA-256</div>
+              <div class="kpi-label">Prepaid Guard</div>
+              <div class="kpi-val amber">$100 Cap</div>
+              <div class="kpi-sub">Torn down to $0 idle</div>
             </div>
           </div>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit" target="_blank" rel="noopener">
-              Open Live Google Slides Playbook (v0.4)
+              Open Live Google Slides Deck (v0.5)
             </a>
             <a class="btn" href="https://grafana.nixfred.com" target="_blank" rel="noopener">
               Open Live Grafana Stack &rarr;
@@ -317,21 +317,21 @@
       </div>
 
       <div class="plan-terminal">
-        <div class="dim">$ set -a; source ~/.nebius/nixnet-larry.env; source ~/.nebius/s3-access-key.env; set +a</div>
-        <div class="dim">$ make preflight &amp;&amp; make plan</div>
-        <div class="ok">OK  : NEBIUS_SA_ID + NEBIUS_SA_PUBLIC_KEY_ID + NEBIUS_SA_PRIVATE_KEY_FILE (perms 600)</div>
-        <div class="ok">OK  : S3 credentials file verified (~/.nebius/s3-access-key.env, dir 700, file 600, 4 var names present)</div>
-        <div class="ok">OK  : No state, plans, tfvars, or credential files are tracked in git  //  PREFLIGHT PASSED.</div>
-        <div class="add">Plan: 5 to add, 0 to change, 0 to destroy.  (VPC, Subnet, customer-zero-mk8s, customer-zero-h200, nixnet-customer-zero-2026)</div>
+        <div class="dim"># LIVE DEC 12 NEBIUS H200 SXM TELEMETRY (ubuntu24.04 + cuda13.0 + Driver 580.196.07 + MK8s v1.36.6)</div>
+        <div class="ok">BOOT   : 1x H200 SXM node Ready in 1m54s  |  nvidia.com/gpu=1  |  129,811 / 143,771 MiB VRAM (AWQ weights + vLLM KV pool)</div>
+        <div class="ok">SCALE  : Qwen2.5-32B-AWQ  c=1: 79.0 tok/s (489W) | c=4: 226.0 | c=8: 530.9 | c=16: 984.0 | c=32: 1,505.2 tok/s (587W)</div>
+        <div class="add">ECON   : c=32 burst 1,505.2 tok/s @ $5.40/hr GPU-only = $0.997/1M out (c=1 ~$19/1M) | 100-req mean TTFT 195.2ms, TPOT 14.71ms</div>
+        <div class="ok">HYBRID : Tier 0 Local (55.0 tok/s, $0 egress, PII hard-lock) vs Tier 2 Nebius H200 (76.1 -> 1,505.2 tok/s) -> Grafana LIVE</div>
+        <div class="ok">S3+TTL : nixnet-customer-zero-2026 PUT=200 GET=200 (5,631B SHA256) DELETE=204  |  tofu destroy -> 0 resources ($0 idle)</div>
       </div>
     </section>
 
     <!-- CUSTOMER ZERO PRODUCT FEEDBACK LOG -->
     <section id="feedback">
-      <div class="sec-kicker">Closing the Loop to Product // 7 Real Findings (Day-1 + Live H200 Run)</div>
-      <h2 class="sec-title">Customer Zero Product Feedback Log (F1&ndash;F7)</h2>
+      <div class="sec-kicker">Closing the Loop to Product // 8 Real Findings (Day-1 + Live H200 SXM Runs)</div>
+      <h2 class="sec-title">Customer Zero Product Feedback Log (F1&ndash;F8)</h2>
       <p class="sec-lead">
-        Real, reproducible engineering friction captured during first-time IaC onboarding and our live Dec 12 H200 MK8s run, paired with our fixes and constructive product proposals.
+        Real, reproducible engineering friction captured during first-time IaC onboarding and live Dec 12 H200 MK8s inference runs, paired with our fixes and constructive product proposals.
       </p>
 
       <div class="fb-grid">
@@ -408,15 +408,26 @@
           </div>
           <div class="fb-title">Unset drivers_preset Boots H200 Without NVIDIA Device Plugin</div>
           <p class="fb-row"><strong>Symptom:</strong> Omitting <span class="mono">drivers_preset</span> booted an H200 node with <span class="mono">Insufficient nvidia.com/gpu</span> (0 allocatable GPUs) and zero plan warning.</p>
-          <p class="fb-row"><strong>Workaround:</strong> Set default <span class="mono">gpu_drivers_preset = "cuda12.8"</span> (verified for K8s 1.31+); tore down in ~11 min (~$1.00).</p>
+          <p class="fb-row"><strong>Workaround:</strong> Pinned <span class="mono">os = "ubuntu24.04"</span> + <span class="mono">drivers_preset = "cuda13.0"</span>; node booted Ready in 1m54s with <span class="mono">nvidia.com/gpu: 1</span>.</p>
           <p class="fb-row"><strong>Product Proposal:</strong> Default <span class="mono">drivers_preset</span> to latest compatible CUDA on GPU node groups unless DRA/custom operator is opted in.</p>
+        </article>
+
+        <article class="fb-card">
+          <div class="fb-head">
+            <span class="fb-id">FINDING F8 // LIVE RUN // OS + CUDA COUPLING</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">template.os + drivers_preset</span>
+          </div>
+          <div class="fb-title">Setting drivers_preset Requires Explicit template.os &amp; CUDA 13.0 on K8s 1.36</div>
+          <p class="fb-row"><strong>Symptom:</strong> Setting <span class="mono">drivers_preset = "cuda12.8"</span> without <span class="mono">template.os</span> failed with <span class="mono">INVALID_ARGUMENT</span> (and K8s 1.36 requires <span class="mono">ubuntu24.04</span> + <span class="mono">cuda13.0</span>).</p>
+          <p class="fb-row"><strong>Workaround:</strong> Exposed <span class="mono">gpu_node_os = "ubuntu24.04"</span> + <span class="mono">gpu_drivers_preset = "cuda13.0"</span> (Driver 580.196.07, CUDA 13.0, 1,505 tok/s proven).</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Auto-select the compatible Ubuntu image when <span class="mono">drivers_preset</span> is set, or expose valid OS/CUDA matrix in provider validation.</p>
         </article>
       </div>
     </section>
   </main>
 
   <footer>
-    nebius.nixfred.com // Built by Fred Nix (@nixfred) + Larry:Prime // Project NixNet (us-central1) // Zero secrets in repo // Observability: <a href="https://grafana.nixfred.com" target="_blank" rel="noopener">grafana.nixfred.com</a>
+    nebius.nixfred.com // Built by Fred Nix (@nixfred) // Project NixNet (us-central1) // Zero secrets in repo // Observability: <a href="https://grafana.nixfred.com" target="_blank" rel="noopener">grafana.nixfred.com</a>
   </footer>
 
   <script type="application/json" id="customer-zero-state">
@@ -425,12 +436,16 @@
     "project_name": "NixNet",
     "region": "us-central1",
     "provider": "registry.terraform.io/nebius/nebius@0.6.96",
-    "plan_status": "verified_read_only_5_to_add",
+    "live_h200_proven": true,
+    "peak_tok_per_sec_c32": 1505.2,
+    "usd_per_1m_output_tokens": 0.997,
+    "avg_ttft_ms": 195.2,
+    "avg_tpot_ms": 14.71,
     "applied_resources": 0,
     "budget_cap_usd": 100,
     "google_slides_url": "https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit",
     "grafana_url": "https://grafana.nixfred.com",
-    "vault_keys_verified": 12
+    "findings_logged": 8
   }
   </script>
   <script src="js/app.js" defer></script>

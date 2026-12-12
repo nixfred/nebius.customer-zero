@@ -95,9 +95,15 @@ variable "preemptible_max_price_usd" {
 }
 
 variable "gpu_drivers_preset" {
-  description = "Optional preinstalled NVIDIA driver preset (query via `nebius mk8s node-group get-compatibility-matrix`). Leave null for default or DRA."
+  description = "Preinstalled NVIDIA driver preset (e.g., \"cuda13.0\" or \"cuda12.8\" on ubuntu24.04)."
   type        = string
-  default     = null
+  default     = "cuda13.0"
+}
+
+variable "node_os" {
+  description = "Node OS image identifier (e.g., \"ubuntu24.04\"). Required when gpu_drivers_preset is set."
+  type        = string
+  default     = "ubuntu24.04"
 }
 
 variable "enable_dra" {
@@ -109,7 +115,7 @@ variable "enable_dra" {
 variable "boot_disk_size_gib" {
   description = "Boot disk size in GiB for each GPU worker node."
   type        = number
-  default     = 128
+  default     = 200
 }
 
 variable "boot_disk_type" {

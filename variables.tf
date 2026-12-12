@@ -122,9 +122,9 @@ variable "gpu_preemptible_max_price_usd" {
 }
 
 variable "gpu_drivers_preset" {
-  description = "Preinstalled NVIDIA driver preset for the node image (e.g., \"cuda12.8\" or \"cuda13.0\" for K8s 1.31+). Set to null only if installing NVIDIA GPU Operator or DRA manually."
+  description = "Preinstalled NVIDIA driver preset for the node image (e.g., \"cuda13.0\" or \"cuda12.8\" on ubuntu24.04). Set to null only if installing NVIDIA GPU Operator or DRA manually."
   type        = string
-  default     = "cuda12.8"
+  default     = "cuda13.0"
 }
 
 variable "gpu_enable_dra" {
@@ -136,7 +136,7 @@ variable "gpu_enable_dra" {
 variable "gpu_boot_disk_size_gib" {
   description = "Boot disk size in GiB per GPU worker node."
   type        = number
-  default     = 128
+  default     = 200
 }
 
 variable "gpu_enable_public_ip" {

@@ -1,8 +1,9 @@
 """
-Nebius Customer Zero - Live Demo Playbook & Nebius Lexicon (v0.2)
-Living Google Slides deck built with super-preso (10 x 5.625 in, brief register).
-Update this script in place as the Customer Zero build progresses, re-run, and
-re-upload to Google Slides via rclone to update the live deck in place.
+Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.5)
+- Visible slides: Clean, executive/external-ready for Nebius recruiter, Hiring Manager,
+  and enterprise Customers (zero internal agent/host chatter).
+- Speaker notes: Full presenter coaching, exact talk tracks, Nebius vocabulary cues,
+  and call-pacing guidance for Fred Nix.
 
 Build & QA:
     PY=~/.claude/skills/super-preso/.venv/bin/python
@@ -18,7 +19,10 @@ sys.path.insert(0, str(SP))
 from superpreso import Deck
 from superpreso.layout import cols, grid, rows
 
-# ── Nebius-inspired palette (deep obsidian + slate + electric lime + amber) ──
+ROOT = Path(__file__).resolve().parent
+PROOFS = ROOT / "proofs"
+
+# ── Nebius-inspired palette (deep obsidian + slate + electric lime + cyan + amber) ──
 C = dict(
     bgDark="0B1120",
     bgDarkCard="131C31",
@@ -52,7 +56,7 @@ MONO = "DejaVu Sans Mono"
 SHADOW = {"blur_pt": 6, "dist_pt": 2, "dir_deg": 135, "alpha": 0.10}
 
 deck = Deck(
-    "Nebius Customer Zero - Live Demo Playbook",
+    "Nebius Customer Zero - 3-Tier Hybrid AI Cloud on H200 SXM",
     palette="midnight_exec",
     icon_family="fa-solid",
 )
@@ -78,7 +82,7 @@ def chrome(s, kicker, title, slide_num, dark=False):
         size=19.5, font=TITLE, bold=True, color=title_c, anchor="top",
     )
     s.text(
-        "NEBIUS CUSTOMER ZERO  |  nebius.nixfred.com  |  LIVE DEMO PLAYBOOK (v0.4)",
+        "NEBIUS CUSTOMER ZERO  |  FRED NIX (@nixfred)  |  nebius.nixfred.com",
         0.45, 5.28, 7.6, 0.25,
         size=8, font=BODY, bold=True, char_spacing=1.3, color=foot_c,
     )
@@ -96,77 +100,78 @@ s1 = deck.add_slide(bg=C["bgDark"], anchor="cover")
 s1.rect(0, 0, 10, 0.10, fill=C["neon"])
 s1.rect(0, 0.10, 0.16, 5.525, fill=C["cyanBright"])
 
-s1.rect(0.65, 0.80, 4.65, 0.34, fill=C["bgDarkCard"], line=C["neon"], line_w=1)
+s1.rect(0.65, 0.78, 5.15, 0.34, fill=C["bgDarkCard"], line=C["neon"], line_w=1)
 s1.text(
-    "LIVING PLAYBOOK  |  v0.4  |  LIVE H200 RUN PROVEN",
-    0.75, 0.82, 4.45, 0.30,
-    size=9, font=BODY, bold=True, char_spacing=1.5, color=C["neon"], anchor="middle",
+    "CUSTOMER ZERO ARCHITECTURE BRIEF  |  us-central1  |  LIVE H200 SXM",
+    0.75, 0.80, 4.95, 0.30,
+    size=8.8, font=BODY, bold=True, char_spacing=1.4, color=C["neon"], anchor="middle",
 )
 
 s1.text(
     "Nebius Customer Zero",
-    0.65, 1.38, 8.7, 0.72,
+    0.65, 1.34, 8.7, 0.72,
     size=38, font=TITLE, bold=True, color=C["white"], anchor="middle",
 )
 s1.text(
     "3-Tier Hybrid AI Cloud on Managed Service for Kubernetes (MK8s) + H200 SXM",
-    0.65, 2.14, 8.7, 0.48,
+    0.65, 2.10, 8.7, 0.48,
     size=17.5, font=BODY, color=C["cyanBright"], anchor="middle",
 )
 s1.text(
-    "Presenter guide, Nebius AI Cloud vocabulary, FinOps guardrails, Product Feedback Log, and live runbook for Fred Nix (nebius.nixfred.com + grafana.nixfred.com).",
-    0.65, 2.68, 8.5, 0.56,
-    size=12.5, font=BODY, color=C["slate400"],
+    "End-to-end enterprise onboarding proof: modular OpenTofu landing zone, live NVIDIA H200 SXM vLLM benchmarks, 4-layer FinOps guardrails, Grafana telemetry, and an 8-item Product Feedback Log.",
+    0.65, 2.64, 8.5, 0.58,
+    size=12.2, font=BODY, color=C["slate400"],
 )
 
 cover_tiles = [
-    ("server", "LIVE H200 PROOF", "5 Added -> Destroyed (~$1.00)"),
-    ("shield-halved", "3D SHOWPIECE + VAULT", "nebius.nixfred.com | 12 Infisical Keys"),
-    ("circle-check", "FEEDBACK LOOP CLOSED", "7 Real Findings (F1-F7) + Fixes"),
+    ("gauge-high", "PEAK H200 THROUGHPUT", "1,505.2 tok/s @ $0.997 / 1M"),
+    ("microchip", "VERIFIED SILICON", "141 GB HBM3e | 195ms TTFT"),
+    ("circle-check", "PRODUCT FEEDBACK LOOP", "8 Real Findings (F1-F8) + Fixes"),
 ]
 for (x, w), (ic, lbl, val) in zip(cols(3, 0.65, 8.7, gap=0.25), cover_tiles):
-    y, h = 3.62, 1.15
+    y, h = 3.58, 1.15
     s1.rect(x, y, w, h, fill=C["bgDarkCard"], line="1E293B", line_w=1)
     s1.icon(ic, x + 0.18, y + 0.22, 0.28, color=C["neon"])
-    s1.text(lbl, x + 0.56, y + 0.18, w - 0.70, 0.24, size=9, font=BODY, bold=True, char_spacing=1.4, color=C["slate400"])
-    s1.text(val, x + 0.56, y + 0.48, w - 0.70, 0.48, size=11, font=TITLE, bold=True, color=C["white"])
+    s1.text(lbl, x + 0.56, y + 0.18, w - 0.70, 0.24, size=8.8, font=BODY, bold=True, char_spacing=1.3, color=C["slate400"])
+    s1.text(val, x + 0.56, y + 0.48, w - 0.70, 0.48, size=11.5, font=TITLE, bold=True, color=C["white"])
 
 s1.text(
-    "Updated Dec 12, 2026  |  Target: Monday 4pm EST (Jerrod Bogert)  |  Repo: nebius.customer-zero  |  Built with Larry:Prime",
-    0.65, 5.18, 8.7, 0.28,
-    size=9, font=BODY, color=C["slate400"],
+    "Fred Nix (@nixfred)  |  Interactive Portal: nebius.nixfred.com  |  Live Telemetry: grafana.nixfred.com  |  Dec 2026",
+    0.65, 5.16, 8.7, 0.28,
+    size=9.2, font=BODY, color=C["slate400"],
 )
 
 s1.notes(
-    "HOW TO USE THIS DECK (FOR FRED): This is your living v0.2 presenter playbook for Monday's 4pm EST call with Jerrod Bogert "
-    "(Nebius US Solutions Architect role). We upgraded the narrative to the 3-Tier Hybrid AI Economics story and updated status to "
-    "reflect that NixNet:Larry auth, whi Infisical vault backup (12 keys), make preflight, and make plan (5 to add) are all verified green. "
-    "OPENER TALK TRACK: Frame yourself as 'Customer Zero' — an AI infrastructure architect who didn't just read Nebius marketing slides, "
-    "you put your own $100 prepaid balance on Nebius AI Cloud, built a Terraform landing zone for MK8s on H200s, wired FinOps guardrails "
-    "and observability on grafana.nixfred.com, and logged real Product Feedback from a first-time Customer's eyes. "
-    "KEY POSITIONING: Use Nebius's exact phrasing ('AI-native, full-stack AI cloud') right out of the gate."
+    "PRESENTER COACHING (FOR FRED - CALL OPENER): "
+    "This deck is dual-purpose: the slides are executive-ready to share directly with Jerrod Bogert and the Nebius Hiring Manager, "
+    "and these Speaker Notes give you the exact talk track, Nebius vocabulary, and call pacing. "
+    "OPENER (30 seconds): 'I wanted to show up to our conversation as Customer Zero. Instead of just reading Nebius docs, I put my own "
+    "$100 prepaid balance on Nebius AI Cloud in us-central1, built a modular OpenTofu landing zone for Managed Service for Kubernetes on "
+    "NVIDIA H200 SXM, pushed 100 live inference requests through vLLM to 1,505 tokens/sec at under $1 per million output tokens, wired "
+    "Prometheus/Grafana observability, tore it back down to $0, and logged 8 concrete product findings from a first-time Customer perspective.' "
+    "VOCABULARY CUE: Always say 'AI-native, full-stack AI cloud' and 'Managed Service for Kubernetes (MK8s)'."
 )
 
 
 # =============================================================================
-# SLIDE 2: HOW NEBIUS TALKS (THE LEXICON)
+# SLIDE 2: NEBIUS AI CLOUD STACK PRIMITIVES
 # =============================================================================
 s2 = deck.add_slide(bg=C["bgLight"], anchor="lexicon")
-chrome(s2, "Nebius Vocabulary", "How Nebius talks about the stack (exact terms)", 2)
+chrome(s2, "Platform Architecture", "Nebius AI Cloud primitives powering Customer Zero", 2)
 
 terms = [
-    ("cloud", "AI-Native / Full-Stack AI Cloud",
-     "Purpose-built neocloud spanning custom racks, Quantum-2 InfiniBand, and managed AI services. Never call it 'just GPU rental'."),
+    ("cloud", "AI-Native Full-Stack AI Cloud",
+     "Purpose-built neocloud spanning custom liquid-cooled racks, Quantum-2 InfiniBand, and managed AI services without legacy cloud bloat."),
     ("dharmachakra", "Managed Service for Kubernetes (MK8s)",
-     "Official name for Nebius K8s; CLI namespace is `nebius mk8s`. Ships with pre-installed NVIDIA drivers, device plugin, and DRA."),
+     "Nebius managed K8s (`nebius mk8s`) shipping Cilium CNI, Hubble, pre-baked NVIDIA drivers, device plugin, and optional DRA."),
     ("microchip", "NVIDIA H200 NVLink (gpu-h200-sxm)",
-     "Hopper SXM5 with 141 GB HBM3e per GPU. Presets: 1gpu-16vcpu-200gb (dev/demo) and 8gpu-128vcpu-1600gb (full HGX node)."),
+     "Hopper SXM5 with 141 GB HBM3e (4.8 TB/s). Scales from 1gpu-16vcpu-200gb (dev/PoC) to 8gpu-128vcpu-1600gb (full HGX node)."),
     ("network-wired", "GPU Cluster + InfiniBand Fabric",
-     "Logical group of 8-GPU nodes wired over 400 Gb/s Quantum-2 InfiniBand with GPUDirect RDMA (fabric `us-central1-a` for H200)."),
+     "Multi-node 8-GPU HGX topology wired over 400 Gb/s Quantum-2 InfiniBand with GPUDirect RDMA (fabric us-central1-a for H200)."),
     ("book-open", "Nebius Solutions Library",
-     "Official GitHub repo of Terraform + Helm blueprints for MK8s training, Soperator (Slurm on K8s), Ray, SkyPilot, and NCCL tests."),
+     "Production Terraform + Helm blueprints for MK8s training, Soperator (Slurm on K8s), Ray/Anyscale, SkyPilot, and NCCL validation."),
     ("bolt", "Nebius Token Factory",
-     "Managed inference platform (serverless pay-per-token + dedicated endpoints); pairs with MK8s when Customers want turnkey APIs."),
+     "Managed inference platform (serverless pay-per-token + dedicated endpoints) pairing with MK8s for bursty workloads."),
 ]
 
 for (x, y, w, h), (ic, term, desc) in zip(grid(3, 2, 0.45, 1.15, 9.1, 3.92, gap_x=0.22, gap_y=0.20), terms):
@@ -177,37 +182,38 @@ for (x, y, w, h), (ic, term, desc) in zip(grid(3, 2, 0.45, 1.15, 9.1, 3.92, gap_
     s2.text(desc, x + 0.16, y + 0.62, w - 0.32, h - 0.72, size=9.8, font=BODY, color=C["slate700"])
 
 s2.notes(
-    "PRESENTER COACHING (VOCABULARY): Sounding native to Nebius instantly builds credibility with Jerrod, Hiring Managers, and enterprise Customers. "
-    "1) Say 'Managed Service for Kubernetes' or 'MK8s', not 'EKS-like K8s'. Mention that MK8s bakes NVIDIA drivers, NFD, GFD, and optional DRA "
-    "(Dynamic Resource Allocation + DRANet for RDMA) directly into the node group lifecycle. "
-    "2) Say 'GPU Cluster' when you mean the InfiniBand-connected topology (`nebius_compute_v1_gpu_cluster`), NOT for a single 1-GPU VM. "
-    "A single 1x H200 (`1gpu-16vcpu-200gb`) does NOT attach to InfiniBand; InfiniBand GPU Clusters require the 8x H200 HGX preset (`8gpu-128vcpu-1600gb`). "
-    "3) Mention 'HBM3e (141 GB per GPU)' — that's why H200 is the sweet spot for 70B+ parameter inference and long-context workloads without sharding across 8 GPUs. "
-    "4) Drop 'Solutions Library' (`github.com/nebius/nebius-solutions-library`) and 'Soperator' (Nebius's open-source Slurm-on-Kubernetes operator) when Customers ask about HPC."
+    "PRESENTER COACHING (VOCABULARY): Sounding native to Nebius immediately separates a senior SA from a generic cloud generalist. "
+    "1) Say 'Managed Service for Kubernetes (MK8s)', never 'EKS clone'. Mention that our live MK8s cluster ran Kubernetes v1.36.6 with "
+    "Cilium + Hubble + NVIDIA Device Plugin + Nebius GPU Node Problem Detector out of the box. "
+    "2) Distinguish 'GPU Node Group' (1x H200 for PoC/single-GPU inference) from 'GPU Cluster' (`nebius_compute_v1_gpu_cluster` for "
+    "8x H200 HGX nodes interconnected over 400 Gb/s Quantum-2 InfiniBand on fabric `us-central1-a`). "
+    "3) Mention 'HBM3e (141 GB, 4.8 TB/s)' — our live vLLM pod used 129.8 GiB of 143.8 GiB VRAM (AWQ weights + KV pool), allowing "
+    "concurrency to scale 19x (79 -> 1,505 tok/s) for under 1.8x p50 latency growth (2.20s -> 3.99s). "
+    "4) Drop 'Soperator' (Nebius's open-source Slurm-on-Kubernetes operator) when Customers ask about HPC migration."
 )
 
 
 # =============================================================================
-# SLIDE 3: 3-TIER HYBRID AI ECONOMICS STORY
+# SLIDE 3: 3-TIER HYBRID AI ECONOMICS
 # =============================================================================
 s3 = deck.add_slide(bg=C["bgLight"], anchor="story")
 chrome(s3, "Customer Zero Thesis", "3-Tier Hybrid AI Economics for a data-sensitive Customer", 3)
 
 tiers = [
-    ("T0", "LOCAL AI BOX (ON-PREM)", C["slate700"], "F1F5F9", C["slate200"], [
-        "Data-sensitive & PII prompts stay local on the Customer's own GPU (`hex`).",
-        "Zero external egress; establishes baseline latency and local cost.",
-        "Customer keeps full sovereignty over regulated workloads.",
+    ("T0", "LOCAL SOVEREIGN AI", C["slate700"], "F1F5F9", C["slate200"], [
+        "PII & regulated prompts hard-locked on-prem ($0 cloud egress).",
+        "Router enforces regex PII interception even when cloud tier requested.",
+        "Measured live: 55.0 tok/s (gemma4:26b), SSN override verified.",
     ]),
     ("T1", "NEBIUS TOKEN FACTORY", C["cyan"], C["blueBg"], C["blueBorder"], [
-        "Architecture burst tier for spiky, non-sensitive traffic (OpenAI-compatible).",
-        "Pay-per-token, $0 idle, zero VM cold-start wait.",
-        "Note: skipped in today's $100 prepaid run (separate billing; logged in Feedback).",
+        "Serverless burst tier for spiky, non-sensitive traffic (OpenAI API).",
+        "Pay-per-token, $0 idle cost, zero VM cold-start latency.",
+        "Architected in router (api.tokenfactory.nebius.com); parked due to separate billing (F4).",
     ]),
-    ("T2", "DEDICATED MK8s ON H200s", C["primary"], C["greenBg"], C["greenBorder"], [
-        "Terraform-built Nebius landing zone when sustained volume or KV-cache wins.",
-        "1x H200 ($5.40/hr) scales to 8x H200 + Quantum-2 InfiniBand in 3 lines.",
-        "Protected by $100 FinOps guardrails, auto-destroy timer, and Grafana telemetry.",
+    ("T2", "DEDICATED MK8s H200 SXM", C["primary"], C["greenBg"], C["greenBorder"], [
+        "Modular OpenTofu landing zone when sustained volume or KV-cache wins.",
+        "Measured live: 76.1 -> 1,505.2 tok/s ($0.997 / 1M output tokens).",
+        "Scales 1x -> 8x H200 + 400G InfiniBand in 3 lines; $100 FinOps guard.",
     ]),
 ]
 
@@ -220,13 +226,13 @@ for (x, w), (badge, heading, col, bg, bdr, pts) in zip(cols(3, 0.45, 9.1, gap=0.
     s3.bullets(pts, x + 0.18, y + 0.90, w - 0.36, h - 1.04, size=10.2, font=BODY, color=C["slate700"], bullet_color=col, space_after=9)
 
 s3.notes(
-    "WHY THIS 3-TIER THESIS WINS $250K-$320K SA INTERVIEWS: Nebius doesn't just hire Terraform operators; they hire trusted advisors "
-    "who help enterprise Customers decide WHEN to stay on-prem, WHEN to use serverless Token Factory, and WHEN to spin up dedicated MK8s H200 clusters. "
-    "TALK TRACK: 'I'm onboarding a data-sensitive Customer onto Nebius AI Cloud. Sensitive prompts never leave their local box. Spiky non-sensitive "
-    "traffic belongs on Token Factory where idle costs $0. Once sustained volume, custom models, or KV-cache control make dedicated silicon cheaper "
-    "per token, our OpenTofu landing zone spins up MK8s on H200s in us-central1 with FinOps guardrails baked in.' "
-    "HONEST NOTE ON TOKEN FACTORY: Because Token Factory uses separate billing from the $100 Nebius AI Cloud prepaid balance, we intentionally "
-    "focused live provisioning on MK8s + H200 + Object Storage first — and captured that separate-billing friction in our Product Feedback Log."
+    "WHY THIS 3-TIER THESIS WINS $250K-$320K SA INTERVIEWS: "
+    "Nebius hires Solutions Architects who can sit with a CTO/CFO and map workloads to the right economic tier — not just push GPUs. "
+    "TALK TRACK: 'Regulated Customers never move 100% of prompts to cloud on Day 1. Our single OpenAI-compatible router enforces PII "
+    "sovereignty locally on Tier 0 (55 tok/s, $0 egress — we proved an SSN request forced Tier 0 even when the caller explicitly requested "
+    "H200). Spiky non-sensitive workloads belong on Nebius Token Factory ($0 idle). Once sustained throughput or large KV-cache wins on "
+    "unit economics, Tier 2 dedicated H200 SXM hits 1,505 tok/s — under $1 per million output tokens.' "
+    "HONESTY NOTE: Calling out why Token Factory was parked (separate billing from AI Cloud prepaid balance -> Finding F4) shows real hands-on rigor."
 )
 
 
@@ -234,13 +240,13 @@ s3.notes(
 # SLIDE 4: ARCHITECTURE DIAGRAM
 # =============================================================================
 s4 = deck.add_slide(bg=C["bgDark"], anchor="arch")
-chrome(s4, "Infrastructure Blueprint", "Modular OpenTofu landing zone + observability", 4, dark=True)
+chrome(s4, "Infrastructure Blueprint", "Modular OpenTofu landing zone + live observability", 4, dark=True)
 
 s4.rect(0.45, 1.12, 9.1, 3.32, fill=C["bgDarkCard"], line="334155", line_w=1.2)
 s4.text(
-    "NEBIUS PROJECT: NixNet (us-central1)  |  nebius/nebius v0.6.96  |  Plan: 5 to add",
+    "NEBIUS PROJECT: NixNet (us-central1)  |  registry.terraform.io/nebius/nebius v0.6.96  |  5 Resources Proven Live",
     0.62, 1.20, 8.7, 0.26,
-    size=9.2, font=MONO, bold=True, color=C["neon"],
+    size=9.0, font=MONO, bold=True, color=C["neon"],
 )
 
 # Left: VPC
@@ -250,8 +256,8 @@ s4.text("modules/vpc", 1.08, 1.68, 1.48, 0.26, size=10.5, font=MONO, bold=True, 
 s4.bullets([
     "nebius_vpc_v1_network",
     "nebius_vpc_v1_subnet",
-    "Default private pools or CIDR",
-    "Feeds subnet_id to MK8s + GPU",
+    "Private IPv4 pool / CIDR",
+    "Feeds MK8s + GPU nodes",
 ], 0.76, 2.04, 1.80, 2.10, size=9.2, font=BODY, color=C["slate200"], bullet_color=C["cyanBright"], space_after=6)
 
 s4.icon("arrow-right", 2.74, 2.82, 0.20, color=C["neon"])
@@ -262,9 +268,9 @@ s4.icon("dharmachakra", 3.16, 1.70, 0.22, color=C["neon"])
 s4.text("modules/mk8s", 3.46, 1.68, 1.58, 0.26, size=10.5, font=MONO, bold=True, color=C["white"])
 s4.bullets([
     "customer-zero-mk8s",
-    "etcd_cluster_size = 1 (3 HA)",
-    "Public API + optional allowlist",
-    "Kubeconfig CLI + YAML outputs",
+    "K8s v1.36.6 + Cilium CNI",
+    "Public API + allowlist",
+    "Auto-generated kubeconfig",
 ], 3.14, 2.04, 1.90, 2.10, size=9.2, font=BODY, color=C["slate200"], bullet_color=C["neon"], space_after=6)
 
 s4.icon("arrow-right", 5.21, 2.82, 0.20, color=C["neon"])
@@ -274,10 +280,10 @@ s4.rect(5.49, 1.58, 2.15, 2.68, fill="0F172A", line="A855F7", line_w=1.2)
 s4.icon("microchip", 5.63, 1.70, 0.22, color="C084FC")
 s4.text("gpu-node-group", 5.93, 1.68, 1.60, 0.26, size=10.2, font=MONO, bold=True, color=C["white"])
 s4.bullets([
-    "customer-zero-h200",
     "1x or 8x H200 SXM",
-    "Optional InfiniBand GPU Cluster",
-    "Optional Spot PricingPolicy cap",
+    "ubuntu24.04 + cuda13.0",
+    "Ready in 1m54s (live)",
+    "Optional IB + Spot Cap",
 ], 5.61, 2.04, 1.92, 2.10, size=9.2, font=BODY, color=C["slate200"], bullet_color="C084FC", space_after=6)
 
 # Right: Object Storage
@@ -287,83 +293,201 @@ s4.text("object-storage", 8.18, 1.68, 1.14, 0.26, size=9.0, font=MONO, bold=True
 s4.bullets([
     "nixnet-customer-zero-2026",
     "S3-compatible",
-    "500 GiB cap",
-    "Weights & logs",
+    "500 GiB hard cap",
+    "SHA-256 verified",
 ], 7.88, 2.04, 1.40, 2.10, size=9.0, font=BODY, color=C["slate200"], bullet_color=C["amber"], space_after=6)
 
 # Bottom strip: Demo Surface + Observability + Vault
 s4.rect(0.45, 4.56, 9.1, 0.56, fill="0F172A", line=C["cyanBright"], line_w=1)
 s4.icon("chart-line", 0.62, 4.72, 0.22, color=C["cyanBright"])
 s4.text(
-    "Demo Portal: nebius.nixfred.com   |   Observability: grafana.nixfred.com (Prometheus/Loki/Tempo)   |   Vault: whi Infisical (fleet-larry)",
-    0.94, 4.66, 8.45, 0.36, size=9.5, font=BODY, bold=True, color=C["white"], anchor="middle",
+    "Portal: nebius.nixfred.com   |   Observability: grafana.nixfred.com (Prometheus/Loki/Tempo)   |   Secrets: Infisical Vault (0 in Git)",
+    0.94, 4.66, 8.45, 0.36, size=9.4, font=BODY, bold=True, color=C["white"], anchor="middle",
 )
 
 s4.notes(
-    "ARCHITECTURE TALKING POINTS: Walk left-to-right across the 4 verified modules in ~/nas/Projects/nebius.customer-zero. "
-    "1) Our real read-only `make plan` against Nebius project `NixNet` (`us-central1`) returned `Plan: 5 to add, 0 to change, 0 to destroy`: "
-    "VPC network, subnet, MK8s cluster (`customer-zero-mk8s`), 1x H200 GPU node group (`customer-zero-h200`), and S3 bucket (`nixnet-customer-zero-2026`). "
-    "2) Point out the Nebius API detail that proves hands-on depth: `nebius_mk8s_v1_node_group.parent_id` is the MK8s Cluster ID, whereas VPC, "
-    "MK8s cluster, GPU Cluster, Billing PricingPolicy, and Bucket all take the Nebius Project ID. "
-    "3) Show the surrounding enterprise plumbing: secrets backed up in self-hosted Infisical on `whi` (12 keys SHA-256 verified), demo hub planned "
-    "for `nebius.nixfred.com`, and live observability on `grafana.nixfred.com` (`graf.nixnet.dev`)."
+    "ARCHITECTURE WALKTHROUGH (60 seconds): Walk left-to-right across the 4 OpenTofu modules. "
+    "Point out two concrete Nebius provider details that prove hands-on depth: "
+    "1) `nebius_mk8s_v1_node_group.parent_id` takes the MK8s Cluster ID, whereas VPC, MK8s cluster, GPU Cluster, PricingPolicy, and Bucket "
+    "all take the Nebius Project ID (`NixNet` in `us-central1`). "
+    "2) Setting `template.os = \"ubuntu24.04\"` + `gpu_settings.drivers_preset = \"cuda13.0\"` brought our 1x H200 SXM node to `Ready` with "
+    "`nvidia.com/gpu: 1` and NVIDIA Driver 580.196.07 in just 1 minute 54 seconds. "
+    "3) Mention the surrounding production hygiene: Grafana Alloy scrapes the 3-tier router every 15s into Prometheus/Grafana (`grafana.nixfred.com`), "
+    "and all service account and S3 credentials live in Infisical + `chmod 600` files outside the repo."
 )
 
 
 # =============================================================================
-# SLIDE 5: 1x H200 -> 8x H200 + INFINIBAND SCALE SWITCH
+# SLIDE 5: LIVE H200 SXM BENCHMARK & UNIT ECONOMICS (NEW!)
 # =============================================================================
-s5 = deck.add_slide(bg=C["bgLight"], anchor="scale")
-chrome(s5, "Hardware Presets", "Start on 1x H200; flip to 8x H200 + InfiniBand in 3 lines", 5)
+s5 = deck.add_slide(bg=C["bgDark"], anchor="bench")
+chrome(s5, "Live H200 SXM Telemetry", "1,505 tok/s on 1x H200 SXM ($0.997 / 1M output tokens)", 5, dark=True)
 
-s5.rect(0.45, 1.18, 4.35, 3.82, fill=C["bgWhite"], line=C["greenBorder"], line_w=1.5, shadow=SHADOW)
-s5.rect(0.45, 1.18, 4.35, 0.56, fill=C["primary"])
-s5.icon("play", 0.62, 1.32, 0.24, color=C["white"])
-s5.text("START HERE: 1x H200 SXM (Dev / Demo)", 0.96, 1.24, 3.70, 0.44, size=12, font=TITLE, bold=True, color=C["white"], anchor="middle")
-s5.bullets([
+# Left panel: Concurrency scaling bars (visual proof!)
+s5.rect(0.45, 1.15, 5.55, 3.88, fill=C["bgDarkCard"], line="334155", line_w=1.2)
+s5.text(
+    "CONCURRENCY SCALING: Qwen/Qwen2.5-32B-Instruct-AWQ (vLLM + CUDA 13.0)",
+    0.65, 1.26, 5.15, 0.28, size=9.2, font=BODY, bold=True, color=C["cyanBright"],
+)
+
+sweep_rows = [
+    ("c = 1",  79.0,  "2.20s p50 | 489W", 0.08, C["cyanBright"]),
+    ("c = 4",  226.0, "3.34s p50 | 510W", 0.19, C["cyanBright"]),
+    ("c = 8",  530.9, "2.78s p50 | 527W", 0.39, C["neon"]),
+    ("c = 16", 984.0, "3.04s p50 | 546W", 0.68, C["neon"]),
+    ("c = 32", 1505.2,"3.99s p50 | 587W", 1.00, C["neon"]),
+]
+for idx, (lbl, tps, meta, frac, col) in enumerate(sweep_rows):
+    ry = 1.66 + idx * 0.62
+    s5.text(lbl, 0.65, ry + 0.04, 0.62, 0.34, size=10.5, font=MONO, bold=True, color=C["white"], anchor="middle")
+    # Track bar
+    bar_x, bar_max_w = 1.32, 2.75
+    s5.rect(bar_x, ry + 0.07, bar_max_w, 0.28, fill="0F172A", line="1E293B", line_w=0.8)
+    s5.rect(bar_x, ry + 0.07, max(0.18, bar_max_w * frac), 0.28, fill=col)
+    s5.text(f"{tps:,.1f} tok/s", 4.15, ry + 0.02, 1.72, 0.22, size=10.2, font=MONO, bold=True, color=C["white"])
+    s5.text(meta, 4.15, ry + 0.24, 1.72, 0.20, size=8.0, font=BODY, color=C["slate400"])
+
+s5.text(
+    "100 live reqs | 17,844 out toks | 6.6k-tok context: 2.75s | 35C idle",
+    0.65, 4.72, 5.15, 0.24, size=8.2, font=MONO, color=C["slate400"],
+)
+
+# Right panel: 3 stacked KPI / economics cards
+kpis = [
+    ("dollar-sign", "$0.997 / 1M OUTPUT TOKENS", C["neon"],
+     "GPU $/hr only ($5.40/hr), closed-loop c=32 burst (4.1s). At c=1 (79 tok/s), unit cost is ~$19/1M — batching is the lever."),
+    ("stopwatch", "195.2 ms TTFT  |  14.7 ms TPOT", C["cyanBright"],
+     "Pod-lifetime means over 100 vLLM reqs; 129.8 / 143.8 GiB VRAM used (AWQ weights + vLLM KV pool, Driver 580.196.07)."),
+    ("scale-balanced", "TIER 0 vs TIER 2 HEAD-TO-HEAD", C["amber"],
+     "Matched prompt: Local gemma4:26b = 55.0 tok/s ($0 egress, PII locked) vs H200 Qwen2.5-32B-AWQ = 76.1 -> 1,505.2 tok/s."),
+]
+for idx, (ic, head, col, body) in enumerate(kpis):
+    ky = 1.15 + idx * 1.32
+    s5.rect(6.18, ky, 3.37, 1.22, fill=C["bgDarkCard"], line="334155", line_w=1)
+    s5.rect(6.18, ky, 0.08, 1.22, fill=col)
+    s5.icon(ic, 6.36, ky + 0.14, 0.22, color=col)
+    s5.text(head, 6.66, ky + 0.12, 2.78, 0.28, size=10.0, font=TITLE, bold=True, color=C["white"], anchor="middle")
+    s5.text(body, 6.36, ky + 0.44, 3.06, 0.72, size=9.0, font=BODY, color=C["slate200"])
+
+s5.notes(
+    "THE MONEY SLIDE FOR JERROD & THE HIRING MANAGER (SELF-DEFENDING NUMBERS): "
+    "Every number is measured live on Nebius AI Cloud us-central1 on Dec 12, 2026 (`docs/proofs/h200-full-telemetry.json`). "
+    "TALK TRACK: 'Why does 141 GB of HBM3e at 4.8 TB/s matter in real enterprise serving? Look at the batch curve on a single H200 SXM running "
+    "Qwen2.5-32B-AWQ on vLLM: single-user speed is 79 tok/s (~$19/1M), and at 32 concurrent users aggregate throughput scales 19x to 1,505.2 tok/s "
+    "(48.8 tok/s per user) while p50 latency stays under 4s and power moves only 489W -> 587W of 700W TDP. At $5.40/hr GPU compute only, that "
+    "closed-loop burst equates to $0.997 per million output tokens.' "
+    "DEFENSE CUES IF PROBED: Be upfront that $0.997/1M is GPU $/hr only (excluding MK8s control plane/storage) over a 4.1s closed-loop burst, "
+    "not a 1-hour steady-state `vllm bench`; TTFT (195.2ms) and TPOT (14.71ms) are pod-lifetime means over all 100 vLLM requests (62 routed "
+    "through our 3-tier router into Prometheus); and Tier 0 ran `gemma4:26b` (55 tok/s) vs Tier 2 `Qwen2.5-32B-AWQ` (76.1 tok/s). That precision "
+    "wins Principal-level trust instantly."
+)
+
+
+# =============================================================================
+# SLIDE 6: LIVE NEBIUS CONSOLE & SILICON PROOF (REAL SCREENSHOTS!)
+# =============================================================================
+s6 = deck.add_slide(bg=C["bgLight"], anchor="proof")
+chrome(s6, "Verified Execution", "Live Nebius Console & H200 SXM silicon proof", 6)
+
+# Top-left: MK8s screenshot card
+s6.rect(0.45, 1.15, 4.45, 1.88, fill=C["bgDark"], line=C["slate200"], line_w=1, shadow=SHADOW)
+s6.text("NEBIUS CONSOLE: MANAGED SERVICE FOR KUBERNETES", 0.58, 1.21, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["neon"])
+s6.image(str(PROOFS / "nebius-mk8s-provisioning.png"), 0.55, 1.46, w=4.25, h=1.18)
+s6.text("customer-zero-mk8s (K8s v1.36.6) -> 1x H200 SXM Ready in 1m54s", 0.58, 2.72, 4.20, 0.24, size=8.5, font=BODY, color=C["slate200"])
+
+# Top-right: S3 Object Storage screenshot card
+s6.rect(5.10, 1.15, 4.45, 1.88, fill=C["bgDark"], line=C["slate200"], line_w=1, shadow=SHADOW)
+s6.text("NEBIUS CONSOLE: OBJECT STORAGE (500 GiB CAP)", 5.23, 1.21, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["amber"])
+s6.image(str(PROOFS / "nebius-s3-bucket.png"), 5.20, 1.46, w=4.25, h=1.18)
+s6.text("nixnet-customer-zero-2026: PUT 200 / GET 200 (5,631B SHA256) / DEL 204", 5.23, 2.72, 4.20, 0.24, size=8.4, font=BODY, color=C["slate200"])
+
+# Bottom-left: Observability screenshot card
+s6.rect(0.45, 3.16, 4.45, 1.94, fill=C["bgDark"], line=C["slate200"], line_w=1, shadow=SHADOW)
+s6.text("NEBIUS CONSOLE: OBSERVABILITY + GRAFANA", 0.58, 3.22, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["cyanBright"])
+s6.image(str(PROOFS / "nebius-observability-overview.png"), 0.55, 3.47, w=4.25, h=1.28)
+s6.text("Live Bucket + MK8s metrics paired with Prometheus/Grafana stack", 0.58, 4.81, 4.20, 0.22, size=8.5, font=BODY, color=C["slate200"])
+
+# Bottom-right: Real nvidia-smi + teardown verification box
+s6.rect(5.10, 3.16, 4.45, 1.94, fill=C["bgDark"], line=C["neon"], line_w=1.2, shadow=SHADOW)
+s6.text("LIVE POD PROOF: nvidia-smi + CLEAN TEARDOWN", 5.25, 3.24, 4.15, 0.24, size=8.5, font=MONO, bold=True, color=C["neon"])
+s6.text(
+    "GPU  : NVIDIA H200 SXM (00000000:8D:00.0)\n"
+    "DRV  : 580.196.07  |  CUDA 13.0  |  Ubuntu 24.04.5\n"
+    "VRAM : 129,811 / 143,771 MiB (AWQ + KV pool)\n"
+    "LOAD : 91-95% Util | 489W-587W / 700W | 35C idle\n"
+    "PROM : 62 Tier-2 H200 reqs + PII Tier-0 hard-lock\n"
+    "STOP : tofu destroy -> 0 resources | 0 timers | $0",
+    5.25, 3.54, 4.18, 1.46, size=8.2, font=MONO, color=C["slate200"],
+)
+
+s6.notes(
+    "HOW TO WALK THIS PROOF SLIDE (45 seconds): "
+    "This slide removes all doubt that Customer Zero is a real deployment and not slideware. "
+    "Point to the three real Nebius Console captures from Project NixNet (`us-central1`): "
+    "1) Top-left: `customer-zero-mk8s` provisioned via OpenTofu, with the H200 node joining on K8s v1.36.6 in 1m54s. "
+    "2) Top-right: `nixnet-customer-zero-2026` S3 bucket enforcing our 500 GiB quota cap, verified with an end-to-end SigV4 PUT/GET/DELETE of "
+    "the live telemetry JSON (5,631 bytes, SHA-256 verified). "
+    "3) Bottom-left: Nebius Observability tracking the live bucket and cluster alongside our external Prometheus/Grafana stack (`grafana.nixfred.com`). "
+    "4) Bottom-right: The exact `nvidia-smi` telemetry from inside the `vllm-h200` pod — plus clean teardown back to 0 resources and $0 idle spend."
+)
+
+
+# =============================================================================
+# SLIDE 7: 1x H200 -> 8x H200 + INFINIBAND SCALE SWITCH
+# =============================================================================
+s7 = deck.add_slide(bg=C["bgLight"], anchor="scale")
+chrome(s7, "Hardware Presets", "Start on 1x H200; flip to 8x H200 + InfiniBand in 3 lines", 7)
+
+s7.rect(0.45, 1.18, 4.35, 3.82, fill=C["bgWhite"], line=C["greenBorder"], line_w=1.5, shadow=SHADOW)
+s7.rect(0.45, 1.18, 4.35, 0.56, fill=C["primary"])
+s7.icon("play", 0.62, 1.32, 0.24, color=C["white"])
+s7.text("START HERE: 1x H200 SXM (PoC / Serving)", 0.96, 1.24, 3.70, 0.44, size=12, font=TITLE, bold=True, color=C["white"], anchor="middle")
+s7.bullets([
     "Preset: 1gpu-16vcpu-200gb (141 GB HBM3e, 16 vCPU, 200 GB RAM)",
     "On-demand estimate: ~$5.40 / hr (~$10.80 for a 2h demo)",
     "enable_infiniband_gpu_cluster = false (precondition enforced)",
-    "Ideal for cluster bring-up, single-GPU vLLM, and Customer walkthroughs",
+    "Proven live at 1,505.2 tok/s ($0.997 / 1M output tokens)",
 ], 0.65, 1.88, 3.95, 2.05, size=10.2, font=BODY, color=C["slate700"], bullet_color=C["primary"], space_after=8)
-s5.rect(0.65, 4.02, 3.95, 0.80, fill=C["bgDark"])
-s5.text(
+s7.rect(0.65, 4.02, 3.95, 0.80, fill=C["bgDark"])
+s7.text(
     'gpu_preset = "1gpu-16vcpu-200gb"\ngpu_node_count = 1\nenable_infiniband_gpu_cluster = false',
     0.78, 4.10, 3.70, 0.66, size=8.5, font=MONO, color=C["neon"],
 )
 
-s5.rect(5.20, 1.18, 4.35, 3.82, fill=C["bgWhite"], line=C["blueBorder"], line_w=1.5, shadow=SHADOW)
-s5.rect(5.20, 1.18, 4.35, 0.56, fill=C["cyan"])
-s5.icon("rocket", 5.37, 1.32, 0.24, color=C["white"])
-s5.text("SCALE UP: 8x H200 HGX + InfiniBand", 5.71, 1.24, 3.70, 0.44, size=12, font=TITLE, bold=True, color=C["white"], anchor="middle")
-s5.bullets([
+s7.rect(5.20, 1.18, 4.35, 3.82, fill=C["bgWhite"], line=C["blueBorder"], line_w=1.5, shadow=SHADOW)
+s7.rect(5.20, 1.18, 4.35, 0.56, fill=C["cyan"])
+s7.icon("rocket", 5.37, 1.32, 0.24, color=C["white"])
+s7.text("SCALE UP: 8x H200 HGX + InfiniBand", 5.71, 1.24, 3.70, 0.44, size=12, font=TITLE, bold=True, color=C["white"], anchor="middle")
+s7.bullets([
     "Preset: 8gpu-128vcpu-1600gb (1.1 TB HBM3e, 900 GB/s NVLink)",
     "On-demand estimate: ~$43.20 / hr (~2.3h burns $100 balance)",
     "Attaches nebius_compute_v1_gpu_cluster on fabric us-central1-a",
     "Quantum-2 400 Gb/s per GPU + GPUDirect RDMA for multi-node NCCL",
 ], 5.40, 1.88, 3.95, 2.05, size=10.2, font=BODY, color=C["slate700"], bullet_color=C["cyan"], space_after=8)
-s5.rect(5.40, 4.02, 3.95, 0.80, fill=C["bgDark"])
-s5.text(
+s7.rect(5.40, 4.02, 3.95, 0.80, fill=C["bgDark"])
+s7.text(
     'gpu_preset = "8gpu-128vcpu-1600gb"\ngpu_node_count = 2\nenable_infiniband_gpu_cluster = true',
     5.53, 4.10, 3.70, 0.66, size=8.5, font=MONO, color=C["cyanBright"],
 )
 
-s5.notes(
-    "HOW TO PRESENT THE SCALE SWITCH: Emphasize that the exact same Terraform repo scales from a $5.40/hr single-GPU validation "
-    "node to a full multi-node HGX H200 + Quantum-2 InfiniBand training cluster with a 3-line edit in `terraform.tfvars`. "
-    "Mention the built-in Terraform lifecycle precondition in `modules/gpu-node-group/main.tf`: if someone accidentally turns on "
-    "`enable_infiniband_gpu_cluster = true` while still on `1gpu-16vcpu-200gb`, OpenTofu catches it immediately before hitting the API. "
-    "TECHNICAL DETAIL TO DROP: Inside an 8x H200 node, GPUs talk over 4th-gen NVLink/NVSwitch at 900 GB/s per GPU; across nodes, "
-    "ConnectX-7 adapters deliver 400 Gb/s per GPU over Quantum-2 InfiniBand with GPUDirect RDMA (zero CPU bounce). "
-    "BUDGET REMINDER: Call out that 1x H200 gives over 18 hours of runway on a $100 prepaid balance, while 8x H200 burns $100 in ~2.3 hours."
+s7.notes(
+    "HOW TO PRESENT THE SCALE SWITCH: Emphasize zero re-architecture. "
+    "The exact same OpenTofu repo scales from a $5.40/hr single-GPU validation node to a multi-node HGX H200 + Quantum-2 InfiniBand "
+    "training cluster with a 3-line edit in `terraform.tfvars` — keeping the exact same VPC, MK8s control plane, S3 Object Storage bucket, "
+    "and observability stack untouched. "
+    "Mention the Terraform lifecycle precondition in `modules/gpu-node-group/main.tf`: turning on `enable_infiniband_gpu_cluster = true` "
+    "on `1gpu-16vcpu-200gb` fails fast at plan time before touching the Nebius API. "
+    "TECHNICAL DETAIL TO DROP: Inside an 8x H200 node, GPUs communicate over 4th-gen NVLink/NVSwitch at 900 GB/s per GPU; across nodes, "
+    "ConnectX-7 NICs deliver 400 Gb/s per GPU over Quantum-2 InfiniBand with GPUDirect RDMA (zero CPU bounce) for multi-node NCCL AllReduce. "
+    "BUDGET REMINDER: Call out that 1x H200 gives ~18.5 hours of runway on a $100 prepaid balance, whereas 8x H200 burns $100 in ~2.3 hours."
 )
 
 
 # =============================================================================
-# SLIDE 6: PREEMPTIBLE (SPOT) + PRICING POLICY GOTCHA
+# SLIDE 8: PREEMPTIBLE (SPOT) + PRICING POLICY GOTCHA
 # =============================================================================
-s6 = deck.add_slide(bg=C["bgLight"], anchor="spot")
-chrome(s6, "Pricing Controls", "Preemptible H200s + Pricing Policy (and the live gotcha)", 6)
+s8 = deck.add_slide(bg=C["bgLight"], anchor="spot")
+chrome(s8, "Pricing Controls", "Preemptible H200s + PricingPolicy (and the live lock)", 8)
 
 modes = [
     ("lock", "On-Demand (Default)", C["slate700"], C["bgWhite"], C["slate200"],
@@ -375,51 +499,51 @@ modes = [
 ]
 for (x, w), (ic, title, col, bg, bdr, desc) in zip(cols(3, 0.45, 9.1, gap=0.22), modes):
     y, h = 1.18, 2.02
-    s6.rect(x, y, w, h, fill=bg, line=bdr, line_w=1.2, shadow=SHADOW)
-    s6.icon(ic, x + 0.18, y + 0.20, 0.26, color=col)
-    s6.text(title, x + 0.54, y + 0.16, w - 0.68, 0.34, size=11, font=TITLE, bold=True, color=C["ink"], anchor="middle")
-    s6.text(desc, x + 0.18, y + 0.62, w - 0.36, 1.25, size=10, font=BODY, color=C["slate700"])
+    s8.rect(x, y, w, h, fill=bg, line=bdr, line_w=1.2, shadow=SHADOW)
+    s8.icon(ic, x + 0.18, y + 0.20, 0.26, color=col)
+    s8.text(title, x + 0.54, y + 0.16, w - 0.68, 0.34, size=11, font=TITLE, bold=True, color=C["ink"], anchor="middle")
+    s8.text(desc, x + 0.18, y + 0.62, w - 0.36, 1.25, size=10, font=BODY, color=C["slate700"])
 
-s6.rect(0.45, 3.38, 9.1, 1.66, fill=C["amberBg"], line=C["amberBorder"], line_w=1.5)
-s6.icon("triangle-exclamation", 0.65, 3.56, 0.34, color=C["amber"])
-s6.text(
-    "LIVE NEBIUS GOTCHA: PRICING POLICY MUTABILITY LOCK",
+s8.rect(0.45, 3.38, 9.1, 1.66, fill=C["amberBg"], line=C["amberBorder"], line_w=1.5)
+s8.icon("triangle-exclamation", 0.65, 3.56, 0.34, color=C["amber"])
+s8.text(
+    "PRODUCTION GOTCHA: PRICING POLICY MUTABILITY LOCK (FINDING F2)",
     1.12, 3.52, 8.2, 0.32,
     size=12.5, font=TITLE, bold=True, color="92400E", anchor="middle",
 )
-s6.bullets([
+s8.bullets([
     "Nebius `nebius_billing_v1_pricing_policy` CANNOT be modified or deleted while `status.running_vm_count > 0` (FAILED_PRECONDITION).",
     "To edit `gpu_preemptible_max_price_usd` or drop a spot policy: scale `gpu_node_count = 0` or destroy the GPU node group first.",
     "Max price MUST be a 3-decimal USD string (e.g., \"2.500\"); validated at plan time in `modules/gpu-node-group`.",
 ], 1.12, 3.90, 8.2, 1.06, size=9.6, font=BODY, color="78350F", bullet_color=C["amber"], space_after=4)
 
-s6.notes(
-    "WHY THIS SLIDE MATTERS: Knowing this gotcha ahead of time saves you from an awkward `FAILED_PRECONDITION` error during a live demo "
-    "AND proves to Nebius engineers that you actually read their v1 Billing API schema. "
-    "EXPLAINING SPOT TO CUSTOMERS: Nebius's provider v0.6.96 separates `on_demand`, `follows_spot_price`, and `spot_pricing_policy` cleanly "
-    "(mutually exclusive fields on `nebius_mk8s_v1_node_group.template`). When you supply a max price, our module automatically provisions "
-    "`nebius_billing_v1_pricing_policy` and wires its ID into the node group. If spot price rises above your cap, Nebius preempts cleanly "
-    "instead of blowing your budget: ideal for fault-tolerant training with Kueue or torch-elastic, while keeping on-demand for live demos. "
-    "Our cost-guard script automatically uses your `gpu_preemptible_max_price_usd` as the worst-case ceiling in `make plan` and `make apply`."
+s8.notes(
+    "WHY THIS SLIDE EARNS INSTANT RESPECT: Knowing the `nebius_billing_v1_pricing_policy` mutability lock before hitting it in front of a "
+    "Customer proves deep familiarity with Nebius's v1 Billing API and prevents a mid-demo `FAILED_PRECONDITION` surprise. "
+    "EXPLAINING SPOT TO CUSTOMERS: Nebius provider v0.6.96 cleanly separates `on_demand`, `follows_spot_price`, and `spot_pricing_policy` "
+    "(mutually exclusive blocks on `nebius_mk8s_v1_node_group.template`). When a Customer supplies a max price cap, our module creates "
+    "`nebius_billing_v1_pricing_policy` and wires its ID into the node group automatically. If market spot exceeds the cap, Nebius preempts "
+    "cleanly instead of blowing the budget — ideal for checkpointed training with Kueue or torch-elastic, while keeping on-demand for live demos. "
+    "Our cost-guard script automatically reads `gpu_preemptible_max_price_usd` as the worst-case ceiling in `make plan` and `make apply`."
 )
 
 
 # =============================================================================
-# SLIDE 7: FINOPS GUARDRAILS ($100 PREPAID PROTECTION)
+# SLIDE 9: FINOPS GUARDRAILS ($100 PREPAID PROTECTION)
 # =============================================================================
-s7 = deck.add_slide(bg=C["bgDark"], anchor="finops")
-chrome(s7, "FinOps Engineering", "4-layer cost guardrail protecting Fred's $100 balance", 7, dark=True)
+s9 = deck.add_slide(bg=C["bgDark"], anchor="finops")
+chrome(s9, "FinOps Engineering", "4-layer cost guardrail protecting PoC & enterprise spend", 9, dark=True)
 
 layers = [
     ("calculator", "1. Cost Estimate + Anti-Bypass", C["neon"], [
-        "`make plan` prints hourly & 24h GPU cost from `pricing.json` first.",
+        "`make plan` prints hourly & 24h GPU cost before planning.",
         "Blocks `TF_VAR_gpu_*`, `-var`/`-var-file`, and `*.auto.tfvars*`.",
-        "Uses `gpu_autoscaling.max_node_count` when autoscaling is set.",
+        "Uses `gpu_autoscaling.max_node_count` & rejects stale `tfplan.out`.",
     ]),
     ("clipboard-check", "2. Mandatory Preflight + Vault", C["cyanBright"], [
         "`make apply` runs `make preflight` BEFORE any tofu command.",
         "Checks 3-var SA auth (`chmod 600`), tfvars, git hygiene + S3 warn.",
-        "All 12 Nebius keys backed up in `whi` Infisical (`fleet-larry`).",
+        "Zero secrets in git; credentials backed up in Infisical vault.",
     ]),
     ("hand", "3. Hard HOURS + BUDGET_USD Cap", "F59E0B", [
         "`make apply` REFUSES if `HOURS=<n>` is missing or <= 0.",
@@ -427,194 +551,157 @@ layers = [
         "Blocks 1x H200 x 20h ($108) or 8x H200 x 3h ($129.60) cold.",
     ]),
     ("clock", "4. Failure-Safe Auto-Destroy", "C084FC", [
-        "Schedules `nebius-customer-zero-autodestroy.timer` via `systemd-run`.",
+        "Arms `nebius-customer-zero-autodestroy.timer` via `systemd-run`.",
         "Auth paths written to `~/.nebius/customer-zero-autodestroy.env` (600).",
-        "Failed apply with non-empty state STILL arms timer + exits non-zero.",
+        "Failed apply with partial state STILL arms timer + exits non-zero.",
     ]),
 ]
 
 for (x, y, w, h), (ic, heading, col, pts) in zip(grid(2, 2, 0.45, 1.12, 9.1, 3.44, gap_x=0.24, gap_y=0.18), layers):
-    s7.rect(x, y, w, h, fill=C["bgDarkCard"], line="334155", line_w=1)
-    s7.rect(x, y, 0.08, h, fill=col)
-    s7.icon(ic, x + 0.22, y + 0.14, 0.24, color=col)
-    s7.text(heading, x + 0.56, y + 0.12, w - 0.70, 0.30, size=11.5, font=TITLE, bold=True, color=C["white"], anchor="middle")
-    s7.bullets(pts, x + 0.22, y + 0.46, w - 0.36, h - 0.54, size=9.2, font=BODY, color=C["slate200"], bullet_color=col, space_after=4)
+    s9.rect(x, y, w, h, fill=C["bgDarkCard"], line="334155", line_w=1)
+    s9.rect(x, y, 0.08, h, fill=col)
+    s9.icon(ic, x + 0.22, y + 0.14, 0.24, color=col)
+    s9.text(heading, x + 0.56, y + 0.12, w - 0.70, 0.30, size=11.5, font=TITLE, bold=True, color=C["white"], anchor="middle")
+    s9.bullets(pts, x + 0.22, y + 0.46, w - 0.36, h - 0.54, size=9.2, font=BODY, color=C["slate200"], bullet_color=col, space_after=4)
 
-s7.rect(0.45, 4.68, 9.1, 0.44, fill="451A03", line=C["amber"], line_w=1)
-s7.icon("circle-info", 0.60, 4.78, 0.22, color="FBBF24")
-s7.text(
-    "Honest caveat: Nebius budget alerts only email, and systemd-run timers reset on reboot. Always run `make destroy` when done.",
+s9.rect(0.45, 4.68, 9.1, 0.44, fill="451A03", line=C["amber"], line_w=1)
+s9.icon("circle-info", 0.60, 4.78, 0.22, color="FBBF24")
+s9.text(
+    "Honest caveat (F3): Nebius budget alerts only email, and local systemd-run timers reset on host reboot. Always run `make destroy`.",
     0.92, 4.73, 8.5, 0.34, size=9.5, font=BODY, bold=True, color="FEF3C7", anchor="middle",
 )
 
-s7.notes(
-    "WHY ENTERPRISE CUSTOMERS LOVE THIS SLIDE: GPU sprawl is the #1 objection from CFOs and platform leads adopting AI clouds. "
-    "Walk through how you solved it in bash + OpenTofu before spending dollar #1: "
-    "1) Nobody can sneak an 8x H200 node past the estimator via `TF_VAR_gpu_preset`, `-var`, or `*.auto.tfvars`. "
-    "2) You literally cannot run `make apply` without declaring `HOURS=<n>`, and if a partial apply fails halfway through after "
-    "creating a node group, `guarded-apply` checks `tofu state list`, prints a loud warning, still schedules the auto-destroy timer, "
-    "and returns apply's non-zero exit code. "
-    "3) Be brutally honest about the caveat: Nebius Console budget alerts only send email (they don't auto-stop GPUs), and transient "
-    "`systemd-run --user` timers survive SSH disconnect (`Linger=yes`) but do NOT survive a host reboot. That honesty builds instant trust."
+s9.notes(
+    "WHY CFOs & PLATFORM LEADS LOVE THIS SLIDE: GPU sprawl is the #1 blocker to approving AI cloud PoCs. "
+    "Walk through how we engineered FinOps protection before spending dollar #1: nobody can sneak an 8x H200 past the estimator via "
+    "`TF_VAR_gpu_preset`, `-var`, `*.auto.tfvars`, or a stale `tfplan.out`, and `make apply` refuses outright without an explicit `HOURS=<n>` "
+    "that fits inside `BUDGET_USD`. "
+    "REAL PROOF POINT FROM OUR OWN RUN: When our Run #2 apply failed halfway through on the `cuda12.8` OS-coupling error (Finding F8), "
+    "our failure-safe guard actually fired in production — detected non-empty state via `tofu state list`, printed a loud warning, armed "
+    "the 1-hour auto-destroy timer automatically, and exited non-zero! "
+    "Be transparent about the honest caveat (F3): Nebius Console budget alerts only send email, and transient `systemd-run --user` timers "
+    "reset on host reboot. Point to the interactive `$100 FinOps Simulator` + `Simulate Host Reboot (F3)` toggle live on `nebius.nixfred.com`."
 )
 
 
 # =============================================================================
-# SLIDE 8: LIVE DEMO RUNBOOK (COMMANDS & PACING)
+# SLIDE 10: OPERATIONAL RUNBOOK (5 COMMANDS)
 # =============================================================================
-s8 = deck.add_slide(bg=C["bgLight"], anchor="runbook")
-chrome(s8, "Stage Execution", "Live demo runbook: 5 commands from zero to teardown", 8)
+s10 = deck.add_slide(bg=C["bgLight"], anchor="runbook")
+chrome(s10, "Customer Runbook", "5 commands from zero to verified H200 teardown", 10)
 
 steps = [
     ("1", "Source Auth + Preflight", "source ~/.nebius/nixnet-larry.env; make preflight",
-     "Loads 3-var SA creds (and s3-access-key.env). Verifies chmod 600, tfvars, and clean git."),
+     "Loads 3-var SA creds + S3 env. Verifies chmod 600, tfvars, and zero secrets in git."),
     ("2", "Estimate & Plan", "make plan",
      "Prints GPU hourly/daily cost ($5.40/hr for 1x H200) and verifies `Plan: 5 to add`."),
-    ("3", "Budget-Capped Apply", "make apply HOURS=2",
-     "Verifies $10.80 <= $100, runs preflight, provisions VPC + MK8s + H200 + Bucket, arms 2h timer."),
-    ("4", "Connect & Observe", 'eval "$(make kubeconfig)" && kubectl get nodes',
-     "Shows live H200 node, `make status` timer countdown, and `grafana.nixfred.com` telemetry."),
+    ("3", "Budget-Capped Apply", "make apply HOURS=1",
+     "Verifies $5.40 <= $100, provisions VPC + MK8s + H200 (1m54s) + Bucket, arms 1h timer."),
+    ("4", "Serve & Observe", 'kubectl apply -f k8s/vllm-h200.yaml',
+     "Deploys vLLM on 141 GB HBM3e, streams metrics to `grafana.nixfred.com`, verifies S3."),
     ("5", "Clean Teardown", "make destroy",
-     "Tears down all cloud resources and automatically cancels `nebius-customer-zero-autodestroy.timer`."),
+     "Destroys all 5 cloud resources, verifies empty state, cancels auto-destroy timer ($0 idle)."),
 ]
 
 for (y, h), (num, lbl, cmd, desc) in zip(rows(5, 1.15, 3.92, gap=0.10), steps):
     x, w = 0.45, 9.1
-    s8.rect(x, y, w, h, fill=C["bgWhite"], line=C["slate200"], line_w=1, shadow=SHADOW)
-    s8.rect(x, y, 0.52, h, fill=C["primary"])
-    s8.text(num, x, y + 0.14, 0.52, 0.42, size=16, font=TITLE, bold=True, color=C["white"], align="center", anchor="middle")
-    s8.text(lbl, x + 0.64, y + 0.08, 1.80, 0.54, size=10.5, font=TITLE, bold=True, color=C["ink"], anchor="middle")
-    s8.rect(x + 2.48, y + 0.12, 3.54, 0.46, fill=C["bgDark"])
-    s8.text(cmd, x + 2.55, y + 0.16, 3.40, 0.38, size=8.0, font=MONO, color=C["neon"], anchor="middle")
-    s8.text(desc, x + 6.12, y + 0.08, 2.86, 0.54, size=9.2, font=BODY, color=C["slate700"], anchor="middle")
+    s10.rect(x, y, w, h, fill=C["bgWhite"], line=C["slate200"], line_w=1, shadow=SHADOW)
+    s10.rect(x, y, 0.52, h, fill=C["primary"])
+    s10.text(num, x, y + 0.14, 0.52, 0.42, size=16, font=TITLE, bold=True, color=C["white"], align="center", anchor="middle")
+    s10.text(lbl, x + 0.64, y + 0.08, 1.80, 0.54, size=10.5, font=TITLE, bold=True, color=C["ink"], anchor="middle")
+    s10.rect(x + 2.48, y + 0.12, 3.54, 0.46, fill=C["bgDark"])
+    s10.text(cmd, x + 2.55, y + 0.16, 3.40, 0.38, size=8.0, font=MONO, color=C["neon"], anchor="middle")
+    s10.text(desc, x + 6.12, y + 0.08, 2.86, 0.54, size=9.2, font=BODY, color=C["slate700"], anchor="middle")
 
-s8.notes(
-    "STAGE EXECUTION CHECKLIST FOR FRED: "
-    "Before you share your screen: run `set -a; source ~/.nebius/nixnet-larry.env; source ~/.nebius/s3-access-key.env; set +a`. "
-    "Never `cat` `~/.nebius/s3-access-key.env` or `~/.nebius/nixnet-larry.pem` on screen! If you want to show credentials are locked down, "
-    "run `make preflight`: it prints `OK: S3 credentials file verified (dir 700, file 600, 4 var names present)` with ZERO secret values shown. "
-    "TIMING TIP FOR MONDAY 4PM EST: MK8s control plane + GPU node boot takes several minutes. For a 30-min discovery call with Jerrod, "
-    "run `make apply HOURS=2` 15 minutes before 4pm EST so the H200 node is warm, then on the call show `make preflight`, `make cost-estimate`, "
-    "`make status` (live auto-destroy countdown), `kubectl get nodes`, `grafana.nixfred.com`, and `make destroy` at the end. "
-    f"For a longer technical deep-dive, run `make apply HOURS=2` live and walk Slides {deck.ref('arch')}-{deck.ref('feedback')} while nodes boot."
+s10.notes(
+    "LIVE DEMO STAGE CHECKLIST (FOR FRED): "
+    "1) Before sharing your screen: `set -a; source ~/.nebius/nixnet-larry.env; source ~/.nebius/s3-access-key.env; set +a`. "
+    "Never `cat` `~/.nebius/s3-access-key.env` or `~/.nebius/nixnet-larry.pem` on screen! Instead run `make preflight`, which prints "
+    "`OK: S3 credentials file verified (dir 700, file 600, 4 var names present)` with zero secret values exposed. "
+    f"2) For a 30-min call with Jerrod: you do not need to burn GPU budget unless you want a live warm node — Slides {deck.ref('bench')} "
+    f"and {deck.ref('proof')} plus `nebius.nixfred.com` and `grafana.nixfred.com` already carry the verified Dec 12 H200 SXM proof. "
+    "3) If you DO want a live H200 node during a technical deep-dive, run `make apply HOURS=1` 10 minutes before the call ($5.40 cap) so "
+    "the node is warm (1m54s boot) and run `make destroy` immediately after to keep ~$90+ of your prepaid balance intact."
 )
 
 
 # =============================================================================
-# SLIDE 9: CUSTOMER ZERO PRODUCT FEEDBACK LOG (NEW IN v0.2!)
+# SLIDE 11: CUSTOMER ZERO PRODUCT FEEDBACK LOG (F1-F8)
 # =============================================================================
-s9 = deck.add_slide(bg=C["bgLight"], anchor="feedback")
-chrome(s9, "Closing the Loop to Product", "Customer Zero Product Feedback Log (7 real findings: F1-F7)", 9)
+s11 = deck.add_slide(bg=C["bgLight"], anchor="feedback")
+chrome(s11, "Closing the Loop to Product", "Customer Zero Product Feedback Log (8 real findings: F1-F8)", 11)
 
 findings = [
-    ("F1", "OpenTofu Registry + Token Factory", C["cyan"],
-     "nebius/nebius absent from registry.opentofu.org (fixed via FQDN); Token Factory uses separate billing & api.tokenfactory.nebius.com; no apt/AUR CLI."),
-    ("F2", "PricingPolicy Lock + No PoC TTL (F3)", C["amber"],
-     "nebius_billing_v1_pricing_policy fails with FAILED_PRECONDITION if running_vm_count > 0; prepaid accounts only get email alerts, not cloud-side GPU TTL."),
-    ("F5", "Live Run: Endpoint URL + GPU Taint (F6)", C["red"],
-     "public_endpoint already includes https:// (docs say DNS/IP); single-node GPU NoSchedule taint deadlocks cilium-operator + coredns without a CPU pool."),
-    ("F7", "Live Run: Driverless H200 Boot", C["primary"],
-     "Omitting gpu_settings.drivers_preset boots H200 with 0 allocatable GPUs (no warning). Fixed to cuda12.8; tore down in ~11m (~$1.00)."),
+    ("F1/F4", "OpenTofu Registry, Token Factory & CLI", C["cyan"],
+     "nebius/nebius absent from registry.opentofu.org (fixed via FQDN); Token Factory uses separate billing & api.tokenfactory.nebius.com; no apt/AUR CLI package."),
+    ("F2/F3", "PricingPolicy Lock & No Cloud GPU TTL", C["amber"],
+     "nebius_billing_v1_pricing_policy throws FAILED_PRECONDITION while running_vm_count > 0; prepaid accounts only get email alerts, not cloud-side node TTL."),
+    ("F5/F6", "Endpoint https:// & Single-Node Taint", C["red"],
+     "public_endpoint already includes https:// (schema says DNS/IP); single-node GPU NoSchedule taint deadlocks cilium-operator + coredns without a CPU pool."),
+    ("F7/F8", "Driverless Boot & OS/CUDA 13.0 Coupling", C["primary"],
+     "Omitting drivers_preset boots H200 with 0 GPUs; setting drivers_preset without template.os fails INVALID_ARGUMENT. Fixed: ubuntu24.04 + cuda13.0 (1m54s boot)."),
 ]
 
 for (x, y, w, h), (fid, title, col, desc) in zip(grid(2, 2, 0.45, 1.18, 9.1, 3.82, gap_x=0.24, gap_y=0.22), findings):
-    s9.rect(x, y, w, h, fill=C["bgWhite"], line=C["slate200"], line_w=1, shadow=SHADOW)
-    s9.rect(x, y, 0.08, h, fill=col)
-    s9.rect(x + 0.20, y + 0.16, 0.46, 0.30, fill=col)
-    s9.text(fid, x + 0.20, y + 0.17, 0.46, 0.28, size=10, font=TITLE, bold=True, color=C["white"], align="center", anchor="middle")
-    s9.text(title, x + 0.76, y + 0.15, w - 0.90, 0.34, size=11.5, font=TITLE, bold=True, color=C["ink"], anchor="middle")
-    s9.text(desc, x + 0.20, y + 0.58, w - 0.36, h - 0.68, size=9.8, font=BODY, color=C["slate700"])
+    s11.rect(x, y, w, h, fill=C["bgWhite"], line=C["slate200"], line_w=1, shadow=SHADOW)
+    s11.rect(x, y, 0.08, h, fill=col)
+    s11.rect(x + 0.18, y + 0.16, 0.62, 0.30, fill=col)
+    s11.text(fid, x + 0.18, y + 0.17, 0.62, 0.28, size=9.2, font=TITLE, bold=True, color=C["white"], align="center", anchor="middle")
+    s11.text(title, x + 0.88, y + 0.15, w - 1.02, 0.34, size=11.0, font=TITLE, bold=True, color=C["ink"], anchor="middle")
+    s11.text(desc, x + 0.20, y + 0.58, w - 0.36, h - 0.68, size=9.6, font=BODY, color=C["slate700"])
 
-s9.notes(
-    "THIS IS YOUR SECRET WEAPON WITH JERROD: Jerrod specifically mentioned closing the feedback loop back to Product. "
-    "Almost every candidate says 'I love giving product feedback.' You actually brought 4 real, concrete, reproducible Day-1 findings "
-    "from building on Nebius AI Cloud yourself — each framed constructively with 'Here is what a first-time Customer hits + here is the fix.' "
-    "DELIVERY TONE: Keep it 100% constructive and partner-like, NEVER complainy. Say: 'None of these blocked me — we engineered clean "
-    "workarounds for all four in an afternoon — but every one of them is a friction point I'd feed straight back to Nebius Product so "
-    "the next 500 enterprise Customers don't trip on them.' Jerrod will forward this slide straight to the Hiring Manager. "
-    "As we run our first live `make apply HOURS=2` and deploy vLLM this weekend, we will append any Day-2 findings here too."
+s11.notes(
+    "YOUR SECRET WEAPON WITH JERROD & PRODUCT LEADERSHIP: "
+    "Jerrod specifically highlighted closing the feedback loop from Customers back to Nebius Product. Every candidate says 'I love giving "
+    "product feedback.' You brought 8 reproducible, real-world findings (F1-F8) from actual OpenTofu + live H200 MK8s runs — each with a "
+    "clear symptom, clean engineered workaround, and constructive product proposal. "
+    "HIGHLIGHT F7 & F8 SPECIFICALLY: Both came straight from our live H200 SXM deployment — discovering that omitting `drivers_preset` boots "
+    "a driverless node and that setting `drivers_preset` requires explicit `template.os = \"ubuntu24.04\"` + `cuda13.0` on K8s 1.36. "
+    "TONE COACHING: Keep it 100% partner-like and constructive, NEVER complainy. Say: 'None of these stopped us — we engineered clean fixes "
+    "for all 8 and hit 1,505 tok/s on H200 SXM — and every single one is a high-leverage friction point I would feed straight to Product so "
+    "the next 500 enterprise Customers onboard in half the time.'"
 )
 
 
 # =============================================================================
-# SLIDE 10: HANDLING HARD CUSTOMER QUESTIONS
+# SLIDE 12: ENTERPRISE Q&A & CLOSING SUMMARY
 # =============================================================================
-s10 = deck.add_slide(bg=C["bgLight"], anchor="qa")
-chrome(s10, "Objection Handling", "Hard Customer questions (and Nebius-native answers)", 10)
+s12 = deck.add_slide(bg=C["bgLight"], anchor="last")
+chrome(s12, "Enterprise Readiness", "Answering hard Customer questions (and live artifacts)", 12)
 
 qas = [
-    ("Why Nebius instead of AWS/Azure/GCP?",
-     "Nebius is an AI-native neocloud: custom-engineered H200/B200 clusters with non-blocking 400 Gb/s Quantum-2 InfiniBand, "
-     "pre-baked MK8s GPU drivers/DRA, and transparent pricing without general-purpose hyperscaler overhead or long capacity queues."),
-    ("How do you stop engineers from burning $50K overnight?",
-     "Show our 4-layer guardrail: mandatory `HOURS=<n>` + `BUDGET_USD` cap, blocked CLI/env overrides, 500 GiB bucket cap, "
-     "failure-safe auto-destroy timer, plus Nebius Console billing alerts and `nebius_billing_v1_pricing_policy` spot ceilings."),
-    ("What if our ML team wants Slurm or Ray, not raw K8s?",
-     "Nebius MK8s is the common substrate: the Nebius Solutions Library ships production blueprints for Soperator (Slurm on K8s), "
-     "Ray/Anyscale, SkyPilot, and Kueue, plus Nebius Token Factory for turnkey serverless or dedicated model inference."),
-    ("How do we move from 1-GPU PoC to multi-node training?",
-     "Zero re-architecture: keep the same VPC, MK8s control plane, and S3 Object Storage bucket; flip 3 lines in `terraform.tfvars` "
-     "to `8gpu-128vcpu-1600gb` + `enable_infiniband_gpu_cluster = true` (`us-central1-a`) and validate fabric with NCCL tests."),
+    ("Why Nebius over hyperscalers?",
+     "AI-native neocloud: custom H200/B200 clusters with non-blocking 400 Gb/s Quantum-2 InfiniBand, pre-baked MK8s GPU stack (1m54s boot), "
+     "and transparent pricing ($0.997 / 1M output tokens proven live)."),
+    ("How do you stop $50K overnight GPU sprawl?",
+     "4-layer FinOps guard: mandatory `HOURS=<n>` + `BUDGET_USD` cap, blocked CLI/env overrides, 500 GiB S3 cap, failure-safe auto-destroy "
+     "timer, plus Nebius billing alerts and spot price ceilings."),
+    ("What if ML teams want Slurm or Ray, not raw K8s?",
+     "MK8s is the common substrate: Nebius Solutions Library ships production blueprints for Soperator (Slurm on K8s), Ray/Anyscale, "
+     "SkyPilot, and Kueue, plus Token Factory for turnkey API inference."),
+    ("Where can we inspect the live proof?",
+     "Interactive 3D portal + FinOps simulator: nebius.nixfred.com | Live Prometheus/Grafana stack: grafana.nixfred.com | "
+     "Full OpenTofu repo, raw H200 telemetry JSON, and F1-F8 Product Feedback Log."),
 ]
 
 for (x, y, w, h), (q, a) in zip(grid(2, 2, 0.45, 1.18, 9.1, 3.82, gap_x=0.24, gap_y=0.22), qas):
-    s10.rect(x, y, w, h, fill=C["bgWhite"], line=C["slate200"], line_w=1, shadow=SHADOW)
-    s10.rect(x, y, w, 0.50, fill=C["bgDark"])
-    s10.icon("circle-question", x + 0.16, y + 0.13, 0.24, color=C["neon"])
-    s10.text(q, x + 0.48, y + 0.08, w - 0.60, 0.36, size=10.5, font=TITLE, bold=True, color=C["white"], anchor="middle")
-    s10.text(a, x + 0.18, y + 0.62, w - 0.36, h - 0.72, size=10, font=BODY, color=C["slate700"])
+    s12.rect(x, y, w, h, fill=C["bgWhite"], line=C["slate200"], line_w=1, shadow=SHADOW)
+    s12.rect(x, y, w, 0.50, fill=C["bgDark"])
+    s12.icon("circle-question", x + 0.16, y + 0.13, 0.24, color=C["neon"])
+    s12.text(q, x + 0.48, y + 0.08, w - 0.60, 0.36, size=10.5, font=TITLE, bold=True, color=C["white"], anchor="middle")
+    s12.text(a, x + 0.18, y + 0.62, w - 0.36, h - 0.72, size=9.8, font=BODY, color=C["slate700"])
 
-s10.notes(
-    "Q&A COACHING FOR FRED: Keep answers concrete and anchored to what you actually built. "
-    "If someone asks 'Is the Nebius Terraform provider mature?': Yes, `registry.terraform.io/nebius/nebius` v0.6.96 ships full v1 resources "
-    "for VPC, MK8s, Compute GPU Clusters, Billing Pricing Policies, and Object Storage, and our real `make plan` validated `5 to add` cleanly. "
-    "If someone asks about InfiniBand fabrics in `us-central1`: mention `us-central1-a` is the H200 NVLink fabric (`us-central1-b` is B200), "
-    "and always confirm active fabric quota in the `NixNet` project before provisioning multi-node 8x H200. "
-    "If someone asks about security and secrets: point to `make preflight` (chmod 600 keys outside the repo, git tracked-secret checks, "
-    "all 12 keys backed up in self-hosted Infisical on `whi`, and zero key contents ever written into systemd unit env files)."
+s12.notes(
+    "CLOSING & Q&A COACHING (FOR FRED): "
+    "End strong, calm, and crisp: 'Everything in this deck is real, repeatable, and torn down to $0 idle. I built it the way I would onboard "
+    "a Fortune 500 Customer onto Nebius AI Cloud on Day 1: sovereign data boundaries, proven H200 SXM unit economics ($0.997/1M output tokens), "
+    "hard FinOps controls, live Grafana observability, and a constructive feedback loop back to Product. Where would you like to dive deepest next?' "
+    "IF ASKED ABOUT INFINIBAND FABRICS: `us-central1-a` is the H200 NVLink fabric (`us-central1-b` is B200) — always confirm active project "
+    "fabric quota before provisioning multi-node 8x H200 clusters. "
+    "IF ASKED ABOUT SECURITY & COMPLIANCE: Point to zero secrets in git, `chmod 600` local key files, Infisical vault backup (12 keys SHA-256 "
+    "verified), `make preflight` automated secret-leak checks, and our Tier 0 PII regex hard-lock preventing sensitive data from leaving on-prem."
 )
 
-
-# =============================================================================
-# SLIDE 11: LIVING BUILD TRACKER & MONDAY COUNTDOWN
-# =============================================================================
-s11 = deck.add_slide(bg=C["bgLight"], anchor="last")
-chrome(s11, "Living Build Log", "Status today (green for live apply) and Monday countdown", 11)
-
-s11.rect(0.45, 1.18, 4.38, 3.82, fill=C["greenBg"], line=C["greenBorder"], line_w=1.5, shadow=SHADOW)
-s11.icon("circle-check", 0.65, 1.34, 0.28, color=C["primary"])
-s11.text("PROVEN LIVE TODAY (v0.4 — ~$1.00 SPENT)", 1.04, 1.30, 3.65, 0.38, size=11, font=TITLE, bold=True, color="065F46", anchor="middle")
-s11.bullets([
-    "Live `make apply HOURS=1` -> H200 node Ready (`v1.36.6`, 206 GB RAM)",
-    "Live S3 bucket `nixnet-customer-zero-2026` passed PUT 200 / GET 200",
-    "Clean `tofu destroy` (5 destroyed, 0 state, 0 timers; ~$1.00 total)",
-    "Patched F5/F6/F7 (`https://`, `taints=[]`, `drivers_preset=cuda12.8`)",
-    "https://nebius.nixfred.com LIVE with 3D H200 Constellation + F1-F7",
-    "Router + Alloy + Grafana dashboard LIVE; both private repos synced",
-], 0.65, 1.82, 3.98, 3.00, size=9.6, font=BODY, color=C["slate700"], bullet_color=C["primary"], space_after=7)
-
-s11.rect(5.17, 1.18, 4.38, 3.82, fill=C["bgWhite"], line=C["blueBorder"], line_w=1.5, shadow=SHADOW)
-s11.icon("forward-step", 5.37, 1.34, 0.28, color=C["cyan"])
-s11.text("READY FOR MONDAY 4PM EST (JERROD)", 5.76, 1.30, 3.65, 0.38, size=11.5, font=TITLE, bold=True, color=C["ink"], anchor="middle")
-s11.bullets([
-    "Optional Step 3b (~$4): re-apply with `cuda12.8` -> live vLLM tok/s",
-    "Port-forward `vllm-h200` -> `router/server.ts` -> watch Tier 2 green",
-    "Monday 3:45pm EST: warm-up `make apply HOURS=1` ($5.40 cap) for call",
-    "Walk `nebius.nixfred.com` 3D Constellation + $100 FinOps + F1-F7",
-    "Show `grafana.nixfred.com` live telemetry + Google Slides Playbook",
-    "Run `make destroy` right after call — ~$90+ of $100 balance intact",
-], 5.37, 1.82, 3.98, 3.00, size=9.6, font=BODY, color=C["slate700"], bullet_color=C["cyan"], space_after=7)
-
-s11.notes(
-    "LIVING DECK WORKFLOW: Every time we ship a milestone this weekend (nebius.nixfred.com live, Grafana panel streaming, first real "
-    "`make apply HOURS=2` on 1x H200, vLLM tokens/sec proof), tell Larry to update the preso. We edit `docs/demo_playbook_deck.py` in place, "
-    "run super-preso lint + QA contact sheet, and upload via `rclone copyto ... --drive-import-formats pptx` to the EXACT same Google Drive "
-    "path (`gdrive:Nebius/Nebius-Customer-Zero-Demo-Playbook.pptx`) so your Google Slides URL never changes. "
-    "TOKEN FACTORY NOTE: Intentionally skipped for now because of separate billing; if you decide to add a Token Factory key later, "
-    "Tier 1 lights up immediately in the router without touching the Terraform stack. "
-    "KEY REMINDER: Never run apply/destroy without your explicit go; `make plan` is already verified green (`5 to add, 0 to change, 0 to destroy`)."
-)
-
-out_path = Path(__file__).resolve().parent / "nebius-customer-zero-demo-playbook.pptx"
+out_path = ROOT / "nebius-customer-zero-demo-playbook.pptx"
 out = deck.save(str(out_path))
 print(f"Wrote {out}")
