@@ -497,4 +497,226 @@
     };
     drawFb();
   }
+
+  /* ── 4. INTERACTIVE OPENTOFU PROVISIONING DAG (#tofu-dag-canvas) ─────────── */
+  const dagCanvas = document.getElementById('tofu-dag-canvas');
+  if (dagCanvas) {
+    const stages = [
+      { id: 'preflight', label: 'make preflight', sub: 'chmod 600 + 0 git secrets', x: 0.10, y: 0.50, col: '#38bdf8' },
+      { id: 'vpc',       label: 'modules/vpc',    sub: 'network + subnet (1s)',     x: 0.30, y: 0.30, col: '#38bdf8' },
+      { id: 's3',        label: 'object-storage', sub: '500 GiB cap (PUT/GET 200)', x: 0.30, y: 0.72, col: '#ffb347' },
+      { id: 'mk8s',      label: 'modules/mk8s',   sub: 'K8s v1.36.6 + Cilium',      x: 0.54, y: 0.30, col: '#a3e635' },
+      { id: 'h200',      label: 'gpu-node-group', sub: '1x H200 SXM (1m54s boot)',  x: 0.76, y: 0.30, col: '#c084fc' },
+      { id: 'vllm',      label: 'vllm + Grafana', sub: '1,505 tok/s -> $0 destroy', x: 0.90, y: 0.56, col: '#5ef2c0' },
+    ];
+    const links = [
+      [0, 1], [0, 2], [1, 3], [3, 4], [4, 5], [2, 5],
+    ];
+    let phase = 0; // 0..1 continuous replay cycle
+    let t = 0;
+    document.getElementById('btn-dag-replay')?.addEventListener('click', () => { phase = 0; });
+
+    const drawDag = () => {
+      t += 0.025;
+      phase = (phase + 0.0045) % 1.25;
+      const { ctx, W, H } = sizeCanvas(dagCanvas, 210);
+      ctx.clearRect(0, 0, W, H);
+
+      const isDestroy = phase > 0.85;
+      const activeIdx = isDestroy ? Math.max(-1, Math.floor((1.25 - phase) / 0.4 * stages.length)) : Math.floor((phase / 0.75) * stages.length);
+
+      // Edges + animated photon packets
+      links.forEach(([a, b], idx) => {
+        const na = stages[a], nb = stages[b];
+        const ax = na.x * W, ay = na.y * H;
+        const bx = nb.x * W, by = nb.y * H;
+        const lit = activeIdx >= b;
+        ctx.strokeStyle = isDestroy ? 'rgba(248,113,113,0.45)' : (lit ? na.col : 'rgba(148,163,184,0.18)');
+        ctx.lineWidth = lit ? 2.2 : 1.2;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+
+        const p = (t * 0.65 + idx * 0.17) % 1;
+        const px = ax + (bx - ax) * p;
+        const py = ay + (by - ay) * p;
+        ctx.save();
+        ctx.shadowColor = isDestroy ? '#f87171' : nb.col;
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(px, py, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // Nodes
+      stages.forEach((s, i) => {
+        const x = s.x * W, y = s.y * H;
+        const bw = 136, bh = 46;
+        const lit = activeIdx >= i;
+        const border = isDestroy && !lit ? '#f87171' : (lit ? s.col : 'rgba(148,163,184,0.28)');
+        ctx.save();
+        if (lit) { ctx.shadowColor = s.col; ctx.shadowBlur = 14; }
+        ctx.fillStyle = 'rgba(6, 10, 20, 0.94)';
+        ctx.strokeStyle = border;
+        ctx.lineWidth = lit ? 1.8 : 1;
+        ctx.fillRect(x - bw / 2, y - bh / 2, bw, bh);
+        ctx.strokeRect(x - bw / 2, y - bh / 2, bw, bh);
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = lit ? '#eef3fb' : '#64748b';
+        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        ctx.fillText(s.label, x, y - 4);
+        ctx.fillStyle = lit ? s.col : '#475569';
+        ctx.font = '600 8.8px "JetBrains Mono", monospace';
+        ctx.fillText(s.sub, x, y + 12);
+      });
+
+      // Status banner
+      ctx.textAlign = 'left';
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = isDestroy ? '#f87171' : '#a3e635';
+      ctx.fillText(
+        isDestroy ? 'PHASE: tofu destroy -> 5 DESTROYED -> $0 IDLE STATE VERIFIED' : 'PHASE: make apply HOURS=1 -> 5 RESOURCES PROVISIONED -> 1,505.2 TOK/S LIVE',
+        16, H - 10,
+      );
+
+      requestAnimationFrame(drawDag);
+    };
+    drawDag();
+  }
+
+  /* ── 5. LIVE PII EGRESS FIREWALL SANDBOX (#pii-sandbox) ──────────────────── */
+  const piiInput = document.getElementById('pii-input');
+  const piiVerdict = document.getElementById('pii-verdict');
+  const piiBadge = document.getElementById('pii-badge');
+  const piiReason = document.getElementById('pii-reason');
+  const piiMetrics = document.getElementById('pii-metrics');
+
+  const PII_PRESETS = {
+    ssn: 'CONFIDENTIAL Customer SSN 123-45-6789 account risk summary — summarize in 2 bullets.',
+    hipaa: 'Patient Jane Doe (jane.doe@hospital.org) HIPAA oncology chart review for oncology consult.',
+    key: 'Rotate service key sk-live-9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c before production deploy.',
+    clean: 'Explain why 141 GB HBM3e (4.8 TB/s) on NVIDIA H200 SXM scales 32B AWQ serving to 1,505 tok/s at c=32.',
+  };
+
+  function evalPii() {
+    if (!piiInput) return;
+    const text = piiInput.value || '';
+    let hit = null;
+    if (/\b\d{3}-\d{2}-\d{4}\b/.test(text)) hit = 'pii_hard_lock_ssn';
+    else if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(text) || /\bHIPAA\b/i.test(text)) hit = 'pii_hard_lock_hipaa_email';
+    else if (/\b(sk-[A-Za-z0-9_-]{12,}|BEGIN.*PRIVATE KEY)\b/.test(text)) hit = 'pii_hard_lock_secret_key';
+
+    if (hit) {
+      piiVerdict.classList.add('blocked');
+      piiBadge.className = 'pii-badge blocked';
+      piiBadge.textContent = 'INTERCEPTED -> TIER 0: LOCAL SOVEREIGN ($0 EGRESS)';
+      piiReason.textContent = `reason: ${hit} // cloud egress BLOCKED despite x-nixnet-tier: h200`;
+      piiMetrics.textContent = 'Target: hex Local Sovereign (gemma4:26b) • 55.0 tok/s • 0 bytes left premise';
+    } else {
+      piiVerdict.classList.remove('blocked');
+      piiBadge.className = 'pii-badge ok';
+      piiBadge.textContent = 'CLEARED -> TIER 2: NEBIUS H200 SXM';
+      piiReason.textContent = 'reason: explicit_h200_tier // zero PII detected';
+      piiMetrics.textContent = 'Target: vllm-h200 (us-central1) • 1,505.2 tok/s peak • $0.997/1M GPU-only';
+    }
+  }
+
+  if (piiInput) {
+    piiInput.addEventListener('input', evalPii);
+    document.querySelectorAll('[data-pii-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-pii-preset]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        piiInput.value = PII_PRESETS[btn.dataset.piiPreset] || PII_PRESETS.clean;
+        evalPii();
+      });
+    });
+    evalPii();
+  }
+
+  /* ── 6. 3D WEBGL2 SYNAPSE TRACE FLIGHT (service-graph.js) ────────────────── */
+  const sgCanvas = document.getElementById('sg-canvas');
+  if (sgCanvas && window.THREE && window.ServiceGraphConstellation) {
+    const sg = new window.ServiceGraphConstellation(
+      sgCanvas,
+      document.getElementById('sg-hud-canvas'),
+      document.getElementById('sg-tooltip'),
+      () => {},
+    );
+    const sgPayload = {
+      summary: { serviceCount: 8, edgeCount: 7, avgErrorPct: 0.0, maxP95Ms: 195 },
+      nodes: [
+        { id: 'customer-app',   label: 'Customer App',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-340, 20, 60] },
+        { id: 'hybrid-router',  label: '3-Tier Router',  reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-160, 45, -20] },
+        { id: 'pii-firewall',   label: 'PII Firewall',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-20, 120, 40] },
+        { id: 'tier0-local',    label: 'Tier 0 Local',   reqPerSec: 4,  callsInWindow: 12,  errorRatePct: 0, anchor: [40, 210, -80] },
+        { id: 'nebius-mk8s',    label: 'Nebius MK8s',    reqPerSec: 16, callsInWindow: 88,  errorRatePct: 0, anchor: [110, -25, 30] },
+        { id: 'vllm-h200',      label: 'vLLM H200 SXM',  reqPerSec: 32, callsInWindow: 100, errorRatePct: 0, anchor: [270, 15, -10] },
+        { id: 's3-bucket',      label: 'S3 Object Store',reqPerSec: 6,  callsInWindow: 24,  errorRatePct: 0, anchor: [220, -155, 80] },
+        { id: 'grafana-lgtmp',  label: 'Grafana LGTM+P', reqPerSec: 14, callsInWindow: 64,  errorRatePct: 0, anchor: [40, -165, -90] },
+      ],
+      edges: [
+        { id: 'customer-app->hybrid-router', source: 'customer-app', target: 'hybrid-router', reqPerSec: 18, p95Ms: 8 },
+        { id: 'hybrid-router->pii-firewall', source: 'hybrid-router', target: 'pii-firewall', reqPerSec: 18, p95Ms: 2 },
+        { id: 'pii-firewall->tier0-local',   source: 'pii-firewall', target: 'tier0-local',   reqPerSec: 4,  p95Ms: 320 },
+        { id: 'pii-firewall->nebius-mk8s',   source: 'pii-firewall', target: 'nebius-mk8s',   reqPerSec: 16, p95Ms: 18 },
+        { id: 'nebius-mk8s->vllm-h200',      source: 'nebius-mk8s',  target: 'vllm-h200',     reqPerSec: 32, p95Ms: 195 },
+        { id: 'vllm-h200->s3-bucket',        source: 'vllm-h200',    target: 's3-bucket',     reqPerSec: 6,  p95Ms: 42 },
+        { id: 'hybrid-router->grafana-lgtmp',source: 'hybrid-router',target: 'grafana-lgtmp', reqPerSec: 14, p95Ms: 15 },
+      ],
+      recentTraceReplays: [
+        {
+          id: 'h200-burst-c32',
+          label: 'H200 SXM c=32 Burst (1,505.2 tok/s · $0.997/1M)',
+          hops: [
+            { from: 'customer-app', to: 'hybrid-router', ms: 6 },
+            { from: 'hybrid-router', to: 'pii-firewall', ms: 2 },
+            { from: 'pii-firewall', to: 'nebius-mk8s', ms: 16 },
+            { from: 'nebius-mk8s', to: 'vllm-h200', ms: 195 },
+            { from: 'vllm-h200', to: 's3-bucket', ms: 38 },
+          ],
+        },
+        {
+          id: 'pii-hard-lock',
+          label: 'SSN PII Hard-Lock -> Tier 0 Sovereign ($0 Egress)',
+          hops: [
+            { from: 'customer-app', to: 'hybrid-router', ms: 5 },
+            { from: 'hybrid-router', to: 'pii-firewall', ms: 2 },
+            { from: 'pii-firewall', to: 'tier0-local', ms: 280 },
+            { from: 'hybrid-router', to: 'grafana-lgtmp', ms: 12 },
+          ],
+        },
+      ],
+      recentSpans: [
+        { service: 'vllm-h200', op: 'POST /v1/chat/completions (c=32)', ms: 195 },
+        { service: 'pii-firewall', op: 'pii_hard_lock_ssn -> tier0', ms: 2 },
+        { service: 's3-bucket', op: 'PUT/GET SHA-256 (5,631B)', ms: 38 },
+      ],
+    };
+    sg.updateData(sgPayload);
+  }
+
+  /* ── 7. 3D WEBGL2 TELEMETRY DNA DOUBLE-HELIX (dna-helix.js) ──────────────── */
+  const dnaCanvas = document.getElementById('dna-canvas');
+  if (dnaCanvas && window.THREE && window.TelemetryDnaHelix) {
+    const dna = new window.TelemetryDnaHelix(
+      dnaCanvas,
+      document.getElementById('dna-hud-canvas'),
+      document.getElementById('dna-tooltip'),
+      () => {},
+    );
+    const dnaFleet = [
+      { id: 'h200-sxm',     tier: 'core',        accent: '#a3e635', cpuPct: 91, memPct: 90, latencyMs: 0.0,  meshRxBps: 420_000_000, meshTxBps: 680_000_000 },
+      { id: 'vllm-h200',    tier: 'workstation', accent: '#5ef2c0', cpuPct: 94, memPct: 90, latencyMs: 0.19, meshRxBps: 310_000_000, meshTxBps: 540_000_000 },
+      { id: 'ib-fabric',    tier: 'hex-guest',   accent: '#5ef2c0', cpuPct: 88, memPct: 50, latencyMs: 0.42, meshRxBps: 950_000_000, meshTxBps: 950_000_000 },
+      { id: 'mk8s-cp',      tier: 'hex-guest',   accent: '#38bdf8', cpuPct: 64, memPct: 54, latencyMs: 0.65, meshRxBps: 210_000_000, meshTxBps: 175_000_000 },
+      { id: 'tier0-hex',    tier: 'workstation', accent: '#c084fc', cpuPct: 72, memPct: 68, latencyMs: 1.20, meshRxBps: 165_000_000, meshTxBps: 195_000_000 },
+      { id: 'finops-guard', tier: 'workstation', accent: '#a3e635', cpuPct: 31, memPct: 28, latencyMs: 1.50, meshRxBps: 62_000_000,  meshTxBps: 54_000_000 },
+      { id: 'grafana',      tier: 'hex-guest',   accent: '#ff8a2b', cpuPct: 48, memPct: 62, latencyMs: 1.80, meshRxBps: 140_000_000, meshTxBps: 95_000_000 },
+      { id: 's3-bucket',    tier: 'hex-guest',   accent: '#ffb347', cpuPct: 38, memPct: 44, latencyMs: 2.40, meshRxBps: 120_000_000, meshTxBps: 110_000_000 },
+      { id: 'infisical',    tier: 'hex-guest',   accent: '#a78bfa', cpuPct: 24, memPct: 35, latencyMs: 3.10, meshRxBps: 45_000_000,  meshTxBps: 38_000_000 },
+      { id: 'token-factory',tier: 'workstation', accent: '#38bdf8', cpuPct: 14, memPct: 20, latencyMs: 4.80, meshRxBps: 28_000_000,  meshTxBps: 24_000_000 },
+    ];
+    dna.updateData(dnaFleet, 587, 35, { available: true, wan: { totalBps: 265_000_000 }, lan: { totalBps: 1_250_000_000 } });
+  }
 })();

@@ -32,11 +32,13 @@
       </a>
 
       <nav class="hud-nav" aria-label="Primary navigation">
-        <a href="#constellation">3D H200 Core</a>
-        <a href="#fabric">3-Tier Fabric</a>
+        <a href="#jd-proof">SA JD Proof</a>
+        <a href="#constellation">3D Sphere</a>
+        <a href="#trace-flight">3D Trace</a>
         <a href="#finops">$100 FinOps</a>
-        <a href="#blueprint">Live H200 Proof</a>
-        <a href="#feedback">Feedback (F1-F8)</a>
+        <a href="#blueprint">H200 Proof</a>
+        <a href="#dna-strand">3D DNA</a>
+        <a href="#feedback">F1-F8</a>
       </nav>
 
       <div class="hud-pills">
@@ -81,7 +83,7 @@
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit" target="_blank" rel="noopener">
-              Open Live Google Slides Deck (v0.5)
+              Open Live Google Slides Deck (v0.8)
             </a>
             <a class="btn" href="https://grafana.nixfred.com" target="_blank" rel="noopener">
               Open Live Grafana Stack &rarr;
@@ -133,6 +135,39 @@
               <div class="ft-v" id="ft-routed">295 reqs (48% local)</div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- SOLUTIONS ARCHITECT JOB DESCRIPTION -> LIVE PROOF MATRIX -->
+      <div id="jd-proof" class="jd-strip glass-panel" style="margin-top:20px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            NEBIUS US SOLUTIONS ARCHITECT ($250k&ndash;$320k OTE) // JOB DESCRIPTION &rarr; LIVE PROOF MATRIX
+          </div>
+          <span class="mono" style="font-size:0.72rem; color:var(--lime);">Every JD Pillar Proven Live on Real H200 Silicon</span>
+        </div>
+        <div class="jd-grid">
+          <a class="jd-card" href="#fabric">
+            <div class="jd-k">01 // CUSTOMER DISCOVERY</div>
+            <div class="jd-t">3-Tier Hybrid AI Economics</div>
+            <div class="jd-d">Maps PII workloads to Tier 0 ($0 egress), burst to Token Factory, and sustained volume to H200 SXM ($0.997/1M).</div>
+          </a>
+          <a class="jd-card cyan" href="#blueprint">
+            <div class="jd-k">02 // HANDS-ON AI INFRA</div>
+            <div class="jd-t">MK8s + H200 + vLLM + S3</div>
+            <div class="jd-d">Modular OpenTofu v1.13.11 + CUDA 13.0 booted in 1m54s; 1,505.2 tok/s at c=32; S3 SHA-256 verified.</div>
+          </a>
+          <a class="jd-card amber" href="#finops">
+            <div class="jd-k">03 // ENTERPRISE FINOPS</div>
+            <div class="jd-t">4-Layer Guard + PII Firewall</div>
+            <div class="jd-d">Anti-bypass cost guard, failure-safe auto-destroy TTL, 12 Infisical keys, and live SSN/PII egress hard-lock.</div>
+          </a>
+          <a class="jd-card violet" href="#feedback">
+            <div class="jd-k">04 // PRODUCT FEEDBACK LOOP</div>
+            <div class="jd-t">8 Reproducible Findings (F1&ndash;F8)</div>
+            <div class="jd-d">Day-1 IaC + live silicon findings (PricingPolicy lock, taint deadlock, OS/CUDA coupling) with fixes &amp; PM proposals.</div>
+          </a>
         </div>
       </div>
     </section>
@@ -216,6 +251,73 @@
           <div class="proof-k">Product Feedback Loop</div>
           <div class="proof-v">8 Real Findings</div>
           <div class="proof-s">F1-F8 Reproducible + Patched</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D WEBGL2 DISTRIBUTED TRACE FLIGHT (PORTED FROM GRAF.NIXNET.DEV SYNAPSE ENGINE) -->
+    <section id="trace-flight">
+      <div class="sec-kicker">3D WebGL2 Distributed Trace Flight // SYNAPSE Engine</div>
+      <h2 class="sec-title">3D Inference Request Flight &amp; Live PII Firewall Sandbox</h2>
+      <p class="sec-lead">
+        Watch live requests fly hop-by-hop across the Customer Zero pipeline in WebGL2: regulated prompts containing PII are intercepted and hard-locked to <span class="mono">Tier 0 Local Sovereign</span>, while clean inference flies across <span class="mono">Nebius MK8s &rarr; vLLM H200 SXM &rarr; S3 &rarr; Grafana</span>. Test the live PII regex firewall below.
+      </p>
+
+      <div class="topo-stage glass-panel sg-stage" id="sg-stage">
+        <div class="sg-viewport">
+          <div class="topo-hud-top">
+            <span class="topo-hud-pill mint" id="sg-hud-status">SYNAPSE &middot; NEBIUS TRACE ENGINE</span>
+            <span class="topo-hud-pill flame" id="sg-hud-stats">8 SERVICES &middot; LIVE H200 TRACES</span>
+          </div>
+          <canvas id="sg-canvas" tabindex="0" aria-label="3D WebGL2 Nebius Customer Zero distributed inference trace graph"></canvas>
+          <canvas id="sg-hud-canvas" aria-hidden="true"></canvas>
+          <div class="topo-tooltip" id="sg-tooltip" hidden></div>
+        </div>
+        <div class="topo-dock" aria-label="3D Trace Flight controls">
+          <div class="topo-dock-row">
+            <div class="topo-dock-group">
+              <span class="topo-dock-lbl">MODE</span>
+              <div class="pill-tabs" id="sg-cam-presets" role="group" aria-label="SYNAPSE Visual Modes">
+                <button type="button" class="pill-tab active" data-sg-mode="synapse" aria-pressed="true">Synapse</button>
+                <button type="button" class="pill-tab" data-sg-mode="warp" aria-pressed="false">Warp Trail</button>
+                <button type="button" class="pill-tab" data-sg-mode="thought" aria-pressed="false">Thought Stream</button>
+                <button type="button" class="pill-tab" data-sg-mode="flight" aria-pressed="false">Flight Path</button>
+              </div>
+            </div>
+            <div class="topo-cam-actions">
+              <button type="button" class="hud-btn topo-ctl active" id="sg-follow-toggle" aria-pressed="true">Follow: ON</button>
+              <button type="button" class="hud-btn topo-ctl" id="sg-pause-btn" aria-pressed="false">Pause Motion</button>
+              <button type="button" class="hud-btn topo-ctl" id="sg-reset-btn">Reset Cam</button>
+              <button type="button" class="hud-btn topo-ctl topo-fs-btn" id="sg-fullscreen-btn" aria-pressed="false">Fullscreen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE PII FIREWALL SANDBOX -->
+      <div class="glass-panel pii-sandbox" id="pii-sandbox" style="margin-top:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            INTERACTIVE PII EGRESS FIREWALL SANDBOX (EXACT REGEX LOGIC FROM router/server.ts)
+          </div>
+          <div class="viz-mode-tabs">
+            <button type="button" class="pill-tab" data-pii-preset="ssn">Test SSN Leak</button>
+            <button type="button" class="pill-tab" data-pii-preset="hipaa">Test HIPAA Email</button>
+            <button type="button" class="pill-tab" data-pii-preset="key">Test API Key</button>
+            <button type="button" class="pill-tab active" data-pii-preset="clean">Test Clean H200 Prompt</button>
+          </div>
+        </div>
+        <div class="pii-grid">
+          <div>
+            <label for="pii-input" class="mono" style="font-size:0.72rem; color:var(--muted); display:block; margin-bottom:6px;">PROMPT PAYLOAD (HEADER: x-nixnet-tier: h200)</label>
+            <textarea id="pii-input" rows="3" class="pii-textarea">Explain why 141 GB HBM3e (4.8 TB/s) on NVIDIA H200 SXM scales 32B AWQ serving to 1,505 tok/s at c=32.</textarea>
+          </div>
+          <div class="pii-verdict" id="pii-verdict">
+            <div class="pii-badge ok" id="pii-badge">CLEARED &rarr; TIER 2: NEBIUS H200 SXM</div>
+            <div class="mono" style="font-size:0.78rem; color:var(--text-soft); margin-top:6px;" id="pii-reason">reason: explicit_h200_tier // zero PII detected</div>
+            <div class="mono" style="font-size:0.74rem; color:var(--muted); margin-top:6px;" id="pii-metrics">Target: vllm-h200 (us-central1) &bull; 1,505.2 tok/s peak &bull; $0.997/1M GPU-only</div>
+          </div>
         </div>
       </div>
     </section>
@@ -359,6 +461,21 @@
         </figure>
       </div>
 
+      <div class="glass-panel viz-card" style="margin-bottom:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            INTERACTIVE OPENTOFU PROVISIONING DAG (5 RESOURCES &rarr; 1m54s H200 BOOT &rarr; CLEAN $0 TEARDOWN)
+          </div>
+          <div class="viz-mode-tabs">
+            <button type="button" class="pill-tab active" id="btn-dag-replay">Replay Live Apply &rarr; Destroy</button>
+          </div>
+        </div>
+        <div class="viz-canvas-wrap">
+          <canvas id="tofu-dag-canvas" aria-label="Animated OpenTofu dependency graph for VPC, MK8s, H200 GPU node group, and S3 bucket"></canvas>
+        </div>
+      </div>
+
       <div class="mod-grid">
         <div class="mod-card">
           <div class="mod-name">modules/vpc</div>
@@ -405,6 +522,48 @@
         <div class="add">ECON   : c=32 burst 1,505.2 tok/s @ $5.40/hr GPU-only = $0.997/1M out (c=1 ~$19/1M) | 100-req mean TTFT 195.2ms, TPOT 14.71ms</div>
         <div class="ok">HYBRID : Tier 0 Local (55.0 tok/s, $0 egress, PII hard-lock) vs Tier 2 Nebius H200 (76.1 -> 1,505.2 tok/s) -> Grafana LIVE</div>
         <div class="ok">S3+TTL : nixnet-customer-zero-2026 PUT=200 GET=200 (5,631B SHA256) DELETE=204  |  tofu destroy -> 0 resources ($0 idle)</div>
+      </div>
+    </section>
+
+    <!-- 3D WEBGL2 TELEMETRY DOUBLE-HELIX DNA STRAND (PORTED FROM GRAF.NIXNET.DEV) -->
+    <section id="dna-strand">
+      <div class="sec-kicker">3D WebGL2 Telemetry Genome // Bioluminescent Double-Helix</div>
+      <h2 class="sec-title">3D H200 Silicon &amp; Cloud Telemetry DNA Strand</h2>
+      <p class="sec-lead">
+        The entire Nebius Customer Zero telemetry genome rendered as a twisting WebGL2 double helix: <span class="mono">Mint Strand = H200 Inference / InfiniBand RX</span>, <span class="mono">Flame Strand = Observability / S3 TX</span>, nucleotide size = throughput, sequence order = latency from H200 core, and cross-rung pulse = GPU/CPU load.
+      </p>
+
+      <div class="topo-stage glass-panel dna-stage">
+        <div class="dna-viewport">
+          <div class="topo-hud-top">
+            <span class="topo-hud-pill mint" id="dna-hud-status">3D DNA GENOME &middot; HELIX FLY</span>
+            <span class="topo-hud-pill flame" id="dna-hud-stats">10 BASE PAIRS &middot; H200 SXM</span>
+          </div>
+          <canvas id="dna-canvas" tabindex="0" aria-label="Interactive WebGL2 3D Nebius Customer Zero telemetry double-helix DNA strand"></canvas>
+          <canvas id="dna-hud-canvas" aria-hidden="true"></canvas>
+          <div class="topo-tooltip" id="dna-tooltip" hidden></div>
+          <div class="topo-corner-key" aria-label="DNA strand mapping key">
+            <span class="topo-key-full">size = throughput &middot; sequence = latency to H200 &middot; pulse = load</span>
+            <span class="topo-key-short" aria-hidden="true">size: bw &middot; seq: rtt &middot; pulse: load</span>
+          </div>
+        </div>
+        <div class="topo-dock" aria-label="3D DNA Strand controls">
+          <div class="topo-dock-row">
+            <div class="topo-dock-group">
+              <span class="topo-dock-lbl">VIEW</span>
+              <div class="pill-tabs" id="dna-cam-presets" role="group" aria-label="DNA Helix Camera Presets">
+                <button type="button" class="pill-tab active" data-dna-preset="fly" aria-pressed="true">DNA Fly</button>
+                <button type="button" class="pill-tab" data-dna-preset="wave" aria-pressed="false">Side Wave</button>
+                <button type="button" class="pill-tab" data-dna-preset="tunnel" aria-pressed="false">Helix Tunnel</button>
+                <button type="button" class="pill-tab" data-dna-preset="top" aria-pressed="false">Top Spiral</button>
+              </div>
+            </div>
+            <div class="topo-cam-actions">
+              <button type="button" class="hud-btn topo-ctl" id="dna-orient-btn" aria-pressed="false">Horizontal</button>
+              <button type="button" class="hud-btn topo-ctl" id="dna-pause-btn" aria-pressed="false">Pause Twist</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -545,6 +704,8 @@
   </script>
   <script src="vendor/three.bundle.min.js" defer></script>
   <script src="js/topology.js" defer></script>
+  <script src="js/service-graph.js" defer></script>
+  <script src="js/dna-helix.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/visuals.js" defer></script>
 </body>

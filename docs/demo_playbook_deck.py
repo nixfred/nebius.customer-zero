@@ -1,5 +1,5 @@
 """
-Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.7)
+Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.8)
 - Visible slides: Clean, executive/external-ready for Nebius recruiter, Hiring Manager,
   and enterprise Customers (zero internal agent/host chatter).
 - Speaker notes: Full presenter coaching, exact talk tracks, Nebius vocabulary cues,
@@ -250,12 +250,12 @@ s4_portal.text(
 )
 
 portal_cards = [
-    ("globe", "IMAX 3D WEBGL2 ENGINE", C["neon"],
-     "Molten H200 SXM core (587W, 35C), Nebius us-central1 Warp-Gate, Saturn rings, Director Tour & Fullscreen."),
-    ("sliders", "FINOPS OSCILLOSCOPE + SIM", C["amber"],
-     "Live $100 burn-rate curve + TTL gate coupled to 1x<->8x H200 + IB and F3 Reboot breach simulation."),
-    ("chart-line", "BENCH STUDIO + RADAR", C["cyanBright"],
-     "Interactive H200 tok/s, $/1M & HBM3e map, live Console proofs, and clickable F1-F8 Impact Radar."),
+    ("globe", "3x IMAX WEBGL2 ENGINES", C["neon"],
+     "3D H200 Celestial Sphere, SYNAPSE Distributed Trace Flight, and 3D Telemetry DNA Helix — 0 errors live."),
+    ("sliders", "PII FIREWALL + FINOPS SIM", C["amber"],
+     "Live SSN/HIPAA/Key PII egress sandbox, $100 Burn-Rate Oscilloscope, and OpenTofu Apply->Destroy DAG."),
+    ("chart-line", "SA JD -> LIVE PROOF MATRIX", C["cyanBright"],
+     "Maps every Nebius US SA JD pillar directly to H200 benchmarks (1,505 tok/s), Console proofs & F1-F8 Radar."),
 ]
 for idx, (ic, head, col, desc) in enumerate(portal_cards):
     py = 1.12 + idx * 1.33
