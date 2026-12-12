@@ -538,8 +538,8 @@
 
       // 4 Visual Modes: 'synapse' (default) | 'warp' | 'thought' | 'flight'
       this.visualMode = 'synapse';
-      this.followEnabled = !this.reducedMotion;
-      this.preset = 'follow'; // compatibility alias
+      this.followEnabled = false;
+      this.preset = 'orbit'; // wide full-constellation view by default so all service names + moving packets fit on screen
       this.inViewport = false;
       this.raf = 0;
 

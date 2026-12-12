@@ -688,12 +688,41 @@
         },
       ],
       recentSpans: [
-        { service: 'vllm-h200', op: 'POST /v1/chat/completions (c=32)', ms: 195 },
-        { service: 'pii-firewall', op: 'pii_hard_lock_ssn -> tier0', ms: 2 },
-        { service: 's3-bucket', op: 'PUT/GET SHA-256 (5,631B)', ms: 38 },
+        { traceIdShort: 'h200-c32', service: 'nebius-mk8s', peerService: 'vllm-h200', operation: 'POST /v1/chat/completions (1,505 tok/s)', durationMs: 195, status: 'ok' },
+        { traceIdShort: 'pii-ssn',  service: 'pii-firewall', peerService: 'tier0-local', operation: 'pii_hard_lock_ssn ($0 egress)', durationMs: 2, status: 'ok' },
+        { traceIdShort: 's3-sha',   service: 'vllm-h200', peerService: 's3-bucket', operation: 'PUT/GET SHA-256 (5,631B)', durationMs: 38, status: 'ok' },
+        { traceIdShort: 'graf-pr',  service: 'hybrid-router', peerService: 'grafana-lgtmp', operation: 'Prometheus scrape (62 H200 reqs)', durationMs: 15, status: 'ok' },
       ],
     };
     sg.updateData(sgPayload);
+
+    // Continuously fire live glowing data-service pulses across all 8 services so traffic visibly streams!
+    let pulseSeq = 0;
+    const fireNebiusPulse = (isPii = false) => {
+      pulseSeq += 1;
+      const base = isPii ? sgPayload.recentTraceReplays[1] : sgPayload.recentTraceReplays[0];
+      sg.triggerLivePulse(
+        {
+          ...base,
+          id: `live-pulse-${pulseSeq}`,
+          tsMs: Date.now(),
+          kind: isPii ? 'pii' : 'h200',
+          blocked: isPii,
+          error: false,
+        },
+        false,
+      );
+    };
+    setTimeout(() => fireNebiusPulse(false), 600);
+    setInterval(() => fireNebiusPulse(pulseSeq % 3 === 0), 3400);
+
+    // Couple PII Firewall preset clicks directly to live 3D trace pulses!
+    document.querySelectorAll('[data-pii-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isPii = btn.dataset.piiPreset !== 'clean';
+        fireNebiusPulse(isPii);
+      });
+    });
   }
 
   /* ── 7. 3D WEBGL2 TELEMETRY DNA DOUBLE-HELIX (dna-helix.js) ──────────────── */

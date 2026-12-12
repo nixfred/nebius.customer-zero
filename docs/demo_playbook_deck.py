@@ -1,5 +1,5 @@
 """
-Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.8)
+Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.9)
 - Visible slides: Clean, executive/external-ready for Nebius recruiter, Hiring Manager,
   and enterprise Customers (zero internal agent/host chatter).
 - Speaker notes: Full presenter coaching, exact talk tracks, Nebius vocabulary cues,
