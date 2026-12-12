@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nebius.nixfred.com // Nebius Customer Zero — H200 MK8s + Hybrid AI Mission Control</title>
+  <meta name="description" content="Fred Nix (@nixfred) Customer Zero build on Nebius AI Cloud: 3-Tier Hybrid AI Economics, Terraform/OpenTofu Managed Service for Kubernetes (MK8s) on H200 SXM, $100 FinOps Guardrails, and Day-1 Product Feedback Log.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nebius.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- STICKY GLASS MISSION HUD HEADER -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#a3e635" stroke-width="2.2">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <circle cx="12" cy="12" r="3" fill="#38bdf8" stroke="none"></circle>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">nebius.nixfred.com</div>
+          <div class="brand-sub">CUSTOMER ZERO // us-central1 // NixNet</div>
+        </div>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary navigation">
+        <a href="#fabric">3-Tier Fabric</a>
+        <a href="#finops">$100 FinOps</a>
+        <a href="#blueprint">OpenTofu Plan</a>
+        <a href="#feedback">Product Feedback</a>
+      </nav>
+
+      <div class="hud-pills">
+        <span class="sig-pill"><span class="sig-dot"></span>PLAN VERIFIED: 5 TO ADD</span>
+        <span class="sig-pill cyan" id="monday-countdown">MON 4PM EST</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO + INTERACTIVE 3-TIER HYBRID AI FABRIC -->
+    <section id="fabric">
+      <div class="hero-grid">
+        <div class="glass-panel hero-copy">
+          <div>
+            <div class="hero-badge">US SOLUTIONS ARCHITECT SHOWPIECE // FRED NIX (@nixfred)</div>
+            <h1 class="hero-h1" style="margin-top:14px;">
+              Customer Zero on <span class="accent">Nebius AI Cloud</span>
+            </h1>
+            <p class="hero-desc" style="margin-top:14px;">
+              Onboarding a data-sensitive Customer from a local AI box onto Managed Service for Kubernetes (MK8s) on NVIDIA H200 SXM GPUs, with 4-layer FinOps guardrails, Infisical vault discipline, Grafana observability, and a real Day-1 Product Feedback Log.
+            </p>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-label">Prepaid Cap</div>
+              <div class="kpi-val amber">$100</div>
+              <div class="kpi-sub">Hard local guard + TTL</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Target Silicon</div>
+              <div class="kpi-val">H200 SXM</div>
+              <div class="kpi-sub">1x &rarr; 8x + 400G IB</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Vault Hygiene</div>
+              <div class="kpi-val cyan">12 Keys</div>
+              <div class="kpi-sub">whi Infisical SHA-256</div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit" target="_blank" rel="noopener">
+              Open Live Google Slides Playbook (v0.2)
+            </a>
+            <a class="btn" href="https://grafana.nixfred.com" target="_blank" rel="noopener">
+              Open Live Grafana Stack &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- LIVE 3-TIER FABRIC VISUALIZER -->
+        <div class="glass-panel fabric-card">
+          <div class="panel-head">
+            <div class="panel-head-title">
+              <span class="sig-dot"></span>
+              3-Tier Hybrid AI + Quantum-2 InfiniBand Fabric Simulator
+            </div>
+            <span class="mono" style="font-size:0.72rem; color:var(--muted);">Interactive Canvas</span>
+          </div>
+
+          <div class="fabric-stage">
+            <canvas id="fabric-canvas"></canvas>
+          </div>
+
+          <div class="fabric-controls">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-sim amber" id="btn-sim-t0" type="button">Fire PII (Tier 0)</button>
+              <button class="btn-sim cyan" id="btn-sim-t1" type="button">Fire Spike (Tier 1)</button>
+              <button class="btn-sim lime" id="btn-sim-t2" type="button">Fire H200 (Tier 2)</button>
+            </div>
+            <button class="btn-sim violet" id="btn-toggle-scale" type="button">Scale: 1x &rarr; 8x H200 + IB</button>
+          </div>
+
+          <div class="fabric-telemetry">
+            <div class="ft-cell">
+              <div class="ft-k">Active Silicon</div>
+              <div class="ft-v" id="ft-silicon">1x H200 SXM</div>
+            </div>
+            <div class="ft-cell">
+              <div class="ft-k">HBM3e Pool</div>
+              <div class="ft-v" id="ft-hbm" style="color:var(--lime);">141 GB HBM3e</div>
+            </div>
+            <div class="ft-cell">
+              <div class="ft-k">Interconnect</div>
+              <div class="ft-v" id="ft-fabric" style="color:var(--cyan);">PCIe / VPC (No IB)</div>
+            </div>
+            <div class="ft-cell">
+              <div class="ft-k">Simulated Traffic</div>
+              <div class="ft-v" id="ft-routed">295 reqs (48% local)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE $100 FINOPS GUARDRAIL COCKPIT -->
+    <section id="finops">
+      <div class="sec-kicker">FinOps Engineering // Live Guardrail Simulator</div>
+      <h2 class="sec-title">$100 Prepaid Budget Guard &amp; Auto-Destroy Simulator</h2>
+      <p class="sec-lead">
+        Treat a $100 prepaid balance with the same rigor as a $100K enterprise GPU budget. Toggle presets, spot max-price caps, node counts, and runtime hours below to test the exact rules enforced by <span class="mono">scripts/cost-guard.sh</span> before OpenTofu ever touches the cloud.
+      </p>
+
+      <div class="finops-grid">
+        <div class="glass-panel finops-body">
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>GPU PRESET (gpu-h200-sxm)</span><span>us-central1</span></div>
+            <div class="toggle-row">
+              <button class="toggle-btn selected" type="button" data-preset="1gpu-16vcpu-200gb" data-gpus="1">
+                <strong>1x H200 SXM</strong>
+                1gpu-16vcpu-200gb &bull; ~$5.40/hr
+              </button>
+              <button class="toggle-btn" type="button" data-preset="8gpu-128vcpu-1600gb" data-gpus="8">
+                <strong>8x H200 HGX + IB</strong>
+                8gpu-128vcpu-1600gb &bull; ~$43.20/hr
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>PRICING POLICY</span><span>nebius_billing_v1_pricing_policy</span></div>
+            <div class="toggle-row">
+              <button class="toggle-btn selected" type="button" data-pricing="ondemand">
+                <strong>On-Demand</strong>
+                Guaranteed demo capacity
+              </button>
+              <button class="toggle-btn" type="button" data-pricing="spot">
+                <strong>Preemptible + Max Cap</strong>
+                $2.500/GPU-hr ceiling
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>NODE COUNT (OR AUTOSCALING MAX)</span>
+              <span id="fin-nodes-val" style="color:var(--lime);">1 node(s) (1 GPU)</span>
+            </div>
+            <input type="range" id="fin-nodes" min="1" max="8" value="1">
+          </div>
+
+          <div class="ctrl-group" style="margin-bottom:0;">
+            <div class="ctrl-label">
+              <span>MANDATORY RUNTIME WINDOW (HOURS)</span>
+              <span id="fin-hours-val" style="color:var(--cyan);">2 hour(s)</span>
+            </div>
+            <input type="range" id="fin-hours" min="1" max="24" value="2">
+          </div>
+        </div>
+
+        <div class="glass-panel finops-body" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="verdict-box" id="fin-verdict-box">
+              <div class="verdict-title" id="fin-verdict-title">APPROVED — ARMS 2h AUTO-DESTROY TIMER</div>
+              <div style="font-size:0.86rem; color:var(--text-soft);" id="fin-verdict-desc">
+                Projected $10.80 fits inside $100 cap.
+              </div>
+              <div class="budget-bar-track">
+                <div class="budget-bar-fill" id="fin-bar-fill" style="width:11%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.82rem;">
+                <span>Burn: <strong id="fin-hourly" style="color:var(--lime);">$5.40/hr</strong></span>
+                <span>Projected: <strong id="fin-projected">$10.80 / $100</strong></span>
+              </div>
+            </div>
+
+            <div class="cmd-preview" id="fin-cmd">
+              make apply HOURS=2 BUDGET_USD=100
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:0.78rem; color:var(--dim);">
+            Anti-bypass locks: refuses <span class="mono">TF_VAR_gpu_*</span>, <span class="mono">-var/-var-file</span>, and <span class="mono">*.auto.tfvars*</span>. Failed partial applies with non-empty state still arm <span class="mono">nebius-customer-zero-autodestroy.timer</span> via <span class="mono">EnvironmentFile=</span>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED OPENTOFU LANDING ZONE BLUEPRINT -->
+    <section id="blueprint">
+      <div class="sec-kicker">Infrastructure as Code // Verified Read-Only Plan</div>
+      <h2 class="sec-title">4-Module OpenTofu Landing Zone (nebius/nebius v0.6.96)</h2>
+      <p class="sec-lead">
+        Clean, modular OpenTofu v1.13.11 scaffold targeting project <span class="mono">NixNet</span> in <span class="mono">us-central1</span>. Zero secrets in git; all 12 Nebius credentials and metadata keys are backed up and SHA-256 verified in self-hosted Infisical on <span class="mono">whi</span>.
+      </p>
+
+      <div class="mod-grid">
+        <div class="mod-card">
+          <div class="mod-name">modules/vpc</div>
+          <ul class="mod-list">
+            <li>nebius_vpc_v1_network</li>
+            <li>nebius_vpc_v1_subnet</li>
+            <li>Default private pools or custom CIDR</li>
+            <li>Feeds MK8s + GPU nodes</li>
+          </ul>
+        </div>
+        <div class="mod-card lime">
+          <div class="mod-name">modules/mk8s</div>
+          <ul class="mod-list">
+            <li>customer-zero-mk8s</li>
+            <li>etcd_cluster_size = 1 (3 HA)</li>
+            <li>Public API + CIDR allowlist</li>
+            <li>Kubeconfig CLI + YAML outputs</li>
+          </ul>
+        </div>
+        <div class="mod-card violet">
+          <div class="mod-name">modules/gpu-node-group</div>
+          <ul class="mod-list">
+            <li>customer-zero-h200 (gpu-h200-sxm)</li>
+            <li>1x &rarr; 8x H200 preset switch</li>
+            <li>Optional InfiniBand GPU Cluster</li>
+            <li>Spot PricingPolicy cap support</li>
+          </ul>
+        </div>
+        <div class="mod-card amber">
+          <div class="mod-name">modules/object-storage</div>
+          <ul class="mod-list">
+            <li>nixnet-customer-zero-2026</li>
+            <li>S3-compatible endpoint</li>
+            <li>500 GiB hard budget cap</li>
+            <li>Weights, checkpoints &amp; logs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="plan-terminal">
+        <div class="dim">$ set -a; source ~/.nebius/nixnet-larry.env; source ~/.nebius/s3-access-key.env; set +a</div>
+        <div class="dim">$ make preflight &amp;&amp; make plan</div>
+        <div class="ok">OK  : NEBIUS_SA_ID + NEBIUS_SA_PUBLIC_KEY_ID + NEBIUS_SA_PRIVATE_KEY_FILE (perms 600)</div>
+        <div class="ok">OK  : S3 credentials file verified (~/.nebius/s3-access-key.env, dir 700, file 600, 4 var names present)</div>
+        <div class="ok">OK  : No state, plans, tfvars, or credential files are tracked in git  //  PREFLIGHT PASSED.</div>
+        <div class="add">Plan: 5 to add, 0 to change, 0 to destroy.  (VPC, Subnet, customer-zero-mk8s, customer-zero-h200, nixnet-customer-zero-2026)</div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER ZERO PRODUCT FEEDBACK LOG -->
+    <section id="feedback">
+      <div class="sec-kicker">Closing the Loop to Product // Day-1 Findings</div>
+      <h2 class="sec-title">Customer Zero Product Feedback Log</h2>
+      <p class="sec-lead">
+        Real, reproducible engineering friction captured during first-time onboarding on Nebius AI Cloud, paired with our clean workarounds and constructive product proposals.
+      </p>
+
+      <div class="fb-grid">
+        <article class="fb-card">
+          <div class="fb-head">
+            <span class="fb-id">FINDING F1 // IAC ECOSYSTEM</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">OpenTofu v1.13.11</span>
+          </div>
+          <div class="fb-title">OpenTofu Default Registry Resolution Gap</div>
+          <p class="fb-row"><strong>Symptom:</strong> <span class="mono">source = "nebius/nebius"</span> fails under OpenTofu because <span class="mono">registry.opentofu.org</span> has no mirror.</p>
+          <p class="fb-row"><strong>Workaround:</strong> Pinned fully qualified <span class="mono">registry.terraform.io/nebius/nebius</span> (works in both OpenTofu and Terraform).</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Mirror <span class="mono">nebius/nebius</span> to OpenTofu Registry and call out the FQDN source in Nebius Terraform docs.</p>
+        </article>
+
+        <article class="fb-card">
+          <div class="fb-head">
+            <span class="fb-id high">FINDING F2 // BILLING API</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">nebius_billing_v1_pricing_policy</span>
+          </div>
+          <div class="fb-title">Spot PricingPolicy Mutability Lock</div>
+          <p class="fb-row"><strong>Symptom:</strong> Editing or deleting a spot pricing policy while <span class="mono">running_vm_count &gt; 0</span> throws <span class="mono">FAILED_PRECONDITION</span> with no plan-time warning.</p>
+          <p class="fb-row"><strong>Workaround:</strong> Documented scale-to-zero runbook + 3-decimal USD regex validation in <span class="mono">modules/gpu-node-group</span>.</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Support atomic policy rotation on MK8s node groups or emit a Terraform plan-time validation warning.</p>
+        </article>
+
+        <article class="fb-card">
+          <div class="fb-head">
+            <span class="fb-id high">FINDING F3 // FINOPS SAFETY</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">Prepaid / PoC Accounts</span>
+          </div>
+          <div class="fb-title">No Native Spend Cap or Auto-TTL on GPU Node Groups</div>
+          <p class="fb-row"><strong>Symptom:</strong> Nebius Console budget alerts only send email; they do not stop runaway PoC GPU spend overnight.</p>
+          <p class="fb-row"><strong>Workaround:</strong> Built a 4-layer local guardrail + failure-safe <span class="mono">systemd-run</span> auto-destroy timer.</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Add optional cloud-side <span class="mono">ttl</span> or hard prepaid stop-guard directly on MK8s GPU node groups.</p>
+        </article>
+
+        <article class="fb-card">
+          <div class="fb-head">
+            <span class="fb-id">FINDING F4 // ONBOARDING UX</span>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">Token Factory + CLI</span>
+          </div>
+          <div class="fb-title">Separate Token Factory Billing &amp; Headless CLI Packaging</div>
+          <p class="fb-row"><strong>Symptom:</strong> Token Factory uses a separate billing bucket from the AI Cloud prepaid balance, and <span class="mono">nebius</span> CLI lacks native Debian/Arch packages.</p>
+          <p class="fb-row"><strong>Workaround:</strong> Focused live $100 spend on MK8s + H200 + S3 and backed cost-guard with <span class="mono">pricing.json</span>.</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Unify prepaid credits across AI Cloud + Token Factory for PoCs and publish apt/AUR packages for <span class="mono">nebius</span> CLI.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    nebius.nixfred.com // Built by Fred Nix (@nixfred) + Larry:Prime // Project NixNet (us-central1) // Zero secrets in repo // Observability: <a href="https://grafana.nixfred.com" target="_blank" rel="noopener">grafana.nixfred.com</a>
+  </footer>
+
+  <script type="application/json" id="customer-zero-state">
+  {
+    "domain": "nebius.nixfred.com",
+    "project_name": "NixNet",
+    "region": "us-central1",
+    "provider": "registry.terraform.io/nebius/nebius@0.6.96",
+    "plan_status": "verified_read_only_5_to_add",
+    "applied_resources": 0,
+    "budget_cap_usd": 100,
+    "google_slides_url": "https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit",
+    "grafana_url": "https://grafana.nixfred.com",
+    "vault_keys_verified": 12
+  }
+  </script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,8 +1,4 @@
-<!-- =====================================================================
-     BANNER PLACEHOLDER
-     Drop hero banner image at docs/banner.png and uncomment:
-     ![Nebius Customer Zero Banner](docs/banner.png)
-     ===================================================================== -->
+![Nebius Customer Zero Banner](docs/banner.svg)
 
 # Nebius Customer Zero
 
