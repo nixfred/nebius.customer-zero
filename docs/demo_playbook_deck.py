@@ -78,7 +78,7 @@ def chrome(s, kicker, title, slide_num, dark=False):
         size=19.5, font=TITLE, bold=True, color=title_c, anchor="top",
     )
     s.text(
-        "NEBIUS CUSTOMER ZERO  |  nebius.nixfred.com  |  LIVE DEMO PLAYBOOK (v0.2)",
+        "NEBIUS CUSTOMER ZERO  |  nebius.nixfred.com  |  LIVE DEMO PLAYBOOK (v0.3)",
         0.45, 5.28, 7.6, 0.25,
         size=8, font=BODY, bold=True, char_spacing=1.3, color=foot_c,
     )
@@ -96,10 +96,10 @@ s1 = deck.add_slide(bg=C["bgDark"], anchor="cover")
 s1.rect(0, 0, 10, 0.10, fill=C["neon"])
 s1.rect(0, 0.10, 0.16, 5.525, fill=C["cyanBright"])
 
-s1.rect(0.65, 0.80, 4.30, 0.34, fill=C["bgDarkCard"], line=C["neon"], line_w=1)
+s1.rect(0.65, 0.80, 4.65, 0.34, fill=C["bgDarkCard"], line=C["neon"], line_w=1)
 s1.text(
-    "LIVING BUILD PLAYBOOK  |  v0.2  |  PLAN VERIFIED",
-    0.75, 0.82, 4.10, 0.30,
+    "LIVING PLAYBOOK  |  v0.3  |  SITE + GRAFANA LIVE",
+    0.75, 0.82, 4.45, 0.30,
     size=9, font=BODY, bold=True, char_spacing=1.5, color=C["neon"], anchor="middle",
 )
 
@@ -121,8 +121,8 @@ s1.text(
 
 cover_tiles = [
     ("server", "PROJECT & SILICON", "NixNet (us-central1) | 1x -> 8x H200"),
-    ("shield-halved", "FINOPS & VAULT", "$100 Cap + Auto-Destroy + Infisical"),
-    ("circle-check", "LIVE PLAN STATUS", "make preflight + plan: 5 to add"),
+    ("shield-halved", "LIVE SHOWPIECE + VAULT", "nebius.nixfred.com | 12 Infisical Keys"),
+    ("circle-check", "STEPS 1-2 DONE ($0)", "Router + Grafana Live | Plan: 5 to add"),
 ]
 for (x, w), (ic, lbl, val) in zip(cols(3, 0.65, 8.7, gap=0.25), cover_tiles):
     y, h = 3.62, 1.15
@@ -583,27 +583,27 @@ chrome(s11, "Living Build Log", "Status today (green for live apply) and Monday 
 
 s11.rect(0.45, 1.18, 4.38, 3.82, fill=C["greenBg"], line=C["greenBorder"], line_w=1.5, shadow=SHADOW)
 s11.icon("circle-check", 0.65, 1.34, 0.28, color=C["primary"])
-s11.text("VERIFIED GREEN TODAY (v0.2)", 1.04, 1.30, 3.65, 0.38, size=11.5, font=TITLE, bold=True, color="065F46", anchor="middle")
+s11.text("VERIFIED GREEN TODAY (v0.3 — $0 SPENT)", 1.04, 1.30, 3.65, 0.38, size=11, font=TITLE, bold=True, color="065F46", anchor="middle")
 s11.bullets([
-    "NixNet:Larry SA auth + S3 keys live on `larry` & `whi` (chmod 600)",
-    "All 12 Nebius secrets backed up & SHA-256 verified in `whi` Infisical",
-    "`make preflight` PASSED; `make plan` PASSED (`5 to add` in `NixNet`)",
-    "4 OpenTofu modules + 4-layer $100 FinOps guardrail + auto-destroy",
-    "Zero cloud spend yet; waiting on your explicit go for live apply",
-    "Day-1 Product Feedback Log captured (4 actionable findings)",
-], 0.65, 1.82, 3.98, 3.00, size=9.8, font=BODY, color=C["slate700"], bullet_color=C["primary"], space_after=8)
+    "https://nebius.nixfred.com LIVE (coupled fabric + F3 reboot sim)",
+    "Both PRIVATE repos synced (Forgejo + GitHub) with 3 SVG graphics",
+    "3-tier Bun/TS router live as systemd service (PII hard-lock verified)",
+    "Alloy scraping /metrics -> live Grafana dashboard (nebius-customer-zero)",
+    "k8s/vllm-h200.yaml ready; 12 keys SHA-256 verified in whi Infisical",
+    "make preflight + make plan PASSED (5 to add; stale-plan guard added)",
+], 0.65, 1.82, 3.98, 3.00, size=9.6, font=BODY, color=C["slate700"], bullet_color=C["primary"], space_after=7)
 
 s11.rect(5.17, 1.18, 4.38, 3.82, fill=C["bgWhite"], line=C["blueBorder"], line_w=1.5, shadow=SHADOW)
 s11.icon("forward-step", 5.37, 1.34, 0.28, color=C["cyan"])
-s11.text("NEXT STEPS TO MONDAY 4PM EST", 5.76, 1.30, 3.65, 0.38, size=11.5, font=TITLE, bold=True, color=C["ink"], anchor="middle")
+s11.text("STEPS 3-5 TO MONDAY 4PM EST", 5.76, 1.30, 3.65, 0.38, size=11.5, font=TITLE, bold=True, color=C["ink"], anchor="middle")
 s11.bullets([
-    "Build `nebius.nixfred.com` demo hub + OpenAI-compatible hybrid router",
-    "Wire live Prometheus/Loki/Tempo telemetry to `grafana.nixfred.com`",
-    "On Fred's explicit go: `make apply HOURS=2` on 1x H200 (~$10.80)",
-    "Run live vLLM inference on 141 GB HBM3e + S3 bucket pull + screenshots",
-    "Fold live proof screenshots & any Day-2 Product Feedback into v0.3",
-    "Clean `make destroy` after rehearsal; dry-run 15 min before Monday 4pm",
-], 5.37, 1.82, 3.98, 3.00, size=9.8, font=BODY, color=C["slate700"], bullet_color=C["cyan"], space_after=8)
+    "Step 3 (~$4-$10.80, needs Fred's GO): `make apply HOURS=2` on 1x H200",
+    "Deploy `k8s/vllm-h200.yaml` on 141 GB HBM3e + test S3 bucket pull",
+    "Watch live Tier 2 H200 traffic + tok/s hit Grafana, then `make destroy`",
+    "Step 4 ($0): Fold real H200 screenshots + Day-2 Feedback into v0.4",
+    "Step 5 (~$5.40, Mon 3:45pm): Optional warm-up for Jerrod's 4pm call",
+    "Total target weekend + Monday burn: ~$10-$15 of $100 prepaid cap",
+], 5.37, 1.82, 3.98, 3.00, size=9.6, font=BODY, color=C["slate700"], bullet_color=C["cyan"], space_after=7)
 
 s11.notes(
     "LIVING DECK WORKFLOW: Every time we ship a milestone this weekend (nebius.nixfred.com live, Grafana panel streaming, first real "

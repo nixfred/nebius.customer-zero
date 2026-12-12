@@ -1,0 +1,102 @@
+{
+  "dashboard": {
+    "uid": "nebius-customer-zero",
+    "title": "Nebius Customer Zero — 3-Tier Hybrid AI & FinOps",
+    "tags": ["nebius", "customer-zero", "h200", "finops", "hybrid-ai"],
+    "timezone": "browser",
+    "schemaVersion": 39,
+    "refresh": "15s",
+    "time": { "from": "now-1h", "to": "now" },
+    "panels": [
+      {
+        "id": 1,
+        "type": "stat",
+        "title": "Tier 0: Local hex (Sovereign)",
+        "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "max(customer_zero_tier_up{tier=\"tier0_hex_local\"})", "refId": "A" }],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              { "type": "value", "options": { "1": { "text": "ONLINE ($0 EGRESS)", "color": "green" }, "0": { "text": "OFFLINE", "color": "red" } } }
+            ]
+          }
+        }
+      },
+      {
+        "id": 2,
+        "type": "stat",
+        "title": "Tier 1: Nebius Token Factory",
+        "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "max(customer_zero_tier_up{tier=\"tier1_token_factory\"})", "refId": "A" }],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              { "type": "value", "options": { "1": { "text": "ACTIVE BURST", "color": "blue" }, "0": { "text": "PARKED (SEP BILLING)", "color": "orange" } } }
+            ]
+          }
+        }
+      },
+      {
+        "id": 3,
+        "type": "stat",
+        "title": "Tier 2: Nebius MK8s H200 SXM",
+        "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "max(customer_zero_tier_up{tier=\"tier2_nebius_h200\"})", "refId": "A" }],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              { "type": "value", "options": { "1": { "text": "LIVE H200 SILICON", "color": "green" }, "0": { "text": "STANDBY ($0 BURN)", "color": "yellow" } } }
+            ]
+          }
+        }
+      },
+      {
+        "id": 4,
+        "type": "stat",
+        "title": "PII Egress Blocked (Hard-Locked Local)",
+        "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "sum(customer_zero_pii_blocked_egress_total)", "refId": "A" }],
+        "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "super-light-green" } } }
+      },
+      {
+        "id": 5,
+        "type": "timeseries",
+        "title": "Routed Requests by Tier & Policy Reason",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "sum by (tier, reason) (customer_zero_requests_total)", "legendFormat": "{{tier}} ({{reason}})", "refId": "A" }]
+      },
+      {
+        "id": 6,
+        "type": "timeseries",
+        "title": "Tokens Processed by Tier & Direction",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "sum by (tier, direction) (customer_zero_tokens_total)", "legendFormat": "{{tier}} {{direction}}", "refId": "A" }]
+      },
+      {
+        "id": 7,
+        "type": "stat",
+        "title": "Avg Inference Latency (ms)",
+        "gridPos": { "h": 5, "w": 12, "x": 0, "y": 12 },
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "sum by (tier) (customer_zero_latency_ms_sum) / clamp_min(sum by (tier) (customer_zero_latency_ms_count), 1)", "legendFormat": "{{tier}}", "refId": "A" }],
+        "fieldConfig": { "defaults": { "unit": "ms" } }
+      },
+      {
+        "id": 8,
+        "type": "stat",
+        "title": "Cumulative Estimated Spend (USD vs $100 Prepaid Cap)",
+        "gridPos": { "h": 5, "w": 12, "x": 12, "y": 12 },
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "sum by (tier) (customer_zero_estimated_cost_usd_total)", "legendFormat": "{{tier}}", "refId": "A" }],
+        "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 4 } }
+      }
+    ]
+  },
+  "overwrite": true
+}
