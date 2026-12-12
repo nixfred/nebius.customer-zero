@@ -2,7 +2,12 @@
 TF ?= $(shell command -v terraform 2>/dev/null || command -v tofu 2>/dev/null)
 PLAN_FILE ?= tfplan.out
 BUDGET_USD ?= 100
+EXTRA_ARGS ?=
+TF_ARGS ?=
 COST_GUARD := ./scripts/cost-guard.sh
+
+export EXTRA_ARGS
+export TF_ARGS
 
 .PHONY: help check-tf budget-guard cost-estimate preflight init fmt fmt-check validate plan apply destroy status cancel-timer kubeconfig clean
 
@@ -14,9 +19,9 @@ help:
 	@echo "  make fmt                            Format all .tf files recursively"
 	@echo "  make fmt-check                      Check .tf formatting without modifying files"
 	@echo "  make validate                       Validate configuration syntax and provider schemas"
-	@echo "  make plan                           Print cost estimate, then generate execution plan"
+	@echo "  make plan                           Print cost estimate (blocking overrides), then generate execution plan"
 	@echo "  make apply HOURS=<n> [BUDGET_USD=100]"
-	@echo "                                      Enforce HOURS + BUDGET_USD cap, apply, and schedule auto-destroy timer"
+	@echo "                                      Enforce HOURS + BUDGET_USD + preflight, apply, and schedule auto-destroy timer"
 	@echo "  make status                         Show current cost estimate and pending auto-destroy timer"
 	@echo "  make cancel-timer                   Cancel pending nebius-customer-zero-autodestroy timer"
 	@echo "  make destroy                        Tear down all cloud resources and cancel any pending auto-destroy timer"
@@ -58,17 +63,13 @@ validate: check-tf
 	$(TF) validate
 
 plan: check-tf cost-estimate budget-guard
-	$(TF) plan -out=$(PLAN_FILE)
+	$(TF) plan -out=$(PLAN_FILE) $(EXTRA_ARGS) $(TF_ARGS)
 
 apply:
 	@$(COST_GUARD) check-budget "$(HOURS)" "$(BUDGET_USD)"
+	@$(MAKE) --no-print-directory preflight
 	@$(MAKE) --no-print-directory check-tf budget-guard
-	@if [ -f "$(PLAN_FILE)" ]; then \
-		$(TF) apply $(PLAN_FILE); \
-	else \
-		$(TF) apply; \
-	fi
-	@$(COST_GUARD) schedule-destroy "$(HOURS)" "$(TF)"
+	@$(COST_GUARD) guarded-apply "$(HOURS)" "$(TF)" "$(PLAN_FILE)"
 
 status:
 	@$(COST_GUARD) status

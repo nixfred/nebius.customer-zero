@@ -22,20 +22,28 @@ Terraform / OpenTofu infrastructure scaffold for Fred's **Customer Zero** demo o
 
 > **H200 GPUs bill continuously while nodes exist.** With a $100 prepaid balance, this repo enforces local cost guardrails before every `plan` and `apply`.
 
-### 1. Cost Estimate (`make cost-estimate` / `make plan`)
-- `make plan` automatically runs `scripts/cost-guard.sh estimate` **before** invoking OpenTofu/Terraform, printing the hourly and 24-hour GPU cost estimate for the active `gpu_preset`, `gpu_node_count`, and pricing mode.
+### 1. Cost Estimate & Anti-Bypass Guards (`make cost-estimate` / `make plan`)
+- `make plan` automatically runs `scripts/cost-guard.sh estimate` **before** invoking OpenTofu/Terraform, printing the hourly and 24-hour GPU cost estimate for the active `gpu_preset`, node count, and pricing mode.
+- **Autoscaling aware:** When `gpu_autoscaling` is set in `terraform.tfvars`, the estimator uses `gpu_autoscaling.max_node_count` (worst-case ceiling) instead of `gpu_node_count`.
+- **No silent overrides:** All configuration belongs in `terraform.tfvars`. The estimator **refuses to run** if:
+  - any `TF_VAR_gpu_*` environment variable is set,
+  - `-var` or `-var-file` flags are passed via `EXTRA_ARGS` or `TF_ARGS`, or
+  - any `*.auto.tfvars` or `*.auto.tfvars.json` file exists in the repo root.
 - Because the `nebius` CLI is not installed on `larry`, estimates are computed from the static price table in [`pricing.json`](pricing.json) (**1x H200 on-demand ~$5.40/GPU-hr**, **8x H200 on-demand ~$43.20/hr**). When `gpu_preemptible = true` and `gpu_preemptible_max_price_usd` is set, the estimate uses your per-GPU max-price ceiling.
 - **Estimate only:** GPU compute only (excludes MK8s control plane, boot disks, and object storage). Always verify live rates in the Nebius Console.
 
-### 2. Hard Budget Cap & Auto-Destroy Timer (`make apply HOURS=<n>`)
-- `make apply` **refuses to run** unless you pass an explicit positive `HOURS=<n>` (for example, `make apply HOURS=2`).
-- Before running any `tofu`/`terraform` command, it computes `hourly_estimate * HOURS` and **refuses** if that exceeds `BUDGET_USD` (default `100`; override explicitly with `BUDGET_USD=<n>` if you top up your balance).
-- Immediately after a successful `apply`, it schedules a user systemd timer (`nebius-customer-zero-autodestroy.timer`) via `systemd-run --user --on-active` to run `tofu destroy -auto-approve` on the full stack after `HOURS`.
-- Use `make status` to check the current estimate and pending destroy countdown, and `make cancel-timer` to cancel it (for example, if you are extending a demo or tearing down manually with `make destroy`).
+### 2. Hard Budget Cap, Preflight Gate & Failure-Safe Auto-Destroy (`make apply HOURS=<n>`)
+`make apply` runs four safety checks in strict order before touching the cloud:
+1. **Requires `HOURS=<n>`** and verifies `hourly_estimate * HOURS <= BUDGET_USD` (default `100`; override explicitly with `BUDGET_USD=<n>` if you top up). Refuses immediately if missing, invalid, over budget, or if any override bypass is detected.
+2. **Runs `make preflight`** before any `tofu`/`terraform` command. Stops immediately if credentials, key permissions, `terraform.tfvars`, or git hygiene fail.
+3. **Failure-safe auto-destroy:** Runs `tofu apply` and captures its exit code:
+   - On success (`exit 0`), schedules `nebius-customer-zero-autodestroy.timer` for `HOURS`.
+   - On failure (`exit != 0`), inspects `tofu state list`. If state is **non-empty** (partial resources may already be billing), prints a loud warning, still schedules `nebius-customer-zero-autodestroy.timer` for `HOURS`, and exits with apply's non-zero code. If state is empty, skips scheduling and exits non-zero.
+4. **Persistent timer auth (`EnvironmentFile=`):** Before scheduling, `cost-guard.sh` verifies auth is complete (refuses loudly if incomplete) and writes only the auth variable names and expanded file paths (never key contents) to `~/.nebius/customer-zero-autodestroy.env` (`chmod 600`, directory `chmod 700`), outside the repo. The `systemd-run --user` unit loads it via `--property=EnvironmentFile=...`, so the timer does not depend on ephemeral shell env vars. `make cancel-timer` stops the timer and removes that generated env file (never touching your key file).
 
 ### 3. Preflight Checks (`make preflight`)
-Run `make preflight` before your first `plan`/`apply`. It verifies:
-1. `NEBIUS_SA_CREDENTIALS_FILE` (or `sa_credentials_file` in `terraform.tfvars`) exists with `chmod 600` permissions, **or** the trio `NEBIUS_SA_ID` + `NEBIUS_SA_PUBLIC_KEY_ID` + `NEBIUS_SA_PRIVATE_KEY_FILE` (with `chmod 600`) is set.
+Run `make preflight` before your first `plan`/`apply` (it also runs automatically inside `make apply`). It verifies:
+1. **3-var Service Account auth** (`NEBIUS_SA_ID`, `NEBIUS_SA_PUBLIC_KEY_ID`, `NEBIUS_SA_PRIVATE_KEY_FILE` with `~` expansion, `chmod 600`, and no `PENDING`/`REPLACE_ME` placeholders) **or** `NEBIUS_SA_CREDENTIALS_FILE` (or `sa_credentials_file` in `terraform.tfvars`) with `chmod 600`.
 2. `terraform.tfvars` exists and no longer contains `REPLACE_ME` placeholders.
 3. No Terraform state (`*.tfstate*`), plan files (`*.tfplan`, `tfplan.out`), local `*.tfvars`, or credential/key files are tracked in git.
 
@@ -45,41 +53,39 @@ Run `make preflight` before your first `plan`/`apply`. It verifies:
 - **Start small:** Keep `gpu_preset = "1gpu-16vcpu-200gb"` and `gpu_node_count = 1` until workloads are verified. Only switch to `8gpu-128vcpu-1600gb` + `enable_infiniband_gpu_cluster = true` for multi-GPU/multi-node runs (~$43.20/hr burns $100 in ~2.3 hours).
 - **Object Storage Cap:** `bucket_max_size_bytes` defaults to 500 GiB (`536870912000`).
 
-## Credentials & Required IDs
+## Credentials & Required IDs (3-Var Setup)
 
-Authentication uses a Nebius **Service Account** key (never commit keys or `terraform.tfvars`; both are in `.gitignore`). Lock key file permissions to `600`.
-
-Choose **Option A** (single credentials JSON file) or **Option B** (separate env vars):
+Fred's setup uses the **3-var Service Account method** (see committed [`env.example`](env.example), which contains no secrets):
 
 ```bash
-# Option A: credentials JSON file
-chmod 600 "$HOME/.nebius/customer-zero-sa.json"
-export NEBIUS_SA_CREDENTIALS_FILE="$HOME/.nebius/customer-zero-sa.json"
+# Ensure ~/.nebius is 700 and your private key is 600 (NEVER commit keys or .env)
+chmod 700 "$HOME/.nebius"
+chmod 600 "$HOME/.nebius/nixnet-larry.pem"
 
-# Option B: individual service account fields
-chmod 600 "$HOME/.nebius/customer-zero-sa-private.pem"
-export NEBIUS_SA_ID="serviceaccount-u00..."
-export NEBIUS_SA_PUBLIC_KEY_ID="publickey-u00..."
-export NEBIUS_SA_PRIVATE_KEY_FILE="$HOME/.nebius/customer-zero-sa-private.pem"
+export NEBIUS_SA_ID="serviceaccount-u00ha4jtw345g9krvd"
+export NEBIUS_SA_PUBLIC_KEY_ID="publickey-YOUR_KEY_ID"
+export NEBIUS_SA_PRIVATE_KEY_FILE="~/.nebius/nixnet-larry.pem"
 ```
 
+*(Option A with a single `NEBIUS_SA_CREDENTIALS_FILE` JSON file at `chmod 600` is also supported.)*
+
 Then copy `terraform.tfvars.example` to `terraform.tfvars` and set:
-- `project_id`: Your Nebius Project ID in `us-central1` (`nebius iam project list`).
+- `project_id`: Your Nebius Project ID for `default-project-us-central1` (`nebius iam project list` or Nebius Console).
 - `bucket_name`: A globally unique bucket name.
 
 ## Make Targets
 
 | Target | What it does |
 | --- | --- |
-| `make preflight` | Checks SA credentials (`chmod 600`), `terraform.tfvars`, and confirms no secrets/state/plans/tfvars are tracked in git |
-| `make cost-estimate` | Prints hourly and 24-hour GPU cost estimate from `pricing.json` |
+| `make preflight` | Checks 3-var SA credentials (with `~` expansion and `chmod 600`) or credentials file, `terraform.tfvars`, and clean git state |
+| `make cost-estimate` | Prints hourly and 24-hour GPU cost estimate from `pricing.json` (blocks `TF_VAR_gpu_*`, `-var`, `*.auto.tfvars*`) |
 | `make init` | Initializes OpenTofu/Terraform providers and modules |
 | `make fmt` / `make fmt-check` | Formats or checks `.tf` formatting recursively |
 | `make validate` | Validates HCL syntax and provider schemas |
 | `make plan` | Prints cost estimate + budget guard, then writes `tfplan.out` |
-| `make apply HOURS=<n> [BUDGET_USD=100]` | Enforces `HOURS` and `BUDGET_USD` cap before running apply, then schedules `nebius-customer-zero-autodestroy.timer` |
-| `make status` | Shows current cost estimate, pending auto-destroy timer, and user systemd linger state |
-| `make cancel-timer` | Cancels any pending `nebius-customer-zero-autodestroy.timer` |
+| `make apply HOURS=<n> [BUDGET_USD=100]` | Enforces `HOURS`, `BUDGET_USD`, and `preflight`, runs apply, and schedules `nebius-customer-zero-autodestroy.timer` (even on partial-apply failure with non-empty state) |
+| `make status` | Shows current cost estimate, pending auto-destroy timer, `EnvironmentFile` status, and user systemd linger state |
+| `make cancel-timer` | Cancels any pending `nebius-customer-zero-autodestroy.timer` and removes the generated timer env file |
 | `make destroy` | Tears down all cloud resources and cancels any pending auto-destroy timer |
 | `make kubeconfig` | Prints the `nebius mk8s cluster get-credentials` command |
 | `make clean` | Removes local `tfplan.out` |
@@ -88,8 +94,8 @@ Then copy `terraform.tfvars.example` to `terraform.tfvars` and set:
 
 ```bash
 cp terraform.tfvars.example terraform.tfvars
-# Edit terraform.tfvars with your project_id and bucket_name
-# Export NEBIUS_SA_CREDENTIALS_FILE (chmod 600) or Option B env vars
+# Edit terraform.tfvars with your default-project-us-central1 project_id and bucket_name
+# Export the 3 vars from env.example (replacing publickey-PENDING with your real public key ID)
 
 make preflight
 make init

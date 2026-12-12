@@ -4,7 +4,20 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PRICING_FILE="${PRICING_FILE:-$REPO_DIR/pricing.json}"
 TFVARS_FILE="${TFVARS_FILE:-$REPO_DIR/terraform.tfvars}"
-UNIT_NAME="nebius-customer-zero-autodestroy"
+AUTODESTROY_ENV_DIR="${AUTODESTROY_ENV_DIR:-$HOME/.nebius}"
+AUTODESTROY_ENV_FILE="$AUTODESTROY_ENV_DIR/customer-zero-autodestroy.env"
+UNIT_NAME="${AUTODESTROY_UNIT_NAME:-nebius-customer-zero-autodestroy}"
+
+expand_tilde() {
+  local p="$1"
+  if [[ "$p" == "~" ]]; then
+    printf '%s' "$HOME"
+  elif [[ "$p" == "~/"* ]]; then
+    printf '%s' "$HOME/${p#\~/}"
+  else
+    printf '%s' "$p"
+  fi
+}
 
 # Parse a simple top-level HCL assignment from terraform.tfvars (ignores comments).
 read_tfvar() {
@@ -20,7 +33,6 @@ read_tfvar() {
     printf '%s' "$default_val"
     return 0
   fi
-  # Strip key=, inline comments (# or //), quotes, and surrounding whitespace.
   val="${line#*=}"
   val="$(printf '%s' "$val" | sed -E 's/[[:space:]]*(#|\/\/).*$//; s/^[[:space:]]+//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
   if [[ -z "$val" || "$val" == "null" ]]; then
@@ -30,8 +42,91 @@ read_tfvar() {
   fi
 }
 
+# Extract max_node_count from a gpu_autoscaling = { ... } block if set (non-null).
+read_autoscaling_max() {
+  if [[ ! -f "$TFVARS_FILE" ]]; then
+    return 0
+  fi
+  awk '
+    /^[[:space:]]*(#|\/\/)/ { next }
+    /^[[:space:]]*gpu_autoscaling[[:space:]]*=[[:space:]]*null([[:space:]]*(#|\/\/).*)?$/ {
+      in_block = 0
+      max_val = ""
+      next
+    }
+    /^[[:space:]]*gpu_autoscaling[[:space:]]*=[[:space:]]*\{/ {
+      in_block = 1
+      line = $0
+      sub(/#.*$/, "", line)
+      sub(/\/\/.*$/, "", line)
+      if (match(line, /max_node_count[[:space:]]*=[[:space:]]*[0-9]+/)) {
+        s = substr(line, RSTART, RLENGTH)
+        sub(/^.*=[[:space:]]*/, "", s)
+        max_val = s
+      }
+      if (line ~ /\}/) { in_block = 0 }
+      next
+    }
+    in_block {
+      line = $0
+      sub(/#.*$/, "", line)
+      sub(/\/\/.*$/, "", line)
+      if (match(line, /max_node_count[[:space:]]*=[[:space:]]*[0-9]+/)) {
+        s = substr(line, RSTART, RLENGTH)
+        sub(/^.*=[[:space:]]*/, "", s)
+        max_val = s
+      }
+      if (line ~ /\}/) { in_block = 0 }
+    }
+    END {
+      if (max_val != "") print max_val
+    }
+  ' "$TFVARS_FILE"
+}
+
+# Reject overrides that could silently bypass the cost estimator.
+check_no_overrides() {
+  local extra_args="${1:-}"
+  local tf_args="${2:-}"
+
+  # 1. Block any TF_VAR_gpu_* environment variable.
+  local bad_env=()
+  local v
+  while IFS= read -r v; do
+    [[ -n "$v" ]] && bad_env+=("$v")
+  done < <(compgen -v TF_VAR_gpu_ 2>/dev/null || true)
+
+  if [[ "${#bad_env[@]}" -gt 0 ]]; then
+    echo "REFUSED: Found TF_VAR_gpu_* environment override(s): ${bad_env[*]}" >&2
+    echo "         Put all GPU configuration in terraform.tfvars so the cost estimator cannot be bypassed." >&2
+    exit 1
+  fi
+
+  # 2. Block -var / -var-file in EXTRA_ARGS or TF_ARGS.
+  local combined_args="${extra_args} ${tf_args}"
+  if printf '%s' "$combined_args" | grep -Eq '(^|[[:space:]])-var(-file)?(=|[[:space:]]|$)'; then
+    echo "REFUSED: -var / -var-file flags are not allowed in EXTRA_ARGS or TF_ARGS." >&2
+    echo "         Put all configuration in terraform.tfvars so the cost estimator cannot be bypassed." >&2
+    exit 1
+  fi
+
+  # 3. Block *.auto.tfvars and *.auto.tfvars.json in the repo root.
+  local auto_files=()
+  shopt -s nullglob
+  auto_files=("$REPO_DIR"/*.auto.tfvars "$REPO_DIR"/*.auto.tfvars.json)
+  shopt -u nullglob
+  if [[ "${#auto_files[@]}" -gt 0 ]]; then
+    echo "REFUSED: Found auto-loaded tfvars file(s) in repo root: ${auto_files[*]}" >&2
+    echo "         OpenTofu/Terraform auto-loads *.auto.tfvars* which can bypass the cost estimator." >&2
+    echo "         Move all settings into terraform.tfvars and remove *.auto.tfvars* files." >&2
+    exit 1
+  fi
+}
+
 # Compute current hourly estimate into global variables.
 compute_estimate() {
+  check_no_overrides "${EXTRA_ARGS:-}" "${TF_ARGS:-}"
+
   if [[ ! -f "$PRICING_FILE" ]]; then
     echo "ERROR: Pricing table not found at $PRICING_FILE" >&2
     exit 1
@@ -43,9 +138,18 @@ compute_estimate() {
 
   GPU_PLATFORM="$(read_tfvar "gpu_platform" "gpu-h200-sxm")"
   GPU_PRESET="$(read_tfvar "gpu_preset" "1gpu-16vcpu-200gb")"
-  GPU_NODE_COUNT="$(read_tfvar "gpu_node_count" "1")"
   GPU_PREEMPTIBLE="$(read_tfvar "gpu_preemptible" "false")"
   GPU_SPOT_MAX="$(read_tfvar "gpu_preemptible_max_price_usd" "")"
+
+  local autoscaling_max
+  autoscaling_max="$(read_autoscaling_max)"
+  if [[ -n "$autoscaling_max" ]]; then
+    GPU_NODE_COUNT="$autoscaling_max"
+    NODE_COUNT_NOTE="autoscaling max_node_count"
+  else
+    GPU_NODE_COUNT="$(read_tfvar "gpu_node_count" "1")"
+    NODE_COUNT_NOTE="fixed gpu_node_count"
+  fi
 
   if [[ -f "$TFVARS_FILE" ]]; then
     CONFIG_SOURCE="$(basename "$TFVARS_FILE")"
@@ -91,7 +195,7 @@ cmd_estimate() {
   echo "  Config source : $CONFIG_SOURCE"
   echo "  Platform      : $GPU_PLATFORM"
   echo "  Preset        : $GPU_PRESET ($GPUS_PER_NODE GPU/node)"
-  echo "  Node count    : $GPU_NODE_COUNT ($TOTAL_GPUS total GPU(s))"
+  echo "  Node count    : $GPU_NODE_COUNT ($NODE_COUNT_NOTE, $TOTAL_GPUS total GPU(s))"
   echo "  Pricing mode  : $PRICING_MODE"
   echo "  Hourly est.   : \$${HOURLY_USD} USD / hour"
   echo "  Daily est.    : \$${DAILY_USD} USD / 24 hours"
@@ -137,9 +241,9 @@ cmd_check_budget() {
 
 check_file_600() {
   local label="$1"
-  local path="$2"
-  # Expand leading ~ if present
-  path="${path/#\~/$HOME}"
+  local raw_path="$2"
+  local path
+  path="$(expand_tilde "$raw_path")"
   if [[ ! -f "$path" ]]; then
     echo "FAIL: $label file does not exist: $path" >&2
     return 1
@@ -154,51 +258,80 @@ check_file_600() {
   return 0
 }
 
-cmd_preflight() {
-  local errors=0
-  echo "=== Nebius Customer Zero Preflight ==="
+# Validate auth configuration and populate AUTH_MODE / AUTH_* vars for preflight and timer env file.
+# Never reads private key contents.
+resolve_auth() {
+  AUTH_MODE=""
+  AUTH_ERRORS=0
+  AUTH_CREDENTIALS_FILE=""
+  AUTH_SA_ID=""
+  AUTH_PUBLIC_KEY_ID=""
+  AUTH_PRIVATE_KEY_FILE=""
 
-  # 1. Service account credentials check
   local sa_file="${NEBIUS_SA_CREDENTIALS_FILE:-}"
   if [[ -z "$sa_file" && -f "$TFVARS_FILE" ]]; then
     sa_file="$(read_tfvar "sa_credentials_file" "")"
   fi
 
   if [[ -n "$sa_file" ]]; then
+    AUTH_MODE="credentials_file"
+    AUTH_CREDENTIALS_FILE="$(expand_tilde "$sa_file")"
     if ! check_file_600 "NEBIUS_SA_CREDENTIALS_FILE" "$sa_file"; then
-      errors=$((errors + 1))
+      AUTH_ERRORS=$((AUTH_ERRORS + 1))
     fi
-  elif [[ -n "${NEBIUS_SA_ID:-}" || -n "${NEBIUS_SA_PUBLIC_KEY_ID:-}" || -n "${NEBIUS_SA_PRIVATE_KEY_FILE:-}" ]]; then
-    if [[ -z "${NEBIUS_SA_ID:-}" ]]; then
-      echo "FAIL: NEBIUS_SA_ID is not set." >&2
-      errors=$((errors + 1))
+    return 0
+  fi
+
+  if [[ -n "${NEBIUS_SA_ID:-}" || -n "${NEBIUS_SA_PUBLIC_KEY_ID:-}" || -n "${NEBIUS_SA_PRIVATE_KEY_FILE:-}" ]]; then
+    AUTH_MODE="3var"
+    if [[ -z "${NEBIUS_SA_ID:-}" || "${NEBIUS_SA_ID}" == *PENDING* || "${NEBIUS_SA_ID}" == *REPLACE_ME* ]]; then
+      echo "FAIL: NEBIUS_SA_ID is missing or still a placeholder." >&2
+      AUTH_ERRORS=$((AUTH_ERRORS + 1))
     else
+      AUTH_SA_ID="$NEBIUS_SA_ID"
       echo "OK  : NEBIUS_SA_ID is set"
     fi
-    if [[ -z "${NEBIUS_SA_PUBLIC_KEY_ID:-}" ]]; then
-      echo "FAIL: NEBIUS_SA_PUBLIC_KEY_ID is not set." >&2
-      errors=$((errors + 1))
+
+    if [[ -z "${NEBIUS_SA_PUBLIC_KEY_ID:-}" || "${NEBIUS_SA_PUBLIC_KEY_ID}" == *PENDING* || "${NEBIUS_SA_PUBLIC_KEY_ID}" == *REPLACE_ME* ]]; then
+      echo "FAIL: NEBIUS_SA_PUBLIC_KEY_ID is missing or still a placeholder." >&2
+      AUTH_ERRORS=$((AUTH_ERRORS + 1))
     else
+      AUTH_PUBLIC_KEY_ID="$NEBIUS_SA_PUBLIC_KEY_ID"
       echo "OK  : NEBIUS_SA_PUBLIC_KEY_ID is set"
     fi
+
     if [[ -z "${NEBIUS_SA_PRIVATE_KEY_FILE:-}" ]]; then
       echo "FAIL: NEBIUS_SA_PRIVATE_KEY_FILE is not set." >&2
-      errors=$((errors + 1))
-    elif ! check_file_600 "NEBIUS_SA_PRIVATE_KEY_FILE" "$NEBIUS_SA_PRIVATE_KEY_FILE"; then
-      errors=$((errors + 1))
+      AUTH_ERRORS=$((AUTH_ERRORS + 1))
+    else
+      AUTH_PRIVATE_KEY_FILE="$(expand_tilde "$NEBIUS_SA_PRIVATE_KEY_FILE")"
+      if ! check_file_600 "NEBIUS_SA_PRIVATE_KEY_FILE" "$NEBIUS_SA_PRIVATE_KEY_FILE"; then
+        AUTH_ERRORS=$((AUTH_ERRORS + 1))
+      fi
     fi
-  else
-    echo "FAIL: No Nebius service account credentials configured." >&2
-    echo "      Set NEBIUS_SA_CREDENTIALS_FILE (chmod 600) OR the trio:" >&2
-    echo "      NEBIUS_SA_ID + NEBIUS_SA_PUBLIC_KEY_ID + NEBIUS_SA_PRIVATE_KEY_FILE (chmod 600)." >&2
-    errors=$((errors + 1))
+    return 0
   fi
+
+  echo "FAIL: No Nebius service account credentials configured." >&2
+  echo "      Set the 3-var method (see env.example):" >&2
+  echo "        NEBIUS_SA_ID + NEBIUS_SA_PUBLIC_KEY_ID + NEBIUS_SA_PRIVATE_KEY_FILE (chmod 600)" >&2
+  echo "      OR set NEBIUS_SA_CREDENTIALS_FILE (chmod 600)." >&2
+  AUTH_ERRORS=$((AUTH_ERRORS + 1))
+}
+
+cmd_preflight() {
+  local errors=0
+  echo "=== Nebius Customer Zero Preflight ==="
+
+  # 1. Service account credentials check
+  resolve_auth
+  errors=$((errors + AUTH_ERRORS))
 
   # 2. terraform.tfvars check
   if [[ -f "$TFVARS_FILE" ]]; then
     echo "OK  : terraform.tfvars exists ($TFVARS_FILE)"
     if grep -q "REPLACE_ME" "$TFVARS_FILE"; then
-      echo "WARN: terraform.tfvars still contains REPLACE_ME placeholder." >&2
+      echo "FAIL: terraform.tfvars still contains REPLACE_ME placeholder." >&2
       errors=$((errors + 1))
     fi
   else
@@ -211,7 +344,7 @@ cmd_preflight() {
     local tracked_bad
     tracked_bad="$(git -C "$REPO_DIR" ls-files | grep -E \
       '(\.tfstate($|\.)|\.tfplan$|^tfplan\.out$|\.tfvars($|\.json$)|\.pem$|\.key$|credentials.*\.json$|service-account.*\.json$|sa-key.*\.json$|^\.env($|\.)|kubeconfig)' \
-      | grep -Ev '^(terraform\.tfvars\.example|\.env\.example)$' || true)"
+      | grep -Ev '^(terraform\.tfvars\.example|\.env\.example|env\.example)$' || true)"
     if [[ -n "$tracked_bad" ]]; then
       echo "FAIL: Sensitive or state files are tracked in git:" >&2
       printf '      %s\n' $tracked_bad >&2
@@ -230,6 +363,33 @@ cmd_preflight() {
   echo "PREFLIGHT PASSED."
 }
 
+# Write auth variable names and file paths (NEVER key contents) to ~/.nebius/customer-zero-autodestroy.env
+write_autodestroy_env_file() {
+  resolve_auth
+  if [[ "$AUTH_ERRORS" -gt 0 || -z "$AUTH_MODE" ]]; then
+    echo "ERROR: Incomplete Nebius auth configuration; refusing to schedule a broken auto-destroy timer." >&2
+    return 1
+  fi
+
+  mkdir -p "$AUTODESTROY_ENV_DIR"
+  chmod 700 "$AUTODESTROY_ENV_DIR"
+
+  (
+    umask 077
+    if [[ "$AUTH_MODE" == "credentials_file" ]]; then
+      printf 'NEBIUS_SA_CREDENTIALS_FILE=%s\n' "$AUTH_CREDENTIALS_FILE" > "$AUTODESTROY_ENV_FILE"
+    else
+      {
+        printf 'NEBIUS_SA_ID=%s\n' "$AUTH_SA_ID"
+        printf 'NEBIUS_SA_PUBLIC_KEY_ID=%s\n' "$AUTH_PUBLIC_KEY_ID"
+        printf 'NEBIUS_SA_PRIVATE_KEY_FILE=%s\n' "$AUTH_PRIVATE_KEY_FILE"
+      } > "$AUTODESTROY_ENV_FILE"
+    fi
+  )
+  chmod 600 "$AUTODESTROY_ENV_FILE"
+  echo "Wrote timer EnvironmentFile (paths/IDs only, perms 600): $AUTODESTROY_ENV_FILE"
+}
+
 cmd_schedule_destroy() {
   local hours="${1:-}"
   local tf_bin="${2:-}"
@@ -244,6 +404,9 @@ cmd_schedule_destroy() {
     exit 1
   fi
 
+  # Verify auth is complete and write EnvironmentFile (chmod 600 in dir chmod 700) before scheduling.
+  write_autodestroy_env_file
+
   local secs
   secs="$(awk -v h="$hours" 'BEGIN { printf "%d", (h * 3600) + 0.5 }')"
   if [[ "$secs" -lt 60 ]]; then
@@ -254,24 +417,73 @@ cmd_schedule_destroy() {
   systemctl --user stop "${UNIT_NAME}.timer" "${UNIT_NAME}.service" >/dev/null 2>&1 || true
   systemctl --user reset-failed "${UNIT_NAME}.timer" "${UNIT_NAME}.service" >/dev/null 2>&1 || true
 
-  local env_args=()
-  for var_name in NEBIUS_SA_CREDENTIALS_FILE NEBIUS_SA_ID NEBIUS_SA_PUBLIC_KEY_ID NEBIUS_SA_PRIVATE_KEY_FILE; do
-    if [[ -n "${!var_name:-}" ]]; then
-      env_args+=("--setenv=${var_name}=${!var_name}")
-    fi
-  done
-
   systemd-run --user \
     --unit="$UNIT_NAME" \
     --description="Auto-destroy Nebius Customer Zero stack after ${hours}h" \
     --on-active="${secs}s" \
     --timer-property=AccuracySec=1s \
     --working-directory="$REPO_DIR" \
-    "${env_args[@]}" \
+    --property="EnvironmentFile=$AUTODESTROY_ENV_FILE" \
     -- "$tf_bin" destroy -auto-approve -no-color
 
   echo "Auto-destroy scheduled: unit=${UNIT_NAME}.timer (fires in ${hours}h / ${secs}s)."
   echo "Inspect with 'make status' or cancel with 'make cancel-timer'."
+}
+
+cmd_guarded_apply() {
+  local hours="${1:-}"
+  local tf_bin="${2:-}"
+  local plan_file="${3:-tfplan.out}"
+
+  if [[ -z "$hours" || -z "$tf_bin" ]]; then
+    echo "ERROR: guarded-apply requires <HOURS> <TF_BIN> [PLAN_FILE]." >&2
+    exit 1
+  fi
+
+  local apply_args=()
+  if [[ -f "$REPO_DIR/$plan_file" ]]; then
+    apply_args+=("$plan_file")
+  fi
+  if [[ -n "${EXTRA_ARGS:-}" ]]; then
+    # shellcheck disable=SC2206
+    apply_args+=(${EXTRA_ARGS})
+  fi
+  if [[ -n "${TF_ARGS:-}" ]]; then
+    # shellcheck disable=SC2206
+    apply_args+=(${TF_ARGS})
+  fi
+
+  local apply_rc=0
+  set +e
+  (cd "$REPO_DIR" && "$tf_bin" apply "${apply_args[@]}")
+  apply_rc=$?
+  set -e
+
+  if [[ "$apply_rc" -eq 0 ]]; then
+    cmd_schedule_destroy "$hours" "$tf_bin"
+    return 0
+  fi
+
+  # Apply failed: check whether state is non-empty (partial resources may exist and bill!).
+  local state_resources=""
+  set +e
+  state_resources="$(cd "$REPO_DIR" && "$tf_bin" state list 2>/dev/null)"
+  set -e
+
+  if [[ -n "$state_resources" ]]; then
+    local res_count
+    res_count="$(printf '%s\n' "$state_resources" | wc -l | tr -d ' ')"
+    echo "==================================================================" >&2
+    echo "  WARNING: apply FAILED (exit $apply_rc) WITH NON-EMPTY STATE!" >&2
+    echo "  $res_count resource(s) exist in state and may already be billing." >&2
+    echo "  Scheduling ${UNIT_NAME}.timer for ${hours}h as a safety net..." >&2
+    echo "==================================================================" >&2
+    cmd_schedule_destroy "$hours" "$tf_bin" || echo "ERROR: Failed to schedule auto-destroy timer after partial apply! Destroy manually ASAP." >&2
+  else
+    echo "apply FAILED (exit $apply_rc) with empty state; no resources recorded, auto-destroy timer not scheduled." >&2
+  fi
+
+  return "$apply_rc"
 }
 
 cmd_status() {
@@ -286,6 +498,9 @@ cmd_status() {
     fi
   else
     echo "systemctl not available on this host."
+  fi
+  if [[ -f "$AUTODESTROY_ENV_FILE" ]]; then
+    echo "Timer EnvironmentFile: $AUTODESTROY_ENV_FILE (perms $(stat -c '%a' "$AUTODESTROY_ENV_FILE"))"
   fi
   if command -v loginctl >/dev/null 2>&1; then
     echo -n "User systemd linger: "
@@ -307,6 +522,10 @@ cmd_cancel_timer() {
     systemctl --user reset-failed "${UNIT_NAME}.timer" "${UNIT_NAME}.service" 2>/dev/null || true
     echo "No active ${UNIT_NAME}.timer found."
   fi
+  if [[ -f "$AUTODESTROY_ENV_FILE" ]]; then
+    rm -f "$AUTODESTROY_ENV_FILE"
+    echo "Removed timer EnvironmentFile: $AUTODESTROY_ENV_FILE"
+  fi
 }
 
 case "${1:-}" in
@@ -322,6 +541,9 @@ case "${1:-}" in
   schedule-destroy)
     cmd_schedule_destroy "${2:-}" "${3:-}"
     ;;
+  guarded-apply)
+    cmd_guarded_apply "${2:-}" "${3:-}" "${4:-tfplan.out}"
+    ;;
   status)
     cmd_status
     ;;
@@ -329,7 +551,7 @@ case "${1:-}" in
     cmd_cancel_timer
     ;;
   *)
-    echo "Usage: $0 {estimate|check-budget <HOURS> [BUDGET_USD]|preflight|schedule-destroy <HOURS> <TF_BIN>|status|cancel-timer}" >&2
+    echo "Usage: $0 {estimate|check-budget <HOURS> [BUDGET_USD]|preflight|schedule-destroy <HOURS> <TF_BIN>|guarded-apply <HOURS> <TF_BIN> [PLAN_FILE]|status|cancel-timer}" >&2
     exit 1
     ;;
 esac
