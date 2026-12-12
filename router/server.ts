@@ -3,33 +3,36 @@
  * Nebius Customer Zero — 3-Tier Hybrid AI OpenAI-Compatible Router + Prometheus Exporter
  *
  * Tier 0 (Sovereign Local): hex (https://hex.tail0940f.ts.net/v1) — $0 egress, PII hard-locked
- * Tier 1 (Serverless Burst): Nebius Token Factory — parked unless NEBIUS_TOKEN_FACTORY_KEY is set
+ * Tier 1 (Serverless Burst): Nebius Token Factory (api.studio.nebius.ai) — parked unless key set
  * Tier 2 (Dedicated Silicon): Nebius MK8s H200 vLLM (NEBIUS_VLLM_URL) — 141 GB HBM3e
  *
  * Exposes:
  *   POST /v1/chat/completions  (OpenAI-compatible)
  *   GET  /v1/models
  *   GET  /metrics              (Prometheus exposition format for grafana.nixfred.com)
- *   GET  /health               (JSON status + live counters)
+ *   GET  /health               (JSON status + real probed tier health + live counters)
  */
 
 const PORT = Number(process.env.ROUTER_PORT ?? 8788);
 const BIND = process.env.ROUTER_BIND ?? "127.0.0.1";
+const UPSTREAM_TIMEOUT_MS = Number(process.env.UPSTREAM_TIMEOUT_MS ?? 45_000);
+const PROBE_INTERVAL_MS = Number(process.env.PROBE_INTERVAL_MS ?? 15_000);
 
 const HEX_BASE_URL = (process.env.HEX_BASE_URL ?? "https://hex.tail0940f.ts.net/v1").replace(/\/$/, "");
 const HEX_DEFAULT_MODEL = process.env.HEX_DEFAULT_MODEL ?? "gemma4:26b-a4b-it-qat";
 
 const NEBIUS_VLLM_URL = (process.env.NEBIUS_VLLM_URL ?? "").replace(/\/$/, "");
-const NEBIUS_VLLM_MODEL = process.env.NEBIUS_VLLM_MODEL ?? "Qwen/Qwen2.5-72B-Instruct-AWQ";
+const NEBIUS_VLLM_MODEL = process.env.NEBIUS_VLLM_MODEL ?? "Qwen/Qwen2.5-32B-Instruct-AWQ";
 
-const TOKEN_FACTORY_URL = (process.env.NEBIUS_TOKEN_FACTORY_URL ?? "https://api.studio.nebius.com/v1").replace(/\/$/, "");
+const TOKEN_FACTORY_URL = (process.env.NEBIUS_TOKEN_FACTORY_URL ?? "https://api.studio.nebius.ai/v1").replace(/\/$/, "");
 const TOKEN_FACTORY_KEY = process.env.NEBIUS_TOKEN_FACTORY_KEY ?? "";
 const TOKEN_FACTORY_MODEL = process.env.NEBIUS_TOKEN_FACTORY_MODEL ?? "meta-llama/Meta-Llama-3.1-70B-Instruct";
 
-// Regex PII / sensitivity detector — forces Tier 0 (local hex) with zero cloud egress
+// Regex PII / sensitivity detector — forces Tier 0 (local hex) with zero cloud egress.
+// Credit card regex requires 4x4 grouping (spaces or hyphens) to avoid matching Unix ms timestamps.
 const PII_PATTERNS: Array<{ name: string; re: RegExp }> = [
   { name: "ssn", re: /\b\d{3}-\d{2}-\d{4}\b/ },
-  { name: "credit_card", re: /\b(?:\d[ -]*?){13,16}\b/ },
+  { name: "credit_card", re: /\b(?:\d{4}[ -]){3}\d{4}\b/ },
   { name: "email", re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/ },
   { name: "regulated_tag", re: /\b(PII|PHI|HIPAA|CONFIDENTIAL|PATIENT[_ ]ID|SSN)\b/i },
 ];
@@ -37,6 +40,7 @@ const PII_PATTERNS: Array<{ name: string; re: RegExp }> = [
 type Tier = "tier0_hex_local" | "tier1_token_factory" | "tier2_nebius_h200";
 
 interface MetricsState {
+  tierUp: Record<Tier, number>;
   requests: Record<string, number>;
   latencySumMs: Record<Tier, number>;
   latencyCount: Record<Tier, number>;
@@ -45,9 +49,11 @@ interface MetricsState {
   estCostUsd: Record<Tier, number>;
   piiBlockedEgress: number;
   startedAt: number;
+  lastProbeAt: string | null;
 }
 
 const metrics: MetricsState = {
+  tierUp: { tier0_hex_local: 0, tier1_token_factory: 0, tier2_nebius_h200: 0 },
   requests: {},
   latencySumMs: { tier0_hex_local: 0, tier1_token_factory: 0, tier2_nebius_h200: 0 },
   latencyCount: { tier0_hex_local: 0, tier1_token_factory: 0, tier2_nebius_h200: 0 },
@@ -56,7 +62,35 @@ const metrics: MetricsState = {
   estCostUsd: { tier0_hex_local: 0, tier1_token_factory: 0, tier2_nebius_h200: 0 },
   piiBlockedEgress: 0,
   startedAt: Date.now(),
+  lastProbeAt: null,
 };
+
+async function probeUrl(url: string, headers?: Record<string, string>): Promise<number> {
+  try {
+    const resp = await fetch(url, {
+      method: "GET",
+      headers,
+      signal: AbortSignal.timeout(5_000),
+    });
+    return resp.ok ? 1 : 0;
+  } catch {
+    return 0;
+  }
+}
+
+async function runHealthProbes() {
+  const hexUp = await probeUrl(`${HEX_BASE_URL}/models`);
+  const tfUp = TOKEN_FACTORY_KEY
+    ? await probeUrl(`${TOKEN_FACTORY_URL}/models`, { authorization: `Bearer ${TOKEN_FACTORY_KEY}` })
+    : 0;
+  const h200HealthUrl = NEBIUS_VLLM_URL ? `${NEBIUS_VLLM_URL.replace(/\/v1$/, "")}/health` : "";
+  const h200Up = h200HealthUrl ? await probeUrl(h200HealthUrl) : 0;
+
+  metrics.tierUp.tier0_hex_local = hexUp;
+  metrics.tierUp.tier1_token_factory = tfUp;
+  metrics.tierUp.tier2_nebius_h200 = h200Up;
+  metrics.lastProbeAt = new Date().toISOString();
+}
 
 function incRequest(tier: Tier, reason: string, status: number) {
   const key = `${tier}|${reason}|${status}`;
@@ -70,7 +104,10 @@ function detectPii(text: string): string | null {
   return null;
 }
 
-function decideTier(req: Request, body: any): { tier: Tier; reason: string; upstreamUrl: string; model: string; authHeader?: string } {
+function decideTier(
+  req: Request,
+  body: any,
+): { tier: Tier; reason: string; upstreamUrl: string; model: string; authHeader?: string; piiBlocked: boolean } {
   const sensitivity = (req.headers.get("x-nixnet-sensitivity") ?? "").toLowerCase();
   const requestedTier = (req.headers.get("x-nixnet-tier") ?? "").toLowerCase();
 
@@ -80,31 +117,36 @@ function decideTier(req: Request, body: any): { tier: Tier; reason: string; upst
 
   const piiHit = detectPii(messagesText);
   if (sensitivity === "high" || sensitivity === "pii" || piiHit) {
-    metrics.piiBlockedEgress += 1;
     return {
       tier: "tier0_hex_local",
       reason: piiHit ? `pii_hard_lock_${piiHit}` : "sensitivity_header_hard_lock",
       upstreamUrl: `${HEX_BASE_URL}/chat/completions`,
       model: body?.model && !String(body.model).startsWith("nebius/") ? body.model : HEX_DEFAULT_MODEL,
+      piiBlocked: true,
     };
   }
 
-  if ((requestedTier === "h200" || requestedTier === "tier2" || messagesText.length > 2400) && NEBIUS_VLLM_URL) {
-    return {
-      tier: "tier2_nebius_h200",
-      reason: requestedTier ? "explicit_h200_tier" : "sustained_context_to_h200",
-      upstreamUrl: `${NEBIUS_VLLM_URL}/chat/completions`,
-      model: NEBIUS_VLLM_MODEL,
-    };
-  }
+  const wantsBurst = requestedTier === "burst" || requestedTier === "tier1";
+  const wantsH200 = requestedTier === "h200" || requestedTier === "tier2";
 
-  if ((requestedTier === "burst" || requestedTier === "tier1") && TOKEN_FACTORY_KEY) {
+  if (wantsBurst && TOKEN_FACTORY_KEY) {
     return {
       tier: "tier1_token_factory",
       reason: "token_factory_burst",
       upstreamUrl: `${TOKEN_FACTORY_URL}/chat/completions`,
       model: TOKEN_FACTORY_MODEL,
       authHeader: `Bearer ${TOKEN_FACTORY_KEY}`,
+      piiBlocked: false,
+    };
+  }
+
+  if ((wantsH200 || (!wantsBurst && messagesText.length > 2400)) && NEBIUS_VLLM_URL) {
+    return {
+      tier: "tier2_nebius_h200",
+      reason: wantsH200 ? "explicit_h200_tier" : "sustained_context_to_h200",
+      upstreamUrl: `${NEBIUS_VLLM_URL}/chat/completions`,
+      model: NEBIUS_VLLM_MODEL,
+      piiBlocked: false,
     };
   }
 
@@ -113,16 +155,17 @@ function decideTier(req: Request, body: any): { tier: Tier; reason: string; upst
     reason: NEBIUS_VLLM_URL ? "default_local_first" : "local_default_h200_standby",
     upstreamUrl: `${HEX_BASE_URL}/chat/completions`,
     model: body?.model && !String(body.model).startsWith("nebius/") ? body.model : HEX_DEFAULT_MODEL,
+    piiBlocked: false,
   };
 }
 
 function renderPrometheus(): string {
   const lines: string[] = [
-    "# HELP customer_zero_tier_up Availability of each inference tier (1=configured, 0=parked/standby)",
+    "# HELP customer_zero_tier_up Real probed reachability of each inference tier (1=healthy, 0=offline/parked/standby)",
     "# TYPE customer_zero_tier_up gauge",
-    `customer_zero_tier_up{tier="tier0_hex_local"} 1`,
-    `customer_zero_tier_up{tier="tier1_token_factory"} ${TOKEN_FACTORY_KEY ? 1 : 0}`,
-    `customer_zero_tier_up{tier="tier2_nebius_h200"} ${NEBIUS_VLLM_URL ? 1 : 0}`,
+    `customer_zero_tier_up{tier="tier0_hex_local"} ${metrics.tierUp.tier0_hex_local}`,
+    `customer_zero_tier_up{tier="tier1_token_factory"} ${metrics.tierUp.tier1_token_factory}`,
+    `customer_zero_tier_up{tier="tier2_nebius_h200"} ${metrics.tierUp.tier2_nebius_h200}`,
     "",
     "# HELP customer_zero_pii_blocked_egress_total Prompts hard-locked to local hex due to PII or sensitivity policy",
     "# TYPE customer_zero_pii_blocked_egress_total counter",
@@ -167,7 +210,7 @@ function renderPrometheus(): string {
 
   lines.push(
     "",
-    "# HELP customer_zero_estimated_cost_usd_total Estimated cumulative inference cost in USD by tier",
+    "# HELP customer_zero_estimated_cost_usd_total Request-amortized inference cost in USD (excludes idle GPU node billing)",
     "# TYPE customer_zero_estimated_cost_usd_total counter",
   );
   for (const t of ["tier0_hex_local", "tier1_token_factory", "tier2_nebius_h200"] as Tier[]) {
@@ -176,6 +219,10 @@ function renderPrometheus(): string {
 
   return lines.join("\n") + "\n";
 }
+
+// Run initial health probe immediately and refresh every PROBE_INTERVAL_MS
+runHealthProbes();
+setInterval(runHealthProbes, PROBE_INTERVAL_MS);
 
 const server = Bun.serve({
   hostname: BIND,
@@ -194,10 +241,17 @@ const server = Bun.serve({
         ok: true,
         service: "nebius-customer-zero-router",
         uptime_s: Math.floor((Date.now() - metrics.startedAt) / 1000),
+        last_probe_at: metrics.lastProbeAt,
         tiers: {
-          tier0_hex_local: { configured: true, model: HEX_DEFAULT_MODEL },
-          tier1_token_factory: { configured: Boolean(TOKEN_FACTORY_KEY), status: TOKEN_FACTORY_KEY ? "active" : "parked_separate_billing" },
-          tier2_nebius_h200: { configured: Boolean(NEBIUS_VLLM_URL), status: NEBIUS_VLLM_URL ? "active" : "standby_unapplied" },
+          tier0_hex_local: { healthy: metrics.tierUp.tier0_hex_local === 1, model: HEX_DEFAULT_MODEL },
+          tier1_token_factory: {
+            healthy: metrics.tierUp.tier1_token_factory === 1,
+            status: TOKEN_FACTORY_KEY ? "configured" : "parked_separate_billing",
+          },
+          tier2_nebius_h200: {
+            healthy: metrics.tierUp.tier2_nebius_h200 === 1,
+            status: NEBIUS_VLLM_URL ? "configured" : "standby_unapplied",
+          },
         },
         pii_blocked_egress_total: metrics.piiBlockedEgress,
         requests: metrics.requests,
@@ -225,6 +279,8 @@ const server = Bun.serve({
       }
 
       const route = decideTier(req, body);
+      if (route.piiBlocked) metrics.piiBlockedEgress += 1;
+
       const upstreamBody = { ...body, model: route.model, stream: false };
       const headers: Record<string, string> = { "content-type": "application/json" };
       if (route.authHeader) headers["authorization"] = route.authHeader;
@@ -234,6 +290,7 @@ const server = Bun.serve({
           method: "POST",
           headers,
           body: JSON.stringify(upstreamBody),
+          signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
         });
         const elapsedMs = performance.now() - t0;
         const data: any = await resp.json();
@@ -247,7 +304,6 @@ const server = Bun.serve({
         metrics.tokensIn[route.tier] += pTok;
         metrics.tokensOut[route.tier] += cTok;
 
-        // Cost estimate: Tier 0 = $0.00; Tier 1 ~$0.40/M tok; Tier 2 amortized H200 ($5.40/hr -> $0.0015/sec)
         const reqCost =
           route.tier === "tier0_hex_local"
             ? 0

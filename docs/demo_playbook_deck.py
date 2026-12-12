@@ -78,7 +78,7 @@ def chrome(s, kicker, title, slide_num, dark=False):
         size=19.5, font=TITLE, bold=True, color=title_c, anchor="top",
     )
     s.text(
-        "NEBIUS CUSTOMER ZERO  |  nebius.nixfred.com  |  LIVE DEMO PLAYBOOK (v0.3)",
+        "NEBIUS CUSTOMER ZERO  |  nebius.nixfred.com  |  LIVE DEMO PLAYBOOK (v0.3.1)",
         0.45, 5.28, 7.6, 0.25,
         size=8, font=BODY, bold=True, char_spacing=1.3, color=foot_c,
     )
@@ -98,7 +98,7 @@ s1.rect(0, 0.10, 0.16, 5.525, fill=C["cyanBright"])
 
 s1.rect(0.65, 0.80, 4.65, 0.34, fill=C["bgDarkCard"], line=C["neon"], line_w=1)
 s1.text(
-    "LIVING PLAYBOOK  |  v0.3  |  SITE + GRAFANA LIVE",
+    "LIVING PLAYBOOK  |  v0.3.1  |  GROK-HARDENED",
     0.75, 0.82, 4.45, 0.30,
     size=9, font=BODY, bold=True, char_spacing=1.5, color=C["neon"], anchor="middle",
 )
@@ -583,14 +583,14 @@ chrome(s11, "Living Build Log", "Status today (green for live apply) and Monday 
 
 s11.rect(0.45, 1.18, 4.38, 3.82, fill=C["greenBg"], line=C["greenBorder"], line_w=1.5, shadow=SHADOW)
 s11.icon("circle-check", 0.65, 1.34, 0.28, color=C["primary"])
-s11.text("VERIFIED GREEN TODAY (v0.3 — $0 SPENT)", 1.04, 1.30, 3.65, 0.38, size=11, font=TITLE, bold=True, color="065F46", anchor="middle")
+s11.text("VERIFIED GREEN TODAY (v0.3.1 — $0 SPENT)", 1.04, 1.30, 3.65, 0.38, size=11, font=TITLE, bold=True, color="065F46", anchor="middle")
 s11.bullets([
     "https://nebius.nixfred.com LIVE (coupled fabric + F3 reboot sim)",
     "Both PRIVATE repos synced (Forgejo + GitHub) with 3 SVG graphics",
-    "3-tier Bun/TS router live as systemd service (PII hard-lock verified)",
-    "Alloy scraping /metrics -> live Grafana dashboard (nebius-customer-zero)",
-    "k8s/vllm-h200.yaml ready; 12 keys SHA-256 verified in whi Infisical",
-    "make preflight + make plan PASSED (5 to add; stale-plan guard added)",
+    "Router hardened: real 15s /health probes, 45s timeout, PII regex fixed",
+    "vLLM manifest hardened: 16Gi /dev/shm, AWQ fp16 (32B), startupProbe",
+    "Alloy scraping /metrics -> live Grafana dashboard (status + $100 bar)",
+    "make preflight + make plan PASSED (5 to add; 12 Infisical vault keys)",
 ], 0.65, 1.82, 3.98, 3.00, size=9.6, font=BODY, color=C["slate700"], bullet_color=C["primary"], space_after=7)
 
 s11.rect(5.17, 1.18, 4.38, 3.82, fill=C["bgWhite"], line=C["blueBorder"], line_w=1.5, shadow=SHADOW)

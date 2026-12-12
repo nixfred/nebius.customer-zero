@@ -1,6 +1,9 @@
-# Ready-to-apply vLLM deployment for Nebius MK8s on 1x NVIDIA H200 SXM (141 GB HBM3e).
+# Hardened vLLM deployment for Nebius MK8s on 1x NVIDIA H200 SXM (141 GB HBM3e).
 # Apply ONLY after `make apply HOURS=2` and `eval "$(make kubeconfig)"`.
-# Exposes OpenAI-compatible API + native vLLM Prometheus /metrics on port 8000.
+#
+# Bridge to larry's router (zero public exposure of vLLM):
+#   kubectl -n customer-zero port-forward svc/vllm-h200 8000:8000
+#   NEBIUS_VLLM_URL=http://127.0.0.1:8000/v1
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -31,20 +34,34 @@ spec:
     spec:
       tolerations:
         - key: "nvidia.com/gpu"
-          operator: "Equal"
-          value: "present"
+          operator: "Exists"
           effect: "NoSchedule"
+      volumes:
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Gi
+        - name: hf-cache
+          emptyDir:
+            sizeLimit: 60Gi
       containers:
         - name: vllm
           image: vllm/vllm-openai:v0.7.3
           args:
-            - "--model=Qwen/Qwen2.5-72B-Instruct-AWQ"
+            - "--model=Qwen/Qwen2.5-32B-Instruct-AWQ"
+            - "--quantization=awq_marlin"
+            - "--dtype=float16"
             - "--max-model-len=8192"
             - "--gpu-memory-utilization=0.90"
             - "--port=8000"
           ports:
             - name: http
               containerPort: 8000
+          volumeMounts:
+            - name: dshm
+              mountPath: /dev/shm
+            - name: hf-cache
+              mountPath: /root/.cache/huggingface
           resources:
             limits:
               nvidia.com/gpu: "1"
@@ -52,12 +69,25 @@ spec:
               nvidia.com/gpu: "1"
               cpu: "8"
               memory: "64Gi"
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            failureThreshold: 60
           readinessProbe:
             httpGet:
               path: /health
               port: 8000
-            initialDelaySeconds: 60
             periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 20
+            failureThreshold: 3
 ---
 apiVersion: v1
 kind: Service
