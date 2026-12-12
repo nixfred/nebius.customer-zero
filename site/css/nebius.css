@@ -988,6 +988,71 @@ input[type="range"] {
 .topo-tooltip .tt-k { color: var(--dim); }
 .topo-tooltip .tt-v { color: var(--text); font-weight: 600; }
 
+/* ── INTERACTIVE SECTION VISUALIZATIONS & CONSOLE PROOF GALLERY ───────────── */
+.viz-card { overflow: hidden; }
+.viz-canvas-wrap {
+  padding: 10px 14px 12px;
+  background: radial-gradient(circle at 50% 0%, rgba(16, 30, 58, 0.55) 0%, rgba(5, 9, 18, 0.92) 75%);
+}
+.viz-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+}
+.viz-mode-tabs {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.console-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 900px) { .console-proof-grid { grid-template-columns: 1fr; } }
+.console-card {
+  margin: 0;
+  background: rgba(6, 10, 20, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.console-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(12, 20, 36, 0.9);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.badge-ok {
+  color: var(--lime);
+  border: 1px solid rgba(163, 230, 53, 0.45);
+  background: rgba(163, 230, 53, 0.12);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+}
+.console-card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  object-position: top left;
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+.console-card figcaption {
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
 /* ── FOOTER ───────────────────────────────────────────────────────────────── */
 footer {
   border-top: 1px solid var(--line);

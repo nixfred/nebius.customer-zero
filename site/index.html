@@ -301,15 +301,63 @@
           </div>
         </div>
       </div>
+
+      <div class="glass-panel viz-card" style="margin-top:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            LIVE $100 BURN-RATE OSCILLOSCOPE &amp; AUTO-DESTROY TTL GATE (COUPLED TO SLIDERS ABOVE)
+          </div>
+          <span class="mono" style="font-size:0.72rem; color:var(--muted);">Drag sliders or click Simulate Host Reboot (F3)</span>
+        </div>
+        <div class="viz-canvas-wrap">
+          <canvas id="finops-viz-canvas" aria-label="Interactive FinOps burn-rate and budget runway curve"></canvas>
+        </div>
+      </div>
     </section>
 
     <!-- VERIFIED OPENTOFU LANDING ZONE BLUEPRINT -->
     <section id="blueprint">
-      <div class="sec-kicker">Infrastructure as Code // Verified Read-Only Plan</div>
-      <h2 class="sec-title">4-Module OpenTofu Landing Zone (nebius/nebius v0.6.96)</h2>
+      <div class="sec-kicker">Live H200 SXM Silicon Proof &amp; Infrastructure as Code</div>
+      <h2 class="sec-title">Live H200 SXM Benchmarks, Console Proof &amp; OpenTofu Modules</h2>
       <p class="sec-lead">
-        Clean, modular OpenTofu v1.13.11 scaffold targeting project <span class="mono">NixNet</span> in <span class="mono">us-central1</span>. Zero secrets in git; all 12 Nebius credentials and metadata keys are backed up and SHA-256 verified in self-hosted Infisical on <span class="mono">whi</span>.
+        Measured live on Nebius AI Cloud (<span class="mono">us-central1</span>, project <span class="mono">NixNet</span>) with <span class="mono">ubuntu24.04</span> + <span class="mono">cuda13.0</span> (Driver <span class="mono">580.196.07</span>, MK8s <span class="mono">v1.36.6</span>) and torn down cleanly to <span class="mono">$0</span> idle.
       </p>
+
+      <div class="glass-panel viz-card" style="margin-bottom:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            LIVE H200 SXM TELEMETRY STUDIO (Qwen2.5-32B-AWQ · 100 LIVE REQUESTS · 17,844 OUTPUT TOKENS)
+          </div>
+          <div class="viz-mode-tabs">
+            <button type="button" class="pill-tab active" data-bench-mode="tps">Throughput (79 &rarr; 1,505 tok/s)</button>
+            <button type="button" class="pill-tab" data-bench-mode="cost">Unit Cost ($19 &rarr; $0.997/1M)</button>
+            <button type="button" class="pill-tab" data-bench-mode="vram">HBM3e VRAM Map (143.8 GiB)</button>
+          </div>
+        </div>
+        <div class="viz-canvas-wrap">
+          <canvas id="h200-bench-canvas" aria-label="Interactive NVIDIA H200 SXM concurrency throughput, unit cost, and HBM3e VRAM chart"></canvas>
+        </div>
+      </div>
+
+      <div class="console-proof-grid" style="margin-bottom:18px;">
+        <figure class="console-card">
+          <div class="console-card-head"><span>NEBIUS CONSOLE // MK8s CLUSTER</span><span class="badge-ok">1m54s BOOT</span></div>
+          <img src="/img/nebius-mk8s.png" alt="Nebius Console showing customer-zero-mk8s cluster" loading="lazy">
+          <figcaption>customer-zero-mk8s (K8s v1.36.6) &rarr; 1x H200 SXM Ready with nvidia.com/gpu=1</figcaption>
+        </figure>
+        <figure class="console-card">
+          <div class="console-card-head"><span>NEBIUS CONSOLE // S3 BUCKET</span><span class="badge-ok">PUT/GET 200</span></div>
+          <img src="/img/nebius-s3.png" alt="Nebius Console showing nixnet-customer-zero-2026 S3 bucket" loading="lazy">
+          <figcaption>nixnet-customer-zero-2026 (500 GiB cap) &rarr; 5,631B SHA-256 round-trip verified</figcaption>
+        </figure>
+        <figure class="console-card">
+          <div class="console-card-head"><span>NEBIUS CONSOLE // OBSERVABILITY</span><span class="badge-ok">GRAFANA LIVE</span></div>
+          <img src="/img/nebius-obs.png" alt="Nebius Console Observability Overview" loading="lazy">
+          <figcaption>Nebius native metrics paired with grafana.nixfred.com Prometheus/Loki/Tempo</figcaption>
+        </figure>
+      </div>
 
       <div class="mod-grid">
         <div class="mod-card">
@@ -367,6 +415,19 @@
       <p class="sec-lead">
         Real, reproducible engineering friction captured during first-time IaC onboarding and live Dec 12 H200 MK8s inference runs, paired with our fixes and constructive product proposals.
       </p>
+
+      <div class="glass-panel viz-card" style="margin-bottom:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            PRODUCT IMPACT vs ENGINEERING EFFORT RADAR (F1&ndash;F8 // CLICK ANY BEACON TO JUMP)
+          </div>
+          <span class="mono" style="font-size:0.72rem; color:var(--lime);">5 Quick Wins in Top-Left Quadrant</span>
+        </div>
+        <div class="viz-canvas-wrap">
+          <canvas id="feedback-matrix-canvas" aria-label="Interactive Product Feedback impact versus effort matrix"></canvas>
+        </div>
+      </div>
 
       <div class="fb-grid">
         <article class="fb-card">
@@ -485,5 +546,6 @@
   <script src="vendor/three.bundle.min.js" defer></script>
   <script src="js/topology.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/visuals.js" defer></script>
 </body>
 </html>

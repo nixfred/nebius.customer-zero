@@ -1,5 +1,5 @@
 """
-Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.6)
+Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v0.7)
 - Visible slides: Clean, executive/external-ready for Nebius recruiter, Hiring Manager,
   and enterprise Customers (zero internal agent/host chatter).
 - Speaker notes: Full presenter coaching, exact talk tracks, Nebius vocabulary cues,
@@ -252,10 +252,10 @@ s4_portal.text(
 portal_cards = [
     ("globe", "IMAX 3D WEBGL2 ENGINE", C["neon"],
      "Molten H200 SXM core (587W, 35C), Nebius us-central1 Warp-Gate, Saturn rings, Director Tour & Fullscreen."),
-    ("sliders", "COUPLED $100 FINOPS SIM", C["amber"],
-     "Toggle 1x <-> 8x H200 + 400G IB or Simulate Host Reboot (F3) to watch silicon power & telemetry morph live."),
-    ("chart-line", "LIVE GRAFANA + PROOFS", C["cyanBright"],
-     "Pairs with grafana.nixfred.com Prometheus metrics, raw H200 benchmark telemetry, and F1-F8 Product Feedback."),
+    ("sliders", "FINOPS OSCILLOSCOPE + SIM", C["amber"],
+     "Live $100 burn-rate curve + TTL gate coupled to 1x<->8x H200 + IB and F3 Reboot breach simulation."),
+    ("chart-line", "BENCH STUDIO + RADAR", C["cyanBright"],
+     "Interactive H200 tok/s, $/1M & HBM3e map, live Console proofs, and clickable F1-F8 Impact Radar."),
 ]
 for idx, (ic, head, col, desc) in enumerate(portal_cards):
     py = 1.12 + idx * 1.33
