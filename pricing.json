@@ -1,0 +1,22 @@
+{
+  "source": "static_table",
+  "currency": "USD",
+  "region": "us-central1",
+  "last_verified": "2026-12-12",
+  "disclaimer": "Static estimate only (nebius CLI not installed on this host). GPU compute only; excludes MK8s control plane, boot disks, and object storage. Verify live rates in the Nebius Console before applying.",
+  "platforms": {
+    "gpu-h200-sxm": {
+      "per_gpu_on_demand_usd_per_hour": 5.40,
+      "presets": {
+        "1gpu-16vcpu-200gb": {
+          "gpus": 1,
+          "on_demand_usd_per_hour": 5.40
+        },
+        "8gpu-128vcpu-1600gb": {
+          "gpus": 8,
+          "on_demand_usd_per_hour": 43.20
+        }
+      }
+    }
+  }
+}
