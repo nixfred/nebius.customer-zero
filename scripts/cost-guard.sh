@@ -339,7 +339,42 @@ cmd_preflight() {
     errors=$((errors + 1))
   fi
 
-  # 3. Git tracked secrets/state/plans/tfvars check
+  # 3. Optional S3-compatible Object Storage credentials check (WARN only, never prints values)
+  local s3_file s3_dir
+  s3_file="$(expand_tilde "${S3_ENV_FILE:-~/.nebius/s3-access-key.env}")"
+  s3_dir="$(dirname "$s3_file")"
+  if [[ ! -f "$s3_file" ]]; then
+    echo "WARN: S3 credentials file not found at $s3_file (only required for Object Storage / S3 usage)."
+  else
+    local s3_warn=0
+    local s3_dir_perms s3_file_perms
+    s3_dir_perms="$(stat -c '%a' "$s3_dir")"
+    s3_file_perms="$(stat -c '%a' "$s3_file")"
+    if [[ "$s3_dir_perms" != "700" ]]; then
+      echo "WARN: S3 credentials directory $s3_dir has permissions $s3_dir_perms (expected 700)."
+      s3_warn=1
+    fi
+    if [[ "$s3_file_perms" != "600" ]]; then
+      echo "WARN: S3 credentials file $s3_file has permissions $s3_file_perms (expected 600)."
+      s3_warn=1
+    fi
+    local missing_s3_vars=()
+    local s3_var
+    for s3_var in NEBIUS_S3_ACCESS_KEY_ID NEBIUS_S3_SECRET_ACCESS_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+      if ! grep -Eq "^[[:space:]]*(export[[:space:]]+)?${s3_var}=" "$s3_file"; then
+        missing_s3_vars+=("$s3_var")
+      fi
+    done
+    if [[ "${#missing_s3_vars[@]}" -gt 0 ]]; then
+      echo "WARN: S3 credentials file $s3_file is missing expected variable name(s): ${missing_s3_vars[*]}"
+      s3_warn=1
+    fi
+    if [[ "$s3_warn" -eq 0 ]]; then
+      echo "OK  : S3 credentials file verified ($s3_file, dir 700, file 600, 4 var names present)"
+    fi
+  fi
+
+  # 4. Git tracked secrets/state/plans/tfvars check
   if git -C "$REPO_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     local tracked_bad
     tracked_bad="$(git -C "$REPO_DIR" ls-files | grep -E \

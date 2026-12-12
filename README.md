@@ -45,7 +45,8 @@ Terraform / OpenTofu infrastructure scaffold for Fred's **Customer Zero** demo o
 Run `make preflight` before your first `plan`/`apply` (it also runs automatically inside `make apply`). It verifies:
 1. **3-var Service Account auth** (`NEBIUS_SA_ID`, `NEBIUS_SA_PUBLIC_KEY_ID`, `NEBIUS_SA_PRIVATE_KEY_FILE` with `~` expansion, `chmod 600`, and no `PENDING`/`REPLACE_ME` placeholders) **or** `NEBIUS_SA_CREDENTIALS_FILE` (or `sa_credentials_file` in `terraform.tfvars`) with `chmod 600`.
 2. `terraform.tfvars` exists and no longer contains `REPLACE_ME` placeholders.
-3. No Terraform state (`*.tfstate*`), plan files (`*.tfplan`, `tfplan.out`), local `*.tfvars`, or credential/key files are tracked in git.
+3. **Object Storage S3 env file (warn-only):** Checks `~/.nebius/s3-access-key.env` exists with dir `700`, file `600`, and all 4 expected variable names present (never prints values; emits `WARN` rather than `FAIL` since S3 keys are only needed for Object Storage usage).
+4. No Terraform state (`*.tfstate*`), plan files (`*.tfplan`, `tfplan.out`), local `*.tfvars`, or credential/key files are tracked in git.
 
 ### 4. Operational Gotchas & Caveats
 - **Preemptible Pricing Policy lock:** Nebius `nebius_billing_v1_pricing_policy` **cannot be modified or deleted while any VM is running under it** (`status.running_vm_count > 0` returns `FAILED_PRECONDITION`). To change `gpu_preemptible_max_price_usd` or switch off a spot pricing policy, scale `gpu_node_count = 0` or destroy the GPU node group first.
@@ -55,7 +56,9 @@ Run `make preflight` before your first `plan`/`apply` (it also runs automaticall
 
 ## Credentials & Required IDs (3-Var Setup)
 
-Fred's setup uses the **3-var Service Account method** (see committed [`env.example`](env.example), which contains no secrets):
+Fred's setup uses the **3-var Service Account method** (see committed [`env.example`](env.example), which contains no secrets).
+
+> **Pending from Fred:** The Service Account authorized key for **NixNet:Larry** (`serviceaccount-u00ha4jtw345g9krvd`, `editors` group, project `default-project-us-central1`) is still pending: private key at `~/.nebius/nixnet-larry.pem` (`chmod 600`) and its public key ID (`NEBIUS_SA_PUBLIC_KEY_ID`).
 
 ```bash
 # Ensure ~/.nebius is 700 and your private key is 600 (NEVER commit keys or .env)
@@ -68,6 +71,16 @@ export NEBIUS_SA_PRIVATE_KEY_FILE="~/.nebius/nixnet-larry.pem"
 ```
 
 *(Option A with a single `NEBIUS_SA_CREDENTIALS_FILE` JSON file at `chmod 600` is also supported.)*
+
+### Object Storage (S3-Compatible) Credentials
+
+Object Storage access keys live outside this repo at `~/.nebius/s3-access-key.env` (directory `700`, file `600`) and export `NEBIUS_S3_ACCESS_KEY_ID`, `NEBIUS_S3_SECRET_ACCESS_KEY`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`. **Never commit this file.**
+
+Load them into your shell when working with S3 / Object Storage:
+
+```bash
+set -a; source ~/.nebius/s3-access-key.env; set +a
+```
 
 Then copy `terraform.tfvars.example` to `terraform.tfvars` and set:
 - `project_id`: Your Nebius Project ID for `default-project-us-central1` (`nebius iam project list` or Nebius Console).
