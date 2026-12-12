@@ -104,10 +104,13 @@
           <div class="fabric-controls">
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn-sim amber" id="btn-sim-t0" type="button">Fire PII (Tier 0)</button>
-              <button class="btn-sim cyan" id="btn-sim-t1" type="button">Fire Spike (Tier 1)</button>
+              <button class="btn-sim cyan" id="btn-sim-t1" type="button">Preview Burst (Tier 1)</button>
               <button class="btn-sim lime" id="btn-sim-t2" type="button">Fire H200 (Tier 2)</button>
             </div>
-            <button class="btn-sim violet" id="btn-toggle-scale" type="button">Scale: 1x &rarr; 8x H200 + IB</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-sim violet" id="btn-toggle-scale" type="button">Scale: 1x &rarr; 8x H200 + IB</button>
+              <button class="btn-sim" id="btn-sim-reboot" type="button" style="border-color:rgba(248,113,113,0.45); color:var(--red);">Simulate Host Reboot (F3)</button>
+            </div>
           </div>
 
           <div class="fabric-telemetry">
@@ -237,7 +240,7 @@
           <div class="mod-name">modules/mk8s</div>
           <ul class="mod-list">
             <li>customer-zero-mk8s</li>
-            <li>etcd_cluster_size = 1 (3 HA)</li>
+            <li>single-node demo etcd (3 for prod HA)</li>
             <li>Public API + CIDR allowlist</li>
             <li>Kubeconfig CLI + YAML outputs</li>
           </ul>

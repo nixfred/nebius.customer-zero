@@ -477,6 +477,11 @@ cmd_guarded_apply() {
 
   local apply_args=()
   if [[ -f "$REPO_DIR/$plan_file" ]]; then
+    if [[ -f "$TFVARS_FILE" && "$TFVARS_FILE" -nt "$REPO_DIR/$plan_file" ]]; then
+      echo "REFUSED: $plan_file is older than $(basename "$TFVARS_FILE")!" >&2
+      echo "         Re-run 'make plan' so the saved plan matches your current tfvars and cost estimate." >&2
+      return 1
+    fi
     apply_args+=("$plan_file")
   fi
   if [[ -n "${EXTRA_ARGS:-}" ]]; then
