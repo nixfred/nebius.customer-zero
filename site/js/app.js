@@ -81,6 +81,7 @@
   const elFabric = document.getElementById('ft-fabric');
   const elRouted = document.getElementById('ft-routed');
   const btnScale = document.getElementById('btn-toggle-scale');
+  const btnTopoAdd7 = document.getElementById('topo-add-7gpus-btn');
   const btnReboot = document.getElementById('btn-sim-reboot');
   const btnRebootFin = document.getElementById('btn-sim-reboot-fin');
   const btnCloudTtl = document.getElementById('btn-cloud-ttl');
@@ -117,6 +118,11 @@
     if (btnScale) {
       btnScale.classList.toggle('active', is8x);
       btnScale.textContent = is8x ? 'Scale: 8x H200 + IB (Active)' : 'Scale: 1x -> 8x H200 + IB';
+    }
+    if (btnTopoAdd7) {
+      btnTopoAdd7.classList.toggle('active', is8x);
+      btnTopoAdd7.setAttribute('aria-pressed', is8x ? 'true' : 'false');
+      btnTopoAdd7.textContent = is8x ? '8x H200 + IB (Reset 1x)' : '+ Add 7 GPUs';
     }
     [btnReboot, btnRebootFin].forEach((b) => {
       if (!b) return;
@@ -843,5 +849,12 @@
         if (oldBanner) oldBanner.remove();
       }
     };
+    if (btnTopoAdd7) {
+      btnTopoAdd7.addEventListener('click', () => {
+        if (typeof window.setNebiusScale8x === 'function') {
+          window.setNebiusScale8x(state.gpus !== 8);
+        }
+      });
+    }
   }
 })();
