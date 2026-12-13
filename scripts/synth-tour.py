@@ -34,15 +34,13 @@ def load_elevenlabs_key():
 
 
 def synth_chapter(api_key, voice_id, model_id, text, out_path):
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128"
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_192"
     payload = json.dumps({
         "text": text,
         "model_id": model_id,
         "voice_settings": {
-            "stability": 0.45,
-            "similarity_boost": 0.80,
-            "style": 0.18,
-            "use_speaker_boost": True,
+            "stability": 0.42,
+            "similarity_boost": 0.78,
         },
     }).encode()
     req = urllib.request.Request(
