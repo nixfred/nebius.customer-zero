@@ -69,7 +69,7 @@
       "title": "4 Core Pillars Proven on Real Silicon",
       "section": "#pillars",
       "audio": "audio/tour-02.mp3",
-      "durationSec": 61.73,
+      "durationSec": 63.32,
       "beats": [
         {
           "atSec": 0,
@@ -81,7 +81,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 7.0,
+          "atSec": 7.1,
           "target": "#pillars .jd-card:nth-child(1)",
           "theme": "lime",
           "kicker": "01 // CUSTOMER DISCOVERY",
@@ -90,7 +90,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.6,
+          "atSec": 23.0,
           "target": "#pillars .jd-card:nth-child(2)",
           "theme": "cyan",
           "kicker": "02 // HANDS-ON AI INFRA",
@@ -99,7 +99,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 41.8,
+          "atSec": 43.1,
           "target": "#pillars .jd-card:nth-child(3)",
           "theme": "amber",
           "kicker": "03 // ENTERPRISE FINOPS",
@@ -108,7 +108,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 52.6,
+          "atSec": 54.2,
           "target": "#pillars .jd-card:nth-child(4)",
           "theme": "violet",
           "kicker": "04 // PRODUCT FEEDBACK LOOP",
@@ -117,7 +117,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Every single one of these four pillars was proven on live silicon and torn back down to zero idle spend. First, Customer Discovery and 3-Tier Hybrid AI Economics: keeping sensitive PII on Tier Zero local at zero egress, bursting spiky traffic to Token Factory, and landing sustained volume on H200 SXM. Second, Hands-On AI Infrastructure: modular OpenTofu I built with Ubuntu twenty-four oh-four and CUDA thirteen booted my H200 node in one minute fifty-four seconds, pushed fifteen hundred and five tokens per second on vLLM, and passed S3 SHA-256 verification. Third, Enterprise FinOps: my four-layer budget guard, failure-safe auto-destroy timer, twelve Infisical vault keys, and live PII egress firewall. And fourth, closing the Product Feedback Loop: eight reproducible findings from my live runs, each with an engineered fix and a clean product proposal."
+      "text": "Every single one of these four pillars was proven on live silicon and torn back down to zero idle spend. First, Customer Discovery and 3-Tier Hybrid AI Economics: keeping sensitive PII on Tier Zero local at zero egress, bursting spiky traffic to Token Factory, and landing sustained volume on H200 SXM. Second, Hands-On AI Infrastructure: modular OpenTofu I built with Ubuntu twenty-four oh-four and CUDA thirteen booted a rented Nebius H200 node in one minute fifty-four seconds, pushed fifteen hundred and five tokens per second on vLLM, and passed S3 SHA-256 verification. Third, Enterprise FinOps: my four-layer budget guard, failure-safe auto-destroy timer, twelve Infisical vault keys, and live PII egress firewall. And fourth, closing the Product Feedback Loop: eight reproducible findings from my live runs, each with an engineered fix and a clean product proposal."
     },
     {
       "id": 3,
@@ -351,7 +351,7 @@
       "title": "OpenTofu Provisioning DAG & 3D Telemetry DNA",
       "section": "#tofu-dag-canvas",
       "audio": "audio/tour-08.mp3",
-      "durationSec": 30.12,
+      "durationSec": 31.24,
       "beats": [
         {
           "atSec": 0,
@@ -373,7 +373,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 5.8,
+          "atSec": 6.0,
           "target": "#tofu-dag-canvas",
           "theme": "lime",
           "kicker": "MODULE 02 // modules/mk8s",
@@ -383,7 +383,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 7.3,
+          "atSec": 7.5,
           "target": "#tofu-dag-canvas",
           "theme": "violet",
           "kicker": "MODULE 03 // gpu-node-group",
@@ -393,7 +393,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 8.6,
+          "atSec": 8.9,
           "target": "#tofu-dag-canvas",
           "theme": "amber",
           "kicker": "MODULE 04 // object-storage",
@@ -403,7 +403,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 14.0,
+          "atSec": 14.1,
           "target": "#tofu-dag-canvas",
           "theme": "violet",
           "kicker": "VERIFIED BOOT // 1m54s READY",
@@ -413,7 +413,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 18.4,
+          "atSec": 19.6,
           "target": "#tofu-dag-canvas",
           "theme": "amber",
           "kicker": "VERIFIED STORAGE // SHA-256",
@@ -423,7 +423,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.3,
+          "atSec": 23.4,
           "target": ".dna-viewport",
           "theme": "lime",
           "kicker": "3D WEBGL2 TELEMETRY GENOME",
@@ -432,7 +432,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Here is the exact four-module OpenTofu dependency graph I built: VPC, Managed Kubernetes, GPU Node Group, and Object Storage. With Ubuntu twenty-four oh-four and CUDA thirteen pinned, my H200 node booted Ready in one minute and fifty-four seconds, passed an S3 SHA-256 round-trip check, fed live Prometheus metrics into the 3D Telemetry DNA strand I built below, and tore cleanly back down to zero resources."
+      "text": "Here is the exact four-module OpenTofu dependency graph I built: VPC, Managed Kubernetes, GPU Node Group, and Object Storage. With Ubuntu twenty-four oh-four and CUDA thirteen pinned, the rented Nebius H200 node booted Ready in one minute and fifty-four seconds, passed an S3 SHA-256 round-trip check, fed live Prometheus metrics into the 3D Telemetry DNA strand I built below, and tore cleanly back down to zero resources."
     },
     {
       "id": 9,
