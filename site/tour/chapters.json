@@ -10,7 +10,7 @@
       "scrollTop": true,
       "section": "#fabric",
       "audio": "audio/tour-01.mp3",
-      "durationSec": 43.89,
+      "durationSec": 49.16,
       "beats": [
         {
           "atSec": 0,
@@ -22,7 +22,7 @@
           "bubblePos": "bottom-right"
         },
         {
-          "atSec": 23.6,
+          "atSec": 24.4,
           "target": "#fabric-canvas",
           "theme": "cyan",
           "kicker": "LIVE 3-TIER HYBRID AI FABRIC",
@@ -31,7 +31,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 26.8,
+          "atSec": 27.6,
           "target": "#fabric-canvas",
           "theme": "amber",
           "kicker": "TIER 0 // ON-PREM SOVEREIGN",
@@ -41,7 +41,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 31.7,
+          "atSec": 36.2,
           "target": "#fabric-canvas",
           "theme": "cyan",
           "kicker": "TIER 1 // NEBIUS TOKEN FACTORY",
@@ -51,7 +51,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 35.0,
+          "atSec": 39.7,
           "target": "#fabric-canvas",
           "theme": "lime",
           "kicker": "TIER 2 // DEDICATED MK8s H200 SXM",
@@ -61,7 +61,7 @@
           "bubblePos": "left"
         }
       ],
-      "text": "Hi, I'm Fred Nix, an AI Infrastructure Architect who builds sovereign, production-grade GPU systems from bare metal to the cloud. Welcome to Nebius Customer Zero, where I put my own hundred dollar prepaid balance on Nebius AI Cloud in US Central One to prove how a regulated enterprise Customer goes from a local AI box to live NVIDIA H200 SXM silicon. Watch this live three-tier fabric right here. Sensitive prompts stay locked on Tier Zero on-prem with zero cloud egress. Bursty traffic belongs on Nebius Token Factory. And when sustained throughput wins on unit economics, traffic lands straight on dedicated Managed Service for Kubernetes running NVIDIA H200 SXM."
+      "text": "Hi, I'm Fred Nix, an AI Infrastructure Architect who builds sovereign, production-grade GPU systems from bare metal to the cloud. Welcome to Nebius Customer Zero, where I put my own hundred dollar prepaid balance on Nebius AI Cloud in US Central One to prove how a regulated enterprise Customer goes from a local AI box to live NVIDIA H200 SXM silicon. Watch this live three-tier fabric right here. Sensitive prompts stay locked on Tier Zero on-prem with zero cloud egress. When your data protection policy allows a prompt to go to the cloud, bursty traffic belongs on Nebius Token Factory. And when sustained throughput wins on unit economics, cleared traffic lands straight on dedicated Managed Service for Kubernetes running NVIDIA H200 SXM."
     },
     {
       "id": 2,
