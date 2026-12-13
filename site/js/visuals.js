@@ -346,7 +346,7 @@
         ctx.fillStyle = '#eef3fb';
         ctx.font = '800 22px "Kanit", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('143.8 GiB', cx, cy - 2);
+        ctx.fillText('141 GB', cx, cy - 2);
         ctx.fillStyle = '#5ef2c0';
         ctx.font = '700 10.5px "JetBrains Mono", monospace';
         ctx.fillText('HBM3e @ 4.8 TB/s', cx, cy + 18);

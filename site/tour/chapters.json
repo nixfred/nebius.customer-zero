@@ -327,7 +327,7 @@
           "target": "#h200-bench-canvas",
           "theme": "violet",
           "kicker": "141 GB HBM3e (4.8 TB/s)",
-          "title": "129.8 / 143.8 GiB VRAM (AWQ + KV Pool)",
+          "title": "126.8 / 141 GB HBM3e (AWQ + KV Pool)",
           "note": "Massive KV-cache headroom holds 32 concurrent streams under 4s p50.",
           "click": "[data-bench-mode='vram']",
           "bubblePos": "top-right"
