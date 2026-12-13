@@ -310,7 +310,7 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 38.69,
+      "durationSec": 41.33,
       "beats": [
         {
           "atSec": 0,
@@ -322,16 +322,17 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 23.0,
-          "target": "#feedback-matrix-canvas",
-          "theme": "cyan",
-          "kicker": "REACH FRED NIX",
-          "title": "nixfred.com  \u00b7  frednix@gmail.com",
-          "note": "Explore the live Grafana stack, Google Slides v1.3, or interact freely below.",
+          "atSec": 21.0,
+          "target": "#btn-live-slides",
+          "scrollTop": true,
+          "theme": "lime",
+          "kicker": "CHECK OUT THE PRESENTATION",
+          "title": "Click Open Live Google Slides Deck (v2.0)",
+          "note": "All-dark infographic deck + live H200 proof \u00b7 nixfred.com \u00b7 frednix@gmail.com",
           "bubblePos": "top-left"
         }
       ],
-      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight concrete, reproducible findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling. Five of them are quick wins sitting right in the top-left quadrant, each with a verified workaround and a clean proposal. Explore the live Grafana stack or executive deck up top, see more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight concrete, reproducible findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, live H200 benchmarks, and Day-2 roadmap. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
     }
   ]
 }

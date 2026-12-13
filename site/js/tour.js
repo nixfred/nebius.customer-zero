@@ -260,7 +260,7 @@
           state.beatIdx = bIdx;
           applyBeatVisual(b);
           // Smoothly glide any off-screen beat target into view (arrow points toward it while gliding!)
-          scrollToElement(b.scrollTo || b.target, false);
+          scrollToElement(b.scrollTo || b.target, Boolean(b.scrollTop));
           if (b.click) runProgrammaticClick(b.click);
         }
       });
@@ -376,7 +376,7 @@
       state.audio.pause();
       state.audio.onended = null;
     }
-    const audio = new Audio(`${ch.audio}?v=20261212-16`);
+    const audio = new Audio(`${ch.audio}?v=20261212-18`);
     audio.preload = 'auto';
     audio.onended = () => {
       if (!state.active || state.pausedByUser) return;
@@ -449,6 +449,10 @@
   function onClick(e) {
     if (!state.active || state.pausedByUser || state.programmatic || Date.now() < state.graceUntil) return;
     if (isInsideTourUi(e.target)) return;
+    if (e.target && e.target.closest && e.target.closest('#btn-live-slides')) {
+      stopTour();
+      return;
+    }
     triggerPauseModal('clicked the page');
   }
 
