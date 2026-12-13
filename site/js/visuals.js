@@ -494,14 +494,14 @@
   if (fbCanvas) {
     // x = Implementation Effort (0.1 easy -> 0.9 hard), y = Customer Friction Impact (0.1 low -> 0.95 critical)
     const nodes = [
-      { id: 'F1', label: 'OpenTofu Registry Mirror', x: 0.22, y: 0.68, col: '#38bdf8' },
-      { id: 'F2', label: 'Spot PricingPolicy Lock',  x: 0.62, y: 0.80, col: '#ffb347' },
-      { id: 'F3', label: 'Cloud-Side GPU Node TTL',  x: 0.72, y: 0.92, col: '#f87171' },
-      { id: 'F4', label: 'Unified TF Billing + CLI', x: 0.54, y: 0.72, col: '#38bdf8' },
-      { id: 'F5', label: 'Endpoint https:// Docs',   x: 0.14, y: 0.42, col: '#5ef2c0' },
-      { id: 'F6', label: 'Single-Node GPU Taint',    x: 0.30, y: 0.84, col: '#f87171' },
-      { id: 'F7', label: 'Default drivers_preset',   x: 0.26, y: 0.93, col: '#a3e635' },
-      { id: 'F8', label: 'OS + CUDA 13.0 Auto-Map',  x: 0.38, y: 0.86, col: '#a78bfa' },
+      { id: 'F1', label: 'OpenTofu Registry Mirror', x: 0.10, y: 0.54, col: '#38bdf8', align: 'right' },
+      { id: 'F2', label: 'Spot PricingPolicy Lock',  x: 0.65, y: 0.70, col: '#ffb347', align: 'right' },
+      { id: 'F3', label: 'Cloud-Side GPU Node TTL',  x: 0.82, y: 0.83, col: '#f87171', align: 'left' },
+      { id: 'F4', label: 'Unified TF Billing + CLI', x: 0.56, y: 0.57, col: '#38bdf8', align: 'right' },
+      { id: 'F5', label: 'Endpoint https:// Docs',   x: 0.14, y: 0.35, col: '#5ef2c0', align: 'right' },
+      { id: 'F6', label: 'Single-Node GPU Taint',    x: 0.16, y: 0.65, col: '#f87171', align: 'right' },
+      { id: 'F7', label: 'Default drivers_preset',   x: 0.27, y: 0.89, col: '#a3e635', align: 'right' },
+      { id: 'F8', label: 'OS + CUDA 13.0 Auto-Map',  x: 0.21, y: 0.77, col: '#a78bfa', align: 'right' },
     ];
     let hov = null;
     let t = 0;
@@ -531,9 +531,9 @@
 
     const drawFb = () => {
       t += 0.025;
-      const { ctx, W, H } = sizeCanvas(fbCanvas, 260);
+      const { ctx, W, H } = sizeCanvas(fbCanvas, 276);
       ctx.clearRect(0, 0, W, H);
-      const pad = { l: 58, r: 24, t: 26, b: 34 };
+      const pad = { l: 58, r: 24, t: 28, b: 34 };
       const cw = W - pad.l - pad.r;
       const ch = H - pad.t - pad.b;
 
@@ -598,8 +598,9 @@
 
         ctx.fillStyle = isH ? '#ffffff' : '#cbd5e1';
         ctx.font = `${isH ? '700' : '600'} 10px "JetBrains Mono", monospace`;
-        ctx.textAlign = n.x > 0.65 ? 'right' : 'left';
-        ctx.fillText(n.label, n.x > 0.65 ? px - 18 : px + 18, py + 3.5);
+        const toLeft = n.align === 'left' || (!n.align && n.x > 0.65);
+        ctx.textAlign = toLeft ? 'right' : 'left';
+        ctx.fillText(n.label, toLeft ? px - 18 : px + 18, py + 3.5);
       });
 
       requestAnimationFrame(drawFb);
