@@ -69,7 +69,7 @@
       "title": "4 Core Pillars Proven on Real Silicon",
       "section": "#pillars",
       "audio": "audio/tour-02.mp3",
-      "durationSec": 61.15,
+      "durationSec": 61.73,
       "beats": [
         {
           "atSec": 0,
@@ -99,7 +99,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 41.4,
+          "atSec": 41.8,
           "target": "#pillars .jd-card:nth-child(3)",
           "theme": "amber",
           "kicker": "03 // ENTERPRISE FINOPS",
@@ -108,7 +108,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 52.1,
+          "atSec": 52.6,
           "target": "#pillars .jd-card:nth-child(4)",
           "theme": "violet",
           "kicker": "04 // PRODUCT FEEDBACK LOOP",
@@ -117,7 +117,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Every single one of these four pillars was proven on live silicon and torn back down to zero idle spend. First, Customer Discovery and 3-Tier Hybrid AI Economics: keeping sensitive PII on Tier Zero local at zero egress, bursting spiky traffic to Token Factory, and landing sustained volume on H200 SXM. Second, Hands-On AI Infrastructure: modular OpenTofu with Ubuntu twenty-four oh-four and CUDA thirteen booted our H200 node in one minute fifty-four seconds, pushed fifteen hundred and five tokens per second on vLLM, and passed S3 SHA-256 verification. Third, Enterprise FinOps: our four-layer budget guard, failure-safe auto-destroy timer, twelve Infisical vault keys, and live PII egress firewall. And fourth, closing the Product Feedback Loop: eight reproducible findings from real runs, each with an engineered fix and a clean product proposal."
+      "text": "Every single one of these four pillars was proven on live silicon and torn back down to zero idle spend. First, Customer Discovery and 3-Tier Hybrid AI Economics: keeping sensitive PII on Tier Zero local at zero egress, bursting spiky traffic to Token Factory, and landing sustained volume on H200 SXM. Second, Hands-On AI Infrastructure: modular OpenTofu I built with Ubuntu twenty-four oh-four and CUDA thirteen booted my H200 node in one minute fifty-four seconds, pushed fifteen hundred and five tokens per second on vLLM, and passed S3 SHA-256 verification. Third, Enterprise FinOps: my four-layer budget guard, failure-safe auto-destroy timer, twelve Infisical vault keys, and live PII egress firewall. And fourth, closing the Product Feedback Loop: eight reproducible findings from my live runs, each with an engineered fix and a clean product proposal."
     },
     {
       "id": 3,
@@ -125,7 +125,7 @@
       "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
       "section": "#constellation",
       "audio": "audio/tour-03.mp3",
-      "durationSec": 41.25,
+      "durationSec": 42.37,
       "beats": [
         {
           "atSec": 0,
@@ -139,7 +139,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 11.8,
+          "atSec": 12.7,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "NEBIUS US-CENTRAL1 WARP-GATE",
@@ -149,7 +149,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 23.1,
+          "atSec": 23.9,
           "target": ".topo-viewport",
           "theme": "violet",
           "kicker": "8x H200 HGX + 400G INFINIBAND SURGE",
@@ -160,7 +160,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 38.2,
+          "atSec": 39.4,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "RETURN TO 1x H200 POC",
@@ -171,7 +171,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Here is the live hardware-accelerated WebGL topology of the entire stack. In the center is our NVIDIA H200 SXM core running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with vLLM, MK8s, S3 Object Storage, Infisical, and Grafana orbiting around it. Now watch what happens when a Customer scales from a single H200 PoC node to an eight-GPU HGX node with four hundred gigabit Quantum-2 InfiniBand. It is a three-line change in Terraform variables, zero re-architecture, and the entire silicon envelope scales cleanly."
+      "text": "Here is the live hardware-accelerated WebGL topology I built to visualize the entire stack. In the center is my NVIDIA H200 SXM core running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with vLLM, MK8s, S3 Object Storage, Infisical, and Grafana orbiting around it. Now watch what happens when a Customer scales from a single H200 PoC node to an eight-GPU HGX node with four hundred gigabit Quantum-2 InfiniBand. It is a three-line change in the Terraform variables I built, zero re-architecture, and the entire silicon envelope scales cleanly."
     },
     {
       "id": 4,
@@ -179,7 +179,7 @@
       "title": "3D SYNAPSE Distributed Trace Flight",
       "section": "#trace-flight",
       "audio": "audio/tour-04.mp3",
-      "durationSec": 26.44,
+      "durationSec": 26.59,
       "beats": [
         {
           "atSec": 0,
@@ -202,7 +202,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 19.7,
+          "atSec": 19.9,
           "target": ".sg-viewport",
           "theme": "violet",
           "kicker": "FLIGHT PATH // S3 + PROMETHEUS TELEMETRY",
@@ -212,7 +212,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Below that is our 3D SYNAPSE trace engine showing real service-to-service traffic across all eight components. Every prompt enters the three-tier router, hits our PII firewall in two milliseconds, and either stays local on Tier Zero or flies through Nebius MK8s into vLLM on H200, writes verified artifacts to S3 Object Storage, and streams live metrics straight into Prometheus and Grafana."
+      "text": "Below that is the 3D SYNAPSE trace engine I built to show real service-to-service traffic across all eight components. Every prompt enters my three-tier router, hits my PII firewall in two milliseconds, and either stays local on Tier Zero or flies through Nebius MK8s into vLLM on H200, writes verified artifacts to S3 Object Storage, and streams live metrics straight into Prometheus and Grafana."
     },
     {
       "id": 5,
@@ -220,7 +220,7 @@
       "title": "Interactive PII Egress Firewall Sandbox",
       "section": "#pii-sandbox",
       "audio": "audio/tour-05.mp3",
-      "durationSec": 26.91,
+      "durationSec": 26.75,
       "beats": [
         {
           "atSec": 0,
@@ -232,7 +232,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 10.4,
+          "atSec": 10.2,
           "target": "#pii-verdict",
           "theme": "red",
           "kicker": "PII INTERCEPTED // CLOUD BLOCKED",
@@ -242,7 +242,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 19.7,
+          "atSec": 19.6,
           "target": "#pii-verdict",
           "theme": "lime",
           "kicker": "CLEAN PROMPT // CLEARED FOR H200",
@@ -252,7 +252,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "This is how you keep regulated enterprise Customers comfortable adopting cloud GPUs. When an application explicitly requests H200, but the prompt contains a Social Security Number, our egress firewall intercepts it immediately and hard-locks it to Tier Zero local with zero bytes leaving premise. The moment a clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
+      "text": "This is how you keep regulated enterprise Customers comfortable adopting cloud GPUs. When an application explicitly requests H200, but the prompt contains a Social Security Number, the egress firewall I built intercepts it immediately and hard-locks it to Tier Zero local with zero bytes leaving premise. The moment a clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
     },
     {
       "id": 6,
@@ -260,7 +260,7 @@
       "title": "$100 Prepaid FinOps Guardrails & Finding F3",
       "section": "#finops",
       "audio": "audio/tour-06.mp3",
-      "durationSec": 34.43,
+      "durationSec": 34.35,
       "beats": [
         {
           "atSec": 0,
@@ -292,7 +292,7 @@
           "bubblePos": "top-right"
         }
       ],
-      "text": "CFOs always ask one question first: how do we stop engineers from burning fifty grand on forgotten GPUs overnight? We built a four-layer local guardrail that requires an explicit runtime window, blocks CLI and environment overrides, and arms an automatic destroy timer even if an apply fails halfway through. And we are brutally honest about Finding F3: if your local host reboots, that local timer dies and spend goes unbounded, which is exactly why in production we move TTL enforcement to a cloud-hosted controller."
+      "text": "CFOs always ask one question first: how do you stop engineers from burning fifty grand on forgotten GPUs overnight? I built a four-layer local guardrail that requires an explicit runtime window, blocks CLI and environment overrides, and arms an automatic destroy timer even if an apply fails halfway through. And I am brutally honest about Finding F3: if your local host reboots, that local timer dies and spend goes unbounded, which is exactly why in production I move TTL enforcement to a cloud-hosted controller."
     },
     {
       "id": 7,
@@ -300,7 +300,7 @@
       "title": "Live H200 SXM Benchmarks & Real Console Proof",
       "section": "#blueprint",
       "audio": "audio/tour-07.mp3",
-      "durationSec": 40.44,
+      "durationSec": 40.99,
       "beats": [
         {
           "atSec": 0,
@@ -313,7 +313,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 24.5,
+          "atSec": 25.2,
           "target": "#h200-bench-canvas",
           "theme": "cyan",
           "kicker": "UNIT ECONOMICS COLLAPSE",
@@ -323,7 +323,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 34.0,
+          "atSec": 34.7,
           "target": "#h200-bench-canvas",
           "theme": "violet",
           "kicker": "141 GB HBM3e (4.8 TB/s)",
@@ -333,7 +333,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 37.8,
+          "atSec": 38.5,
           "target": ".console-proof-grid",
           "theme": "amber",
           "kicker": "REAL NEBIUS CONSOLE CAPTURES",
@@ -343,7 +343,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "These are real numbers from our live Nebius H200 SXM run serving Qwen 2.5 32B AWQ on vLLM. Single-stream speed starts at seventy-nine tokens per second. At thirty-two concurrent requests, throughput jumps nineteen-x to fifteen hundred and five tokens per second while power only climbs from four eighty-nine to five eighty-seven watts. On GPU compute alone at five-forty an hour, unit cost collapses from nineteen dollars down to ninety-nine point seven cents per million output tokens, backed by one hundred forty-one gigabytes of HBM3e and real Nebius Console captures right below."
+      "text": "These are real numbers from my live Nebius H200 SXM run serving Qwen 2.5 32B AWQ on vLLM. Single-stream speed starts at seventy-nine tokens per second. At thirty-two concurrent requests, throughput jumps nineteen-x to fifteen hundred and five tokens per second while power only climbs from four eighty-nine to five eighty-seven watts. On GPU compute alone at five-forty an hour, unit cost collapses from nineteen dollars down to ninety-nine point seven cents per million output tokens, backed by one hundred forty-one gigabytes of HBM3e and real Nebius Console captures right below."
     },
     {
       "id": 8,
@@ -351,7 +351,7 @@
       "title": "OpenTofu Provisioning DAG & 3D Telemetry DNA",
       "section": "#tofu-dag-canvas",
       "audio": "audio/tour-08.mp3",
-      "durationSec": 29.57,
+      "durationSec": 30.12,
       "beats": [
         {
           "atSec": 0,
@@ -363,7 +363,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 4.1,
+          "atSec": 4.6,
           "target": "#tofu-dag-canvas",
           "theme": "cyan",
           "kicker": "MODULE 01 // modules/vpc",
@@ -373,7 +373,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 5.2,
+          "atSec": 5.8,
           "target": "#tofu-dag-canvas",
           "theme": "lime",
           "kicker": "MODULE 02 // modules/mk8s",
@@ -383,7 +383,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 6.7,
+          "atSec": 7.3,
           "target": "#tofu-dag-canvas",
           "theme": "violet",
           "kicker": "MODULE 03 // gpu-node-group",
@@ -393,7 +393,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 8.0,
+          "atSec": 8.6,
           "target": "#tofu-dag-canvas",
           "theme": "amber",
           "kicker": "MODULE 04 // object-storage",
@@ -403,7 +403,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 13.5,
+          "atSec": 14.0,
           "target": "#tofu-dag-canvas",
           "theme": "violet",
           "kicker": "VERIFIED BOOT // 1m54s READY",
@@ -413,7 +413,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 18.1,
+          "atSec": 18.4,
           "target": "#tofu-dag-canvas",
           "theme": "amber",
           "kicker": "VERIFIED STORAGE // SHA-256",
@@ -423,7 +423,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.0,
+          "atSec": 22.3,
           "target": ".dna-viewport",
           "theme": "lime",
           "kicker": "3D WEBGL2 TELEMETRY GENOME",
@@ -432,7 +432,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Here is the exact four-module OpenTofu dependency graph, VPC, Managed Kubernetes, GPU Node Group, and Object Storage. With Ubuntu twenty-four oh-four and CUDA thirteen pinned, our H200 node booted Ready in one minute and fifty-four seconds, passed an S3 SHA-256 round-trip check, fed live Prometheus metrics into our 3D Telemetry DNA strand below, and tore cleanly back down to zero resources."
+      "text": "Here is the exact four-module OpenTofu dependency graph I built: VPC, Managed Kubernetes, GPU Node Group, and Object Storage. With Ubuntu twenty-four oh-four and CUDA thirteen pinned, my H200 node booted Ready in one minute and fifty-four seconds, passed an S3 SHA-256 round-trip check, fed live Prometheus metrics into the 3D Telemetry DNA strand I built below, and tore cleanly back down to zero resources."
     },
     {
       "id": 9,
