@@ -60,7 +60,7 @@ BODY = "Carlito"
 MONO = "DejaVu Sans Mono"
 
 deck = Deck(
-    "Nebius Customer Zero v2.1 - 3-Tier Hybrid AI Cloud on H200 SXM",
+    "Nebius Customer Zero v2.2 - 3-Tier Hybrid AI Cloud on H200 SXM",
     palette="midnight_exec",
     icon_family="fa-solid",
 )
@@ -81,7 +81,7 @@ def chrome(s, kicker, title, slide_num):
         size=19.0, font=TITLE, bold=True, color=C["white"], anchor="top",
     )
     s.text(
-        "NEBIUS CUSTOMER ZERO v2.1  |  FRED NIX (@nixfred)  |  nebius.nixfred.com",
+        "NEBIUS CUSTOMER ZERO v2.2  |  FRED NIX (@nixfred)  |  nebius.nixfred.com",
         0.45, 5.29, 7.6, 0.24,
         size=8.0, font=MONO, bold=True, char_spacing=1.0, color=C["slate500"],
     )
@@ -108,7 +108,7 @@ s1.rect(0, 0.09, 0.14, 5.535, fill=C["cyan"])
 
 s1.rect(0.65, 0.72, 5.55, 0.34, fill=C["card"], line=C["neon"], line_w=1)
 s1.text(
-    "CUSTOMER ZERO v2.0  |  us-central1  |  NVIDIA H200 SXM",
+    "CUSTOMER ZERO v2.2  |  us-central1  |  NVIDIA H200 SXM",
     0.75, 0.74, 5.35, 0.30,
     size=8.8, font=MONO, bold=True, char_spacing=1.2, color=C["neon"], anchor="middle",
 )
@@ -145,7 +145,7 @@ for (x, w), (ic, lbl, big, sub, col) in zip(cols(3, 0.65, 8.7, gap=0.25), cover_
     s1.text(sub, x + 0.18, y + 1.14, w - 0.36, 0.28, size=8.8, font=BODY, color=col, anchor="middle")
 
 s1.text(
-    "Fred Nix (@nixfred)  |  Live Portal: nebius.nixfred.com  |  Observability: grafana.nixfred.com  |  Dec 2026",
+    "Fred Nix (@nixfred)  |  Portal: nebius.nixfred.com  |  Grafana: graf.nixnet.dev  |  nixfred.com  |  Dec 2026",
     0.65, 5.14, 8.7, 0.28,
     size=9.0, font=MONO, color=C["slate400"],
 )
@@ -288,7 +288,7 @@ s4.notes(
     "2) 3D Celestial Sphere (#topology): Real-time 3D topology around the rented H200 SXM core, with live 1x -> 8x H200 HGX + 400G Quantum-2 "
     "InfiniBand cluster expansion (7 sibling H200 cores + twin 400G IB rings igniting in 3D). "
     "3) 3D SYNAPSE Trace Engine (#trace-flight) & Self-Driving Audio Walkthrough: 9 skippable chapters with synchronized visual focus and live "
-    "Prometheus/Grafana metrics at https://grafana.nixfred.com."
+    "Prometheus/Grafana metrics at https://graf.nixnet.dev/."
 )
 
 
@@ -329,7 +329,7 @@ for idx, (ic, name, col, tags) in enumerate(mods):
 s5.rect(0.45, 4.52, 9.1, 0.58, fill=C["cardAlt"], line=C["cyan"], line_w=1)
 s5.icon("chart-line", 0.64, 4.70, 0.22, color=C["cyan"])
 s5.text(
-    "Portal: nebius.nixfred.com   |   Grafana: grafana.nixfred.com (Prometheus/Loki/Tempo)   |   Vault: Infisical (0 secrets in Git)",
+    "Portal: nebius.nixfred.com   |   Grafana: graf.nixnet.dev (Prometheus/Loki/Tempo)   |   Vault: Infisical (0 secrets in Git)",
     0.96, 4.64, 8.45, 0.34, size=9.2, font=MONO, bold=True, color=C["white"], anchor="middle",
 )
 
@@ -340,7 +340,7 @@ s5.notes(
     "PricingPolicy, and Object Storage Bucket all take the Nebius Project ID (`NixNet` in `us-central1`). "
     "2) Verified GPU Boot: Explicitly pinning `template.os = \"ubuntu24.04\"` + `gpu_settings.drivers_preset = \"cuda13.0\"` brought the "
     "1x H200 SXM node to `Ready` with `nvidia.com/gpu: 1` and NVIDIA Driver 580.196.07 in 1 minute 54 seconds. "
-    "3) Observability & Secret Hygiene: Grafana Alloy scrapes the 3-tier router every 15s into Prometheus/Grafana (`grafana.nixfred.com`), "
+    "3) Observability & Secret Hygiene: Grafana Alloy scrapes the 3-tier router every 15s into Prometheus/Grafana (`graf.nixnet.dev`), "
     "and zero credentials are committed to git (all 12 keys vaulted in Infisical with strict `chmod 600` local key files)."
 )
 
@@ -416,41 +416,42 @@ s7 = deck.add_slide(bg=C["bgDark"], anchor="proof")
 chrome(s7, "Verified Execution", "Live Nebius Console captures & H200 SXM pod telemetry", 7)
 
 s7.rect(0.45, 1.14, 4.45, 1.90, fill=C["card"], line=C["neon"], line_w=1)
-s7.text("MK8s CLUSTER (K8s v1.36.6 · 1m54s READY)", 0.58, 1.20, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["neon"])
+s7.text("MK8s CLUSTER (MID-PROVISION 12:53 ET)", 0.58, 1.20, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["neon"])
 s7.image(str(PROOFS / "nebius-mk8s-provisioning.png"), 0.55, 1.45, w=4.25, h=1.22)
-s7.text("customer-zero-mk8s live in Project NixNet (us-central1)", 0.58, 2.74, 4.20, 0.22, size=8.4, font=BODY, color=C["slate400"])
+s7.text("Ready state (1m54s) verified in raw kubectl/nvidia-smi logs", 0.58, 2.74, 4.20, 0.22, size=8.4, font=BODY, color=C["slate400"])
 
 s7.rect(5.10, 1.14, 4.45, 1.90, fill=C["card"], line=C["amber"], line_w=1)
-s7.text("OBJECT STORAGE (500 GiB CAP · SHA-256)", 5.23, 1.20, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["amber"])
+s7.text("OBJECT STORAGE (500 GiB CAP · POST-CLEANUP)", 5.23, 1.20, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["amber"])
 s7.image(str(PROOFS / "nebius-s3-bucket.png"), 5.20, 1.45, w=4.25, h=1.22)
-s7.text("nixnet-customer-zero-2026: PUT 200 / GET 200 / DEL 204", 5.23, 2.74, 4.20, 0.22, size=8.4, font=BODY, color=C["slate400"])
+s7.text("0 objects left after PUT 200 / GET 200 / DEL 204 cleanup", 5.23, 2.74, 4.20, 0.22, size=8.4, font=BODY, color=C["slate400"])
 
 s7.rect(0.45, 3.18, 4.45, 1.92, fill=C["card"], line=C["cyan"], line_w=1)
-s7.text("NEBIUS OBSERVABILITY + GRAFANA STACK", 0.58, 3.24, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["cyan"])
+s7.text("NEBIUS OBSERVABILITY + graf.nixnet.dev", 0.58, 3.24, 4.20, 0.22, size=8.0, font=MONO, bold=True, color=C["cyan"])
 s7.image(str(PROOFS / "nebius-observability-overview.png"), 0.55, 3.49, w=4.25, h=1.26)
-s7.text("Live bucket & cluster metrics + external Prometheus/Grafana", 0.58, 4.82, 4.20, 0.22, size=8.4, font=BODY, color=C["slate400"])
+s7.text("Project NixNet view + external Grafana at graf.nixnet.dev", 0.58, 4.82, 4.20, 0.22, size=8.4, font=BODY, color=C["slate400"])
 
 s7.rect(5.10, 3.18, 4.45, 1.92, fill=C["cardAlt"], line=C["neon"], line_w=1.2)
-s7.text("LIVE POD PROOF: nvidia-smi + $0 TEARDOWN", 5.25, 3.26, 4.15, 0.24, size=8.4, font=MONO, bold=True, color=C["neon"])
+s7.text("RAW POD PROOF: nebius.nixfred.com/proofs/", 5.25, 3.26, 4.15, 0.24, size=8.4, font=MONO, bold=True, color=C["neon"])
 s7.text(
     "GPU  : NVIDIA H200 SXM (00000000:8D:00.0)\n"
     "DRV  : 580.196.07  |  CUDA 13.0  |  u24.04\n"
-    "VRAM : 129,811 / 143,771 MiB (90.3% KV+AWQ)\n"
-    "LOAD : 91-95% Util | 489-587W / 700W | 35C\n"
-    "PROM : 62 Tier-2 reqs + PII Tier-0 hard-lock\n"
+    "VRAM : 127,739 / 143,771 MiB (vLLM PID 80)\n"
+    "LOAD : 91-95% Util | 489-587W / 700W | 34C\n"
+    "PROM : 62 Tier-2 reqs + demo Tier-0 router\n"
     "STOP : tofu destroy -> 0 res | 0 timers | $0",
     5.25, 3.56, 4.18, 1.44, size=8.2, font=MONO, color=C["slate200"],
 )
 
 s7.notes(
     "LIVE NEBIUS CONSOLE & SILICON VERIFICATION: "
-    "Direct captures from Project NixNet (`us-central1`) verifying end-to-end execution across compute, storage, and observability: "
-    "1) Managed Service for Kubernetes: `customer-zero-mk8s` provisioned via OpenTofu with the H200 SXM node joining K8s v1.36.6 in 1m54s. "
-    "2) Object Storage: `nixnet-customer-zero-2026` enforcing a 500 GiB quota ceiling, verified with an end-to-end SigV4 PUT 200 / GET 200 / "
-    "DELETE 204 round-trip of the 5,631-byte live telemetry JSON (SHA-256 checksum matched). "
-    "3) Observability: Nebius native bucket and cluster telemetry paired with external Prometheus/Grafana (`grafana.nixfred.com`). "
-    "4) GPU Telemetry & Teardown: `nvidia-smi` inside `vllm-h200` confirmed 141 GB HBM3e, Driver 580.196.07, 35C idle / 587W peak, followed by "
-    "clean `tofu destroy` back to 0 resources and $0 idle spend."
+    "Direct captures from Project NixNet (`us-central1`) paired with raw public proof logs at https://nebius.nixfred.com/proofs/: "
+    "1) Managed Service for Kubernetes: console screenshot captured mid-provision at 12:53 ET; Ready state (K8s v1.36.6, nvidia.com/gpu=1, 1m54s) "
+    "is verified verbatim in https://nebius.nixfred.com/proofs/cluster-snapshot.txt. "
+    "2) Object Storage: `nixnet-customer-zero-2026` (500 GiB quota) captured at 0 objects after automated PUT 200 / GET 200 / DELETE 204 cleanup "
+    "of the 5,631-byte telemetry JSON (published at https://nebius.nixfred.com/proofs/h200-full-telemetry.json). "
+    "3) Observability: Nebius native bucket and cluster telemetry paired with external Prometheus/Grafana (`graf.nixnet.dev`). "
+    "4) GPU Telemetry & Teardown: `nvidia-smi` inside `vllm-h200` (https://nebius.nixfred.com/proofs/nvidia-smi-h200.txt) confirmed NVIDIA H200, "
+    "Driver 580.196.07, CUDA 13.0, 127,739 / 143,771 MiB VRAM, followed by clean `tofu destroy` back to 0 resources and $0 idle spend."
 )
 
 
@@ -881,7 +882,7 @@ s12.notes(
 # =============================================================================
 # SLIDE 21: ENTERPRISE Q&A & LIVE ARTIFACTS (ALL-DARK EXECUTIVE CLOSE)
 # =============================================================================
-s13 = deck.add_slide(bg=C["bgDark"], anchor="last")
+s13 = deck.add_slide(bg=C["bgDark"], anchor="qa")
 chrome(s13, "Enterprise Readiness", "Hard Customer questions answered + live artifacts", 21)
 
 qas = [
@@ -906,8 +907,8 @@ for (x, y, w, h), (q, col, a) in zip(grid(2, 2, 0.45, 1.14, 9.1, 3.24, gap_x=0.2
 # Bottom CTA / Contact Strip
 s13.rect(0.45, 4.54, 9.1, 0.56, fill=C["cardLime"], line=C["neon"], line_w=1.2)
 s13.text(
-    "LIVE PORTAL: nebius.nixfred.com   |   GRAFANA: grafana.nixfred.com   |   WEB: nixfred.com   |   frednix@gmail.com",
-    0.60, 4.66, 8.80, 0.32, size=9.4, font=MONO, bold=True, color=C["neon"], align="center", anchor="middle",
+    "nebius.nixfred.com  |  graf.nixnet.dev  |  nixfred.com  |  nixfred.cloud  |  radio.nixfred.com",
+    0.55, 4.66, 8.90, 0.32, size=8.8, font=MONO, bold=True, color=C["neon"], align="center", anchor="middle",
 )
 
 s13.notes(
@@ -916,8 +917,67 @@ s13.notes(
     "InfiniBand Fabric Note: In `us-central1`, `us-central1-a` serves the H200 NVLink fabric (`us-central1-b` serves B200); always confirm active "
     "project fabric quota before provisioning multi-node 8x H200 clusters. "
     "Security & Compliance Summary: Zero credentials in git, `chmod 600` local key files, Infisical vault backup (12 keys SHA-256 verified), "
-    "`make preflight` automated secret-leak checks, and a live 2ms Tier 0 Patient ePHI / 42 CFR Part 2 firewall enforcing zero cloud egress. "
-    "Live Portal: https://nebius.nixfred.com | Findings Sheet: https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit | Contact: frednix@gmail.com."
+    "`make preflight` automated secret-leak checks, and a demo 2ms Tier 0 local-first policy router illustrating a reference segmentation pattern "
+    "(production regulated workloads pair this pattern with audited DLP and signed BAAs). "
+    "Live Portal: https://nebius.nixfred.com | Findings Sheet: https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing | Contact: frednix@gmail.com."
+)
+
+# =============================================================================
+# SLIDE 22: THANK YOU & LIVE SITES ECOSYSTEM (ALL-DARK FINALE)
+# =============================================================================
+s22 = deck.add_slide(bg=C["bgDark"], anchor="last")
+chrome(s22, "Thank You & Connect", "Fred Nix (@nixfred everywhere) | Live Sites & Raw Proofs", 22)
+
+# Top Hero Connect Banner
+s22.rect(0.45, 1.12, 9.10, 0.84, fill=C["cardLime"], line=C["neon"], line_w=1.4)
+s22.text("Thank You.", 0.65, 1.18, 2.50, 0.44, size=24, font=TITLE, bold=True, color=C["neon"])
+s22.text(
+    "Provisioned, benchmarked on live NVIDIA H200 SXM silicon, documented for engineering handoff, and torn down to $0 idle.",
+    0.65, 1.62, 8.70, 0.26, size=9.2, font=BODY, color=C["slate200"],
+)
+s22.text(
+    "frednix@gmail.com   |   linkedin.com/in/nixfred   |   github.com/nixfred   |   @nixfred",
+    3.25, 1.24, 6.10, 0.30, size=9.0, font=MONO, bold=True, color=C["white"], align="right", anchor="middle",
+)
+
+# 4 Ecosystem Site Cards (2x2 Grid)
+sites = [
+    ("01 // PERSONAL HUB", "nixfred.com", C["neon"],
+     "Flagship home base: sovereign AI infrastructure, bare-metal GPU builds, engineering essays, and live projects."),
+    ("02 // LIVE OBSERVABILITY", "graf.nixnet.dev", C["cyan"],
+     "Real-time Prometheus, Loki, Tempo & Pyroscope telemetry with hardware-accelerated 3D WebGL2 fleet visuals."),
+    ("03 // SOVEREIGN AI ADVISORY", "nixfred.cloud", C["violet"],
+     "Enterprise AI architecture, hybrid on-prem to cloud GPU landing zones, and hands-on executive advisory."),
+    ("04 // 24/7 LIVE AI RADIO", "radio.nixfred.com", C["amber"],
+     "NIX/FM: live 24/7 AI-powered talk radio running on local bare-metal GPU silicon with multi-host broadcasts."),
+]
+
+for (x, y, w, h), (kicker, url, col, desc) in zip(grid(2, 2, 0.45, 2.12, 9.10, 2.28, gap_x=0.24, gap_y=0.18), sites):
+    s22.rect(x, y, w, h, fill=C["card"], line=col, line_w=1.1)
+    s22.rect(x, y, 0.08, h, fill=col)
+    s22.text(kicker, x + 0.20, y + 0.10, w - 0.32, 0.20, size=8.0, font=MONO, bold=True, color=C["slate400"])
+    s22.text(url, x + 0.20, y + 0.30, w - 0.32, 0.30, size=13.5, font=TITLE, bold=True, color=col)
+    s22.text(desc, x + 0.20, y + 0.62, w - 0.32, h - 0.68, size=8.8, font=BODY, color=C["slate200"])
+
+# Bottom Live Portal + Raw Proofs Strip
+s22.rect(0.45, 4.54, 9.10, 0.56, fill=C["cardAlt"], line=C["cyan"], line_w=1.1)
+s22.text(
+    "PORTAL: nebius.nixfred.com  |  RAW PROOFS: /proofs/nvidia-smi-h200.txt · cluster-snapshot.txt · h200-full-telemetry.json",
+    0.55, 4.66, 8.90, 0.32, size=8.0, font=MONO, bold=True, color=C["cyan"], align="center", anchor="middle",
+)
+
+s22.notes(
+    "THANK YOU & LIVE ECOSYSTEM (FRED NIX / @nixfred EVERYWHERE): "
+    "Everything demonstrated in this Customer Zero deck was built, provisioned via OpenTofu, benchmarked on live NVIDIA H200 SXM silicon "
+    "in Nebius us-central1, documented for engineering handoff, and torn back down to $0 idle spend. Explore the live sites and verbatim "
+    "proof artifacts directly: "
+    "1) Interactive Customer Zero Portal: https://nebius.nixfred.com (10-chapter voice walkthrough, interactive CFO/CEO/CRO ROI workbench, "
+    "3x WebGL2 mission control engines, demo PII policy router, $100 FinOps guardrail simulator, and raw silicon proofs under /proofs/). "
+    "2) Personal Hub: https://nixfred.com (sovereign AI infrastructure, bare-metal GPU builds, engineering essays, and active projects). "
+    "3) Live Observability Stack: https://graf.nixnet.dev/ (real-time Prometheus, Loki, Tempo, and Pyroscope telemetry). "
+    "4) Sovereign AI Advisory: https://nixfred.cloud (enterprise AI architecture and hybrid on-prem to cloud GPU landing zones). "
+    "5) NIX/FM 24/7 Live AI Radio: https://radio.nixfred.com (multi-host AI talk radio running on local bare-metal GPU silicon). "
+    "6) Direct Connect: https://www.linkedin.com/in/nixfred/ | https://github.com/nixfred | frednix@gmail.com."
 )
 
 out_path = ROOT / "nebius-customer-zero-demo-playbook.pptx"
