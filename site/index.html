@@ -57,11 +57,11 @@
 
       <nav class="hud-nav" aria-label="Primary navigation">
         <a href="#pillars">4 Pillars</a>
+        <a href="#blueprint">H200 Proof</a>
         <a href="#executive">C-Suite &amp; AI Ops</a>
+        <a href="#finops">$100 FinOps</a>
         <a href="#constellation">3D Sphere</a>
         <a href="#trace-flight">3D Trace</a>
-        <a href="#finops">$100 FinOps</a>
-        <a href="#blueprint">H200 Proof</a>
         <a href="#dna-strand">3D DNA</a>
         <a href="#feedback">F1-F8</a>
       </nav>
@@ -217,7 +217,7 @@
       </div>
 
       <!-- PLAIN-ENGLISH ACRONYM KEY FOR NON-GPU / SOURCER READERS -->
-      <details class="glass-panel glossary-strip" id="plain-english-key" open>
+      <details class="glass-panel glossary-strip" id="plain-english-key">
         <summary class="glossary-summary">
           <span class="panel-head-title">
             <span class="sig-dot" style="background:var(--cyan);"></span>
@@ -236,6 +236,133 @@
           <div class="gloss-item"><strong>Demo Policy Scope</strong><span>The local-routing firewall here illustrates a reference architecture; production regulated workloads pair it with audited DLP and signed BAAs.</span></div>
         </div>
       </details>
+    </section>
+
+    <!-- VERIFIED OPENTOFU LANDING ZONE BLUEPRINT -->
+    <section id="blueprint">
+      <div class="sec-kicker">Live H200 SXM Silicon Proof &amp; Infrastructure as Code</div>
+      <h2 class="sec-title">Live H200 SXM Benchmarks, Console Proof &amp; OpenTofu Modules</h2>
+      <p class="sec-lead">
+        Measured live on Nebius AI Cloud (<span class="mono">us-central1</span>, project <span class="mono">NixNet</span>) with <span class="mono">ubuntu24.04</span> + <span class="mono">cuda13.0</span> (Driver <span class="mono">580.196.07</span>, MK8s <span class="mono">v1.36.6</span>) and torn down cleanly to <span class="mono">$0</span> idle.
+      </p>
+
+      <div class="glass-panel viz-card" style="margin-bottom:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            LIVE H200 SXM TELEMETRY STUDIO (Qwen2.5-32B-AWQ · 100 LIVE REQUESTS · 17,844 OUTPUT TOKENS)
+          </div>
+          <div class="viz-mode-tabs">
+            <button type="button" class="pill-tab active" data-bench-mode="tps">Throughput (79 &rarr; 1,505 tok/s)</button>
+            <button type="button" class="pill-tab" data-bench-mode="cost">Unit Cost ($19 &rarr; $0.997/1M)</button>
+            <button type="button" class="pill-tab" data-bench-mode="vram">HBM3e VRAM Map (141 GB)</button>
+          </div>
+        </div>
+        <div class="viz-canvas-wrap">
+          <canvas id="h200-bench-canvas" aria-label="Interactive NVIDIA H200 SXM concurrency throughput, unit cost, and HBM3e VRAM chart"></canvas>
+        </div>
+      </div>
+
+      <div class="console-proof-grid" style="margin-bottom:14px;">
+        <figure class="console-card">
+          <div class="console-card-head"><span>NEBIUS CONSOLE // MK8s CLUSTER</span><span class="badge-ok">PROVISIONING SNAPSHOT</span></div>
+          <img src="/img/nebius-mk8s.png" alt="Nebius Console showing customer-zero-mk8s cluster during provisioning" loading="lazy">
+          <figcaption>Captured mid-provision (12:53 ET) as <span class="mono">customer-zero-mk8s</span> spun up in <span class="mono">us-central1</span>. Ready state (<span class="mono">v1.36.6</span>, <span class="mono">nvidia.com/gpu=1</span>) verified in raw <span class="mono">kubectl</span> &amp; <span class="mono">nvidia-smi</span> logs directly below.</figcaption>
+        </figure>
+        <figure class="console-card">
+          <div class="console-card-head"><span>NEBIUS CONSOLE // S3 BUCKET</span><span class="badge-ok">500 GiB CAP</span></div>
+          <img src="/img/nebius-s3.png" alt="Nebius Console showing nixnet-customer-zero-2026 S3 bucket with 500 GiB quota" loading="lazy">
+          <figcaption><span class="mono">nixnet-customer-zero-2026</span> (500 GiB quota) captured at 0 objects after automated <span class="mono">PUT 200 &rarr; GET 200 &rarr; DELETE 204</span> cleanup of the 5,631B telemetry JSON (raw artifact linked below).</figcaption>
+        </figure>
+        <figure class="console-card">
+          <div class="console-card-head"><span>NEBIUS CONSOLE // OBSERVABILITY</span><span class="badge-ok">PROJECT NIXNET</span></div>
+          <img src="/img/nebius-obs.png" alt="Nebius Console Observability Overview for Project NixNet" loading="lazy">
+          <figcaption>Nebius Console Observability view of Project NixNet, paired with external Prometheus/Grafana at <span class="mono">graf.nixnet.dev</span>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="glass-panel" id="raw-silicon-proof" style="padding:16px 18px; margin-bottom:18px; border:1px solid rgba(163,230,53,0.34);">
+        <div class="panel-head" style="margin-bottom:10px; flex-wrap:wrap; gap:10px;">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            VERBATIM RAW SILICON &amp; CLUSTER PROOF (DEC 12 2026 &bull; LIVE H200 SXM RUN)
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn" style="padding:4px 10px; font-size:0.72rem;" href="/proofs/nvidia-smi-h200.txt" target="_blank" rel="noopener">Raw nvidia-smi (.txt) &rarr;</a>
+            <a class="btn" style="padding:4px 10px; font-size:0.72rem;" href="/proofs/cluster-snapshot.txt" target="_blank" rel="noopener">Raw kubectl snapshot (.txt) &rarr;</a>
+            <a class="btn" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(163,230,53,0.55); color:var(--lime);" href="/proofs/h200-full-telemetry.json" target="_blank" rel="noopener">Raw 5,631B telemetry (.json) &rarr;</a>
+          </div>
+        </div>
+        <pre class="mono" style="margin:0; padding:12px 14px; background:rgba(5,9,18,0.88); border:1px solid var(--line); border-radius:10px; font-size:0.74rem; line-height:1.45; color:#cbd5e1; overflow-x:auto;"># kubectl get nodes -o wide (2026-12-12T18:01:10Z | customer-zero-mk8s, us-central1)
+computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.0-1025-nvidia   allocatable: nvidia.com/gpu=1
+
+# nvidia-smi inside vllm-h200 pod (Sat Dec 12 10:03:53 2026)
+| NVIDIA-SMI 580.196.07   Driver Version: 580.196.07   CUDA Version: 13.0 |
+|   0  NVIDIA H200   On  |  34C  P0  118W / 700W  |  127739MiB / 143771MiB  |  PID 80 /usr/bin/python3 (vLLM) |</pre>
+      </div>
+
+      <div class="glass-panel viz-card" style="margin-bottom:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            INTERACTIVE OPENTOFU PROVISIONING DAG (5 RESOURCES &rarr; 1m54s H200 BOOT &rarr; CLEAN $0 TEARDOWN)
+          </div>
+          <div class="viz-mode-tabs">
+            <button type="button" class="pill-tab active" id="btn-dag-replay">Replay Live Apply &rarr; Destroy</button>
+          </div>
+        </div>
+        <div class="viz-canvas-wrap">
+          <canvas id="tofu-dag-canvas" aria-label="Animated OpenTofu dependency graph for VPC, MK8s, H200 GPU node group, and S3 bucket"></canvas>
+        </div>
+      </div>
+
+      <div class="mod-grid">
+        <div class="mod-card">
+          <div class="mod-name">modules/vpc</div>
+          <ul class="mod-list">
+            <li>nebius_vpc_v1_network</li>
+            <li>nebius_vpc_v1_subnet</li>
+            <li>Default private pools or custom CIDR</li>
+            <li>Feeds MK8s + GPU nodes</li>
+          </ul>
+        </div>
+        <div class="mod-card lime">
+          <div class="mod-name">modules/mk8s</div>
+          <ul class="mod-list">
+            <li>customer-zero-mk8s</li>
+            <li>single-node demo etcd (3 for prod HA)</li>
+            <li>Public API + CIDR allowlist</li>
+            <li>Kubeconfig CLI + YAML outputs</li>
+          </ul>
+        </div>
+        <div class="mod-card violet">
+          <div class="mod-name">modules/gpu-node-group</div>
+          <ul class="mod-list">
+            <li>customer-zero-h200 (gpu-h200-sxm)</li>
+            <li>1x &rarr; 8x H200 preset switch</li>
+            <li>Optional InfiniBand GPU Cluster</li>
+            <li>Spot PricingPolicy cap support</li>
+          </ul>
+        </div>
+        <div class="mod-card amber">
+          <div class="mod-name">modules/object-storage</div>
+          <ul class="mod-list">
+            <li>nixnet-customer-zero-2026</li>
+            <li>S3-compatible endpoint</li>
+            <li>500 GiB hard budget cap</li>
+            <li>Weights, checkpoints &amp; logs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="plan-terminal">
+        <div class="dim"># LIVE DEC 12 NEBIUS H200 SXM TELEMETRY (ubuntu24.04 + cuda13.0 + Driver 580.196.07 + MK8s v1.36.6)</div>
+        <div class="ok">BOOT   : 1x H200 SXM node Ready in 1m54s  |  nvidia.com/gpu=1  |  129,811 / 143,771 MiB VRAM (AWQ weights + vLLM KV pool)</div>
+        <div class="ok">SCALE  : Qwen2.5-32B-AWQ  c=1: 79.0 tok/s (489W) | c=4: 226.0 | c=8: 530.9 | c=16: 984.0 | c=32: 1,505.2 tok/s (587W)</div>
+        <div class="add">ECON   : c=32 burst 1,505.2 tok/s @ $5.40/hr GPU-only = $0.997/1M out (c=1 ~$19/1M) | 100-req mean TTFT 195.2ms, TPOT 14.71ms</div>
+        <div class="ok">HYBRID : Tier 0 Local (55.0 tok/s, demo local-first policy route) vs Tier 2 Nebius H200 (76.1 -> 1,505.2 tok/s) -> Grafana LIVE</div>
+        <div class="ok">S3+TTL : nixnet-customer-zero-2026 PUT=200 GET=200 (5,631B SHA256) DELETE=204  |  tofu destroy -> 0 resources ($0 idle)</div>
+      </div>
     </section>
 
     <!-- EXECUTIVE STRATEGY, MULTI-TENANT INFERENCE-AS-A-SERVICE, AI OPS & CUQUANTUM -->
@@ -351,6 +478,148 @@
           <div class="q-pill"><strong>Healthcare</strong><span>Molecular docking &amp; protein folding</span></div>
           <div class="q-pill"><strong>Manufacturing</strong><span>Materials &amp; battery chemistry sim</span></div>
           <div class="q-pill"><strong>Distribution</strong><span>Combinatorial fleet &amp; route optimization</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE $100 FINOPS GUARDRAIL COCKPIT -->
+    <section id="finops">
+      <div class="sec-kicker">FinOps Engineering // Live Guardrail Simulator</div>
+      <h2 class="sec-title">$100 Prepaid Budget Guard &amp; Auto-Destroy Simulator</h2>
+      <p class="sec-lead">
+        Treat a $100 prepaid balance with the same rigor as a $100K enterprise GPU budget. Toggle presets, spot max-price caps, node counts, and runtime hours below to test the exact rules enforced by <span class="mono">scripts/cost-guard.sh</span> before OpenTofu ever touches the cloud.
+      </p>
+
+      <div class="finops-grid">
+        <div class="glass-panel finops-body">
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>GPU PRESET (gpu-h200-sxm)</span><span>us-central1</span></div>
+            <div class="toggle-row">
+              <button class="toggle-btn selected" type="button" data-preset="1gpu-16vcpu-200gb" data-gpus="1">
+                <strong>1x H200 SXM</strong>
+                1gpu-16vcpu-200gb &bull; ~$5.40/hr
+              </button>
+              <button class="toggle-btn" type="button" data-preset="8gpu-128vcpu-1600gb" data-gpus="8">
+                <strong>8x H200 HGX + IB</strong>
+                8gpu-128vcpu-1600gb &bull; ~$43.20/hr
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>PRICING POLICY</span><span>nebius_billing_v1_pricing_policy</span></div>
+            <div class="toggle-row">
+              <button class="toggle-btn selected" type="button" data-pricing="ondemand">
+                <strong>On-Demand</strong>
+                Guaranteed demo capacity
+              </button>
+              <button class="toggle-btn" type="button" data-pricing="spot">
+                <strong>Preemptible + Max Cap</strong>
+                $2.500/GPU-hr ceiling
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>NODE COUNT (OR AUTOSCALING MAX)</span>
+              <span id="fin-nodes-val" style="color:var(--lime);">1 node(s) (1 GPU)</span>
+            </div>
+            <input type="range" id="fin-nodes" min="1" max="8" value="1">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>MANDATORY RUNTIME WINDOW (HOURS)</span>
+              <span id="fin-hours-val" style="color:var(--cyan);">2 hour(s)</span>
+            </div>
+            <input type="range" id="fin-hours" min="1" max="24" value="2">
+          </div>
+
+          <div class="ctrl-group" style="margin-bottom:0;">
+            <div class="ctrl-label">
+              <span>YOUR BUDGET CAP (USD)</span>
+              <span id="fin-budget-val" style="color:var(--amber);">$100</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input type="number" id="fin-budget" min="10" max="100000" step="10" value="100" aria-label="Custom budget cap in US dollars" style="width:104px; background:rgba(5,9,18,0.85); border:1px solid rgba(163,230,53,0.45); border-radius:8px; color:var(--text); font-family:var(--font-mono); font-size:0.86rem; font-weight:700; padding:6px 9px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="pill-tab active" data-budget-preset="100" style="padding:4px 9px; font-size:0.72rem;">$100</button>
+                <button type="button" class="pill-tab" data-budget-preset="500" style="padding:4px 9px; font-size:0.72rem;">$500</button>
+                <button type="button" class="pill-tab" data-budget-preset="2000" style="padding:4px 9px; font-size:0.72rem;">$2k</button>
+                <button type="button" class="pill-tab" data-budget-preset="5000" style="padding:4px 9px; font-size:0.72rem;">$5k</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel finops-body" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="verdict-box" id="fin-verdict-box">
+              <div class="verdict-title" id="fin-verdict-title">APPROVED: ARMS 2h AUTO-DESTROY TIMER</div>
+              <div style="font-size:0.86rem; color:var(--text-soft);" id="fin-verdict-desc">
+                Projected $10.80 fits inside $100 cap.
+              </div>
+              <div class="budget-bar-track">
+                <div class="budget-bar-fill" id="fin-bar-fill" style="width:11%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.82rem;">
+                <span>Burn: <strong id="fin-hourly" style="color:var(--lime);">$5.40/hr</strong></span>
+                <span>Projected: <strong id="fin-projected">$10.80 / $100</strong></span>
+              </div>
+            </div>
+
+            <div class="cmd-preview" id="fin-cmd">
+              make apply HOURS=2 BUDGET_USD=100
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:0.78rem; color:var(--dim);">
+            Anti-bypass locks: refuses <span class="mono">TF_VAR_gpu_*</span>, <span class="mono">-var/-var-file</span>, and <span class="mono">*.auto.tfvars*</span>. Failed partial applies with non-empty state still arm <span class="mono">nebius-customer-zero-autodestroy.timer</span> via <span class="mono">EnvironmentFile=</span>.
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel viz-card" style="margin-top:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            LIVE $100 BURN-RATE OSCILLOSCOPE &amp; AUTO-DESTROY TTL GATE (COUPLED TO SLIDERS ABOVE)
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-sim" id="btn-sim-reboot-fin" type="button" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(248,113,113,0.45); color:var(--red);">Simulate Host Reboot (F3)</button>
+            <button class="btn-sim" id="btn-cloud-ttl-fin" type="button" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(94,242,192,0.45); color:#5ef2c0;">With Nebius F3 Fix (Cloud TTL)</button>
+          </div>
+        </div>
+        <div class="viz-canvas-wrap">
+          <canvas id="finops-viz-canvas" aria-label="Interactive FinOps burn-rate and budget runway curve"></canvas>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE PII FIREWALL SANDBOX -->
+      <div class="glass-panel pii-sandbox" id="pii-sandbox" style="margin-top:18px;">
+        <div class="panel-head">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            DEMO PII POLICY ROUTER SANDBOX (REGEX PATTERN FROM router/server.ts &bull; PROD USES AUDITED DLP + BAA)
+          </div>
+          <div class="viz-mode-tabs">
+            <button type="button" class="pill-tab" data-pii-preset="ephi">Test Patient ePHI (Part 2)</button>
+            <button type="button" class="pill-tab" data-pii-preset="hipaa">Test EHR Chart (HIPAA)</button>
+            <button type="button" class="pill-tab" data-pii-preset="key">Test API Key</button>
+            <button type="button" class="pill-tab active" data-pii-preset="clean">Test Clean H200 Prompt</button>
+          </div>
+        </div>
+        <div class="pii-grid">
+          <div>
+            <label for="pii-input" class="mono" style="font-size:0.72rem; color:var(--muted); display:block; margin-bottom:6px;">PROMPT PAYLOAD (HEADER: x-nixnet-tier: h200)</label>
+            <textarea id="pii-input" rows="3" class="pii-textarea">Explain why 141 GB HBM3e (4.8 TB/s) on NVIDIA H200 SXM scales 32B AWQ serving to 1,505 tok/s at c=32.</textarea>
+          </div>
+          <div class="pii-verdict" id="pii-verdict">
+            <div class="pii-badge ok" id="pii-badge">CLEARED &rarr; TIER 2: NEBIUS H200 SXM</div>
+            <div class="mono" style="font-size:0.78rem; color:var(--text-soft); margin-top:6px;" id="pii-reason">reason: explicit_h200_tier // zero PII detected</div>
+            <div class="mono" style="font-size:0.74rem; color:var(--muted); margin-top:6px;" id="pii-metrics">Target: vllm-h200 (us-central1) &bull; 1,505.2 tok/s peak &bull; $0.997/1M GPU-only</div>
+          </div>
         </div>
       </div>
     </section>
@@ -486,275 +755,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- INTERACTIVE LIVE PII FIREWALL SANDBOX -->
-      <div class="glass-panel pii-sandbox" id="pii-sandbox" style="margin-top:18px;">
-        <div class="panel-head">
-          <div class="panel-head-title">
-            <span class="sig-dot"></span>
-            DEMO PII POLICY ROUTER SANDBOX (REGEX PATTERN FROM router/server.ts &bull; PROD USES AUDITED DLP + BAA)
-          </div>
-          <div class="viz-mode-tabs">
-            <button type="button" class="pill-tab" data-pii-preset="ephi">Test Patient ePHI (Part 2)</button>
-            <button type="button" class="pill-tab" data-pii-preset="hipaa">Test EHR Chart (HIPAA)</button>
-            <button type="button" class="pill-tab" data-pii-preset="key">Test API Key</button>
-            <button type="button" class="pill-tab active" data-pii-preset="clean">Test Clean H200 Prompt</button>
-          </div>
-        </div>
-        <div class="pii-grid">
-          <div>
-            <label for="pii-input" class="mono" style="font-size:0.72rem; color:var(--muted); display:block; margin-bottom:6px;">PROMPT PAYLOAD (HEADER: x-nixnet-tier: h200)</label>
-            <textarea id="pii-input" rows="3" class="pii-textarea">Explain why 141 GB HBM3e (4.8 TB/s) on NVIDIA H200 SXM scales 32B AWQ serving to 1,505 tok/s at c=32.</textarea>
-          </div>
-          <div class="pii-verdict" id="pii-verdict">
-            <div class="pii-badge ok" id="pii-badge">CLEARED &rarr; TIER 2: NEBIUS H200 SXM</div>
-            <div class="mono" style="font-size:0.78rem; color:var(--text-soft); margin-top:6px;" id="pii-reason">reason: explicit_h200_tier // zero PII detected</div>
-            <div class="mono" style="font-size:0.74rem; color:var(--muted); margin-top:6px;" id="pii-metrics">Target: vllm-h200 (us-central1) &bull; 1,505.2 tok/s peak &bull; $0.997/1M GPU-only</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE $100 FINOPS GUARDRAIL COCKPIT -->
-    <section id="finops">
-      <div class="sec-kicker">FinOps Engineering // Live Guardrail Simulator</div>
-      <h2 class="sec-title">$100 Prepaid Budget Guard &amp; Auto-Destroy Simulator</h2>
-      <p class="sec-lead">
-        Treat a $100 prepaid balance with the same rigor as a $100K enterprise GPU budget. Toggle presets, spot max-price caps, node counts, and runtime hours below to test the exact rules enforced by <span class="mono">scripts/cost-guard.sh</span> before OpenTofu ever touches the cloud.
-      </p>
-
-      <div class="finops-grid">
-        <div class="glass-panel finops-body">
-          <div class="ctrl-group">
-            <div class="ctrl-label"><span>GPU PRESET (gpu-h200-sxm)</span><span>us-central1</span></div>
-            <div class="toggle-row">
-              <button class="toggle-btn selected" type="button" data-preset="1gpu-16vcpu-200gb" data-gpus="1">
-                <strong>1x H200 SXM</strong>
-                1gpu-16vcpu-200gb &bull; ~$5.40/hr
-              </button>
-              <button class="toggle-btn" type="button" data-preset="8gpu-128vcpu-1600gb" data-gpus="8">
-                <strong>8x H200 HGX + IB</strong>
-                8gpu-128vcpu-1600gb &bull; ~$43.20/hr
-              </button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-label"><span>PRICING POLICY</span><span>nebius_billing_v1_pricing_policy</span></div>
-            <div class="toggle-row">
-              <button class="toggle-btn selected" type="button" data-pricing="ondemand">
-                <strong>On-Demand</strong>
-                Guaranteed demo capacity
-              </button>
-              <button class="toggle-btn" type="button" data-pricing="spot">
-                <strong>Preemptible + Max Cap</strong>
-                $2.500/GPU-hr ceiling
-              </button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-label">
-              <span>NODE COUNT (OR AUTOSCALING MAX)</span>
-              <span id="fin-nodes-val" style="color:var(--lime);">1 node(s) (1 GPU)</span>
-            </div>
-            <input type="range" id="fin-nodes" min="1" max="8" value="1">
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-label">
-              <span>MANDATORY RUNTIME WINDOW (HOURS)</span>
-              <span id="fin-hours-val" style="color:var(--cyan);">2 hour(s)</span>
-            </div>
-            <input type="range" id="fin-hours" min="1" max="24" value="2">
-          </div>
-
-          <div class="ctrl-group" style="margin-bottom:0;">
-            <div class="ctrl-label">
-              <span>YOUR BUDGET CAP (USD)</span>
-              <span id="fin-budget-val" style="color:var(--amber);">$100</span>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <input type="number" id="fin-budget" min="10" max="100000" step="10" value="100" aria-label="Custom budget cap in US dollars" style="width:104px; background:rgba(5,9,18,0.85); border:1px solid rgba(163,230,53,0.45); border-radius:8px; color:var(--text); font-family:var(--font-mono); font-size:0.86rem; font-weight:700; padding:6px 9px;">
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button type="button" class="pill-tab active" data-budget-preset="100" style="padding:4px 9px; font-size:0.72rem;">$100</button>
-                <button type="button" class="pill-tab" data-budget-preset="500" style="padding:4px 9px; font-size:0.72rem;">$500</button>
-                <button type="button" class="pill-tab" data-budget-preset="2000" style="padding:4px 9px; font-size:0.72rem;">$2k</button>
-                <button type="button" class="pill-tab" data-budget-preset="5000" style="padding:4px 9px; font-size:0.72rem;">$5k</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-panel finops-body" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <div class="verdict-box" id="fin-verdict-box">
-              <div class="verdict-title" id="fin-verdict-title">APPROVED: ARMS 2h AUTO-DESTROY TIMER</div>
-              <div style="font-size:0.86rem; color:var(--text-soft);" id="fin-verdict-desc">
-                Projected $10.80 fits inside $100 cap.
-              </div>
-              <div class="budget-bar-track">
-                <div class="budget-bar-fill" id="fin-bar-fill" style="width:11%;"></div>
-              </div>
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.82rem;">
-                <span>Burn: <strong id="fin-hourly" style="color:var(--lime);">$5.40/hr</strong></span>
-                <span>Projected: <strong id="fin-projected">$10.80 / $100</strong></span>
-              </div>
-            </div>
-
-            <div class="cmd-preview" id="fin-cmd">
-              make apply HOURS=2 BUDGET_USD=100
-            </div>
-          </div>
-
-          <div style="margin-top:14px; font-size:0.78rem; color:var(--dim);">
-            Anti-bypass locks: refuses <span class="mono">TF_VAR_gpu_*</span>, <span class="mono">-var/-var-file</span>, and <span class="mono">*.auto.tfvars*</span>. Failed partial applies with non-empty state still arm <span class="mono">nebius-customer-zero-autodestroy.timer</span> via <span class="mono">EnvironmentFile=</span>.
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-panel viz-card" style="margin-top:18px;">
-        <div class="panel-head">
-          <div class="panel-head-title">
-            <span class="sig-dot"></span>
-            LIVE $100 BURN-RATE OSCILLOSCOPE &amp; AUTO-DESTROY TTL GATE (COUPLED TO SLIDERS ABOVE)
-          </div>
-          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <button class="btn-sim" id="btn-sim-reboot-fin" type="button" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(248,113,113,0.45); color:var(--red);">Simulate Host Reboot (F3)</button>
-            <button class="btn-sim" id="btn-cloud-ttl-fin" type="button" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(94,242,192,0.45); color:#5ef2c0;">With Nebius F3 Fix (Cloud TTL)</button>
-          </div>
-        </div>
-        <div class="viz-canvas-wrap">
-          <canvas id="finops-viz-canvas" aria-label="Interactive FinOps burn-rate and budget runway curve"></canvas>
-        </div>
-      </div>
-    </section>
-
-    <!-- VERIFIED OPENTOFU LANDING ZONE BLUEPRINT -->
-    <section id="blueprint">
-      <div class="sec-kicker">Live H200 SXM Silicon Proof &amp; Infrastructure as Code</div>
-      <h2 class="sec-title">Live H200 SXM Benchmarks, Console Proof &amp; OpenTofu Modules</h2>
-      <p class="sec-lead">
-        Measured live on Nebius AI Cloud (<span class="mono">us-central1</span>, project <span class="mono">NixNet</span>) with <span class="mono">ubuntu24.04</span> + <span class="mono">cuda13.0</span> (Driver <span class="mono">580.196.07</span>, MK8s <span class="mono">v1.36.6</span>) and torn down cleanly to <span class="mono">$0</span> idle.
-      </p>
-
-      <div class="glass-panel viz-card" style="margin-bottom:18px;">
-        <div class="panel-head">
-          <div class="panel-head-title">
-            <span class="sig-dot"></span>
-            LIVE H200 SXM TELEMETRY STUDIO (Qwen2.5-32B-AWQ · 100 LIVE REQUESTS · 17,844 OUTPUT TOKENS)
-          </div>
-          <div class="viz-mode-tabs">
-            <button type="button" class="pill-tab active" data-bench-mode="tps">Throughput (79 &rarr; 1,505 tok/s)</button>
-            <button type="button" class="pill-tab" data-bench-mode="cost">Unit Cost ($19 &rarr; $0.997/1M)</button>
-            <button type="button" class="pill-tab" data-bench-mode="vram">HBM3e VRAM Map (141 GB)</button>
-          </div>
-        </div>
-        <div class="viz-canvas-wrap">
-          <canvas id="h200-bench-canvas" aria-label="Interactive NVIDIA H200 SXM concurrency throughput, unit cost, and HBM3e VRAM chart"></canvas>
-        </div>
-      </div>
-
-      <div class="console-proof-grid" style="margin-bottom:14px;">
-        <figure class="console-card">
-          <div class="console-card-head"><span>NEBIUS CONSOLE // MK8s CLUSTER</span><span class="badge-ok">PROVISIONING SNAPSHOT</span></div>
-          <img src="/img/nebius-mk8s.png" alt="Nebius Console showing customer-zero-mk8s cluster during provisioning" loading="lazy">
-          <figcaption>Captured mid-provision (12:53 ET) as <span class="mono">customer-zero-mk8s</span> spun up in <span class="mono">us-central1</span>. Ready state (<span class="mono">v1.36.6</span>, <span class="mono">nvidia.com/gpu=1</span>) verified in raw <span class="mono">kubectl</span> &amp; <span class="mono">nvidia-smi</span> logs directly below.</figcaption>
-        </figure>
-        <figure class="console-card">
-          <div class="console-card-head"><span>NEBIUS CONSOLE // S3 BUCKET</span><span class="badge-ok">500 GiB CAP</span></div>
-          <img src="/img/nebius-s3.png" alt="Nebius Console showing nixnet-customer-zero-2026 S3 bucket with 500 GiB quota" loading="lazy">
-          <figcaption><span class="mono">nixnet-customer-zero-2026</span> (500 GiB quota) captured at 0 objects after automated <span class="mono">PUT 200 &rarr; GET 200 &rarr; DELETE 204</span> cleanup of the 5,631B telemetry JSON (raw artifact linked below).</figcaption>
-        </figure>
-        <figure class="console-card">
-          <div class="console-card-head"><span>NEBIUS CONSOLE // OBSERVABILITY</span><span class="badge-ok">PROJECT NIXNET</span></div>
-          <img src="/img/nebius-obs.png" alt="Nebius Console Observability Overview for Project NixNet" loading="lazy">
-          <figcaption>Nebius Console Observability view of Project NixNet, paired with external Prometheus/Grafana at <span class="mono">graf.nixnet.dev</span>.</figcaption>
-        </figure>
-      </div>
-
-      <div class="glass-panel" id="raw-silicon-proof" style="padding:16px 18px; margin-bottom:18px; border:1px solid rgba(163,230,53,0.34);">
-        <div class="panel-head" style="margin-bottom:10px; flex-wrap:wrap; gap:10px;">
-          <div class="panel-head-title">
-            <span class="sig-dot"></span>
-            VERBATIM RAW SILICON &amp; CLUSTER PROOF (DEC 12 2026 &bull; LIVE H200 SXM RUN)
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn" style="padding:4px 10px; font-size:0.72rem;" href="/proofs/nvidia-smi-h200.txt" target="_blank" rel="noopener">Raw nvidia-smi (.txt) &rarr;</a>
-            <a class="btn" style="padding:4px 10px; font-size:0.72rem;" href="/proofs/cluster-snapshot.txt" target="_blank" rel="noopener">Raw kubectl snapshot (.txt) &rarr;</a>
-            <a class="btn" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(163,230,53,0.55); color:var(--lime);" href="/proofs/h200-full-telemetry.json" target="_blank" rel="noopener">Raw 5,631B telemetry (.json) &rarr;</a>
-          </div>
-        </div>
-        <pre class="mono" style="margin:0; padding:12px 14px; background:rgba(5,9,18,0.88); border:1px solid var(--line); border-radius:10px; font-size:0.74rem; line-height:1.45; color:#cbd5e1; overflow-x:auto;"># kubectl get nodes -o wide (2026-12-12T18:01:10Z | customer-zero-mk8s, us-central1)
-computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.0-1025-nvidia   allocatable: nvidia.com/gpu=1
-
-# nvidia-smi inside vllm-h200 pod (Sat Dec 12 10:03:53 2026)
-| NVIDIA-SMI 580.196.07   Driver Version: 580.196.07   CUDA Version: 13.0 |
-|   0  NVIDIA H200   On  |  34C  P0  118W / 700W  |  127739MiB / 143771MiB  |  PID 80 /usr/bin/python3 (vLLM) |</pre>
-      </div>
-
-      <div class="glass-panel viz-card" style="margin-bottom:18px;">
-        <div class="panel-head">
-          <div class="panel-head-title">
-            <span class="sig-dot"></span>
-            INTERACTIVE OPENTOFU PROVISIONING DAG (5 RESOURCES &rarr; 1m54s H200 BOOT &rarr; CLEAN $0 TEARDOWN)
-          </div>
-          <div class="viz-mode-tabs">
-            <button type="button" class="pill-tab active" id="btn-dag-replay">Replay Live Apply &rarr; Destroy</button>
-          </div>
-        </div>
-        <div class="viz-canvas-wrap">
-          <canvas id="tofu-dag-canvas" aria-label="Animated OpenTofu dependency graph for VPC, MK8s, H200 GPU node group, and S3 bucket"></canvas>
-        </div>
-      </div>
-
-      <div class="mod-grid">
-        <div class="mod-card">
-          <div class="mod-name">modules/vpc</div>
-          <ul class="mod-list">
-            <li>nebius_vpc_v1_network</li>
-            <li>nebius_vpc_v1_subnet</li>
-            <li>Default private pools or custom CIDR</li>
-            <li>Feeds MK8s + GPU nodes</li>
-          </ul>
-        </div>
-        <div class="mod-card lime">
-          <div class="mod-name">modules/mk8s</div>
-          <ul class="mod-list">
-            <li>customer-zero-mk8s</li>
-            <li>single-node demo etcd (3 for prod HA)</li>
-            <li>Public API + CIDR allowlist</li>
-            <li>Kubeconfig CLI + YAML outputs</li>
-          </ul>
-        </div>
-        <div class="mod-card violet">
-          <div class="mod-name">modules/gpu-node-group</div>
-          <ul class="mod-list">
-            <li>customer-zero-h200 (gpu-h200-sxm)</li>
-            <li>1x &rarr; 8x H200 preset switch</li>
-            <li>Optional InfiniBand GPU Cluster</li>
-            <li>Spot PricingPolicy cap support</li>
-          </ul>
-        </div>
-        <div class="mod-card amber">
-          <div class="mod-name">modules/object-storage</div>
-          <ul class="mod-list">
-            <li>nixnet-customer-zero-2026</li>
-            <li>S3-compatible endpoint</li>
-            <li>500 GiB hard budget cap</li>
-            <li>Weights, checkpoints &amp; logs</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="plan-terminal">
-        <div class="dim"># LIVE DEC 12 NEBIUS H200 SXM TELEMETRY (ubuntu24.04 + cuda13.0 + Driver 580.196.07 + MK8s v1.36.6)</div>
-        <div class="ok">BOOT   : 1x H200 SXM node Ready in 1m54s  |  nvidia.com/gpu=1  |  129,811 / 143,771 MiB VRAM (AWQ weights + vLLM KV pool)</div>
-        <div class="ok">SCALE  : Qwen2.5-32B-AWQ  c=1: 79.0 tok/s (489W) | c=4: 226.0 | c=8: 530.9 | c=16: 984.0 | c=32: 1,505.2 tok/s (587W)</div>
-        <div class="add">ECON   : c=32 burst 1,505.2 tok/s @ $5.40/hr GPU-only = $0.997/1M out (c=1 ~$19/1M) | 100-req mean TTFT 195.2ms, TPOT 14.71ms</div>
-        <div class="ok">HYBRID : Tier 0 Local (55.0 tok/s, demo local-first policy route) vs Tier 2 Nebius H200 (76.1 -> 1,505.2 tok/s) -> Grafana LIVE</div>
-        <div class="ok">S3+TTL : nixnet-customer-zero-2026 PUT=200 GET=200 (5,631B SHA256) DELETE=204  |  tofu destroy -> 0 resources ($0 idle)</div>
       </div>
     </section>
 
@@ -1003,6 +1003,6 @@ computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
   <script src="js/app.js?v=20261213-73" defer></script>
   <script src="js/visuals.js?v=20261213-70" defer></script>
-  <script src="js/tour.js?v=20261213-73" defer></script>
+  <script src="js/tour.js?v=20261213-74" defer></script>
 </body>
 </html>

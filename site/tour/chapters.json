@@ -121,6 +121,195 @@
     },
     {
       "id": 3,
+      "slug": "h200-benchmarks-console",
+      "title": "Live H200 SXM Benchmarks & Real Console Proof",
+      "section": "#blueprint",
+      "audio": "audio/tour-07.mp3",
+      "durationSec": 41.56,
+      "beats": [
+        {
+          "atSec": 0,
+          "target": "#h200-bench-canvas",
+          "theme": "lime",
+          "kicker": "LIVE NEBIUS H200 SXM PROOF",
+          "title": "Qwen2.5-32B-AWQ on vLLM (100 Live Requests)",
+          "note": "Real benchmark sweep across concurrency c=1 through c=32 on us-central1.",
+          "click": "[data-bench-mode='tps']",
+          "benchBar": -1,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 10.8,
+          "target": "#h200-bench-canvas",
+          "theme": "cyan",
+          "kicker": "SINGLE STREAM BASELINE // c=1",
+          "title": "79 tok/s @ 2.20s p50 (489W)",
+          "note": "Clean single-user baseline on dedicated H200 SXM.",
+          "benchBar": 0,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 14.5,
+          "target": "#h200-bench-canvas",
+          "theme": "lime",
+          "kicker": "19x THROUGHPUT SURGE // c=32",
+          "title": "1,505.2 tok/s While Power Moves Only 489W -> 587W",
+          "note": "Batching unlocks 19x throughput with only +98W thermal draw.",
+          "benchBar": 4,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 28.8,
+          "target": "#h200-bench-canvas",
+          "theme": "amber",
+          "kicker": "UNIT ECONOMICS // c=1 BASELINE",
+          "title": "Starts at $18.99 / 1M Output Tokens (c=1)",
+          "note": "GPU-only compute cost at $5.40/hr before batching.",
+          "click": "[data-bench-mode='cost']",
+          "benchBar": 0,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 31.4,
+          "target": "#h200-bench-canvas",
+          "theme": "lime",
+          "kicker": "UNIT ECONOMICS // c=32 COLLAPSE",
+          "title": "Collapses 19x Down to $0.997 / 1M Output Tokens",
+          "note": "Sub-$1 sovereign serving on dedicated Nebius H200 SXM.",
+          "benchBar": 4,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 35.6,
+          "target": "#h200-bench-canvas",
+          "theme": "violet",
+          "kicker": "141 GB HBM3e (4.8 TB/s)",
+          "title": "126.8 / 141 GB HBM3e (AWQ + KV Pool)",
+          "note": "Massive KV-cache headroom holds 32 concurrent streams under 4s p50.",
+          "click": "[data-bench-mode='vram']",
+          "benchBar": -1,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 39.0,
+          "target": ".console-proof-grid",
+          "theme": "amber",
+          "kicker": "REAL NEBIUS CONSOLE CAPTURES",
+          "title": "MK8s + S3 Bucket + Observability Verified",
+          "note": "Actual screenshots from Project NixNet in us-central1.",
+          "click": "[data-bench-mode='tps']",
+          "benchBar": -1,
+          "bubblePos": "top-left"
+        }
+      ],
+      "text": "These are real numbers from my live Nebius H200 SXM run serving Qwen two-point-five, thirty-two billion parameter AWQ on vLLM. Single-stream speed starts at seventy-nine tokens per second. At thirty-two concurrent requests, throughput jumps nineteen-x to fifteen hundred and five tokens per second while power only climbs from four eighty-nine to five eighty-seven watts. On GPU compute alone at five-forty an hour, unit cost collapses from nineteen dollars down to ninety-nine point seven cents per million output tokens, backed by one hundred forty-one gigabytes of HBM3e and real Nebius Console captures right below."
+    },
+    {
+      "id": 4,
+      "slug": "opentofu-dag-dna",
+      "title": "OpenTofu Provisioning DAG & 3D Telemetry DNA",
+      "section": "#tofu-dag-canvas",
+      "audio": "audio/tour-08.mp3",
+      "durationSec": 30.93,
+      "beats": [
+        {
+          "atSec": 0,
+          "target": "#tofu-dag-canvas",
+          "theme": "cyan",
+          "kicker": "MODULAR OPENTOFU DAG",
+          "title": "4 Modules -> 5 Resources -> $0 Destroy",
+          "note": "Exact dependency graph provisioned live on Nebius us-central1.",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 4.6,
+          "target": "#tofu-dag-canvas",
+          "theme": "cyan",
+          "kicker": "MODULE 01 // modules/vpc",
+          "title": "VPC Network + Private IPv4 Subnet (1.2s)",
+          "note": "nebius_vpc_v1_network + subnet feeding MK8s and GPU nodes.",
+          "dagFocus": "vpc",
+          "dagFocusMode": "intro",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 5.8,
+          "target": "#tofu-dag-canvas",
+          "theme": "lime",
+          "kicker": "MODULE 02 // modules/mk8s",
+          "title": "Managed Service for Kubernetes (v1.36.6)",
+          "note": "Cilium CNI + auto-generated kubeconfig.",
+          "dagFocus": "mk8s",
+          "dagFocusMode": "intro",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 7.4,
+          "target": "#tofu-dag-canvas",
+          "theme": "violet",
+          "kicker": "MODULE 03 // gpu-node-group",
+          "title": "NVIDIA H200 SXM Node Pool (141 GB HBM3e)",
+          "note": "Ubuntu 24.04 + CUDA 13.0 pinned; 1x -> 8x + IB ready.",
+          "dagFocus": "h200",
+          "dagFocusMode": "intro",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 8.8,
+          "target": "#tofu-dag-canvas",
+          "theme": "amber",
+          "kicker": "MODULE 04 // object-storage",
+          "title": "S3-Compatible Object Storage (500 GiB Cap)",
+          "note": "nixnet-customer-zero-2026 with hard quota ceiling.",
+          "dagFocus": "s3",
+          "dagFocusMode": "intro",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 10.5,
+          "target": "#tofu-dag-canvas",
+          "theme": "cyan",
+          "kicker": "FULL PROVISIONING FLOW ONLINE",
+          "title": "Ubuntu 24.04 + CUDA 13.0 Pinned Across the Stack",
+          "note": "All 5 Nebius resources live and streaming telemetry end-to-end.",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 14.6,
+          "target": "#tofu-dag-canvas",
+          "theme": "violet",
+          "kicker": "VERIFIED BOOT // 1m54s READY",
+          "title": "H200 SXM Node Online in 1m54s",
+          "note": "Driver 580.196.07 + CUDA 13.0 ready for vLLM serving.",
+          "dagFocus": "h200",
+          "dagFocusMode": "glow",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 20.1,
+          "target": "#tofu-dag-canvas",
+          "theme": "amber",
+          "kicker": "VERIFIED STORAGE // SHA-256",
+          "title": "S3 PUT 200 / GET 200 / DELETE 204 Passed",
+          "note": "5,631-byte live telemetry JSON round-trip verified.",
+          "dagFocus": "s3",
+          "dagFocusMode": "glow",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 24.5,
+          "target": ".dna-viewport",
+          "theme": "lime",
+          "kicker": "3D WEBGL2 TELEMETRY GENOME",
+          "title": "Every Service Encoded as a Live Double-Helix",
+          "note": "RX/InfiniBand vs TX/Grafana strands sized by real throughput and latency.",
+          "bubblePos": "top-left"
+        }
+      ],
+      "text": "Here is the exact four-module OpenTofu dependency graph I built: VPC, Managed Kubernetes, GPU Node Group, and Object Storage. With Ubuntu twenty-four oh-four and CUDA thirteen pinned, the rented Nebius H200 node booted Ready in one minute and fifty-four seconds, passed an S3 checksum round-trip check, fed live Prometheus metrics into the 3D Telemetry DNA strand I built below, and tore cleanly back down to zero resources."
+    },
+    {
+      "id": 5,
       "slug": "executive-strategy",
       "title": "C-Suite ROI, Multi-Tenant Inference, AI Ops & cuQuantum",
       "section": "#executive",
@@ -196,7 +385,87 @@
       "text": "Before we dive into the 3D visuals, let us talk real business economics. On the left is the dead model: building an entire datacenter for a single customer is DOA, just like paying for dark fiber in the dot-com bust, leaving CapEx stranded on idle wires. On the right is the real first-mover moat: fine-tune an open-weight model like Qwen, Llama, or Nemotron on your proprietary domain data once, then serve isolated LoRA adapters on shared Nebius Managed Kubernetes H200s with Cilium network policy and vLLM, unlocking secure multi-tenant Inference-as-a-Service with compounding gross margin. Right below is an interactive CFO, CEO, and CRO workbench where a prospective Customer can plug in their own seat counts and token volume locally in the browser with zero data uploaded, respecting legal and NDA boundaries, to see short, mid, and long-term P and L impact across FSI, Healthcare, Manufacturing, and Distribution. Next, on the left, I spell out why AI Ops is fundamentally different from traditional Cloud Ops, and on the right, how that impacts your current teams and the exact skills they need. And finally, using containerized NVIDIA cuQuantum and CUDA-Q on Nebius H200 clusters, Customers can simulate thirty to forty qubit circuits right now, giving them quantum-grade optimization without waiting years for a physical quantum computer."
     },
     {
-      "id": 4,
+      "id": 6,
+      "slug": "finops-guardrails",
+      "title": "$100 Prepaid FinOps Guardrails & Finding F3",
+      "section": "#finops",
+      "audio": "audio/tour-06.mp3",
+      "durationSec": 47.07,
+      "beats": [
+        {
+          "atSec": 0,
+          "target": "#fin-verdict-box",
+          "theme": "lime",
+          "kicker": "4-LAYER FINOPS GUARDRAIL",
+          "title": "Hard HOURS + BUDGET_USD Pre-Apply Lock",
+          "note": "Refuses CLI/env overrides and arms auto-destroy even on partial apply failure.",
+          "bubblePos": "left"
+        },
+        {
+          "atSec": 28.8,
+          "target": "#finops-viz-canvas",
+          "theme": "red",
+          "kicker": "HONEST CAVEAT // FINDING F3",
+          "title": "Host Reboot Kills Local Timer -> Runaway Burn",
+          "note": "Why production replaces local systemd-run with a cloud-hosted TTL controller.",
+          "click": "#btn-sim-reboot",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 37.5,
+          "target": "#finops-viz-canvas",
+          "theme": "lime",
+          "kicker": "GUARD RESTORED",
+          "title": "Clean TTL Gate Enforced Inside $100 Cap",
+          "note": "Verified $108 vs $100 refusal test; live H200 run tore back down to $0 idle.",
+          "click": "#btn-sim-reboot",
+          "bubblePos": "top-right"
+        }
+      ],
+      "text": "CFOs always ask one question first: how do you stop engineers from burning fifty grand on forgotten GPUs overnight? I built a four-layer local guardrail that requires an explicit runtime window, blocks CLI and environment overrides, and arms an automatic destroy timer even if an apply fails halfway through. I tested it live, and a hundred-and-eight-dollar run against a hundred-dollar cap was refused before OpenTofu ever touched the cloud. One important catch with any local timer: if your workstation reboots before it fires, that timer is gone and the cloud GPU keeps running. That is why in production I move auto-shutdown enforcement to a cloud-hosted controller, and why I logged a product request for a native Nebius GPU kill switch."
+    },
+    {
+      "id": 7,
+      "slug": "pii-firewall-sandbox",
+      "title": "Interactive PII Egress Firewall Sandbox",
+      "section": "#pii-sandbox",
+      "audio": "audio/tour-05.mp3",
+      "durationSec": 37.56,
+      "beats": [
+        {
+          "atSec": 0,
+          "target": "#pii-sandbox",
+          "theme": "cyan",
+          "kicker": "HEALTHCARE & ENTERPRISE DATA SOVEREIGNTY",
+          "title": "Patient ePHI / 42 CFR Part 2 Demo Policy Router",
+          "note": "Reference pattern for HIPAA & Part 2 local-first routing (prod uses audited DLP).",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 10.7,
+          "target": "#pii-verdict",
+          "theme": "red",
+          "kicker": "PATIENT ePHI FLAGGED // DEMO POLICY ROUTE",
+          "title": "MRN + 42 CFR Part 2 -> Routed Locally (Tier 0)",
+          "note": "Demo firewall routes flagged payload to Tier 0 local (no cloud call in demo).",
+          "click": "[data-pii-preset='ephi']",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 29.8,
+          "target": "#pii-verdict",
+          "theme": "lime",
+          "kicker": "DE-IDENTIFIED PROMPT // CLEARED FOR H200",
+          "title": "Zero ePHI -> Full-Speed Nebius H200 SXM",
+          "note": "Automatic data segmentation lets regulated orgs adopt cloud GPUs safely.",
+          "click": "[data-pii-preset='clean']",
+          "bubblePos": "top-left"
+        }
+      ],
+      "text": "This is how you help regulated healthcare and behavioral health Customers evaluate cloud GPUs safely. When a clinical workflow requests H200, but the prompt contains a Medical Record Number or 42 CFR Part 2 clinical text, the demo regex classifier I built intercepts it immediately and routes it locally to Tier Zero instead of sending it to the cloud. In production, you pair my local-first routing pattern with audited DLP and a signed BAA. The moment a de-identified, clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
+    },
+    {
+      "id": 8,
       "slug": "3d-celestial-sphere",
       "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
       "section": "#constellation",
@@ -309,7 +578,7 @@
       "text": "Here is the live hardware-accelerated WebGL topology I built to visualize the entire stack. In the center is the NVIDIA H200 SXM core I rented on Nebius running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with my 128-gigabyte Minisforum local box, vLLM serving, Managed Kubernetes, S3 Object Storage, Infisical secrets vault, and Grafana orbiting around it. Now watch the center sun right here as a Customer scales from one H200 proof-of-concept node to an eight-GPU HGX cluster. Seven more H200 cores ignite right around the center, locking together with glowing four hundred gigabit Quantum-2 InfiniBand rings as power jumps to forty-six hundred watts and over a terabyte of HBM3e memory, all from a three-line Terraform variable change I built, with zero re-architecture."
     },
     {
-      "id": 5,
+      "id": 9,
       "slug": "synapse-trace-flight",
       "title": "3D SYNAPSE Distributed Trace Flight",
       "section": "#trace-flight",
@@ -436,275 +705,6 @@
       "text": "Below that is the 3D SYNAPSE trace engine I built to show real service-to-service traffic across all eight components. Every prompt enters my three-tier router, hits my patient privacy firewall in two milliseconds, and either stays local on Tier Zero or flies through Nebius Managed Kubernetes into vLLM on H200, writes verified artifacts to S3 Object Storage, and streams live metrics straight into Prometheus and Grafana."
     },
     {
-      "id": 6,
-      "slug": "pii-firewall-sandbox",
-      "title": "Interactive PII Egress Firewall Sandbox",
-      "section": "#pii-sandbox",
-      "audio": "audio/tour-05.mp3",
-      "durationSec": 37.56,
-      "beats": [
-        {
-          "atSec": 0,
-          "target": "#pii-sandbox",
-          "theme": "cyan",
-          "kicker": "HEALTHCARE & ENTERPRISE DATA SOVEREIGNTY",
-          "title": "Patient ePHI / 42 CFR Part 2 Demo Policy Router",
-          "note": "Reference pattern for HIPAA & Part 2 local-first routing (prod uses audited DLP).",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 10.7,
-          "target": "#pii-verdict",
-          "theme": "red",
-          "kicker": "PATIENT ePHI FLAGGED // DEMO POLICY ROUTE",
-          "title": "MRN + 42 CFR Part 2 -> Routed Locally (Tier 0)",
-          "note": "Demo firewall routes flagged payload to Tier 0 local (no cloud call in demo).",
-          "click": "[data-pii-preset='ephi']",
-          "bubblePos": "top-left"
-        },
-        {
-          "atSec": 29.8,
-          "target": "#pii-verdict",
-          "theme": "lime",
-          "kicker": "DE-IDENTIFIED PROMPT // CLEARED FOR H200",
-          "title": "Zero ePHI -> Full-Speed Nebius H200 SXM",
-          "note": "Automatic data segmentation lets regulated orgs adopt cloud GPUs safely.",
-          "click": "[data-pii-preset='clean']",
-          "bubblePos": "top-left"
-        }
-      ],
-      "text": "This is how you help regulated healthcare and behavioral health Customers evaluate cloud GPUs safely. When a clinical workflow requests H200, but the prompt contains a Medical Record Number or 42 CFR Part 2 clinical text, the demo regex classifier I built intercepts it immediately and routes it locally to Tier Zero instead of sending it to the cloud. In production, you pair my local-first routing pattern with audited DLP and a signed BAA. The moment a de-identified, clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
-    },
-    {
-      "id": 7,
-      "slug": "finops-guardrails",
-      "title": "$100 Prepaid FinOps Guardrails & Finding F3",
-      "section": "#finops",
-      "audio": "audio/tour-06.mp3",
-      "durationSec": 47.07,
-      "beats": [
-        {
-          "atSec": 0,
-          "target": "#fin-verdict-box",
-          "theme": "lime",
-          "kicker": "4-LAYER FINOPS GUARDRAIL",
-          "title": "Hard HOURS + BUDGET_USD Pre-Apply Lock",
-          "note": "Refuses CLI/env overrides and arms auto-destroy even on partial apply failure.",
-          "bubblePos": "left"
-        },
-        {
-          "atSec": 28.8,
-          "target": "#finops-viz-canvas",
-          "theme": "red",
-          "kicker": "HONEST CAVEAT // FINDING F3",
-          "title": "Host Reboot Kills Local Timer -> Runaway Burn",
-          "note": "Why production replaces local systemd-run with a cloud-hosted TTL controller.",
-          "click": "#btn-sim-reboot",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 37.5,
-          "target": "#finops-viz-canvas",
-          "theme": "lime",
-          "kicker": "GUARD RESTORED",
-          "title": "Clean TTL Gate Enforced Inside $100 Cap",
-          "note": "Verified $108 vs $100 refusal test; live H200 run tore back down to $0 idle.",
-          "click": "#btn-sim-reboot",
-          "bubblePos": "top-right"
-        }
-      ],
-      "text": "CFOs always ask one question first: how do you stop engineers from burning fifty grand on forgotten GPUs overnight? I built a four-layer local guardrail that requires an explicit runtime window, blocks CLI and environment overrides, and arms an automatic destroy timer even if an apply fails halfway through. I tested it live, and a hundred-and-eight-dollar run against a hundred-dollar cap was refused before OpenTofu ever touched the cloud. One important catch with any local timer: if your workstation reboots before it fires, that timer is gone and the cloud GPU keeps running. That is why in production I move auto-shutdown enforcement to a cloud-hosted controller, and why I logged a product request for a native Nebius GPU kill switch."
-    },
-    {
-      "id": 8,
-      "slug": "h200-benchmarks-console",
-      "title": "Live H200 SXM Benchmarks & Real Console Proof",
-      "section": "#blueprint",
-      "audio": "audio/tour-07.mp3",
-      "durationSec": 41.56,
-      "beats": [
-        {
-          "atSec": 0,
-          "target": "#h200-bench-canvas",
-          "theme": "lime",
-          "kicker": "LIVE NEBIUS H200 SXM PROOF",
-          "title": "Qwen2.5-32B-AWQ on vLLM (100 Live Requests)",
-          "note": "Real benchmark sweep across concurrency c=1 through c=32 on us-central1.",
-          "click": "[data-bench-mode='tps']",
-          "benchBar": -1,
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 10.8,
-          "target": "#h200-bench-canvas",
-          "theme": "cyan",
-          "kicker": "SINGLE STREAM BASELINE // c=1",
-          "title": "79 tok/s @ 2.20s p50 (489W)",
-          "note": "Clean single-user baseline on dedicated H200 SXM.",
-          "benchBar": 0,
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 14.5,
-          "target": "#h200-bench-canvas",
-          "theme": "lime",
-          "kicker": "19x THROUGHPUT SURGE // c=32",
-          "title": "1,505.2 tok/s While Power Moves Only 489W -> 587W",
-          "note": "Batching unlocks 19x throughput with only +98W thermal draw.",
-          "benchBar": 4,
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 28.8,
-          "target": "#h200-bench-canvas",
-          "theme": "amber",
-          "kicker": "UNIT ECONOMICS // c=1 BASELINE",
-          "title": "Starts at $18.99 / 1M Output Tokens (c=1)",
-          "note": "GPU-only compute cost at $5.40/hr before batching.",
-          "click": "[data-bench-mode='cost']",
-          "benchBar": 0,
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 31.4,
-          "target": "#h200-bench-canvas",
-          "theme": "lime",
-          "kicker": "UNIT ECONOMICS // c=32 COLLAPSE",
-          "title": "Collapses 19x Down to $0.997 / 1M Output Tokens",
-          "note": "Sub-$1 sovereign serving on dedicated Nebius H200 SXM.",
-          "benchBar": 4,
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 35.6,
-          "target": "#h200-bench-canvas",
-          "theme": "violet",
-          "kicker": "141 GB HBM3e (4.8 TB/s)",
-          "title": "126.8 / 141 GB HBM3e (AWQ + KV Pool)",
-          "note": "Massive KV-cache headroom holds 32 concurrent streams under 4s p50.",
-          "click": "[data-bench-mode='vram']",
-          "benchBar": -1,
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 39.0,
-          "target": ".console-proof-grid",
-          "theme": "amber",
-          "kicker": "REAL NEBIUS CONSOLE CAPTURES",
-          "title": "MK8s + S3 Bucket + Observability Verified",
-          "note": "Actual screenshots from Project NixNet in us-central1.",
-          "click": "[data-bench-mode='tps']",
-          "benchBar": -1,
-          "bubblePos": "top-left"
-        }
-      ],
-      "text": "These are real numbers from my live Nebius H200 SXM run serving Qwen two-point-five, thirty-two billion parameter AWQ on vLLM. Single-stream speed starts at seventy-nine tokens per second. At thirty-two concurrent requests, throughput jumps nineteen-x to fifteen hundred and five tokens per second while power only climbs from four eighty-nine to five eighty-seven watts. On GPU compute alone at five-forty an hour, unit cost collapses from nineteen dollars down to ninety-nine point seven cents per million output tokens, backed by one hundred forty-one gigabytes of HBM3e and real Nebius Console captures right below."
-    },
-    {
-      "id": 9,
-      "slug": "opentofu-dag-dna",
-      "title": "OpenTofu Provisioning DAG & 3D Telemetry DNA",
-      "section": "#tofu-dag-canvas",
-      "audio": "audio/tour-08.mp3",
-      "durationSec": 30.93,
-      "beats": [
-        {
-          "atSec": 0,
-          "target": "#tofu-dag-canvas",
-          "theme": "cyan",
-          "kicker": "MODULAR OPENTOFU DAG",
-          "title": "4 Modules -> 5 Resources -> $0 Destroy",
-          "note": "Exact dependency graph provisioned live on Nebius us-central1.",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 4.6,
-          "target": "#tofu-dag-canvas",
-          "theme": "cyan",
-          "kicker": "MODULE 01 // modules/vpc",
-          "title": "VPC Network + Private IPv4 Subnet (1.2s)",
-          "note": "nebius_vpc_v1_network + subnet feeding MK8s and GPU nodes.",
-          "dagFocus": "vpc",
-          "dagFocusMode": "intro",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 5.8,
-          "target": "#tofu-dag-canvas",
-          "theme": "lime",
-          "kicker": "MODULE 02 // modules/mk8s",
-          "title": "Managed Service for Kubernetes (v1.36.6)",
-          "note": "Cilium CNI + auto-generated kubeconfig.",
-          "dagFocus": "mk8s",
-          "dagFocusMode": "intro",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 7.4,
-          "target": "#tofu-dag-canvas",
-          "theme": "violet",
-          "kicker": "MODULE 03 // gpu-node-group",
-          "title": "NVIDIA H200 SXM Node Pool (141 GB HBM3e)",
-          "note": "Ubuntu 24.04 + CUDA 13.0 pinned; 1x -> 8x + IB ready.",
-          "dagFocus": "h200",
-          "dagFocusMode": "intro",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 8.8,
-          "target": "#tofu-dag-canvas",
-          "theme": "amber",
-          "kicker": "MODULE 04 // object-storage",
-          "title": "S3-Compatible Object Storage (500 GiB Cap)",
-          "note": "nixnet-customer-zero-2026 with hard quota ceiling.",
-          "dagFocus": "s3",
-          "dagFocusMode": "intro",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 10.5,
-          "target": "#tofu-dag-canvas",
-          "theme": "cyan",
-          "kicker": "FULL PROVISIONING FLOW ONLINE",
-          "title": "Ubuntu 24.04 + CUDA 13.0 Pinned Across the Stack",
-          "note": "All 5 Nebius resources live and streaming telemetry end-to-end.",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 14.6,
-          "target": "#tofu-dag-canvas",
-          "theme": "violet",
-          "kicker": "VERIFIED BOOT // 1m54s READY",
-          "title": "H200 SXM Node Online in 1m54s",
-          "note": "Driver 580.196.07 + CUDA 13.0 ready for vLLM serving.",
-          "dagFocus": "h200",
-          "dagFocusMode": "glow",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 20.1,
-          "target": "#tofu-dag-canvas",
-          "theme": "amber",
-          "kicker": "VERIFIED STORAGE // SHA-256",
-          "title": "S3 PUT 200 / GET 200 / DELETE 204 Passed",
-          "note": "5,631-byte live telemetry JSON round-trip verified.",
-          "dagFocus": "s3",
-          "dagFocusMode": "glow",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 24.5,
-          "target": ".dna-viewport",
-          "theme": "lime",
-          "kicker": "3D WEBGL2 TELEMETRY GENOME",
-          "title": "Every Service Encoded as a Live Double-Helix",
-          "note": "RX/InfiniBand vs TX/Grafana strands sized by real throughput and latency.",
-          "bubblePos": "top-left"
-        }
-      ],
-      "text": "Here is the exact four-module OpenTofu dependency graph I built: VPC, Managed Kubernetes, GPU Node Group, and Object Storage. With Ubuntu twenty-four oh-four and CUDA thirteen pinned, the rented Nebius H200 node booted Ready in one minute and fifty-four seconds, passed an S3 checksum round-trip check, fed live Prometheus metrics into the 3D Telemetry DNA strand I built below, and tore cleanly back down to zero resources."
-    },
-    {
       "id": 10,
       "slug": "product-feedback-close",
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
@@ -774,7 +774,7 @@
           "target": "#feedback-matrix-canvas",
           "theme": "lime",
           "kicker": "5 QUICK WINS READY THIS SPRINT",
-          "title": "F1, F5, F6, F7 & F8 \u2014 High Impact, Low Effort",
+          "title": "F1, F5, F6, F7 & F8: High Impact, Low Effort",
           "note": "Five fast wins Nebius Product can ship immediately to cut Day-1 friction.",
           "radarBeacons": [
             "F1",
@@ -791,7 +791,7 @@
           "theme": "lime",
           "kicker": "DETAILED 8-FINDINGS GOOGLE SHEET",
           "title": "Click to Open the Full F1-F8 Product Feedback Sheet",
-          "note": "Full repro steps, workarounds & PM proposals \u2014 happy to send to Nebius Product.",
+          "note": "Full repro steps, workarounds & PM proposals | happy to send to Nebius Product.",
           "radarBeacons": [
             "F1",
             "F2",
@@ -809,18 +809,19 @@
           "target": "#btn-live-slides",
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
-          "title": "Click Open Live Google Slides Deck (v2.1)",
-          "note": "21 dark slides (incl. 1 technical slide per finding) \u00b7 nixfred.com \u00b7 frednix@gmail.com",
+          "title": "Click Open Live Google Slides Deck (v2.2)",
+          "note": "22 dark slides (incl. 1 technical slide per finding + live sites) \u00b7 nixfred.com",
           "bubblePos": "top-left"
         },
         {
           "atSec": 51.3,
-          "target": "#btn-toggle-scale",
+          "target": "#topo-fullscreen-btn",
           "theme": "violet",
-          "kicker": "TRY THIS #1 // 3D PLANET TOPOLOGY + 8x IB",
-          "title": "Spin the 3D Sphere & Flip the 8x H200 Scale Switch",
-          "note": "Right here: click to ignite 7 sibling H200 cores + 400G Quantum-2 IB rings.",
-          "bubblePos": "top-left"
+          "kicker": "TRY THIS #1 // 3D H200 & QUANTUM-2 IB UNIVERSE FULL-SCREEN",
+          "title": "Launch the 3D Universe Full-Screen & Ignite 8x H200 IB",
+          "note": "Scroll down here to go full-screen and ignite 7 sibling H200 cores + 400G IB rings.",
+          "bubblePos": "top-left",
+          "scrollTo": "#constellation"
         },
         {
           "atSec": 57.0,
@@ -828,17 +829,18 @@
           "theme": "red",
           "kicker": "TRY THIS #2 // 2ms PRIVACY FIREWALL SANDBOX",
           "title": "Drop a Test Patient Record or API Key Right Here",
-          "note": "Watch cloud egress get hard-blocked to Tier 0 Local in 2 milliseconds.",
+          "note": "Watch demo policy route flagged payloads locally to Tier 0 in 2ms.",
           "bubblePos": "top-right"
         },
         {
           "atSec": 64.8,
-          "target": "#btn-sim-reboot",
+          "target": "#btn-sim-reboot-fin",
           "theme": "cyan",
-          "kicker": "TRY THIS #3 // $100 FINOPS GUARD + REBOOT SIM",
+          "kicker": "TRY THIS #3 // $100 FINOPS SLIDERS + REBOOT SIM",
           "title": "Drag the FinOps Sliders & Click Simulate Host Reboot",
-          "note": "Watch the guarded burn curve vs an unguarded host reboot breach.",
-          "bubblePos": "top-left"
+          "note": "Compare the guarded burn curve vs an unguarded host reboot breach.",
+          "bubblePos": "top-left",
+          "scrollTo": "#finops"
         },
         {
           "atSec": 69.0,

@@ -441,19 +441,19 @@
           <h3>3 Interactive Things To Try Yourself</h3>
           <p style="margin-bottom:14px;">Everything on this page is live and interactive. Jump straight into any of these three:</p>
           <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px; text-align:left;">
-            <button type="button" class="ft-btn ft-btn-primary" data-pt-jump="#topology" data-pt-scale8x="1" style="justify-content:flex-start; padding:10px 14px;">
-              1. Spin the 3D Celestial Sphere &amp; Ignite 8x H200 + 400G IB &rarr;
+            <button type="button" class="ft-btn ft-btn-primary" data-pt-jump="#constellation" data-pt-scale8x="1" data-pt-fullscreen="#topo-stage" style="justify-content:flex-start; padding:10px 14px;">
+              1. Launch 3D NVIDIA H200 SXM &amp; Quantum-2 IB Universe FULL-SCREEN &rarr;
             </button>
             <button type="button" class="ft-btn" data-pt-jump="#pii-sandbox" style="justify-content:flex-start; padding:10px 14px; border-color:rgba(248,113,113,0.55); color:#fecaca;">
-              2. Drop a Patient Record or API Key into the 2ms Privacy Firewall &rarr;
+              2. Drop a Patient Record or API Key into the Demo PII Policy Router &rarr;
             </button>
             <button type="button" class="ft-btn" data-pt-jump="#finops" style="justify-content:flex-start; padding:10px 14px; border-color:rgba(56,189,248,0.55); color:#bae6fd;">
               3. Drag the $100 FinOps Sliders &amp; Simulate Host Reboot &rarr;
             </button>
           </div>
           <div class="ft-modal-actions" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
-            <a class="ft-btn" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit" target="_blank" rel="noopener" style="text-decoration:none;">Google Slides (v2.1)</a>
-            <a class="ft-btn" href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit" target="_blank" rel="noopener" style="text-decoration:none;">8-Findings Sheet</a>
+            <a class="ft-btn" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">Google Slides (v2.2)</a>
+            <a class="ft-btn" href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">8-Findings Sheet</a>
             <button type="button" class="ft-btn" id="ft-pt-close">Explore Free</button>
           </div>
         </div>
@@ -466,7 +466,13 @@
           const el = document.querySelector(btn.dataset.ptJump);
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
           if (btn.dataset.ptScale8x && typeof window.setNebiusScale8x === 'function') {
-            setTimeout(() => window.setNebiusScale8x(true), 450);
+            setTimeout(() => window.setNebiusScale8x(true), 250);
+          }
+          if (btn.dataset.ptFullscreen) {
+            const stage = document.querySelector(btn.dataset.ptFullscreen);
+            if (stage && stage.requestFullscreen) {
+              try { stage.requestFullscreen().catch(() => {}); } catch (_) {}
+            }
           }
         });
       });
@@ -579,7 +585,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261213-73');
+      const res = await fetch('tour/chapters.json?v=20261213-74');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }
