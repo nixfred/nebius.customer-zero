@@ -125,19 +125,28 @@
       "title": "C-Suite ROI, Multi-Tenant Inference, AI Ops & cuQuantum",
       "section": "#executive",
       "audio": "audio/tour-exec.mp3",
-      "durationSec": 74.03,
+      "durationSec": 90.91,
       "beats": [
         {
           "atSec": 0,
-          "target": ".exec-thesis-grid",
+          "target": ".exec-card.dead",
+          "theme": "red",
+          "kicker": "LEFT // DEAD MODEL (DOT-COM DARK FIBER TRAP)",
+          "title": "Single-Tenant Datacenter-for-One Is DOA",
+          "note": "Dedicated single-customer clusters leave CapEx stranded on idle wires.",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 17.5,
+          "target": ".exec-card.win",
           "theme": "lime",
-          "kicker": "FIRST-MOVER ADVANTAGE // DOT-COM LESSON",
-          "title": "Fine-Tune -> Secure Multi-Tenant Inference-as-a-Service",
-          "note": "Single-customer datacenters are DOA; shared multi-tenant H200 fleets win.",
+          "kicker": "RIGHT // FIRST-MOVER MOAT (MULTI-TENANT IAAS)",
+          "title": "Fine-Tune Once -> Serve Many Securely on Shared H200s",
+          "note": "Qwen/Llama/Nemotron + isolated LoRA adapters + Cilium + vLLM = compounding margin.",
           "bubblePos": "top-right"
         },
         {
-          "atSec": 27.2,
+          "atSec": 41.3,
           "target": "#exec-workbench",
           "theme": "cyan",
           "kicker": "CFO / CEO / CRO BRING-YOUR-OWN-DATA WORKBENCH",
@@ -147,7 +156,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 45.3,
+          "atSec": 61.2,
           "target": "#exec-workbench",
           "theme": "lime",
           "kicker": "VERTICAL PLAYBOOKS // FSI \u00b7 HEALTHCARE \u00b7 MFG \u00b7 DIST",
@@ -157,16 +166,25 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 48.6,
-          "target": "#exec-ai-ops",
+          "atSec": 64.6,
+          "target": "#exec-ai-ops .exec-ops-card:first-child",
+          "theme": "cyan",
+          "kicker": "LEFT // WHY AI OPS IS NOT CLOUD OPS",
+          "title": "Silicon Economics, 141 GB HBM3e State & Continuous Evals",
+          "note": "Non-deterministic quality, 19x batch swings & watts/token economics.",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 70.7,
+          "target": "#exec-ai-ops .exec-ops-card:last-child",
           "theme": "violet",
-          "kicker": "WHY AI OPS IS NOT CLOUD OPS",
-          "title": "Silicon Economics, Team Impact & Skills Matrix",
-          "note": "Stateful 141 GB HBM3e KV-cache, continuous evals & token FinOps.",
+          "kicker": "RIGHT // TEAM IMPACT & SKILLS MATRIX",
+          "title": "What Changes for Platform, ML & Sec/FinOps Teams",
+          "note": "Upskill existing K8s teams into GPU Operator, DRA, LoRA, vLLM & TTL FinOps.",
           "bubblePos": "top-right"
         },
         {
-          "atSec": 58.5,
+          "atSec": 75.7,
           "target": "#exec-quantum",
           "theme": "cyan",
           "kicker": "GPU-ACCELERATED QUANTUM SIMULATION",
@@ -175,7 +193,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Before we dive into the 3D visuals, let us talk real business economics. Building an entire datacenter for a single customer is DOA, just like paying for dark fiber in the dot-com bust. The real first-mover advantage is taking a fine-tuned model and running secure, multi-tenant Inference-as-a-Service on shared Nebius H200 silicon across many teams and Customers. Right here is an interactive CFO, CEO, and CRO workbench where a prospective Customer can plug in their own seat counts and token volume locally in the browser with zero data uploaded, respecting legal and NDA boundaries, to see short, mid, and long-term P and L impact across FSI, Healthcare, Manufacturing, and Distribution. Below that, I spell out why AI Ops is fundamentally different from traditional Cloud Ops, how it impacts your current teams, and the exact skills they need. And finally, using containerized NVIDIA cuQuantum and CUDA-Q on Nebius H200 clusters, Customers can simulate thirty to forty qubit circuits right now, giving them quantum-grade optimization without waiting years for a physical quantum computer."
+      "text": "Before we dive into the 3D visuals, let us talk real business economics. On the left is the dead model: building an entire datacenter for a single customer is DOA, just like paying for dark fiber in the dot-com bust, leaving CapEx stranded on idle wires. On the right is the real first-mover moat: fine-tune an open-weight model like Qwen, Llama, or Nemotron on your proprietary domain data once, then serve isolated LoRA adapters on shared Nebius Managed Kubernetes H200s with Cilium network policy and vLLM, unlocking secure multi-tenant Inference-as-a-Service with compounding gross margin. Right below is an interactive CFO, CEO, and CRO workbench where a prospective Customer can plug in their own seat counts and token volume locally in the browser with zero data uploaded, respecting legal and NDA boundaries, to see short, mid, and long-term P and L impact across FSI, Healthcare, Manufacturing, and Distribution. Next, on the left, I spell out why AI Ops is fundamentally different from traditional Cloud Ops, and on the right, how that impacts your current teams and the exact skills they need. And finally, using containerized NVIDIA cuQuantum and CUDA-Q on Nebius H200 clusters, Customers can simulate thirty to forty qubit circuits right now, giving them quantum-grade optimization without waiting years for a physical quantum computer."
     },
     {
       "id": 4,
