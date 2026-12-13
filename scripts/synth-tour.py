@@ -42,6 +42,11 @@ def apply_pronunciation(text):
         (r"\bHBM3e\b", "H-B-M-3-E"),
         (r"\bAWQ\b", "A-W-Q"),
         (r"\bInfisical\b", "In-fizz-ih-cal"),
+        (r"\bePHI\b", "E-P-H-I"),
+        (r"\bCFR\b", "C-F-R"),
+        (r"\bEHR\b", "E-H-R"),
+        (r"\bBAA\b", "B-A-A"),
+        (r"\bMRN\b", "M-R-N"),
     ]
     out = text
     for pat, rep in repls:

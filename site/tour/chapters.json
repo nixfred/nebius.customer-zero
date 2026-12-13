@@ -220,39 +220,39 @@
       "title": "Interactive PII Egress Firewall Sandbox",
       "section": "#pii-sandbox",
       "audio": "audio/tour-05.mp3",
-      "durationSec": 26.75,
+      "durationSec": 37.25,
       "beats": [
         {
           "atSec": 0,
           "target": "#pii-sandbox",
           "theme": "cyan",
-          "kicker": "ENTERPRISE DATA SOVEREIGNTY",
-          "title": "Live Regex Egress Firewall (router/server.ts)",
-          "note": "Keeps regulated Customer data inside the deal on Day 1.",
+          "kicker": "HEALTHCARE & ENTERPRISE DATA SOVEREIGNTY",
+          "title": "Patient ePHI / 42 CFR Part 2 Egress Firewall",
+          "note": "Enforces HIPAA & Part 2 data segmentation on Day 1.",
           "bubblePos": "top-right"
         },
         {
-          "atSec": 10.2,
+          "atSec": 11.0,
           "target": "#pii-verdict",
           "theme": "red",
-          "kicker": "PII INTERCEPTED // CLOUD BLOCKED",
-          "title": "SSN Detected -> Hard-Locked to Tier 0 Local",
-          "note": "Even when caller sets x-nixnet-tier: h200, zero bytes leave premise.",
-          "click": "[data-pii-preset='ssn']",
+          "kicker": "PATIENT ePHI INTERCEPTED // BAA BOUNDARY ENFORCED",
+          "title": "MRN + 42 CFR Part 2 -> Hard-Locked On-Prem",
+          "note": "Zero-retention Tier 0 local execution. Zero bytes leave premise.",
+          "click": "[data-pii-preset='ephi']",
           "bubblePos": "top-left"
         },
         {
-          "atSec": 19.6,
+          "atSec": 29.1,
           "target": "#pii-verdict",
           "theme": "lime",
-          "kicker": "CLEAN PROMPT // CLEARED FOR H200",
-          "title": "Zero PII -> Full-Speed Nebius H200 SXM",
-          "note": "Automatic routing lets Customers adopt H200s safely without manual gates.",
+          "kicker": "DE-IDENTIFIED PROMPT // CLEARED FOR H200",
+          "title": "Zero ePHI -> Full-Speed Nebius H200 SXM",
+          "note": "Automatic data segmentation lets regulated orgs adopt cloud GPUs safely.",
           "click": "[data-pii-preset='clean']",
           "bubblePos": "top-left"
         }
       ],
-      "text": "This is how you keep regulated enterprise Customers comfortable adopting cloud GPUs. When an application explicitly requests H200, but the prompt contains a Social Security Number, the egress firewall I built intercepts it immediately and hard-locks it to Tier Zero local with zero bytes leaving premise. The moment a clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
+      "text": "This is how you keep regulated healthcare and behavioral health Customers comfortable adopting cloud GPUs. When a clinical workflow requests H200, but the prompt contains patient ePHI, a Medical Record Number, or 42 CFR Part 2 protected EHR data, the egress firewall I built intercepts it immediately and enforces data segmentation to Tier Zero on-premise with zero bytes leaving the BAA boundary. The moment a de-identified, clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
     },
     {
       "id": 6,

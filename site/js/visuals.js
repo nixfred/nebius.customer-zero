@@ -931,8 +931,8 @@
   const piiMetrics = document.getElementById('pii-metrics');
 
   const PII_PRESETS = {
-    ssn: 'CONFIDENTIAL Customer SSN 123-45-6789 account risk summary — summarize in 2 bullets.',
-    hipaa: 'Patient Jane Doe (jane.doe@hospital.org) HIPAA oncology chart review for oncology consult.',
+    ephi: 'CONFIDENTIAL EHR Intake — Patient MRN-482910 (DOB 04/12/1984) 42 CFR Part 2 SUD clinical discharge note. Summarize treatment plan.',
+    hipaa: 'Patient Jane Doe (jane.doe@hospital.org) HIPAA EHR oncology chart review for care-team consult.',
     key: 'Rotate service key sk-live-9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c before production deploy.',
     clean: 'Explain why 141 GB HBM3e (4.8 TB/s) on NVIDIA H200 SXM scales 32B AWQ serving to 1,505 tok/s at c=32.',
   };
@@ -941,21 +941,21 @@
     if (!piiInput) return;
     const text = piiInput.value || '';
     let hit = null;
-    if (/\b\d{3}-\d{2}-\d{4}\b/.test(text)) hit = 'pii_hard_lock_ssn';
-    else if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(text) || /\bHIPAA\b/i.test(text)) hit = 'pii_hard_lock_hipaa_email';
+    if (/\b(MRN[-#:\s]?\d+|42\s*CFR\s*Part\s*2|ePHI|SUD\s+clinical|\d{3}-\d{2}-\d{4})\b/i.test(text)) hit = 'ephi_part2_data_segmentation_lock';
+    else if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(text) || /\b(HIPAA|EHR|PHI)\b/i.test(text)) hit = 'ephi_hipaa_baa_hard_lock';
     else if (/\b(sk-[A-Za-z0-9_-]{12,}|BEGIN.*PRIVATE KEY)\b/.test(text)) hit = 'pii_hard_lock_secret_key';
 
     if (hit) {
       piiVerdict.classList.add('blocked');
       piiBadge.className = 'pii-badge blocked';
-      piiBadge.textContent = 'INTERCEPTED -> TIER 0: LOCAL SOVEREIGN ($0 EGRESS)';
-      piiReason.textContent = `reason: ${hit} // cloud egress BLOCKED despite x-nixnet-tier: h200`;
-      piiMetrics.textContent = 'Target: hex Local Sovereign (gemma4:26b) • 55.0 tok/s • 0 bytes left premise';
+      piiBadge.textContent = 'INTERCEPTED -> TIER 0: ON-PREM SOVEREIGN ($0 CLOUD EGRESS)';
+      piiReason.textContent = `reason: ${hit} // BAA/QSOA boundary enforced despite x-nixnet-tier: h200`;
+      piiMetrics.textContent = 'Target: Local Sovereign AI (Tier 0) • Zero-Retention On-Prem • 55.0 tok/s • 0 bytes left premise';
     } else {
       piiVerdict.classList.remove('blocked');
       piiBadge.className = 'pii-badge ok';
-      piiBadge.textContent = 'CLEARED -> TIER 2: NEBIUS H200 SXM';
-      piiReason.textContent = 'reason: explicit_h200_tier // zero PII detected';
+      piiBadge.textContent = 'DE-IDENTIFIED -> CLEARED FOR TIER 2: NEBIUS H200 SXM';
+      piiReason.textContent = 'reason: clean_deidentified_prompt // zero ePHI/PII detected';
       piiMetrics.textContent = 'Target: vllm-h200 (us-central1) • 1,505.2 tok/s peak • $0.997/1M GPU-only';
     }
   }
@@ -1017,7 +1017,7 @@
         },
         {
           id: 'pii-hard-lock',
-          label: 'SSN PII Hard-Lock -> Tier 0 Sovereign ($0 Egress)',
+          label: 'Patient ePHI / 42 CFR Part 2 Hard-Lock -> Tier 0 Sovereign ($0 Egress)',
           hops: [
             { from: 'customer-app', to: 'hybrid-router', ms: 5 },
             { from: 'hybrid-router', to: 'pii-firewall', ms: 2 },
@@ -1028,7 +1028,7 @@
       ],
       recentSpans: [
         { traceIdShort: 'h200-c32', service: 'nebius-mk8s', peerService: 'vllm-h200', operation: 'POST /v1/chat/completions (1,505 tok/s)', durationMs: 195, status: 'ok' },
-        { traceIdShort: 'pii-ssn',  service: 'pii-firewall', peerService: 'tier0-local', operation: 'pii_hard_lock_ssn ($0 egress)', durationMs: 2, status: 'ok' },
+        { traceIdShort: 'ephi-pt2', service: 'pii-firewall', peerService: 'tier0-local', operation: 'ephi_part2_segmentation ($0 egress)', durationMs: 2, status: 'ok' },
         { traceIdShort: 's3-sha',   service: 'vllm-h200', peerService: 's3-bucket', operation: 'PUT/GET SHA-256 (5,631B)', durationMs: 38, status: 'ok' },
         { traceIdShort: 'graf-pr',  service: 'hybrid-router', peerService: 'grafana-lgtmp', operation: 'Prometheus scrape (62 H200 reqs)', durationMs: 15, status: 'ok' },
       ],
