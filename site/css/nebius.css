@@ -1649,6 +1649,29 @@ body.fred-tour-running {
   border-radius: 6px;
   padding: 5px 8px;
 }
+@keyframes tourPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 1px var(--tp-col, #a3e635), 0 0 22px color-mix(in srgb, var(--tp-col, #a3e635) 55%, transparent), inset 0 0 16px color-mix(in srgb, var(--tp-col, #a3e635) 18%, transparent);
+    filter: brightness(1.04);
+  }
+  50% {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 42px color-mix(in srgb, var(--tp-col, #a3e635) 85%, transparent), inset 0 0 26px color-mix(in srgb, var(--tp-col, #a3e635) 30%, transparent);
+    filter: brightness(1.16);
+  }
+}
+.tour-pulse-glow {
+  --tp-col: #a3e635;
+  animation: tourPulseGlow 1.15s ease-in-out infinite !important;
+  border-color: var(--tp-col) !important;
+  position: relative;
+  z-index: 3;
+}
+.tour-pulse-glow[data-tour-theme="cyan"]   { --tp-col: #38bdf8; }
+.tour-pulse-glow[data-tour-theme="lime"]   { --tp-col: #a3e635; }
+.tour-pulse-glow[data-tour-theme="violet"] { --tp-col: #c084fc; }
+.tour-pulse-glow[data-tour-theme="amber"]  { --tp-col: #ffb347; }
+.tour-pulse-glow[data-tour-theme="red"]    { --tp-col: #f87171; }
+
 footer {
   border-top: 1px solid var(--line);
   padding: 24px;

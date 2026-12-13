@@ -741,6 +741,12 @@
       }, 40));
     });
 
+    window.pulseTopoPlanet = (id) => {
+      if (webglTopo && typeof webglTopo.pulsePlanet === 'function') {
+        webglTopo.pulsePlanet(id || null);
+      }
+    };
+
     // Deterministic scale trigger for voice walkthrough (ignites 7 sibling H200 cores + 400G IB rings in 3D!)
     window.setNebiusScale8x = (enable8x) => {
       state.preset = enable8x ? '8gpu-128vcpu-1600gb' : '1gpu-16vcpu-200gb';

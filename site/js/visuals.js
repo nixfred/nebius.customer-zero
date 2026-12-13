@@ -530,8 +530,13 @@
       { id: 'F8', label: 'OS + CUDA 13.0 Auto-Map',  x: 0.21, y: 0.77, col: '#a78bfa', align: 'right' },
     ];
     let hov = null;
+    let focusBeaconSet = new Set();
     let t = 0;
     const coords = [];
+
+    window.setRadarFocusBeacons = (ids) => {
+      focusBeaconSet = new Set(Array.isArray(ids) ? ids : (ids ? [ids] : []));
+    };
 
     fbCanvas.addEventListener('pointermove', (e) => {
       const r = fbCanvas.getBoundingClientRect();
@@ -607,26 +612,51 @@
         const px = pad.l + n.x * cw;
         const py = pad.t + (1 - n.y) * ch;
         const isH = hov && hov.id === n.id;
-        const pulse = 1 + 0.14 * Math.sin(t * 2.5 + i);
+        const isF = focusBeaconSet.has(n.id);
+        const pulse = 1 + (isF ? 0.24 : 0.14) * Math.sin(t * (isF ? 6.5 : 2.5) + i);
         coords.push({ ...n, px, py });
+
+        // Double expanding neon shockwave rings when Fred names this finding!
+        if (isF) {
+          for (let rIdx = 0; rIdx < 2; rIdx++) {
+            const prog = ((t * 0.9 + rIdx * 0.5) % 1);
+            const rr = 16 + prog * 34;
+            ctx.save();
+            ctx.strokeStyle = n.col;
+            ctx.globalAlpha = (1 - prog) * 0.85;
+            ctx.lineWidth = 2.4;
+            ctx.shadowColor = n.col;
+            ctx.shadowBlur = 16;
+            ctx.beginPath(); ctx.arc(px, py, rr, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
+          }
+        }
 
         ctx.save();
         ctx.shadowColor = n.col;
-        ctx.shadowBlur = isH ? 22 : 12;
+        ctx.shadowBlur = isF ? 34 : (isH ? 22 : 12);
         ctx.fillStyle = n.col;
-        ctx.beginPath(); ctx.arc(px, py, (isH ? 15 : 12) * pulse, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, (isF ? 16.5 : (isH ? 15 : 12)) * pulse, 0, Math.PI * 2); ctx.fill();
+        if (isF) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        }
         ctx.restore();
 
         ctx.fillStyle = '#050811';
-        ctx.font = '800 10px "JetBrains Mono", monospace';
+        ctx.font = `${isF ? '900 11px' : '800 10px'} "JetBrains Mono", monospace`;
         ctx.textAlign = 'center';
-        ctx.fillText(n.id, px, py + 3.5);
+        ctx.fillText(n.id, px, py + 3.8);
 
-        ctx.fillStyle = isH ? '#ffffff' : '#cbd5e1';
-        ctx.font = `${isH ? '700' : '600'} 10px "JetBrains Mono", monospace`;
+        ctx.save();
+        if (isF) { ctx.shadowColor = n.col; ctx.shadowBlur = 14; }
+        ctx.fillStyle = (isF || isH) ? '#ffffff' : '#cbd5e1';
+        ctx.font = `${isF ? '800 11.5px' : (isH ? '700 10px' : '600 10px')} "JetBrains Mono", monospace`;
         const toLeft = n.align === 'left' || (!n.align && n.x > 0.65);
         ctx.textAlign = toLeft ? 'right' : 'left';
-        ctx.fillText(n.label, toLeft ? px - 18 : px + 18, py + 3.5);
+        ctx.fillText(n.label, toLeft ? px - 22 : px + 22, py + 3.8);
+        ctx.restore();
       });
 
       requestAnimationFrame(drawFb);

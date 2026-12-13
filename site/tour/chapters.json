@@ -133,10 +133,10 @@
           "theme": "lime",
           "kicker": "WEBGL2 CELESTIAL SPHERE",
           "title": "Molten H200 SXM Core (587W Peak)",
-          "note": "Live 3D topology of vLLM, MK8s, S3, Infisical & Grafana around the H200 core.",
+          "note": "Live 3D topology of vLLM, MK8s, S3, Infisical & Grafana around the rented H200 core.",
           "scale8x": false,
-          "click": "#topo-cam-presets [data-preset='orbit']",
-          "bubblePos": "top-left"
+          "click": "#topo-cam-presets [data-preset='director']",
+          "bubblePos": "top-right"
         },
         {
           "atSec": 16.0,
@@ -146,6 +146,66 @@
           "title": "Camera Swoop -> Nebius us-central1 Gateway",
           "note": "High-speed uplink linking local sovereign AI to live Nebius cloud silicon.",
           "click": "#topo-cam-presets [data-preset='warpgate']",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 17.7,
+          "target": ".topo-viewport",
+          "theme": "violet",
+          "kicker": "ORBIT 01 // tier0-hex (128GB MINISFORUM)",
+          "title": "Local Sovereign AI Box (Zero Cloud Egress)",
+          "note": "128 GB unified-memory Minisforum local box keeping sensitive data on-prem.",
+          "topoPlanet": "fnix",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 20.8,
+          "target": ".topo-viewport",
+          "theme": "lime",
+          "kicker": "ORBIT 02 // vllm-h200",
+          "title": "vLLM Serving on H200 SXM (1,505 tok/s)",
+          "note": "Fastest orbit in the system at 94% GPU load and 0.19ms latency.",
+          "topoPlanet": "ai",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 22.3,
+          "target": ".topo-viewport",
+          "theme": "cyan",
+          "kicker": "ORBIT 03 // mk8s-cp",
+          "title": "Nebius Managed Kubernetes Control Plane",
+          "note": "Kubernetes v1.36.6 + Cilium CNI provisioned via OpenTofu.",
+          "topoPlanet": "larry",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 23.7,
+          "target": ".topo-viewport",
+          "theme": "amber",
+          "kicker": "ORBIT 04 // s3-bucket",
+          "title": "S3 Object Storage (500 GiB Hard Cap)",
+          "note": "Verified PUT/GET checksum artifacts persisted in us-central1.",
+          "topoPlanet": "nixnet",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 25.3,
+          "target": ".topo-viewport",
+          "theme": "violet",
+          "kicker": "ORBIT 05 // infisical",
+          "title": "Infisical Secrets Vault (12 Live Keys)",
+          "note": "Zero credentials ever committed to git; strict 600 perms enforced.",
+          "topoPlanet": "infisical",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 27.0,
+          "target": ".topo-viewport",
+          "theme": "amber",
+          "kicker": "ORBIT 06 // grafana",
+          "title": "Live Grafana LGTM+P Observability",
+          "note": "Prometheus, Loki, Tempo, and Pyroscope streaming live metrics.",
+          "topoPlanet": "graf",
           "bubblePos": "top-left"
         },
         {
@@ -574,19 +634,102 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 45.87,
+      "durationSec": 49.01,
       "beats": [
         {
           "atSec": 0,
           "target": "#feedback-matrix-canvas",
           "theme": "lime",
           "kicker": "CLOSING THE LOOP TO PRODUCT",
-          "title": "8 Reproducible Findings \u00b7 5 Quick Wins",
-          "note": "F1-F8 captured straight from live onboarding, each with workaround + PM fix.",
+          "title": "8 Real Onboarding Findings \u00b7 5 Quick Wins",
+          "note": "F1-F8 captured live on Nebius, each with workaround + product proposal.",
           "bubblePos": "top-right"
         },
         {
-          "atSec": 26.3,
+          "atSec": 11.4,
+          "target": "#feedback-matrix-canvas",
+          "theme": "cyan",
+          "kicker": "FINDING F1 // OPENTOFU REGISTRY MIRROR",
+          "title": "F1: OpenTofu Registry Resolution Gap",
+          "note": "Pinned registry.terraform.io/nebius/nebius; proposed opentofu.org mirror.",
+          "radarBeacons": [
+            "F1"
+          ],
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 13.7,
+          "target": "#feedback-matrix-canvas",
+          "theme": "amber",
+          "kicker": "FINDING F2 // SPOT PRICINGPOLICY LOCK",
+          "title": "F2: PricingPolicy Mutability Lock",
+          "note": "Cannot edit/delete while VMs run; proposed atomic rotation or plan warning.",
+          "radarBeacons": [
+            "F2"
+          ],
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 15.7,
+          "target": "#feedback-matrix-canvas",
+          "theme": "red",
+          "kicker": "FINDING F6 // SINGLE-NODE GPU TAINT",
+          "title": "F6: Single-Node GPU Taint Deadlock",
+          "note": "System pods stall on 1-node GPU PoCs without tolerations or CPU system pool.",
+          "radarBeacons": [
+            "F6"
+          ],
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 18.2,
+          "target": "#feedback-matrix-canvas",
+          "theme": "violet",
+          "kicker": "FINDING F8 // OS-TO-CUDA COUPLING",
+          "title": "F8: Implicit Ubuntu OS to CUDA Coupling",
+          "note": "Auto-map valid OS+CUDA matrix at plan time instead of failing mid-apply.",
+          "radarBeacons": [
+            "F8"
+          ],
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 20.1,
+          "target": "#feedback-matrix-canvas",
+          "theme": "lime",
+          "kicker": "5 QUICK WINS READY THIS SPRINT",
+          "title": "F1, F5, F6, F7 & F8 \u2014 High Impact, Low Effort",
+          "note": "Five fast wins Nebius Product can ship immediately to cut Day-1 friction.",
+          "radarBeacons": [
+            "F1",
+            "F5",
+            "F6",
+            "F7",
+            "F8"
+          ],
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 24.1,
+          "target": "#btn-findings-sheet",
+          "theme": "lime",
+          "kicker": "DETAILED 8-FINDINGS GOOGLE SHEET",
+          "title": "Click to Open the Full F1-F8 Product Feedback Sheet",
+          "note": "Full repro steps, workarounds & PM proposals \u2014 happy to send to Nebius Product.",
+          "radarBeacons": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7",
+            "F8"
+          ],
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 29.5,
           "target": "#btn-live-slides",
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
@@ -595,7 +738,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. I'd be happy to send all eight over to the right folks at Nebius. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, live H200 benchmarks, and Day-2 roadmap. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. All eight findings are detailed in the Google Sheet linked right here, and I'd be happy to send them over to the right folks at Nebius. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, live H200 benchmarks, and Day-2 roadmap. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
     }
   ]
 }

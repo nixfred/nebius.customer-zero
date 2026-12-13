@@ -2570,6 +2570,18 @@
       this._syncHudBadges();
     }
 
+    pulsePlanet(id) {
+      this._voiceFocusPlanetId = id || null;
+      this.hoveredId = id || null;
+      if (id) {
+        const p = this.planets.get(id);
+        if (p) {
+          p._voicePulse = 1.0;
+          p._labelKey = '';
+        }
+      }
+    }
+
     updateData(fleet, hexPowerW, hexGpuTempC, unifi) {
       this.nodes = fleet || [];
       if (Number.isFinite(hexPowerW)) this.hexPowerW = hexPowerW;

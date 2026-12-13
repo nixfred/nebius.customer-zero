@@ -251,8 +251,25 @@
     if (typeof window.setDagFocusNode === 'function') {
       window.setDagFocusNode(beat.dagFocus || null, beat.dagFocusMode || 'glow');
     }
+    // Pulse and glow the active on-screen DOM target while Fred talks about it
+    document.querySelectorAll('.tour-pulse-glow').forEach((el) => {
+      el.classList.remove('tour-pulse-glow');
+      el.removeAttribute('data-tour-theme');
+    });
+    const activeTargetEl = beat.target ? document.querySelector(beat.target) : null;
+    if (activeTargetEl && !activeTargetEl.matches('.topo-viewport, .sg-viewport, .dna-viewport, .hero-intro')) {
+      activeTargetEl.classList.add('tour-pulse-glow');
+      activeTargetEl.setAttribute('data-tour-theme', beat.theme || 'lime');
+    }
+
     if (typeof window.setBenchFocusBar === 'function') {
       window.setBenchFocusBar(typeof beat.benchBar === 'number' ? beat.benchBar : -1);
+    }
+    if (typeof window.pulseTopoPlanet === 'function') {
+      window.pulseTopoPlanet(beat.topoPlanet || null);
+    }
+    if (typeof window.setRadarFocusBeacons === 'function') {
+      window.setRadarFocusBeacons(beat.radarBeacons || null);
     }
     if (typeof window.flySynapseDataStar === 'function') {
       if (beat.dataStar && beat.dataStar.from && beat.dataStar.to) {
@@ -398,7 +415,7 @@
       state.audio.pause();
       state.audio.onended = null;
     }
-    const audio = new Audio(`${ch.audio}?v=20261212-49`);
+    const audio = new Audio(`${ch.audio}?v=20261212-50`);
     audio.preload = 'auto';
     audio.onended = () => {
       if (!state.active || state.pausedByUser) return;
@@ -438,7 +455,13 @@
     if (typeof window.setFabricFocusTier === 'function') window.setFabricFocusTier(null);
     if (typeof window.setNebiusScale8x === 'function') window.setNebiusScale8x(false);
     if (typeof window.setDagFocusNode === 'function') window.setDagFocusNode(null);
+    document.querySelectorAll('.tour-pulse-glow').forEach((el) => {
+      el.classList.remove('tour-pulse-glow');
+      el.removeAttribute('data-tour-theme');
+    });
     if (typeof window.setBenchFocusBar === 'function') window.setBenchFocusBar(-1);
+    if (typeof window.pulseTopoPlanet === 'function') window.pulseTopoPlanet(null);
+    if (typeof window.setRadarFocusBeacons === 'function') window.setRadarFocusBeacons(null);
     if (typeof window.flySynapseDataStar === 'function') window.flySynapseDataStar(null, null);
     if (state.audio) {
       state.audio.pause();
@@ -475,7 +498,7 @@
 
   function onClick(e) {
     if (!state.active || state.pausedByUser || state.programmatic) return;
-    if (e.target && e.target.closest && e.target.closest('#btn-live-slides')) {
+    if (e.target && e.target.closest && (e.target.closest('#btn-live-slides') || e.target.closest('#btn-findings-sheet'))) {
       stopTour();
     }
   }
@@ -508,7 +531,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261212-49');
+      const res = await fetch('tour/chapters.json?v=20261212-50');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }

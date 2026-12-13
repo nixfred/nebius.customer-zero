@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/nebius.css?v=20261212-38">
+  <link rel="stylesheet" href="css/nebius.css?v=20261212-50">
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -124,6 +124,9 @@
           <div class="cta-row">
             <a id="btn-live-slides" class="btn btn-primary" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit" target="_blank" rel="noopener">
               Open Live Google Slides Deck (v2.0)
+            </a>
+            <a class="btn" href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit" target="_blank" rel="noopener">
+              8 Findings Sheet (F1&ndash;F8) &rarr;
             </a>
             <a class="btn" href="https://grafana.nixfred.com" target="_blank" rel="noopener">
               Open Live Grafana Stack &rarr;
@@ -631,7 +634,12 @@
             <span class="sig-dot"></span>
             PRODUCT IMPACT vs ENGINEERING EFFORT RADAR (F1&ndash;F8 // CLICK ANY BEACON TO JUMP)
           </div>
-          <span class="mono" style="font-size:0.72rem; color:var(--lime);">5 Quick Wins in Top-Left Quadrant</span>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.72rem; color:var(--lime);">5 Quick Wins in Top-Left Quadrant</span>
+            <a id="btn-findings-sheet" class="btn" style="padding:5px 12px; font-size:0.74rem; border-color:rgba(163,230,53,0.55); color:var(--lime);" href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit" target="_blank" rel="noopener">
+              Open Detailed 8-Findings Google Sheet &rarr;
+            </a>
+          </div>
         </div>
         <div class="viz-canvas-wrap">
           <canvas id="feedback-matrix-canvas" aria-label="Interactive Product Feedback impact versus effort matrix"></canvas>
@@ -753,11 +761,11 @@
   }
   </script>
   <script src="vendor/three.bundle.min.js?v=20261212-11" defer></script>
-  <script src="js/topology.js?v=20261212-47" defer></script>
+  <script src="js/topology.js?v=20261212-50" defer></script>
   <script src="js/service-graph.js?v=20261212-46" defer></script>
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
-  <script src="js/app.js?v=20261212-47" defer></script>
-  <script src="js/visuals.js?v=20261212-48" defer></script>
-  <script src="js/tour.js?v=20261212-49" defer></script>
+  <script src="js/app.js?v=20261212-50" defer></script>
+  <script src="js/visuals.js?v=20261212-50" defer></script>
+  <script src="js/tour.js?v=20261212-50" defer></script>
 </body>
 </html>
