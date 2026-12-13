@@ -131,7 +131,7 @@
             <div class="ft-dots" id="ft-dots"></div>
             <button type="button" class="ft-btn primary" id="ft-next" title="Next Chapter">Next &#9654;</button>
             <button type="button" class="ft-btn" id="ft-cc" title="Toggle Captions">CC</button>
-            <button type="button" class="ft-btn danger" id="ft-quit" title="Exit Walkthrough">&#10005;</button>
+            <button type="button" class="ft-btn ft-esc-hint" id="ft-quit" title="Press ESC to pause or stop">ESC to Stop</button>
           </div>
         </div>
         <div class="ft-caption" id="ft-caption" hidden></div>
@@ -139,16 +139,16 @@
 
       <div id="fred-tour-modal" class="fred-tour-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ft-modal-title">
         <div class="ft-modal-card">
-          <div class="ft-modal-kicker">WALKTHROUGH PAUSED // YOU TOOK THE WHEEL</div>
+          <div class="ft-modal-kicker">WALKTHROUGH PAUSED // ESC PRESSED</div>
           <h3 id="ft-modal-title" class="ft-modal-title">Continue Fred's Walkthrough?</h3>
           <p class="ft-modal-desc" id="ft-modal-desc">
-            You moved the mouse or pressed a key. Want to keep exploring on your own, or should Fred keep driving from right here?
+            Want to stop and explore on your own, or should Fred keep driving from right here?
           </p>
           <div class="ft-modal-actions">
             <button type="button" class="ft-btn primary lg" id="ft-modal-continue">&#9654; Continue Tour</button>
-            <button type="button" class="ft-btn danger lg" id="ft-modal-quit">&#10005; Quit &amp; Explore Free</button>
+            <button type="button" class="ft-btn danger lg" id="ft-modal-quit">&#10005; Stop &amp; Explore Free</button>
           </div>
-          <div class="ft-modal-hint">Tip: Use &#9664; Prev / Next &#9654; or Left/Right arrow keys anytime to skip chapters without pausing.</div>
+          <div class="ft-modal-hint">Press ESC anytime to pause or stop &bull; Use &#9664; Prev / Next &#9654; or Left/Right arrow keys to skip chapters.</div>
         </div>
       </div>
     `;
@@ -171,7 +171,7 @@
     });
     document.getElementById('ft-quit').addEventListener('click', (e) => {
       e.stopPropagation();
-      stopTour();
+      triggerPauseModal('clicked ESC to Stop', true);
     });
     document.getElementById('ft-modal-continue').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -389,15 +389,15 @@
     audio.play().catch(() => {});
   }
 
-  function triggerPauseModal(reason) {
+  function triggerPauseModal(reason, bypassGrace = false) {
     if (!state.active || state.pausedByUser || state.programmatic) return;
-    if (Date.now() < state.graceUntil) return;
+    if (!bypassGrace && Date.now() < state.graceUntil) return;
     state.pausedByUser = true;
     if (state.audio) state.audio.pause();
     const ch = state.chapters[state.idx];
     const desc = document.getElementById('ft-modal-desc');
     if (desc && ch) {
-      desc.textContent = `You ${reason} during Chapter ${ch.id} (${ch.title}). Want to keep exploring on your own, or should Fred keep driving from right here?`;
+      desc.textContent = `Paused during Chapter ${ch.id} (${ch.title}). Want to stop and explore on your own, or should Fred keep driving from right here?`;
     }
     document.getElementById('fred-tour-modal').hidden = false;
   }
@@ -449,45 +449,33 @@
   }
 
   function onClick(e) {
-    if (!state.active || state.pausedByUser || state.programmatic || Date.now() < state.graceUntil) return;
-    if (isInsideTourUi(e.target)) return;
+    if (!state.active || state.pausedByUser || state.programmatic) return;
     if (e.target && e.target.closest && e.target.closest('#btn-live-slides')) {
       stopTour();
-      return;
     }
-    triggerPauseModal('clicked the page');
   }
 
   function onKeyDown(e) {
     if (!state.active) return;
-    // Never interrupt for screenshot or OS modifier hotkeys (PrintScreen, Super+Shift+S, Ctrl/Alt combos, F-keys)
-    const ignored = new Set([
-      'Shift', 'Control', 'Alt', 'Meta', 'Super', 'OS',
-      'PrintScreen', 'CapsLock', 'Tab', 'ContextMenu', 'ScrollLock', 'Pause',
-    ]);
-    if (ignored.has(e.key) || /^F\d{1,2}$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey) {
-      return;
-    }
     if (state.pausedByUser) {
-      if (e.key === 'Escape') stopTour();
+      if (e.key === 'Escape') { e.preventDefault(); stopTour(); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resumeTour(); }
       return;
     }
     if (e.key === 'ArrowRight') { e.preventDefault(); if (state.idx < state.chapters.length - 1) jumpChapter(state.idx + 1); return; }
     if (e.key === 'ArrowLeft') { e.preventDefault(); jumpChapter(Math.max(0, state.idx - 1)); return; }
-    triggerPauseModal(`pressed "${e.key}"`);
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      triggerPauseModal('pressed ESC', true);
+    }
   }
 
   function attachListeners() {
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    window.addEventListener('wheel', onWheel, { passive: true });
     window.addEventListener('click', onClick, true);
     window.addEventListener('keydown', onKeyDown);
   }
 
   function detachListeners() {
-    window.removeEventListener('mousemove', onMouseMove);
-    window.removeEventListener('wheel', onWheel);
     window.removeEventListener('click', onClick, true);
     window.removeEventListener('keydown', onKeyDown);
   }

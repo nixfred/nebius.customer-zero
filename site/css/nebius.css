@@ -1551,6 +1551,17 @@ body.fred-tour-running {
   bottom: 6px !important;
   padding: 5px 12px 6px !important;
 }
+.ft-btn.ft-esc-hint {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.10);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.ft-btn.ft-esc-hint:hover {
+  background: rgba(248, 113, 113, 0.22);
+  color: #fff;
+}
 footer {
   border-top: 1px solid var(--line);
   padding: 24px;
