@@ -125,7 +125,7 @@
       "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
       "section": "#constellation",
       "audio": "audio/tour-03.mp3",
-      "durationSec": 42.37,
+      "durationSec": 46.29,
       "beats": [
         {
           "atSec": 0,
@@ -139,7 +139,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 12.7,
+          "atSec": 13.8,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "NEBIUS US-CENTRAL1 WARP-GATE",
@@ -149,7 +149,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 23.9,
+          "atSec": 27.9,
           "target": ".topo-viewport",
           "theme": "violet",
           "kicker": "8x H200 HGX + 400G INFINIBAND SURGE",
@@ -160,7 +160,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 39.4,
+          "atSec": 43.3,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "RETURN TO 1x H200 POC",
@@ -171,7 +171,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Here is the live hardware-accelerated WebGL topology I built to visualize the entire stack. In the center is my NVIDIA H200 SXM core running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with vLLM, MK8s, S3 Object Storage, Infisical, and Grafana orbiting around it. Now watch what happens when a Customer scales from a single H200 PoC node to an eight-GPU HGX node with four hundred gigabit Quantum-2 InfiniBand. It is a three-line change in the Terraform variables I built, zero re-architecture, and the entire silicon envelope scales cleanly."
+      "text": "Here is the live hardware-accelerated WebGL topology I built to visualize the entire stack. In the center is the NVIDIA H200 SXM core I rented on Nebius running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with my 128-gigabyte Minisforum local box, vLLM, MK8s, S3 Object Storage, Infisical, and Grafana orbiting around it. Now watch what happens when a Customer scales from a single H200 PoC node to an eight-GPU HGX node with four hundred gigabit Quantum-2 InfiniBand. It is a three-line change in the Terraform variables I built, zero re-architecture, and the entire silicon envelope scales cleanly."
     },
     {
       "id": 4,
