@@ -740,13 +740,13 @@
 
       // 3. Soft radial nebula behind lit nodes
       stages.forEach((s, i) => {
-        if (activeIdx < i) return;
+        if (focusId ? s.id !== focusId : activeIdx < i) return;
         const x = s.x * W, y = s.y * H;
-        const rad = ctx.createRadialGradient(x, y, 8, x, y, 86);
-        rad.addColorStop(0, `${s.col}22`);
+        const rad = ctx.createRadialGradient(x, y, 8, x, y, focusId ? 120 : 86);
+        rad.addColorStop(0, `${s.col}${focusId ? '36' : '22'}`);
         rad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rad;
-        ctx.beginPath(); ctx.arc(x, y, 86, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, focusId ? 120 : 86, 0, Math.PI * 2); ctx.fill();
       });
 
       // 4. Expanding shockwave rings on stage completion
@@ -773,7 +773,7 @@
         const dx = Math.max(36, (bx - ax) * 0.52);
         const c1x = ax + dx, c1y = ay;
         const c2x = bx - dx, c2y = by;
-        const lit = activeIdx >= b;
+        const lit = focusId ? (nb.id === focusId) : (activeIdx >= b);
         const col = isDestroy ? '#f87171' : (lit ? nb.col : '#334155');
 
         // Outer plasma glow
@@ -840,7 +840,9 @@
         ctx.stroke();
         ctx.restore();
 
-        // Top accent energy bar
+        // Top accent energy bar + text (dimmed cleanly when another module is focused)
+        ctx.save();
+        ctx.globalAlpha = dimmed ? 0.22 : 1;
         ctx.fillStyle = lit ? accent : 'rgba(148,163,184,0.18)';
         ctx.fillRect(x + 10, y + 1, bw - 20, 2.5);
 
@@ -848,7 +850,7 @@
         const ledPulse = 0.55 + 0.45 * Math.sin(t * 5 + i);
         ctx.save();
         ctx.fillStyle = lit ? s.col : '#475569';
-        ctx.globalAlpha = lit ? ledPulse : 0.4;
+        ctx.globalAlpha = dimmed ? 0.20 : (lit ? ledPulse : 0.4);
         ctx.beginPath(); ctx.arc(x + 12, y + 14, 3.2, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
 
@@ -880,6 +882,7 @@
           ctx.fillStyle = accent;
           ctx.fillRect(x + 10, y + bh - 7, barW * nodeFill, 3);
         }
+        ctx.restore();
       });
 
       // 7. Bottom Animated Mission Timeline Bar
