@@ -42,7 +42,9 @@
 
   function safeBand() {
     const top = headerHeight() + 8; // Top Idea Ribbon docks inside header Row 2 (zero content overlap)
-    const bot = window.innerHeight - (state.showCaptions ? 104 : 64); // above bottom dock
+    const dock = document.getElementById('fred-tour-dock');
+    const dockTop = dock && !dock.hidden ? dock.getBoundingClientRect().top : 0;
+    const bot = dockTop > top + 180 ? Math.floor(dockTop - 16) : window.innerHeight - (state.showCaptions ? 136 : 104);
     return { top, bot, height: Math.max(200, bot - top) };
   }
 
@@ -77,8 +79,8 @@
     if (!el) return;
     const r = el.getBoundingClientRect();
     const band = safeBand();
-    // If element is already cleanly inside the safe band, don't jiggle the page
-    if (r.top >= band.top - 8 && r.bottom <= band.bot + 8) return;
+    // If element is already comfortably inside the safe band (well clear of header & bottom dock), don't jiggle
+    if (r.top >= band.top + 8 && r.bottom <= band.bot - 12) return;
 
     let targetY = window.scrollY + r.top - band.top - 8;
     if (r.height < band.height - 24) {
