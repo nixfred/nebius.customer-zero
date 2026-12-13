@@ -1,28 +1,28 @@
 /* ============================================================================
    nebius.nixfred.com // Production Fred-Narrated Interactive Walkthrough Engine
-   - Custom easeInOutCubic smooth scroll (NEVER cuts off hero/graphics under header)
-   - Cinema vignette spotlight + spring-interpolated neon ring
-   - Curved animated SVG arrow with traveling plasma dashes
-   - Multi-beat themed Idea Bubbles (lime / cyan / amber / violet / red) synced to
-     Fred's ElevenLabs eleven_v4 @ 192kbps chapters
-   - On-screen ◀ Prev / 1..9 / Next ▶ skip controls (no stop)
+   - Zero text-over-text: compact themed Top Idea Ribbon docked below sticky header
+   - Ultra-slim 42px bottom chapter bar (◀ Prev | 1..9 | Next ▶ | CC | ✕)
+   - Every beat smoothly scrolls its target into the unobstructed safe band so
+     arrows briefly point off-screen toward incoming targets, then lock cleanly on!
+   - Cinema spotlight vignette + spring-lerped ring + animated plasma-dash SVG arrow
    - Frosted obsidian "Continue? or Quit" modal on user interruption
    ============================================================================ */
 (() => {
   'use strict';
 
   const THEME_COLORS = {
-    lime:   { hex: '#a3e635', glow: 'rgba(163, 230, 53, 0.42)', bg: 'rgba(10, 22, 14, 0.95)' },
-    cyan:   { hex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.42)', bg: 'rgba(7, 19, 32, 0.95)' },
-    amber:  { hex: '#ffb347', glow: 'rgba(255, 179, 71, 0.42)', bg: 'rgba(28, 18, 7, 0.95)' },
-    violet: { hex: '#c084fc', glow: 'rgba(192, 132, 252, 0.45)', bg: 'rgba(20, 11, 34, 0.95)' },
-    red:    { hex: '#f87171', glow: 'rgba(248, 113, 113, 0.48)', bg: 'rgba(34, 9, 13, 0.95)' },
+    lime:   { hex: '#a3e635', glow: 'rgba(163, 230, 53, 0.40)', bg: 'rgba(8, 18, 12, 0.96)' },
+    cyan:   { hex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.40)', bg: 'rgba(6, 16, 28, 0.96)' },
+    amber:  { hex: '#ffb347', glow: 'rgba(255, 179, 71, 0.40)', bg: 'rgba(24, 15, 6, 0.96)' },
+    violet: { hex: '#c084fc', glow: 'rgba(192, 132, 252, 0.42)', bg: 'rgba(18, 9, 30, 0.96)' },
+    red:    { hex: '#f87171', glow: 'rgba(248, 113, 113, 0.46)', bg: 'rgba(30, 8, 12, 0.96)' },
   };
 
   const state = {
     chapters: [],
     active: false,
     pausedByUser: false,
+    showCaptions: false,
     idx: 0,
     beatIdx: 0,
     audio: null,
@@ -32,7 +32,7 @@
     graceUntil: 0,
     anchorMouse: null,
     programmatic: false,
-    ringRect: null, // smooth spring-lerped spotlight rect
+    ringRect: null,
   };
 
   function headerHeight() {
@@ -40,13 +40,18 @@
     return h ? Math.ceil(h.getBoundingClientRect().height) : 78;
   }
 
-  // Custom easeInOutCubic smooth scroll that ALWAYS frames the full graphic below the sticky header
-  function smoothScrollTo(destY, durationMs = 820) {
+  function safeBand() {
+    const top = headerHeight() + 54; // below sticky header + 42px Top Idea Ribbon + 12px gap
+    const bot = window.innerHeight - (state.showCaptions ? 104 : 60); // above 42px bottom dock
+    return { top, bot, height: Math.max(200, bot - top) };
+  }
+
+  function smoothScrollTo(destY, durationMs = 880) {
     cancelAnimationFrame(state.scrollRafId);
     const startY = window.scrollY;
     const clampedDest = Math.max(0, Math.min(destY, document.documentElement.scrollHeight - window.innerHeight));
     const delta = clampedDest - startY;
-    if (Math.abs(delta) < 4) return;
+    if (Math.abs(delta) < 6) return;
 
     state.programmatic = true;
     const t0 = performance.now();
@@ -71,15 +76,15 @@
     const el = document.querySelector(selector);
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const hdr = headerHeight() + 18;
-    const dockH = 118;
-    const availH = window.innerHeight - hdr - dockH;
-    let targetY = window.scrollY + r.top - hdr;
-    // If element fits comfortably inside the safe viewport band, center it gently inside that band
-    if (r.height < availH - 20) {
-      targetY = window.scrollY + r.top - hdr - (availH - r.height) * 0.35;
+    const band = safeBand();
+    // If element is already cleanly inside the safe band, don't jiggle the page
+    if (r.top >= band.top - 8 && r.bottom <= band.bot + 8) return;
+
+    let targetY = window.scrollY + r.top - band.top - 8;
+    if (r.height < band.height - 24) {
+      targetY = window.scrollY + r.top - band.top - (band.height - r.height) * 0.42;
     }
-    smoothScrollTo(targetY, 850);
+    smoothScrollTo(targetY, 880);
   }
 
   function ensureOverlay() {
@@ -96,7 +101,7 @@
             <path id="ft-arrowhead-path" d="M1,1 L11,6 L1,11 L3.5,6 Z" fill="#a3e635"></path>
           </marker>
           <filter id="ft-glow">
-            <feGaussianBlur stdDeviation="3.2" result="blur"/>
+            <feGaussianBlur stdDeviation="3" result="blur"/>
             <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
@@ -104,28 +109,32 @@
         <path id="ft-arrow-path" class="ft-arrow-dash" d="" fill="none" stroke="#a3e635" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ft-arrowhead)" filter="url(#ft-glow)"></path>
       </svg>
 
-      <div id="fred-tour-bubble" class="fred-tour-bubble">
-        <div class="ft-bubble-kicker" id="ft-bubble-kicker">CUSTOMER ZERO</div>
-        <div class="ft-bubble-title" id="ft-bubble-title">Loading...</div>
-        <div class="ft-bubble-note" id="ft-bubble-note"></div>
+      <!-- Compact Top Idea Ribbon docked cleanly below sticky header (ZERO overlap over content!) -->
+      <div id="fred-tour-ribbon" class="fred-tour-ribbon">
+        <span class="ft-ribbon-kicker" id="ft-bubble-kicker">CUSTOMER ZERO</span>
+        <span class="ft-ribbon-sep" aria-hidden="true">&bull;</span>
+        <span class="ft-ribbon-title" id="ft-bubble-title">Loading...</span>
+        <span class="ft-ribbon-note" id="ft-bubble-note"></span>
       </div>
 
+      <!-- Ultra-slim 42px bottom chapter bar -->
       <div id="fred-tour-dock" class="fred-tour-dock" role="region" aria-label="Fred Guided Walkthrough Controls">
+        <div class="ft-progress-track"><div class="ft-progress-fill" id="ft-progress-fill"></div></div>
         <div class="ft-dock-top">
           <div class="ft-voice-pill">
             <span class="ft-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="ft-ch-meta">CHAPTER 1 / 9</span>
+            <span id="ft-ch-meta">1/9</span>
             <span class="ft-ch-title" id="ft-ch-title">Loading...</span>
           </div>
           <div class="ft-nav-arrows">
-            <button type="button" class="ft-btn" id="ft-prev" title="Skip to Previous Chapter (without stopping)">&#9664; Prev Chapter</button>
+            <button type="button" class="ft-btn" id="ft-prev" title="Previous Chapter">&#9664; Prev</button>
             <div class="ft-dots" id="ft-dots"></div>
-            <button type="button" class="ft-btn primary" id="ft-next" title="Skip to Next Chapter (without stopping)">Next Chapter &#9654;</button>
-            <button type="button" class="ft-btn danger" id="ft-quit" title="Exit Walkthrough">&#10005; Quit</button>
+            <button type="button" class="ft-btn primary" id="ft-next" title="Next Chapter">Next &#9654;</button>
+            <button type="button" class="ft-btn" id="ft-cc" title="Toggle Captions">CC</button>
+            <button type="button" class="ft-btn danger" id="ft-quit" title="Exit Walkthrough">&#10005;</button>
           </div>
         </div>
-        <div class="ft-progress-track"><div class="ft-progress-fill" id="ft-progress-fill"></div></div>
-        <div class="ft-caption" id="ft-caption"></div>
+        <div class="ft-caption" id="ft-caption" hidden></div>
       </div>
 
       <div id="fred-tour-modal" class="fred-tour-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ft-modal-title">
@@ -139,7 +148,7 @@
             <button type="button" class="ft-btn primary lg" id="ft-modal-continue">&#9654; Continue Tour</button>
             <button type="button" class="ft-btn danger lg" id="ft-modal-quit">&#10005; Quit &amp; Explore Free</button>
           </div>
-          <div class="ft-modal-hint">Tip: Use the &#9664; Prev / Next &#9654; chapter arrows anytime to jump chapters without pausing.</div>
+          <div class="ft-modal-hint">Tip: Use &#9664; Prev / Next &#9654; or Left/Right arrow keys anytime to skip chapters without pausing.</div>
         </div>
       </div>
     `;
@@ -153,6 +162,12 @@
       e.stopPropagation();
       if (state.idx < state.chapters.length - 1) jumpChapter(state.idx + 1);
       else stopTour();
+    });
+    document.getElementById('ft-cc').addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.showCaptions = !state.showCaptions;
+      document.getElementById('ft-caption').hidden = !state.showCaptions;
+      e.currentTarget.classList.toggle('primary', state.showCaptions);
     });
     document.getElementById('ft-quit').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -201,29 +216,30 @@
     const arrowPath = document.getElementById('ft-arrow-path');
     const arrowGlow = document.getElementById('ft-arrow-glow');
     const arrowHead = document.getElementById('ft-arrowhead-path');
-    const bubble = document.getElementById('fred-tour-bubble');
+    const ribbon = document.getElementById('fred-tour-ribbon');
 
     if (ring) {
       ring.style.borderColor = pal.hex;
-      ring.style.boxShadow = `0 0 0 9999px rgba(2, 5, 14, 0.54), 0 0 28px ${pal.glow}`;
+      ring.style.boxShadow = `0 0 0 9999px rgba(2, 5, 14, 0.50), 0 0 26px ${pal.glow}`;
     }
     if (arrowPath) arrowPath.setAttribute('stroke', pal.hex);
     if (arrowGlow) arrowGlow.setAttribute('stroke', pal.hex);
     if (arrowHead) arrowHead.setAttribute('fill', pal.hex);
-    if (bubble) {
-      bubble.style.borderColor = pal.hex;
-      bubble.style.background = pal.bg;
-      bubble.style.boxShadow = `0 16px 40px rgba(0,0,0,0.75), 0 0 24px ${pal.glow}`;
-      bubble.classList.remove('pop');
-      void bubble.offsetWidth;
-      bubble.classList.add('pop');
+    if (ribbon) {
+      ribbon.style.top = `${headerHeight() + 6}px`;
+      ribbon.style.borderColor = pal.hex;
+      ribbon.style.background = pal.bg;
+      ribbon.style.boxShadow = `0 10px 28px rgba(0,0,0,0.65), 0 0 18px ${pal.glow}`;
+      ribbon.classList.remove('pop');
+      void ribbon.offsetWidth;
+      ribbon.classList.add('pop');
     }
     const kEl = document.getElementById('ft-bubble-kicker');
     const tEl = document.getElementById('ft-bubble-title');
     const nEl = document.getElementById('ft-bubble-note');
     if (kEl) { kEl.textContent = beat.kicker || ''; kEl.style.color = pal.hex; }
     if (tEl) tEl.textContent = beat.title || '';
-    if (nEl) nEl.textContent = beat.note || '';
+    if (nEl) nEl.textContent = beat.note ? `— ${beat.note}` : '';
   }
 
   function renderFrame() {
@@ -231,7 +247,6 @@
     const ch = state.chapters[state.idx];
     const beats = (ch && ch.beats && ch.beats.length) ? ch.beats : [];
 
-    // Advance beats synced to audio timestamp
     if (state.audio && !state.audio.paused && ch) {
       const cur = state.audio.currentTime || 0;
       const dur = state.audio.duration || ch.durationSec || 25;
@@ -244,7 +259,8 @@
           state.firedBeats.add(bIdx);
           state.beatIdx = bIdx;
           applyBeatVisual(b);
-          if (b.scrollTo) scrollToElement(b.scrollTo, false);
+          // Smoothly glide any off-screen beat target into view (arrow points toward it while gliding!)
+          scrollToElement(b.scrollTo || b.target, false);
           if (b.click) runProgrammaticClick(b.click);
         }
       });
@@ -255,77 +271,69 @@
     const ring = document.getElementById('fred-tour-ring');
     const arrowPath = document.getElementById('ft-arrow-path');
     const arrowGlow = document.getElementById('ft-arrow-glow');
-    const bubble = document.getElementById('fred-tour-bubble');
+    const ribbon = document.getElementById('fred-tour-ribbon');
 
-    if (target && ring && arrowPath && arrowGlow && bubble) {
+    if (target && ring && arrowPath && arrowGlow && ribbon) {
       const r = target.getBoundingClientRect();
       const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const topSafe = headerHeight() + 10;
-      const botSafe = vh - 122;
-      const pad = 8;
+      const band = safeBand();
+      const ribR = ribbon.getBoundingClientRect();
+      const pad = 7;
 
-      const gx = Math.max(10, r.left - pad);
-      const gy = Math.max(topSafe, r.top - pad);
-      const gw = Math.max(60, Math.min(vw - gx - 10, r.width + pad * 2));
-      const gh = Math.max(50, Math.min(botSafe - gy, r.bottom + pad - gy));
+      const isOffBelow = r.top > band.bot - 10;
+      const isOffAbove = r.bottom < band.top + 10;
 
-      // Smooth spring lerp so spotlight glides like butter between ideas
-      if (!state.ringRect) {
-        state.ringRect = { x: gx, y: gy, w: gw, h: gh };
+      if (isOffBelow || isOffAbove) {
+        // Element is currently gliding into view: hide stale ring and aim arrow cleanly toward incoming edge!
+        ring.style.opacity = '0';
+        const sx = vw * 0.5;
+        const sy = ribR.bottom + 4;
+        const ex = Math.max(60, Math.min(vw - 60, r.left + r.width * 0.5));
+        const ey = isOffBelow ? band.bot - 10 : band.top + 10;
+        const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${((sx + ex) * 0.5).toFixed(1)} ${((sy + ey) * 0.5).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+        arrowPath.setAttribute('d', d);
+        arrowGlow.setAttribute('d', d);
       } else {
-        const k = 0.16;
-        state.ringRect.x += (gx - state.ringRect.x) * k;
-        state.ringRect.y += (gy - state.ringRect.y) * k;
-        state.ringRect.w += (gw - state.ringRect.w) * k;
-        state.ringRect.h += (gh - state.ringRect.h) * k;
+        ring.style.opacity = '1';
+        const gx = Math.max(8, r.left - pad);
+        const gy = Math.max(band.top, r.top - pad);
+        const gw = Math.max(50, Math.min(vw - gx - 8, r.width + pad * 2));
+        const gh = Math.max(40, Math.min(band.bot - gy, r.bottom + pad - gy));
+
+        if (!state.ringRect) {
+          state.ringRect = { x: gx, y: gy, w: gw, h: gh };
+        } else {
+          const k = 0.20;
+          state.ringRect.x += (gx - state.ringRect.x) * k;
+          state.ringRect.y += (gy - state.ringRect.y) * k;
+          state.ringRect.w += (gw - state.ringRect.w) * k;
+          state.ringRect.h += (gh - state.ringRect.h) * k;
+        }
+
+        const rr = state.ringRect;
+        ring.style.left = `${rr.x.toFixed(1)}px`;
+        ring.style.top = `${rr.y.toFixed(1)}px`;
+        ring.style.width = `${rr.w.toFixed(1)}px`;
+        ring.style.height = `${rr.h.toFixed(1)}px`;
+
+        // Arrow sweeps cleanly from bottom of Top Idea Ribbon straight onto the top edge of the spotlighted target!
+        const endX = Math.max(rr.x + 28, Math.min(rr.x + rr.w - 28, rr.x + rr.w * 0.35));
+        const endY = Math.max(band.top + 6, rr.y + 4);
+        const startX = Math.max(ribR.left + 40, Math.min(ribR.right - 40, endX + (endX < vw * 0.5 ? 110 : -110)));
+        const startY = ribR.bottom + 2;
+        const ctrlX = (startX + endX) * 0.5 + (startX < endX ? -35 : 35);
+        const ctrlY = (startY + endY) * 0.5 - 10;
+
+        // Only draw arrow when there is real vertical clearance (>14px) so it never scrunches
+        if (endY - startY > 10) {
+          const d = `M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+          arrowPath.setAttribute('d', d);
+          arrowGlow.setAttribute('d', d);
+        } else {
+          arrowPath.setAttribute('d', '');
+          arrowGlow.setAttribute('d', '');
+        }
       }
-
-      const rr = state.ringRect;
-      ring.style.left = `${rr.x.toFixed(1)}px`;
-      ring.style.top = `${rr.y.toFixed(1)}px`;
-      ring.style.width = `${rr.w.toFixed(1)}px`;
-      ring.style.height = `${rr.h.toFixed(1)}px`;
-
-      // Smart non-overlapping floating Idea Bubble placement
-      const bw = Math.min(315, vw - 28);
-      const bh = bubble.offsetHeight || 96;
-      const pref = beat.bubblePos || 'top-right';
-      let bx = vw - bw - 22;
-      let by = topSafe + 12;
-
-      if (pref === 'left' && rr.x > bw + 36) {
-        bx = rr.x - bw - 28;
-        by = Math.max(topSafe + 10, Math.min(botSafe - bh - 12, rr.y + rr.h * 0.22));
-      } else if (pref === 'bottom-right') {
-        bx = vw - bw - 24;
-        by = Math.max(topSafe + 12, botSafe - bh - 16);
-      } else if (pref === 'top-left') {
-        bx = 22;
-        by = topSafe + 12;
-      } else {
-        bx = vw - bw - 22;
-        by = topSafe + 12;
-      }
-
-      bubble.style.left = `${bx.toFixed(1)}px`;
-      bubble.style.top = `${by.toFixed(1)}px`;
-
-      // Curved glowing arrow from nearest edge of Idea Bubble -> spotlight target edge
-      const bCx = bx + bw * 0.5;
-      const bCy = by + bh * 0.5;
-      const tCx = rr.x + rr.w * 0.5;
-      const tCy = rr.y + rr.h * 0.5;
-      const startX = bCx < tCx ? bx + bw - 4 : bx + 4;
-      const startY = bCy;
-      const endX = bCx < tCx ? rr.x + 18 : rr.x + rr.w - 18;
-      const endY = Math.max(rr.y + 18, Math.min(rr.y + rr.h - 18, tCy));
-      const ctrlX = (startX + endX) * 0.5;
-      const ctrlY = Math.min(startY, endY) - 42;
-
-      const d = `M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
-      arrowPath.setAttribute('d', d);
-      arrowGlow.setAttribute('d', d);
     }
 
     state.rafId = requestAnimationFrame(renderFrame);
@@ -348,38 +356,32 @@
     if (modal) modal.hidden = true;
 
     const ch = state.chapters[state.idx];
-    document.getElementById('ft-ch-meta').textContent = `CHAPTER ${ch.id} / ${state.chapters.length}`;
+    document.getElementById('ft-ch-meta').textContent = `${ch.id}/${state.chapters.length}`;
     document.getElementById('ft-ch-title').textContent = ch.title;
     document.getElementById('ft-caption').textContent = ch.text;
     document.getElementById('ft-prev').disabled = state.idx === 0;
-    document.getElementById('ft-next').innerHTML = state.idx === state.chapters.length - 1 ? 'Finish &#10003;' : 'Next Chapter &#9654;';
+    document.getElementById('ft-next').innerHTML = state.idx === state.chapters.length - 1 ? 'Done &#10003;' : 'Next &#9654;';
     document.getElementById('ft-progress-fill').style.width = '0%';
     renderDots();
 
-    // Smooth controlled scroll directly to the active visual target (NEVER cuts off hero or leaves stages low!)
     scrollToElement((ch.beats && ch.beats[0]?.target) || ch.section, Boolean(ch.scrollTop));
 
-    // Fire beat 0 immediately
     if (ch.beats && ch.beats[0]) {
       state.firedBeats.add(0);
       applyBeatVisual(ch.beats[0]);
       if (ch.beats[0].click) runProgrammaticClick(ch.beats[0].click);
     }
 
-    // Play studio eleven_v4 MP3
     if (state.audio) {
       state.audio.pause();
       state.audio.onended = null;
     }
-    const audio = new Audio(`${ch.audio}?v=20261212-14`);
+    const audio = new Audio(`${ch.audio}?v=20261212-16`);
     audio.preload = 'auto';
     audio.onended = () => {
       if (!state.active || state.pausedByUser) return;
-      if (state.idx < state.chapters.length - 1) {
-        jumpChapter(state.idx + 1);
-      } else {
-        stopTour();
-      }
+      if (state.idx < state.chapters.length - 1) jumpChapter(state.idx + 1);
+      else stopTour();
     };
     state.audio = audio;
     audio.play().catch(() => {});
@@ -431,12 +433,10 @@
   function onMouseMove(e) {
     if (!state.active || state.pausedByUser || Date.now() < state.graceUntil) return;
     if (isInsideTourUi(e.target)) { state.anchorMouse = null; return; }
-    if (!state.anchorMouse) {
-      state.anchorMouse = { x: e.clientX, y: e.clientY };
-      return;
+    if (!state.anchorMouse) { state.anchorMouse = { x: e.clientX, y: e.clientY }; return; }
+    if (Math.hypot(e.clientX - state.anchorMouse.x, e.clientY - state.anchorMouse.y) > 60) {
+      triggerPauseModal('moved the mouse');
     }
-    const dist = Math.hypot(e.clientX - state.anchorMouse.x, e.clientY - state.anchorMouse.y);
-    if (dist > 60) triggerPauseModal('moved the mouse');
   }
 
   function onWheel(e) {
@@ -458,16 +458,8 @@
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resumeTour(); }
       return;
     }
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      if (state.idx < state.chapters.length - 1) jumpChapter(state.idx + 1);
-      return;
-    }
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      jumpChapter(Math.max(0, state.idx - 1));
-      return;
-    }
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (state.idx < state.chapters.length - 1) jumpChapter(state.idx + 1); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); jumpChapter(Math.max(0, state.idx - 1)); return; }
     triggerPauseModal(`pressed "${e.key}"`);
   }
 
@@ -488,7 +480,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261212-14');
+      const res = await fetch('tour/chapters.json?v=20261212-16');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }

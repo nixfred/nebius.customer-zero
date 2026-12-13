@@ -33,10 +33,25 @@ def load_elevenlabs_key():
     raise RuntimeError("ELEVENLABS_API_KEY not found in env or /run/agent-secrets/")
 
 
+def apply_pronunciation(text):
+    # Pronunciation-only phonetic overrides for ElevenLabs (keeps visible captions clean!)
+    repls = [
+        (r"\bNebius\b", "Nebb-ee-us"),
+        (r"\bMK8s\b", "M-K-8-s"),
+        (r"\bvLLM\b", "v-L-L-M"),
+        (r"\bHBM3e\b", "H-B-M-3-E"),
+        (r"\bAWQ\b", "A-W-Q"),
+    ]
+    out = text
+    for pat, rep in repls:
+        out = re.sub(pat, rep, out)
+    return out
+
+
 def synth_chapter(api_key, voice_id, model_id, text, out_path):
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_192"
     payload = json.dumps({
-        "text": text,
+        "text": apply_pronunciation(text),
         "model_id": model_id,
         "voice_settings": {
             "stability": 0.42,

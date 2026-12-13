@@ -10,7 +10,7 @@
       "scrollTop": true,
       "section": "#fabric",
       "audio": "audio/tour-01.mp3",
-      "durationSec": 44.59,
+      "durationSec": 45.56,
       "beats": [
         {
           "atSec": 0,
@@ -79,7 +79,7 @@
       "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
       "section": "#constellation",
       "audio": "audio/tour-03.mp3",
-      "durationSec": 40.2,
+      "durationSec": 40.83,
       "beats": [
         {
           "atSec": 0,
@@ -119,14 +119,14 @@
       "title": "3D SYNAPSE Distributed Trace Flight",
       "section": "#trace-flight",
       "audio": "audio/tour-04.mp3",
-      "durationSec": 26.12,
+      "durationSec": 26.44,
       "beats": [
         {
           "atSec": 0,
           "target": "#sg-stage",
           "theme": "cyan",
           "kicker": "3D SYNAPSE TRACE ENGINE",
-          "title": "8 Named Services · 0.0% Error · 195ms P95",
+          "title": "8 Named Services \u00b7 0.0% Error \u00b7 195ms P95",
           "note": "Real-time request trajectories from Customer App through PII Firewall to H200.",
           "bubblePos": "top-right"
         },
@@ -148,7 +148,7 @@
       "title": "Interactive PII Egress Firewall Sandbox",
       "section": "#pii-sandbox",
       "audio": "audio/tour-05.mp3",
-      "durationSec": 27.09,
+      "durationSec": 27.4,
       "beats": [
         {
           "atSec": 0,
@@ -228,7 +228,7 @@
       "title": "Live H200 SXM Benchmarks & Real Console Proof",
       "section": "#blueprint",
       "audio": "audio/tour-07.mp3",
-      "durationSec": 40.12,
+      "durationSec": 40.44,
       "beats": [
         {
           "atSec": 0,
@@ -236,7 +236,7 @@
           "theme": "lime",
           "kicker": "LIVE H200 SXM TELEMETRY",
           "title": "19x Concurrency Jump: 79 -> 1,505.2 tok/s",
-          "note": "Qwen2.5-32B-AWQ on vLLM · Power moved only 489W -> 587W of 700W TDP.",
+          "note": "Qwen2.5-32B-AWQ on vLLM \u00b7 Power moved only 489W -> 587W of 700W TDP.",
           "click": "[data-bench-mode='tps']",
           "bubblePos": "top-right"
         },
@@ -246,7 +246,7 @@
           "theme": "cyan",
           "kicker": "UNIT ECONOMICS COLLAPSE",
           "title": "$18.99 -> $0.997 / 1M Output Tokens",
-          "note": "GPU-only burst ($5.40/hr @ c=32) — batching unlocks sub-$1 sovereign serving.",
+          "note": "GPU-only burst ($5.40/hr @ c=32) \u2014 batching unlocks sub-$1 sovereign serving.",
           "click": "[data-bench-mode='cost']",
           "bubblePos": "top-right"
         },
@@ -310,14 +310,14 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 38.92,
+      "durationSec": 38.69,
       "beats": [
         {
           "atSec": 0,
           "target": "#feedback-matrix-canvas",
           "theme": "lime",
           "kicker": "CLOSING THE LOOP TO PRODUCT",
-          "title": "8 Reproducible Findings · 5 Quick Wins",
+          "title": "8 Reproducible Findings \u00b7 5 Quick Wins",
           "note": "F1-F8 captured straight from live onboarding, each with workaround + PM fix.",
           "bubblePos": "top-right"
         },
@@ -326,7 +326,7 @@
           "target": "#feedback-matrix-canvas",
           "theme": "cyan",
           "kicker": "REACH FRED NIX",
-          "title": "nixfred.com  ·  frednix@gmail.com",
+          "title": "nixfred.com  \u00b7  frednix@gmail.com",
           "note": "Explore the live Grafana stack, Google Slides v1.3, or interact freely below.",
           "bubblePos": "top-left"
         }
