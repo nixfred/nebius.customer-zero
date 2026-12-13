@@ -50,28 +50,46 @@
       "title": "4 Core Pillars Proven on Real Silicon",
       "section": "#pillars",
       "audio": "audio/tour-02.mp3",
-      "durationSec": 24.03,
+      "durationSec": 61.15,
       "beats": [
         {
           "atSec": 0,
-          "target": "#pillars",
+          "target": "#pillars .jd-card:nth-child(1)",
           "theme": "lime",
-          "kicker": "END-TO-END PROOF",
-          "title": "Provisioned, Benchmarked & Torn Down to $0",
-          "note": "Every pillar below links directly to live silicon telemetry and IaC.",
+          "kicker": "01 // CUSTOMER DISCOVERY",
+          "title": "3-Tier Hybrid AI Economics",
+          "note": "Tier 0 PII local ($0 egress) -> Token Factory burst -> H200 SXM ($0.997/1M).",
           "bubblePos": "top-right"
         },
         {
-          "atSec": 11.0,
+          "atSec": 19.5,
           "target": "#pillars .jd-card:nth-child(2)",
           "theme": "cyan",
-          "kicker": "REAL H200 SILICON",
-          "title": "Ubuntu 24.04 + CUDA 13.0 Ready in 1m54s",
-          "note": "100 live vLLM requests, S3 SHA-256 round-trip, and 8 Product findings.",
+          "kicker": "02 // HANDS-ON AI INFRA",
+          "title": "MK8s + H200 + vLLM + S3",
+          "note": "OpenTofu + Ubuntu 24.04/CUDA 13.0 Ready in 1m54s; 1,505 tok/s; S3 SHA-256.",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 37.0,
+          "target": "#pillars .jd-card:nth-child(3)",
+          "theme": "amber",
+          "kicker": "03 // ENTERPRISE FINOPS",
+          "title": "4-Layer Guard + PII Firewall",
+          "note": "Anti-bypass $100 cap, fail-safe TTL, 12 Infisical keys & live SSN hard-lock.",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 48.5,
+          "target": "#pillars .jd-card:nth-child(4)",
+          "theme": "violet",
+          "kicker": "04 // PRODUCT FEEDBACK LOOP",
+          "title": "8 Reproducible Findings (F1-F8)",
+          "note": "Real Day-1 & silicon friction (spot lock, taint, CUDA) with fixes & PM proposals.",
           "bubblePos": "top-left"
         }
       ],
-      "text": "Everything you see across these four pillars was actually provisioned, benchmarked, observed, and torn back down to zero idle spend. Modular OpenTofu infrastructure, real H200 SXM vLLM serving on Ubuntu twenty-four oh-four and CUDA thirteen, strict FinOps guardrails, and eight reproducible product findings captured straight from our live runs."
+      "text": "Every single one of these four pillars was proven on live silicon and torn back down to zero idle spend. First, Customer Discovery and 3-Tier Hybrid AI Economics: keeping sensitive PII on Tier Zero local at zero egress, bursting spiky traffic to Token Factory, and landing sustained volume on H200 SXM. Second, Hands-On AI Infrastructure: modular OpenTofu with Ubuntu twenty-four oh-four and CUDA thirteen booted our H200 node in one minute fifty-four seconds, pushed fifteen hundred and five tokens per second on vLLM, and passed S3 SHA-256 verification. Third, Enterprise FinOps: our four-layer budget guard, failure-safe auto-destroy timer, twelve Infisical vault keys, and live PII egress firewall. And fourth, closing the Product Feedback Loop: eight reproducible findings from real runs, each with an engineered fix and a clean product proposal."
     },
     {
       "id": 3,
@@ -83,7 +101,7 @@
       "beats": [
         {
           "atSec": 0,
-          "target": "#topo-stage",
+          "target": ".topo-viewport",
           "theme": "lime",
           "kicker": "WEBGL2 CELESTIAL SPHERE",
           "title": "Molten H200 SXM Core (587W Peak)",
@@ -92,7 +110,7 @@
         },
         {
           "atSec": 18.0,
-          "target": "#topo-stage",
+          "target": ".topo-viewport",
           "theme": "violet",
           "kicker": "3-LINE TERRAFORM SCALE SWITCH",
           "title": "1x H200 -> 8x H200 HGX + 400G InfiniBand",
@@ -102,7 +120,7 @@
         },
         {
           "atSec": 33.0,
-          "target": "#topo-stage",
+          "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "RETURN TO 1x H200 POC",
           "title": "Same VPC, MK8s & S3 Across Both Tiers",
@@ -123,7 +141,7 @@
       "beats": [
         {
           "atSec": 0,
-          "target": "#sg-stage",
+          "target": ".sg-viewport",
           "theme": "cyan",
           "kicker": "3D SYNAPSE TRACE ENGINE",
           "title": "8 Named Services \u00b7 0.0% Error \u00b7 195ms P95",
