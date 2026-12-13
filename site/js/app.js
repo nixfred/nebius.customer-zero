@@ -556,6 +556,32 @@
     syncUI();
   });
 
+  const elBudgetInput = document.getElementById('fin-budget');
+  const elBudgetVal = document.getElementById('fin-budget-val');
+  const applyBudget = (val) => {
+    const clean = Math.max(10, Math.min(100000, Math.round(Number(val) || 100)));
+    state.budget = clean;
+    if (elBudgetInput && Number(elBudgetInput.value) !== clean) elBudgetInput.value = String(clean);
+    if (elBudgetVal) elBudgetVal.textContent = `$${clean.toLocaleString()}`;
+    document.querySelectorAll('[data-budget-preset]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.budgetPreset) === clean);
+    });
+    syncUI();
+  };
+  elBudgetInput?.addEventListener('input', (e) => {
+    const raw = Number(e.target.value);
+    if (!Number.isFinite(raw) || raw < 10) return;
+    state.budget = Math.min(100000, Math.round(raw));
+    if (elBudgetVal) elBudgetVal.textContent = `$${state.budget.toLocaleString()}`;
+    document.querySelectorAll('[data-budget-preset]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.budgetPreset) === state.budget);
+    });
+    syncUI();
+  });
+  document.querySelectorAll('[data-budget-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => applyBudget(btn.dataset.budgetPreset));
+  });
+
   syncUI();
 
   // ── 5. IMAX 3D WEBGL CELESTIAL SPHERE (PORTED FROM GRAF.NIXNET.DEV) ───────

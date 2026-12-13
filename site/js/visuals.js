@@ -32,23 +32,24 @@
       const pricing = priceBtn?.dataset.pricing || 'ondemand';
       const nodes = Number(document.getElementById('fin-nodes')?.value || 1);
       const hours = Number(document.getElementById('fin-hours')?.value || 2);
+      const budget = Math.max(10, Number(document.getElementById('fin-budget')?.value || 100));
       const rebooted = Boolean(document.getElementById('btn-sim-reboot')?.classList.contains('active'));
       const ratePerGpu = pricing === 'spot' ? 2.5 : 5.4;
       const hourly = gpus * nodes * ratePerGpu;
-      return { gpus, pricing, nodes, hours, rebooted, hourly, projected: hourly * hours };
+      return { gpus, pricing, nodes, hours, budget, rebooted, hourly, projected: hourly * hours };
     };
 
     const drawFin = () => {
       t += 0.032;
-      const { hourly, hours, projected, rebooted } = readFinState();
+      const { hourly, hours, budget, projected, rebooted } = readFinState();
       const { ctx, W, H } = sizeCanvas(finCanvas, 286);
       ctx.clearRect(0, 0, W, H);
 
-      const pad = { l: 54, r: 24, t: 54, b: 36 };
+      const pad = { l: 58, r: 24, t: 54, b: 36 };
       const cw = W - pad.l - pad.r;
       const ch = H - pad.t - pad.b;
       const maxH = 24;
-      const maxUsd = Math.max(150, projected * 1.18, rebooted ? hourly * 14 : 150);
+      const maxUsd = Math.max(budget * 1.35, projected * 1.18, rebooted ? hourly * 14 : 150);
 
       const xFor = (h) => pad.l + (Math.min(maxH, Math.max(0, h)) / maxH) * cw;
       const yFor = (usd) => pad.t + ch - Math.min(1, Math.max(0, usd / maxUsd)) * ch;
@@ -57,7 +58,7 @@
       const saved24 = Math.max(0, hourly * 24 - projected);
       const pills = [
         { k: 'ACTUAL SPENT TODAY', v: '~$2.50', c: '#a3e635' },
-        { k: 'PREPAID BALANCE INTACT', v: '~$97.50 / $100', c: '#38bdf8' },
+        { k: 'ACTIVE BUDGET CAP', v: `$${budget.toLocaleString()} HARD CAP`, c: '#38bdf8' },
         { k: 'SAVED vs 24h FORGOTTEN', v: rebooted ? '$0 (F3 BREACH!)' : `$${saved24.toFixed(2)}`, c: rebooted ? '#f87171' : '#5ef2c0' },
         { k: 'H200 COST (c=32 BURST)', v: '$0.997 / 1M TOK', c: '#c084fc' },
       ];
@@ -83,8 +84,8 @@
         ctx.fillText(p.v, px + 9, 34);
       });
 
-      // 2. Danger zone shading above $100 cap
-      const y100 = yFor(100);
+      // 2. Danger zone shading above active budget cap
+      const y100 = yFor(budget);
       const dangerGrad = ctx.createLinearGradient(0, pad.t, 0, y100);
       dangerGrad.addColorStop(0, 'rgba(248, 113, 113, 0.22)');
       dangerGrad.addColorStop(1, 'rgba(248, 113, 113, 0.04)');
@@ -132,17 +133,24 @@
       ctx.lineTo(xFor(h8xTop), yFor(h8xTop * 43.2));
       ctx.stroke();
       ctx.restore();
-      const x8x100 = xFor(100 / 43.2);
+      const h8xBreach = budget / 43.2;
+      const x8x100 = xFor(Math.min(maxH, h8xBreach));
       ctx.fillStyle = '#f87171';
       ctx.beginPath(); ctx.arc(x8x100, y100, 4, 0, Math.PI * 2); ctx.fill();
       ctx.font = '700 9px "JetBrains Mono", monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText('8x H200 UNGUARDED: BREACHES $100 IN 2.3h ($43.20/hr)', x8x100 + 8, pad.t + 14);
+      ctx.textAlign = x8x100 > W - 260 ? 'right' : 'left';
+      ctx.fillText(
+        h8xBreach <= 24
+          ? `8x H200 UNGUARDED: BREACHES $${budget.toLocaleString()} IN ${h8xBreach.toFixed(1)}h ($43.20/hr)`
+          : `8x H200 UNGUARDED: $1,037/DAY ($43.20/hr)`,
+        x8x100 > W - 260 ? x8x100 - 8 : x8x100 + 8,
+        pad.t + 14,
+      );
 
       // 4. CURVE B (AMBER): Unguarded 1x H200 ($5.40/hr) -> breaches $100 in 18.5h ($129.60/day!)
       const h1xEnd = 24;
       const y1x24 = yFor(5.4 * 24);
-      const x1x100 = xFor(100 / 5.4);
+      const x1x100 = xFor(Math.min(maxH, budget / 5.4));
       const stopH = Math.min(maxH, hours);
       const xStop = xFor(stopH);
       const yStop = yFor(hourly * stopH);
@@ -196,10 +204,10 @@
       ctx.fillStyle = '#f87171';
       ctx.font = '800 9.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillText('$100 PREPAID HARD CAP', W - pad.r - 4, y100 + 13);
+      ctx.fillText(`$${budget.toLocaleString()} BUDGET HARD CAP`, W - pad.r - 4, y100 + 13);
 
       // 6. CURVE C (NEON LIME / RED): Your Guarded Active Run + Auto-Destroy TTL Laser Gate
-      const overCap = projected > 100;
+      const overCap = projected > budget;
       const lineCol = rebooted || overCap ? '#f87171' : '#a3e635';
 
       ctx.save();

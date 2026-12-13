@@ -421,12 +421,28 @@
             <input type="range" id="fin-nodes" min="1" max="8" value="1">
           </div>
 
-          <div class="ctrl-group" style="margin-bottom:0;">
+          <div class="ctrl-group">
             <div class="ctrl-label">
               <span>MANDATORY RUNTIME WINDOW (HOURS)</span>
               <span id="fin-hours-val" style="color:var(--cyan);">2 hour(s)</span>
             </div>
             <input type="range" id="fin-hours" min="1" max="24" value="2">
+          </div>
+
+          <div class="ctrl-group" style="margin-bottom:0;">
+            <div class="ctrl-label">
+              <span>YOUR BUDGET CAP (USD)</span>
+              <span id="fin-budget-val" style="color:var(--amber);">$100</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input type="number" id="fin-budget" min="10" max="100000" step="10" value="100" aria-label="Custom budget cap in US dollars" style="width:104px; background:rgba(5,9,18,0.85); border:1px solid rgba(163,230,53,0.45); border-radius:8px; color:var(--text); font-family:var(--font-mono); font-size:0.86rem; font-weight:700; padding:6px 9px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="pill-tab active" data-budget-preset="100" style="padding:4px 9px; font-size:0.72rem;">$100</button>
+                <button type="button" class="pill-tab" data-budget-preset="500" style="padding:4px 9px; font-size:0.72rem;">$500</button>
+                <button type="button" class="pill-tab" data-budget-preset="2500" style="padding:4px 9px; font-size:0.72rem;">$2.5k</button>
+                <button type="button" class="pill-tab" data-budget-preset="10000" style="padding:4px 9px; font-size:0.72rem;">$10k</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -764,8 +780,8 @@
   <script src="js/topology.js?v=20261212-50" defer></script>
   <script src="js/service-graph.js?v=20261212-46" defer></script>
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
-  <script src="js/app.js?v=20261212-58" defer></script>
-  <script src="js/visuals.js?v=20261212-55" defer></script>
+  <script src="js/app.js?v=20261212-59" defer></script>
+  <script src="js/visuals.js?v=20261212-59" defer></script>
   <script src="js/tour.js?v=20261212-56" defer></script>
 </body>
 </html>
