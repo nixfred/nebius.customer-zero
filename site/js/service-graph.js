@@ -1206,22 +1206,22 @@
       const tanHalfH = tanHalfV * aspect;
 
       if (this.isFullscreen()) {
-        const fsDist = Math.max(700, Math.round(385 / Math.max(0.36, tanHalfH)));
+        const fsDist = Math.max(920, Math.round(470 / Math.max(0.36, tanHalfH)), Math.round(255 / Math.max(0.34, tanHalfV)));
         return { dist: fsDist, offsetY: 0 };
       }
       if (vw > 1120) {
-        const fitH = Math.round(390 / Math.max(0.42, tanHalfH));
-        const fitV = Math.round(285 / Math.max(0.36, tanHalfV));
-        return { dist: Math.max(720, fitH, fitV), offsetY: 0 };
+        const fitH = Math.round(480 / Math.max(0.42, tanHalfH));
+        const fitV = Math.round(265 / Math.max(0.34, tanHalfV));
+        return { dist: Math.max(960, fitH, fitV), offsetY: 0 };
       }
       if (vw < 700) {
-        const fitH = Math.round(415 / Math.max(0.24, tanHalfH));
-        return { dist: Math.min(1340, Math.max(960, fitH)), offsetY: 18 };
+        const fitH = Math.round(470 / Math.max(0.24, tanHalfH));
+        return { dist: Math.min(1420, Math.max(1040, fitH)), offsetY: 10 };
       }
-      const fitH = Math.round(415 / Math.max(0.32, tanHalfH));
-      const fitV = Math.round(300 / Math.max(0.34, tanHalfV));
-      const dist = Math.min(1180, Math.max(820, fitH, fitV));
-      return { dist, offsetY: aspect < 1.3 ? -6 : 4 };
+      const fitH = Math.round(480 / Math.max(0.32, tanHalfH));
+      const fitV = Math.round(275 / Math.max(0.34, tanHalfV));
+      const dist = Math.min(1260, Math.max(960, fitH, fitV));
+      return { dist, offsetY: aspect < 1.3 ? -4 : 0 };
     }
 
     _applyFramingToCam(snap = false) {
@@ -1472,9 +1472,9 @@
             targetCoreColor: coreCol,
             targetEdgeColor: edgeCol,
             driftSeed: idx * 1.47 + 0.7,
-            orbAmpX: 24 + (idx % 4) * 7,
-            orbAmpY: 18 + ((idx + 1) % 3) * 7,
-            orbAmpZ: 24 + ((idx + 2) % 4) * 7,
+            orbAmpX: 8 + (idx % 4) * 2,
+            orbAmpY: 6 + ((idx + 1) % 3) * 2,
+            orbAmpZ: 9 + ((idx + 2) % 4) * 2,
             orbFreqX: 0.22 + (idx % 5) * 0.045,
             orbFreqY: 0.31 + ((idx + 2) % 4) * 0.05,
             orbFreqZ: 0.19 + ((idx + 1) % 5) * 0.04,
@@ -3854,8 +3854,9 @@
           this._stepDirectorAndFollow(dt, sec);
         }
         if (!this.dragging && !this.paused) {
-          this.cam.targetYaw += dt * (this.visualMode === 'warp' ? 0.22 : 0.14);
-          this.cam.targetPitch = 0.20 + Math.sin(sec * 0.32) * 0.18;
+          // Gentle front-on 3D pendulum sway (+/-19 deg) so stars keep full depth without swinging edge-on and bunching up
+          this.cam.targetYaw = Math.sin(sec * 0.24) * 0.34;
+          this.cam.targetPitch = 0.12 + Math.sin(sec * 0.30) * 0.08;
         }
         const camLerp = expDamp(4.2, dt);
         this.cam.yaw += (this.cam.targetYaw - this.cam.yaw) * camLerp;

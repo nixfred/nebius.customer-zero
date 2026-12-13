@@ -1084,14 +1084,14 @@
     const sgPayload = {
       summary: { serviceCount: 8, edgeCount: 7, avgErrorPct: 0.0, maxP95Ms: 195 },
       nodes: [
-        { id: 'customer-app',   label: 'Customer App',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-560,  35,  90] },
-        { id: 'hybrid-router',  label: '3-Tier Router',  reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-290,  55, -50] },
-        { id: 'pii-firewall',   label: 'PII Firewall',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [ -30, 175,  70] },
-        { id: 'tier0-local',    label: 'Tier 0 Local',   reqPerSec: 4,  callsInWindow: 12,  errorRatePct: 0, anchor: [ 190, 265, -90] },
-        { id: 'nebius-mk8s',    label: 'Nebius MK8s',    reqPerSec: 16, callsInWindow: 88,  errorRatePct: 0, anchor: [ 210, -25,  65] },
-        { id: 'vllm-h200',      label: 'vLLM H200 SXM',  reqPerSec: 32, callsInWindow: 100, errorRatePct: 0, anchor: [ 520,  65, -35] },
-        { id: 's3-bucket',      label: 'S3 Object Store',reqPerSec: 6,  callsInWindow: 24,  errorRatePct: 0, anchor: [ 410,-215,  95] },
-        { id: 'grafana-lgtmp',  label: 'Grafana LGTM+P', reqPerSec: 14, callsInWindow: 64,  errorRatePct: 0, anchor: [-160,-230, -85] },
+        { id: 'customer-app',   label: 'Customer App',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-390,   20,  40] },
+        { id: 'hybrid-router',  label: '3-Tier Router',  reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-205,   35, -35] },
+        { id: 'pii-firewall',   label: 'PII Firewall',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [ -20,  115,  45] },
+        { id: 'tier0-local',    label: 'Tier 0 Local',   reqPerSec: 4,  callsInWindow: 12,  errorRatePct: 0, anchor: [ 175,  150, -50] },
+        { id: 'nebius-mk8s',    label: 'Nebius MK8s',    reqPerSec: 16, callsInWindow: 88,  errorRatePct: 0, anchor: [ 155,  -25,  45] },
+        { id: 'vllm-h200',      label: 'vLLM H200 SXM',  reqPerSec: 32, callsInWindow: 100, errorRatePct: 0, anchor: [ 380,   45, -30] },
+        { id: 's3-bucket',      label: 'S3 Object Store',reqPerSec: 6,  callsInWindow: 24,  errorRatePct: 0, anchor: [ 275, -145,  55] },
+        { id: 'grafana-lgtmp',  label: 'Grafana LGTM+P', reqPerSec: 14, callsInWindow: 64,  errorRatePct: 0, anchor: [-140, -145, -45] },
       ],
       edges: [
         { id: 'customer-app->hybrid-router', source: 'customer-app', target: 'hybrid-router', reqPerSec: 18, p95Ms: 8 },
