@@ -599,7 +599,7 @@
     } catch (_) {}
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261213-66');
+      const res = await fetch('tour/chapters.json?v=20261213-69');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }

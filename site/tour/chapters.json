@@ -842,11 +842,11 @@
         },
         {
           "atSec": 69.0,
-          "target": "#btn-live-slides",
+          "target": "#thank-you",
           "theme": "lime",
-          "kicker": "THANKS FOR TAKING THE WALKTHROUGH",
-          "title": "nixfred.com \u00b7 frednix@gmail.com \u00b7 Google Slides (v2.1)",
-          "note": "Post-tour quick-jump launcher opens automatically in a moment.",
+          "kicker": "THANK YOU // CONNECT WITH FRED NIX",
+          "title": "nixfred.com \u00b7 graf.nixnet.dev \u00b7 nixfred.cloud \u00b7 radio.nixfred.com",
+          "note": "Reach me directly at frednix@gmail.com or explore all 4 live properties.",
           "bubblePos": "top-left"
         }
       ],
