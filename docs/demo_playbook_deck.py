@@ -699,9 +699,9 @@ FINDING_SPECS = [
         "title": "OpenTofu Default Registry Resolution Gap",
         "symptom": "Running `tofu init` with `source = \"nebius/nebius\"` fails immediately because registry.opentofu.org does not mirror the Nebius provider.",
         "repro": "required_providers {\n  nebius = {\n    source  = \"nebius/nebius\"\n    version = \"~> 0.6\"\n  }\n}\n# Error: Failed to query available provider packages",
-        "workaround": "Pinned the fully qualified registry path `source = \"registry.terraform.io/nebius/nebius\"` in `versions.tf` (works identically in both OpenTofu and Terraform).",
-        "fix": "Publish a mirror entry for `nebius/nebius` on registry.opentofu.org and note the FQDN source in official Nebius Terraform docs.",
-        "note": "Finding F1 technical handoff: OpenTofu adoption is growing rapidly across enterprise platform teams. During Customer Zero Day-1 init on OpenTofu v1.13.11, the short provider source `nebius/nebius` failed resolution against registry.opentofu.org. Pinning the fully qualified `registry.terraform.io/nebius/nebius` resolved cleanly and validated all 5 resources. Publishing a mirror manifest to the OpenTofu Registry is a low-effort, high-leverage fix that removes Day-1 friction for every OpenTofu shop. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+        "workaround": "Pinned `source = \"registry.terraform.io/nebius/nebius\"` in `versions.tf` (works identically in both OpenTofu and Terraform).",
+        "fix": "// PR -> opentofu/registry: providers/n/nebius/nebius.json\n{ \"repository\": \"https://github.com/nebius/terraform-provider-nebius\" }\n// + docs/terraform-provider: document FQDN fallback\n// Test: tofu init with source=\"nebius/nebius\" -> 200 OK",
+        "note": "Finding F1 technical handoff: OpenTofu adoption is growing rapidly across enterprise platform teams. During Customer Zero Day-1 init on OpenTofu v1.13.11, the short provider source `nebius/nebius` failed resolution against registry.opentofu.org. Pinning the fully qualified `registry.terraform.io/nebius/nebius` resolved cleanly and validated all 5 resources. Submitting `providers/n/nebius/nebius.json` to `opentofu/registry` is a 1-file PR that removes Day-1 friction for every OpenTofu shop. Full patch spec and test case are in the shared Google Sheet.",
     },
     {
         "id": "F2", "col": C["amber"], "quad": "STRATEGIC", "sev": "HIGH", "eff": "MED-HIGH",
@@ -710,8 +710,8 @@ FINDING_SPECS = [
         "symptom": "Editing or deleting `nebius_billing_v1_pricing_policy` while `running_vm_count > 0` throws `FAILED_PRECONDITION` at apply time with no plan-time warning.",
         "repro": "resource \"nebius_billing_v1_pricing_policy\" \"spot\" {\n  max_price = \"2.500\" # change -> 2.750 while active\n}\n# Error: FAILED_PRECONDITION (policy in use by active VMs)",
         "workaround": "Added 3-decimal USD regex validation in `modules/gpu-node-group` plus a scale-to-zero runbook before rotating or deleting a spot policy.",
-        "fix": "Support atomic pricing policy rotation on MK8s node groups, or emit a provider plan-time validation warning when attached VMs > 0.",
-        "note": "Finding F2 technical handoff: Nebius provider v0.6.96 enforces a strict lock on `nebius_billing_v1_pricing_policy` whenever running VMs reference the policy ID. Attempting to adjust max_price or destroy the policy mid-run fails with `FAILED_PRECONDITION` during apply rather than flagging at plan time. Our module documents the scale-to-zero workflow and validates 3-decimal USD formatting upfront. Supporting atomic policy rotation or a plan-time check prevents mid-maintenance apply failures. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+        "fix": "// PR -> terraform-provider-nebius: billing/pricing_policy.go\nif state.RunningVMCount > 0 && plan.MaxPrice != state.MaxPrice {\n  resp.Diagnostics.AddWarning(\"Policy locked\", \"Scale node group to 0\")\n} // + backend: support atomic policy_id swap on node_group",
+        "note": "Finding F2 technical handoff: Nebius provider v0.6.96 enforces a strict lock on `nebius_billing_v1_pricing_policy` whenever running VMs reference the policy ID. Attempting to adjust max_price or destroy the policy mid-run fails with `FAILED_PRECONDITION` during apply rather than flagging at plan time. Adding a `ModifyPlan` check in `billing/pricing_policy.go` (and atomic policy_id rotation on the backend) prevents mid-maintenance apply failures. Full patch spec and test case are in the shared Google Sheet.",
     },
     {
         "id": "F3", "col": C["amber"], "quad": "STRATEGIC", "sev": "CRITICAL", "eff": "HIGH",
@@ -720,8 +720,8 @@ FINDING_SPECS = [
         "symptom": "Nebius Console budget alerts only send email; they do not stop runaway PoC GPU spend overnight. Local `systemd-run` timers vanish if the workstation reboots.",
         "repro": "# 1x H200 = $5.40/hr ($129.60/day) | 8x H200 = $43.20/hr\n# Budget alert hits $100 -> email only, nodes stay UP\n# Host reboot -> local systemd-run timer lost -> unbounded burn",
         "workaround": "Built 4-layer local guardrail: mandatory `HOURS`, `$100` cap, override block (`TF_VAR_*` / `-var`), and failure-safe `systemd-run` auto-destroy timer.",
-        "fix": "Add an optional cloud-side `max_lifetime_hours` / auto-TTL attribute on MK8s GPU node groups plus an optional hard prepaid stop policy.",
-        "note": "Finding F3 technical handoff: Enterprise CFOs and platform leads hesitate to approve GPU PoCs when budget alerts only send email. While our local 4-layer guardrail protected our $100 prepaid balance (spending ~$2.50 across two live runs and even arming the destroy timer on a partial apply failure), any workstation-bound timer is lost on host reboot. A native cloud-side `max_lifetime_hours` TTL on `nebius_mk8s_v1_node_group` eliminates forgotten GPU burn across all PoC and dev accounts. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+        "fix": "// PR -> mk8s/v1/node_group.proto + terraform-provider-nebius\nmessage AutoTerminationPolicy {\n  google.protobuf.Duration max_lifetime = 1; // e.g. \"2h\"\n  bool scale_to_zero_on_expiry = 2;\n} // Test: node group scales to 0 after TTL even if client offline",
+        "note": "Finding F3 technical handoff: Enterprise CFOs and platform leads hesitate to approve GPU PoCs when budget alerts only send email. While our local 4-layer guardrail protected our $100 prepaid balance (spending ~$2.50 across two live runs and even arming the destroy timer on a partial apply failure), any workstation-bound timer is lost on host reboot. Adding `AutoTerminationPolicy.max_lifetime` to `nebius_mk8s_v1_node_group` guarantees $0 idle burn across all PoC and dev accounts even when the engineer's laptop is offline. Full proto/HCL spec is in the shared Google Sheet.",
     },
     {
         "id": "F4", "col": C["cyan"], "quad": "STRATEGIC", "sev": "MEDIUM", "eff": "MEDIUM",
@@ -730,8 +730,8 @@ FINDING_SPECS = [
         "symptom": "Token Factory uses a separate billing ledger from Nebius AI Cloud prepaid balance, and `nebius` CLI lacks native Debian/Arch apt/pacman packages.",
         "repro": "# AI Cloud prepaid balance ($100) != Token Factory balance\n# command -v nebius -> not found on Debian 13 / Arch Linux\n# Blocks automated `nebius billing cost-estimate` in CI",
         "workaround": "Built static `pricing.json` cost-guard (`$5.40/hr` 1x, `$43.20/hr` 8x) and modularized Tier 1 Token Factory as a clean router toggle.",
-        "fix": "Unify Token Factory and AI Cloud prepaid billing under one tenant ledger and publish signed `.deb` / `.pkg` packages for `nebius` CLI.",
-        "note": "Finding F4 technical handoff: Customers adopting a hybrid serverless + dedicated GPU architecture expect one unified credit pool across Token Factory and MK8s GPU clusters. Separate billing ledgers add procurement friction during initial PoCs, and missing Linux apt/pacman packages prevent automated CLI cost estimation in hardened CI runners. Unifying billing and shipping signed Linux packages directly accelerates hybrid enterprise onboarding. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+        "fix": "// PR 1 -> billing: tenant_ledger.shared_credit_pool = true\n// PR 2 -> nebius-cli/.goreleaser.yaml: add nfpms [deb, rpm]\n// + publish apt.nebius.cloud + AUR PKGBUILD\n// Test: apt install nebius-cli && nebius billing estimate --json",
+        "note": "Finding F4 technical handoff: Customers adopting a hybrid serverless + dedicated GPU architecture expect one unified credit pool across Token Factory and MK8s GPU clusters. Separate billing ledgers add procurement friction during initial PoCs, and missing Linux apt/pacman packages prevent automated CLI cost estimation in hardened CI runners. Adding `nfpms` deb/rpm targets to `.goreleaser.yaml` and unifying tenant credits directly accelerates hybrid enterprise onboarding. Full spec is in the shared Google Sheet.",
     },
     {
         "id": "F5", "col": C["red"], "quad": "QUICK WIN", "sev": "LOW-MED", "eff": "LOW",
@@ -740,8 +740,8 @@ FINDING_SPECS = [
         "symptom": "S3-compatible endpoint docs and outputs mix bare hostnames with `https://` prefixes; boto3 and AWS SDKs reject bare hostnames without an explicit scheme.",
         "repro": "endpoint_url = \"storage.us-central1.nebius.cloud\"\n# ValueError: Invalid endpoint: missing https:// scheme\n# Expected: https://storage.us-central1.nebius.cloud:443",
         "workaround": "Normalized `https://storage.us-central1.nebius.cloud:443` in preflight and S3 verification scripts (PUT 200 / GET 200 / DELETE 204 SHA-256 verified).",
-        "fix": "Standardize full `https://` scheme URLs across all Nebius Object Storage provider outputs, CLI helpers, and SDK quickstarts.",
-        "note": "Finding F5 technical handoff: During live S3 SigV4 verification against `nixnet-customer-zero-2026`, mixing bare hostnames with full HTTPS URLs caused immediate client validation errors in standard S3 SDKs. Explicitly normalizing `https://storage.us-central1.nebius.cloud:443` passed a 5,631-byte PUT/GET/DELETE SHA-256 round-trip cleanly. Standardizing full `https://` endpoint URLs in docs and Terraform outputs is a trivial quick win for Nebius DX. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+        "fix": "// PR -> terraform-provider-nebius + docs/object-storage\n// Expose computed attribute: s3_endpoint_url =\n//   fmt.Sprintf(\"https://storage.%s.nebius.cloud:443\", region)\n// Test: boto3.client(\"s3\", endpoint_url=output) -> PUT/GET 200",
+        "note": "Finding F5 technical handoff: During live S3 SigV4 verification against `nixnet-customer-zero-2026`, mixing bare hostnames with full HTTPS URLs caused immediate client validation errors in standard S3 SDKs. Explicitly normalizing `https://storage.us-central1.nebius.cloud:443` passed a 5,631-byte PUT/GET/DELETE SHA-256 round-trip cleanly. Exposing a canonical `s3_endpoint_url` with `https://` in provider outputs and SDK docs is a fast, high-leverage DX win. Full diff spec is in the shared Google Sheet.",
     },
     {
         "id": "F6", "col": C["red"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
@@ -750,8 +750,8 @@ FINDING_SPECS = [
         "symptom": "On a 1-node GPU PoC cluster, default `nvidia.com/gpu:NoSchedule` taints block Cilium/CoreDNS/metrics pods; removing taints causes kube-system PDBs to stall node drain.",
         "repro": "# 1x GPU node + default GPU taint -> CoreDNS Pending\n# taints = [] -> pods schedule, but `tofu destroy` hangs\n# draining 6 kube-system PodDisruptionBudgets",
         "workaround": "Scheduled PoC with `taints = []`, cleared system PDBs before teardown, and documented a dedicated CPU system pool for production.",
-        "fix": "Add a single-node PoC warning and an optional lightweight CPU system node-group toggle in official Nebius Solutions Library MK8s modules.",
-        "note": "Finding F6 technical handoff: Most enterprise evaluations start with a single GPU node before scaling to 8x H200 clusters. On `customer-zero-mk8s` v1.36.6, default GPU taints prevented system pods from scheduling until removed, which in turn caused 6 kube-system PDBs to stall node drain during destroy. Adding a clear single-node note and a 1-flag CPU system pool option in Nebius Solutions Library templates saves hours on Day 1. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+        "fix": "// PR -> nebius-solutions-library: mk8s/variables.tf\nvariable \"enable_system_cpu_pool\" { default = true }\n// + resource nebius_mk8s_v1_node_group.system (2x cpu-d3)\n// Test: GPU pool stays tainted; tofu destroy drains cleanly <90s",
+        "note": "Finding F6 technical handoff: Most enterprise evaluations start with a single GPU node before scaling to 8x H200 clusters. On `customer-zero-mk8s` v1.36.6, default GPU taints prevented system pods from scheduling until removed, which in turn caused 6 kube-system PDBs to stall node drain during destroy. Adding an `enable_system_cpu_pool` toggle in Nebius Solutions Library MK8s modules keeps GPU pools cleanly tainted and guarantees fast teardown. Full HCL patch is in the shared Google Sheet.",
     },
     {
         "id": "F7", "col": C["neon"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
@@ -760,8 +760,8 @@ FINDING_SPECS = [
         "symptom": "Omitting `gpu_settings.drivers_preset` boots an H200 SXM node without NVIDIA drivers, leaving `nvidia-smi` missing and `nvidia.com/gpu: 0` unallocatable.",
         "repro": "template {\n  resources { platform = \"gpu-h200-sxm\"; preset = \"1gpu-16vcpu-200gb\" }\n  # gpu_settings omitted -> node boots with 0 allocatable GPUs!\n}",
         "workaround": "Explicitly pinned `gpu_settings { drivers_preset = \"cuda13.0\" }` with variable validation in `modules/gpu-node-group/main.tf`.",
-        "fix": "Default `drivers_preset` to the recommended CUDA release whenever a `gpu-*` platform is selected (with an explicit opt-out flag for custom images).",
-        "note": "Finding F7 technical handoff: During Run #1 on live Nebius us-central1, omitting `drivers_preset` provisioned a healthy-looking H200 SXM node that had zero allocatable GPUs in Kubernetes because no NVIDIA driver stack was installed. Pinning `drivers_preset = \"cuda13.0\"` brought Driver 580.196.07 and `nvidia.com/gpu: 1` online in 1 minute 54 seconds. Defaulting `drivers_preset` on GPU platforms eliminates a guaranteed first-time trap. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+        "fix": "// PR -> terraform-provider-nebius: mk8s/node_group_schema.go\nif strings.HasPrefix(platform, \"gpu-\") && driversPreset == \"\" {\n  driversPreset = recommendedCudaForK8s(cluster.Version)\n} // + opt-out: drivers_preset = \"none\" for custom GPU images",
+        "note": "Finding F7 technical handoff: During Run #1 on live Nebius us-central1, omitting `drivers_preset` provisioned a healthy-looking H200 SXM node that had zero allocatable GPUs in Kubernetes because no NVIDIA driver stack was installed. Pinning `drivers_preset = \"cuda13.0\"` brought Driver 580.196.07 and `nvidia.com/gpu: 1` online in 1 minute 54 seconds. Defaulting `drivers_preset` on `gpu-*` platforms in `mk8s/node_group_schema.go` (with an explicit `\"none\"` opt-out) eliminates a guaranteed first-time trap. Full Go diff is in the shared Google Sheet.",
     },
     {
         "id": "F8", "col": C["neon"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
@@ -770,8 +770,8 @@ FINDING_SPECS = [
         "symptom": "Run #2 failed mid-apply when pairing `ubuntu24.04` with `cuda12.8`; the valid OS-to-CUDA matrix for K8s 1.36 is only surfaced at apply time via API error.",
         "repro": "template {\n  os = \"ubuntu24.04\"\n  gpu_settings { drivers_preset = \"cuda12.8\" }\n}\n# Apply Error: incompatible OS + drivers_preset on K8s 1.36",
         "workaround": "Pinned `template.os = \"ubuntu24.04\"` + `drivers_preset = \"cuda13.0\"` explicitly; failure-safe guard still armed auto-destroy on partial apply.",
-        "fix": "Auto-map compatible OS + CUDA presets in the Nebius provider or validate the supported OS/CUDA matrix during `terraform plan`.",
-        "note": "Finding F8 technical handoff: In Run #2, pairing `ubuntu24.04` with `cuda12.8` passed `tofu plan` cleanly and only failed mid-apply after VPC and MK8s cluster creation — proving our failure-safe auto-destroy guardrail works under real failure. Switching to `ubuntu24.04` + `cuda13.0` booted Ready in 1m54s. Validating the OS-to-CUDA matrix at plan time (or auto-selecting the compatible image) removes wasted apply cycles. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+        "fix": "// PR -> terraform-provider-nebius: mk8s/node_group_validate.go\nvar validOsCuda = map[string][]string{\n  \"ubuntu24.04\": {\"cuda13.0\"}, \"ubuntu22.04\": {\"cuda12.8\"},\n} // ValidateConfig -> fail fast at `tofu plan` before apply!",
+        "note": "Finding F8 technical handoff: In Run #2, pairing `ubuntu24.04` with `cuda12.8` passed `tofu plan` cleanly and only failed mid-apply after VPC and MK8s cluster creation — proving our failure-safe auto-destroy guardrail works under real failure. Switching to `ubuntu24.04` + `cuda13.0` booted Ready in 1m54s. Adding a `ValidateConfig` matrix check in `mk8s/node_group_validate.go` catches invalid OS+CUDA pairs at plan time before provisioning a single cloud resource. Full Go validator spec is in the shared Google Sheet.",
     },
 ]
 
@@ -814,8 +814,8 @@ for idx_f, f in enumerate(FINDING_SPECS):
 
     sf.rect(rx, 2.98, rw, 1.54, fill=C["cardLime"], line=C["neon"], line_w=1.1)
     sf.rect(rx, 2.98, 0.08, 1.54, fill=C["neon"])
-    sf.text("RECOMMENDED NEBIUS ENGINEERING FIX", rx + 0.18, 3.06, rw - 0.28, 0.24, size=8.4, font=MONO, bold=True, color=C["neon"])
-    sf.text(f["fix"], rx + 0.18, 3.36, rw - 0.28, 1.08, size=9.6, font=BODY, bold=True, color=C["white"])
+    sf.text("PROPOSED NEBIUS DEV PATCH / PR SPEC", rx + 0.18, 3.05, rw - 0.28, 0.22, size=8.2, font=MONO, bold=True, color=C["neon"])
+    sf.text(f["fix"], rx + 0.18, 3.30, rw - 0.28, 1.18, size=8.0, font=MONO, color=C["white"])
 
     # Bottom Dev Handoff Tracker Banner
     sf.rect(0.45, 4.64, 9.10, 0.48, fill=C["cardAlt"], line=f["col"], line_w=1.0)
