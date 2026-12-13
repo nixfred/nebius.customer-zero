@@ -210,7 +210,10 @@
     // High-volume data engine: 100% voice-locked when focusTier is set, rich multi-tier ambient otherwise
     setInterval(() => {
       if (state.focusTier) {
-        spawnPacket(state.focusTier, 3);
+        if (!(state.hostRebooted && state.focusTier === 't2')) spawnPacket(state.focusTier, 3);
+      } else if (state.hostRebooted) {
+        // Host rebooted -> zero traffic sent to orphaned Tier 2 H200 (0 tok/s idle burn!)
+        spawnPacket('t0', 2);
       } else {
         spawnPacket(Math.random() < 0.52 ? 't0' : 't2', 2);
       }
@@ -527,6 +530,9 @@
 
   btnReboot?.addEventListener('click', () => {
     state.hostRebooted = !state.hostRebooted;
+    if (state.hostRebooted) {
+      state.packets = state.packets.filter((p) => p.tier !== 't2');
+    }
     syncUI();
   });
 
