@@ -1534,6 +1534,11 @@ body.fred-tour-running .btn-tour-hero::after {
 }
 
 /* ── FOOTER ───────────────────────────────────────────────────────────────── */
+body.fred-tour-running .hud-pills {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
 footer {
   border-top: 1px solid var(--line);
   padding: 24px;

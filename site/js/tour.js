@@ -41,8 +41,8 @@
   }
 
   function safeBand() {
-    const top = headerHeight() + 54; // below sticky header + 42px Top Idea Ribbon + 12px gap
-    const bot = window.innerHeight - (state.showCaptions ? 104 : 60); // above 42px bottom dock
+    const top = headerHeight() + 8; // Top Idea Ribbon docks inside header Row 2 (zero content overlap)
+    const bot = window.innerHeight - (state.showCaptions ? 104 : 64); // above bottom dock
     return { top, bot, height: Math.max(200, bot - top) };
   }
 
@@ -226,7 +226,9 @@
     if (arrowGlow) arrowGlow.setAttribute('stroke', pal.hex);
     if (arrowHead) arrowHead.setAttribute('fill', pal.hex);
     if (ribbon) {
-      ribbon.style.top = `${headerHeight() + 6}px`;
+      const pills = document.querySelector('.hud-pills');
+      const pillsTop = pills ? Math.max(52, Math.round(pills.getBoundingClientRect().top) - 4) : 56;
+      ribbon.style.top = `${pillsTop}px`;
       ribbon.style.borderColor = pal.hex;
       ribbon.style.background = pal.bg;
       ribbon.style.boxShadow = `0 10px 28px rgba(0,0,0,0.65), 0 0 18px ${pal.glow}`;
@@ -458,6 +460,14 @@
 
   function onKeyDown(e) {
     if (!state.active) return;
+    // Never interrupt for screenshot or OS modifier hotkeys (PrintScreen, Super+Shift+S, Ctrl/Alt combos, F-keys)
+    const ignored = new Set([
+      'Shift', 'Control', 'Alt', 'Meta', 'Super', 'OS',
+      'PrintScreen', 'CapsLock', 'Tab', 'ContextMenu', 'ScrollLock', 'Pause',
+    ]);
+    if (ignored.has(e.key) || /^F\d{1,2}$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey) {
+      return;
+    }
     if (state.pausedByUser) {
       if (e.key === 'Escape') stopTour();
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resumeTour(); }
