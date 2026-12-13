@@ -1,5 +1,5 @@
 """
-Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v1.0)
+Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v1.1)
 Built with super-preso (10 x 5.625 in, brief register + 2 editorial hero beats).
 - Visible slides: Executive-ready for Nebius recruiter (Jerrod Bogert), Hiring Manager,
   and enterprise Customers. Zero internal agent/host chatter.
@@ -270,7 +270,7 @@ s4.text("3D SYNAPSE Trace: App -> Router -> PII -> H200 -> S3", 5.20, 3.54, 4.25
 pillars = [
     ("shield-halved", "LIVE PII FIREWALL SANDBOX", C["amber"], "Test SSN, HIPAA & API keys live -> Tier 0 lock ($0 egress)."),
     ("chart-line", "FINOPS + H200 STUDIO", C["neon"], "Burn-rate oscilloscope, tok/s & $/1M studio + OpenTofu DAG."),
-    ("dna", "3D DNA + GRAFANA STACK", C["cyanBright"], "3D Telemetry DNA Helix + live grafana.nixfred.com metrics."),
+    ("dna", "VOICE TOUR + GRAFANA", C["cyanBright"], "9-chapter Fred voice walkthrough, 3D DNA Helix & grafana.nixfred.com."),
 ]
 for (x, w), (ic, head, col, desc) in zip(cols(3, 0.45, 9.1, gap=0.20), pillars):
     y, h = 3.98, 1.10

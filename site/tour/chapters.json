@@ -1,0 +1,169 @@
+{
+  "voice_id": "CAvC57A6YbMpZt5CiTIl",
+  "voice_name": "Fred W. Nix",
+  "model_id": "eleven_multilingual_v2",
+  "chapters": [
+    {
+      "id": 1,
+      "slug": "intro-hybrid-fabric",
+      "title": "Intro & 3-Tier Hybrid AI Thesis",
+      "section": "#fabric",
+      "target": "#fabric-canvas",
+      "arrowLabel": "LIVE 3-TIER ROUTING FABRIC",
+      "audio": "audio/tour-01.mp3",
+      "actions": [
+        {
+          "atSec": 6.5,
+          "click": "#btn-sim-t0"
+        },
+        {
+          "atSec": 13.5,
+          "click": "#btn-sim-t2"
+        }
+      ],
+      "text": "Hi, I'm Fred Nix, an AI Infrastructure Architect who builds sovereign, production-grade GPU systems from bare metal to the cloud. Welcome to Nebius Customer Zero, where I put my own hundred dollar prepaid balance on Nebius AI Cloud in US Central One to prove how a regulated enterprise Customer goes from a local AI box to live NVIDIA H200 SXM silicon. Watch this live three-tier fabric right here. Sensitive prompts stay locked on Tier Zero on-prem with zero cloud egress. Bursty traffic belongs on Nebius Token Factory. And when sustained throughput wins on unit economics, traffic lands straight on dedicated Managed Service for Kubernetes running NVIDIA H200 SXM.",
+      "durationSec": 42.95
+    },
+    {
+      "id": 2,
+      "slug": "four-pillars",
+      "title": "4 Core Pillars Proven on Real Silicon",
+      "section": "#pillars",
+      "target": "#pillars",
+      "arrowLabel": "EVERY CLAIM BACKED BY LIVE RUNS",
+      "audio": "audio/tour-02.mp3",
+      "actions": [],
+      "text": "Everything you see across these four pillars was actually provisioned, benchmarked, observed, and torn back down to zero idle spend. Modular OpenTofu infrastructure, real H200 SXM vLLM serving on Ubuntu twenty-four oh-four and CUDA thirteen, strict FinOps guardrails, and eight reproducible product findings captured straight from our live runs.",
+      "durationSec": 22.99
+    },
+    {
+      "id": 3,
+      "slug": "3d-celestial-sphere",
+      "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
+      "section": "#constellation",
+      "target": "#topo-stage",
+      "arrowLabel": "MOLTEN H200 CORE + NEBIUS GATE",
+      "audio": "audio/tour-03.mp3",
+      "actions": [
+        {
+          "atSec": 11.0,
+          "click": "#btn-toggle-scale"
+        },
+        {
+          "atSec": 21.0,
+          "click": "#btn-toggle-scale"
+        }
+      ],
+      "text": "Here is the live hardware-accelerated WebGL topology of the entire stack. In the center is our NVIDIA H200 SXM core running at five hundred eighty-seven watts peak, connected to the Nebius US Central One gateway on the left, with vLLM, MK8s, S3 Object Storage, Infisical, and Grafana orbiting around it. Now watch what happens when a Customer scales from a single H200 PoC node to an eight-GPU HGX node with four hundred gigabit Quantum-2 InfiniBand. It is a three-line change in Terraform variables, zero re-architecture, and the entire silicon envelope scales cleanly.",
+      "durationSec": 39.73
+    },
+    {
+      "id": 4,
+      "slug": "synapse-trace-flight",
+      "title": "3D SYNAPSE Distributed Trace Flight",
+      "section": "#trace-flight",
+      "target": "#sg-stage",
+      "arrowLabel": "LIVE HOP-BY-HOP TRACE FLOWS",
+      "audio": "audio/tour-04.mp3",
+      "actions": [],
+      "text": "Below that is our 3D SYNAPSE trace engine showing real service-to-service traffic across all eight components. Every prompt enters the three-tier router, hits our PII firewall in two milliseconds, and either stays local on Tier Zero or flies through Nebius MK8s into vLLM on H200, writes verified artifacts to S3 Object Storage, and streams live metrics straight into Prometheus and Grafana.",
+      "durationSec": 25.91
+    },
+    {
+      "id": 5,
+      "slug": "pii-firewall-sandbox",
+      "title": "Interactive PII Egress Firewall Sandbox",
+      "section": "#pii-sandbox",
+      "target": "#pii-sandbox",
+      "arrowLabel": "LIVE REGEX EGRESS HARD-LOCK",
+      "audio": "audio/tour-05.mp3",
+      "actions": [
+        {
+          "atSec": 4.0,
+          "click": "[data-pii-preset='ssn']"
+        },
+        {
+          "atSec": 13.5,
+          "click": "[data-pii-preset='clean']"
+        }
+      ],
+      "text": "This is how you keep regulated enterprise Customers comfortable adopting cloud GPUs. Watch what happens when an application explicitly requests H200, but the prompt contains a Social Security Number. Our firewall intercepts it immediately and hard-locks it to Tier Zero local with zero bytes leaving premise. The moment a clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed.",
+      "durationSec": 26.23
+    },
+    {
+      "id": 6,
+      "slug": "finops-guardrails",
+      "title": "$100 Prepaid FinOps Guardrails & Finding F3",
+      "section": "#finops",
+      "target": "#finops-viz-canvas",
+      "arrowLabel": "LIVE BURN-RATE OSCILLOSCOPE + F3",
+      "audio": "audio/tour-06.mp3",
+      "actions": [
+        {
+          "atSec": 10.5,
+          "click": "#btn-sim-reboot"
+        },
+        {
+          "atSec": 21.0,
+          "click": "#btn-sim-reboot"
+        }
+      ],
+      "text": "CFOs always ask one question first: how do we stop engineers from burning fifty grand on forgotten GPUs overnight? We built a four-layer local guardrail that requires an explicit runtime window, blocks CLI and environment overrides, and arms an automatic destroy timer even if an apply fails halfway through. And we are brutally honest about Finding F3: if your local host reboots, that local timer dies and spend goes unbounded \u2014 which is exactly why in production we move TTL enforcement to a cloud-hosted controller.",
+      "durationSec": 31.9
+    },
+    {
+      "id": 7,
+      "slug": "h200-benchmarks-console",
+      "title": "Live H200 SXM Benchmarks & Real Console Proof",
+      "section": "#blueprint",
+      "target": "#h200-bench-canvas",
+      "arrowLabel": "1,505.2 TOK/S @ $0.997 / 1M BURST",
+      "audio": "audio/tour-07.mp3",
+      "actions": [
+        {
+          "atSec": 9.5,
+          "click": "[data-bench-mode='cost']"
+        },
+        {
+          "atSec": 17.5,
+          "click": "[data-bench-mode='vram']"
+        },
+        {
+          "atSec": 24.0,
+          "click": "[data-bench-mode='tps']"
+        }
+      ],
+      "text": "These are real numbers from our live Nebius H200 SXM run serving Qwen 2.5 32B AWQ on vLLM. Single-stream speed starts at seventy-nine tokens per second. At thirty-two concurrent requests, throughput jumps nineteen-x to fifteen hundred and five tokens per second while power only climbs from four eighty-nine to five eighty-seven watts. On GPU compute alone at five-forty an hour, unit cost collapses from nineteen dollars down to ninety-nine point seven cents per million output tokens, backed by one hundred forty-one gigabytes of HBM3e and real Nebius Console captures right below.",
+      "durationSec": 39.52
+    },
+    {
+      "id": 8,
+      "slug": "opentofu-dag-dna",
+      "title": "OpenTofu Provisioning DAG & 3D Telemetry DNA",
+      "section": "#tofu-dag-canvas",
+      "target": "#tofu-dag-canvas",
+      "arrowLabel": "5 ADDED -> 1m54s BOOT -> $0 DESTROY",
+      "audio": "audio/tour-08.mp3",
+      "actions": [
+        {
+          "atSec": 2.0,
+          "click": "#btn-dag-replay"
+        }
+      ],
+      "text": "Here is the exact four-module OpenTofu dependency graph \u2014 VPC, Managed Kubernetes, GPU Node Group, and Object Storage. With Ubuntu twenty-four oh-four and CUDA thirteen pinned, our H200 node booted Ready in one minute and fifty-four seconds, passed an S3 SHA-256 round-trip check, fed live Prometheus metrics into our 3D Telemetry DNA strand below, and tore cleanly back down to zero resources.",
+      "durationSec": 28.26
+    },
+    {
+      "id": 9,
+      "slug": "product-feedback-close",
+      "title": "Closing the Loop to Product (F1-F8) & Next Steps",
+      "section": "#feedback",
+      "target": "#feedback-matrix-canvas",
+      "arrowLabel": "5 QUICK WINS FOR NEBIUS PRODUCT",
+      "audio": "audio/tour-09.mp3",
+      "actions": [],
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight concrete, reproducible findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling. Five of them are quick wins sitting right in the top-left quadrant, each with a verified workaround and a clean proposal. Explore the live Grafana stack or executive deck up top, see more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough.",
+      "durationSec": 39.0
+    }
+  ]
+}
