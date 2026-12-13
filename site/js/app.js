@@ -969,8 +969,24 @@
         renderExec();
       });
     });
-    ['exec-users', 'exec-prompts', 'exec-tokens', 'exec-api-rate'].forEach((id) => {
-      document.getElementById(id)?.addEventListener('input', renderExec);
+    const execFieldIds = ['exec-users', 'exec-prompts', 'exec-tokens', 'exec-api-rate'];
+    execFieldIds.forEach((id, idx) => {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.addEventListener('input', renderExec);
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab' && !e.shiftKey && idx === execFieldIds.length - 1) {
+          e.preventDefault();
+          renderExec();
+          const first = document.getElementById(execFieldIds[0]);
+          if (first) { first.focus(); first.select(); }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          renderExec();
+          const next = document.getElementById(execFieldIds[(idx + 1) % execFieldIds.length]);
+          if (next) { next.focus(); next.select(); }
+        }
+      });
     });
     renderExec();
   }
