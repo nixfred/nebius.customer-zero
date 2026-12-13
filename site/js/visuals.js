@@ -498,86 +498,299 @@
     drawFb();
   }
 
-  /* ── 4. INTERACTIVE OPENTOFU PROVISIONING DAG (#tofu-dag-canvas) ─────────── */
+  /* ── 4. INTERACTIVE OPENTOFU PROVISIONING ENGINE (#tofu-dag-canvas) ──────── */
   const dagCanvas = document.getElementById('tofu-dag-canvas');
   if (dagCanvas) {
     const stages = [
-      { id: 'preflight', label: 'make preflight', sub: 'chmod 600 + 0 git secrets', x: 0.10, y: 0.50, col: '#38bdf8' },
-      { id: 'vpc',       label: 'modules/vpc',    sub: 'network + subnet (1s)',     x: 0.30, y: 0.30, col: '#38bdf8' },
-      { id: 's3',        label: 'object-storage', sub: '500 GiB cap (PUT/GET 200)', x: 0.30, y: 0.72, col: '#ffb347' },
-      { id: 'mk8s',      label: 'modules/mk8s',   sub: 'K8s v1.36.6 + Cilium',      x: 0.54, y: 0.30, col: '#a3e635' },
-      { id: 'h200',      label: 'gpu-node-group', sub: '1x H200 SXM (1m54s boot)',  x: 0.76, y: 0.30, col: '#c084fc' },
-      { id: 'vllm',      label: 'vllm + Grafana', sub: '1,505 tok/s -> $0 destroy', x: 0.90, y: 0.56, col: '#5ef2c0' },
+      { id: 'preflight', step: '01', label: 'make preflight', sub: 'chmod 600 · 0 git leaks', metric: 'PASS',      res: 'SA 3-var + Infisical vault verified',         x: 0.10, y: 0.48, col: '#38bdf8' },
+      { id: 'vpc',       step: '02', label: 'modules/vpc',    sub: 'network + private CIDR',  metric: '1.2s',      res: 'nebius_vpc_v1_network + subnet',              x: 0.30, y: 0.28, col: '#38bdf8' },
+      { id: 's3',        step: '03', label: 'object-storage', sub: '500 GiB cap · SHA-256',   metric: 'PUT 200',   res: 'nebius_storage_v1_bucket (5,631B verified)',  x: 0.30, y: 0.69, col: '#ffb347' },
+      { id: 'mk8s',      step: '04', label: 'modules/mk8s',   sub: 'K8s v1.36.6 + Cilium',    metric: 'v1.36.6',   res: 'nebius_mk8s_v1_cluster (customer-zero-mk8s)', x: 0.53, y: 0.28, col: '#a3e635' },
+      { id: 'h200',      step: '05', label: 'gpu-node-group', sub: 'u24.04 · CUDA 13.0 H200', metric: '1m54s',     res: 'nebius_mk8s_v1_node_group (141 GB HBM3e)',    x: 0.75, y: 0.28, col: '#c084fc' },
+      { id: 'vllm',      step: '06', label: 'vLLM + Grafana', sub: '1,505 tok/s · $0.997/1M', metric: 'LIVE',      res: '100 live reqs scraped -> clean $0 destroy',   x: 0.89, y: 0.58, col: '#5ef2c0' },
     ];
     const links = [
       [0, 1], [0, 2], [1, 3], [3, 4], [4, 5], [2, 5],
     ];
-    let phase = 0; // 0..1 continuous replay cycle
+    let phase = 0; // 0..1.30 continuous apply -> live -> destroy cycle
     let t = 0;
-    document.getElementById('btn-dag-replay')?.addEventListener('click', () => { phase = 0; });
+    let hovIdx = -1;
+    const hitBoxes = [];
+    const ripples = [];
+    let lastLit = -1;
+
+    document.getElementById('btn-dag-replay')?.addEventListener('click', () => {
+      phase = 0;
+      lastLit = -1;
+      ripples.length = 0;
+    });
+
+    dagCanvas.addEventListener('pointermove', (e) => {
+      const r = dagCanvas.getBoundingClientRect();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      hovIdx = -1;
+      for (let i = 0; i < hitBoxes.length; i++) {
+        const b = hitBoxes[i];
+        if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) { hovIdx = i; break; }
+      }
+      dagCanvas.style.cursor = hovIdx >= 0 ? 'pointer' : 'default';
+    });
+    dagCanvas.addEventListener('pointerleave', () => { hovIdx = -1; });
+
+    function drawChamfer(ctx, x, y, w, h, cut) {
+      ctx.beginPath();
+      ctx.moveTo(x + cut, y);
+      ctx.lineTo(x + w - cut, y);
+      ctx.lineTo(x + w, y + cut);
+      ctx.lineTo(x + w, y + h - cut);
+      ctx.lineTo(x + w - cut, y + h);
+      ctx.lineTo(x + cut, y + h);
+      ctx.lineTo(x, y + h - cut);
+      ctx.lineTo(x, y + cut);
+      ctx.closePath();
+    }
+
+    function cubicPt(p0x, p0y, c1x, c1y, c2x, c2y, p1x, p1y, u) {
+      const m = 1 - u;
+      return {
+        x: m*m*m*p0x + 3*m*m*u*c1x + 3*m*u*u*c2x + u*u*u*p1x,
+        y: m*m*m*p0y + 3*m*m*u*c1y + 3*m*u*u*c2y + u*u*u*p1y,
+      };
+    }
 
     const drawDag = () => {
-      t += 0.025;
-      phase = (phase + 0.0045) % 1.25;
-      const { ctx, W, H } = sizeCanvas(dagCanvas, 210);
+      t += 0.024;
+      phase = (phase + 0.0038) % 1.32;
+      const { ctx, W, H } = sizeCanvas(dagCanvas, 268);
       ctx.clearRect(0, 0, W, H);
 
-      const isDestroy = phase > 0.85;
-      const activeIdx = isDestroy ? Math.max(-1, Math.floor((1.25 - phase) / 0.4 * stages.length)) : Math.floor((phase / 0.75) * stages.length);
+      const isDestroy = phase > 0.96;
+      const isHold = phase >= 0.72 && phase <= 0.96;
+      const progress = isDestroy
+        ? Math.max(0, 1 - (phase - 0.96) / 0.36)
+        : Math.min(1, phase / 0.72);
+      const activeFloat = progress * stages.length;
+      const activeIdx = isDestroy ? Math.floor(activeFloat) - 1 : Math.floor(activeFloat);
 
-      // Edges + animated photon packets
+      if (!isDestroy && activeIdx > lastLit && activeIdx >= 0 && activeIdx < stages.length) {
+        lastLit = activeIdx;
+        const st = stages[activeIdx];
+        ripples.push({ x: st.x * W, y: st.y * H, col: st.col, r: 16, a: 0.85 });
+      }
+      if (phase < 0.01) lastLit = -1;
+
+      // 1. Deep telemetry blueprint grid + moving laser scanline
+      ctx.save();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.055)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 34) {
+        ctx.beginPath(); ctx.moveTo(gx, 26); ctx.lineTo(gx, H - 30); ctx.stroke();
+      }
+      for (let gy = 26; gy < H - 30; gy += 34) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+      const scanX = ((t * 65) % (W + 160)) - 80;
+      const scanGrad = ctx.createLinearGradient(scanX - 60, 0, scanX + 60, 0);
+      scanGrad.addColorStop(0, 'rgba(56,189,248,0)');
+      scanGrad.addColorStop(0.5, isDestroy ? 'rgba(248,113,113,0.08)' : 'rgba(163,230,53,0.08)');
+      scanGrad.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = scanGrad;
+      ctx.fillRect(scanX - 60, 26, 120, H - 56);
+      ctx.restore();
+
+      // 2. Top Mission Telemetry Bar
+      ctx.fillStyle = 'rgba(9, 14, 26, 0.82)';
+      ctx.fillRect(0, 0, W, 24);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.beginPath(); ctx.moveTo(0, 24); ctx.lineTo(W, 24); ctx.stroke();
+      ctx.font = '700 9.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('OPENTOFU v1.13.11  ·  NEBIUS PROVIDER v0.6.96  ·  PROJECT: NIXNET (us-central1)', 14, 15);
+      ctx.textAlign = 'right';
+      const liveRes = Math.max(0, Math.min(5, activeIdx));
+      ctx.fillStyle = isDestroy ? '#f87171' : (isHold ? '#a3e635' : '#38bdf8');
+      ctx.fillText(
+        isDestroy ? `TEARDOWN · ${liveRes}/5 RESOURCES · -> $0 IDLE`
+          : (isHold ? 'ONLINE · 5/5 RESOURCES · 1,505.2 TOK/S · 1m54s BOOT'
+            : `PROVISIONING · ${liveRes}/5 RESOURCES · HOURS=1 ($5.40 CAP)`),
+        W - 14, 15,
+      );
+
+      // 3. Soft radial nebula behind lit nodes
+      stages.forEach((s, i) => {
+        if (activeIdx < i) return;
+        const x = s.x * W, y = s.y * H;
+        const rad = ctx.createRadialGradient(x, y, 8, x, y, 86);
+        rad.addColorStop(0, `${s.col}22`);
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rad;
+        ctx.beginPath(); ctx.arc(x, y, 86, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // 4. Expanding shockwave rings on stage completion
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 2.2;
+        rp.a *= 0.945;
+        if (rp.a < 0.02) { ripples.splice(i, 1); continue; }
+        ctx.save();
+        ctx.strokeStyle = rp.col;
+        ctx.globalAlpha = rp.a;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Smooth Cubic Bezier Plasma Conduits + Multi-Comet Photon Streams
+      const bw = Math.min(152, Math.max(120, W * 0.145));
+      const bh = 58;
       links.forEach(([a, b], idx) => {
         const na = stages[a], nb = stages[b];
-        const ax = na.x * W, ay = na.y * H;
-        const bx = nb.x * W, by = nb.y * H;
+        const ax = na.x * W + bw * 0.46, ay = na.y * H;
+        const bx = nb.x * W - bw * 0.46, by = nb.y * H;
+        const dx = Math.max(36, (bx - ax) * 0.52);
+        const c1x = ax + dx, c1y = ay;
+        const c2x = bx - dx, c2y = by;
         const lit = activeIdx >= b;
-        ctx.strokeStyle = isDestroy ? 'rgba(248,113,113,0.45)' : (lit ? na.col : 'rgba(148,163,184,0.18)');
-        ctx.lineWidth = lit ? 2.2 : 1.2;
-        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+        const col = isDestroy ? '#f87171' : (lit ? nb.col : '#334155');
 
-        const p = (t * 0.65 + idx * 0.17) % 1;
-        const px = ax + (bx - ax) * p;
-        const py = ay + (by - ay) * p;
+        // Outer plasma glow
         ctx.save();
-        ctx.shadowColor = isDestroy ? '#f87171' : nb.col;
-        ctx.shadowBlur = 10;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(px, py, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = lit ? `${col}38` : 'rgba(148,163,184,0.08)';
+        ctx.lineWidth = lit ? 7 : 2;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.bezierCurveTo(c1x, c1y, c2x, c2y, bx, by); ctx.stroke();
+
+        // Crisp core conduit
+        ctx.strokeStyle = lit ? col : 'rgba(148,163,184,0.22)';
+        ctx.lineWidth = lit ? 2.1 : 1.1;
+        if (!lit) ctx.setLineDash([4, 5]);
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.bezierCurveTo(c1x, c1y, c2x, c2y, bx, by); ctx.stroke();
         ctx.restore();
+
+        // 2 comet-tail photon pulses per conduit
+        if (lit || isDestroy) {
+          for (let k = 0; k < 2; k++) {
+            const rawU = (t * 0.52 + idx * 0.19 + k * 0.5) % 1;
+            const u = isDestroy ? (1 - rawU) : rawU;
+            // Fading comet tail (5 segments)
+            for (let s = 4; s >= 0; s--) {
+              const tu = Math.max(0, Math.min(1, u + (isDestroy ? s * 0.022 : -s * 0.022)));
+              const pt = cubicPt(ax, ay, c1x, c1y, c2x, c2y, bx, by, tu);
+              ctx.save();
+              ctx.fillStyle = s === 0 ? '#ffffff' : col;
+              ctx.globalAlpha = s === 0 ? 1 : (0.55 - s * 0.11);
+              if (s === 0) { ctx.shadowColor = col; ctx.shadowBlur = 12; }
+              ctx.beginPath(); ctx.arc(pt.x, pt.y, s === 0 ? 3.2 : (2.6 - s * 0.4), 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            }
+          }
+        }
       });
 
-      // Nodes
+      // 6. Chamfered Cyber-HUD Module Cards with live internal fill bars
+      hitBoxes.length = 0;
       stages.forEach((s, i) => {
-        const x = s.x * W, y = s.y * H;
-        const bw = 136, bh = 46;
+        const cx = s.x * W, cy = s.y * H;
+        const x = cx - bw / 2, y = cy - bh / 2;
+        hitBoxes.push({ x, y, w: bw, h: bh });
+
         const lit = activeIdx >= i;
-        const border = isDestroy && !lit ? '#f87171' : (lit ? s.col : 'rgba(148,163,184,0.28)');
+        const building = !isDestroy && activeIdx === i - 1;
+        const isHov = hovIdx === i;
+        const nodeFill = lit ? 1 : (building ? Math.max(0, Math.min(1, activeFloat - i)) : 0);
+        const accent = isDestroy && !lit ? '#f87171' : (lit || isHov ? s.col : '#334155');
+
         ctx.save();
-        if (lit) { ctx.shadowColor = s.col; ctx.shadowBlur = 14; }
-        ctx.fillStyle = 'rgba(6, 10, 20, 0.94)';
-        ctx.strokeStyle = border;
-        ctx.lineWidth = lit ? 1.8 : 1;
-        ctx.fillRect(x - bw / 2, y - bh / 2, bw, bh);
-        ctx.strokeRect(x - bw / 2, y - bh / 2, bw, bh);
+        drawChamfer(ctx, x, y, bw, bh, 8);
+        const bg = ctx.createLinearGradient(x, y, x, y + bh);
+        bg.addColorStop(0, isHov ? 'rgba(18, 28, 48, 0.98)' : 'rgba(9, 15, 29, 0.96)');
+        bg.addColorStop(1, 'rgba(5, 9, 18, 0.98)');
+        ctx.fillStyle = bg;
+        if (lit || isHov) {
+          ctx.shadowColor = accent;
+          ctx.shadowBlur = isHov ? 22 : 14;
+        }
+        ctx.fill();
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = isHov ? 2.2 : (lit ? 1.6 : 1);
+        ctx.stroke();
         ctx.restore();
 
-        ctx.textAlign = 'center';
-        ctx.fillStyle = lit ? '#eef3fb' : '#64748b';
-        ctx.font = '700 10.5px "JetBrains Mono", monospace';
-        ctx.fillText(s.label, x, y - 4);
+        // Top accent energy bar
+        ctx.fillStyle = lit ? accent : 'rgba(148,163,184,0.18)';
+        ctx.fillRect(x + 10, y + 1, bw - 20, 2.5);
+
+        // Step badge + pulsing status LED + right metric chip
+        const ledPulse = 0.55 + 0.45 * Math.sin(t * 5 + i);
+        ctx.save();
         ctx.fillStyle = lit ? s.col : '#475569';
-        ctx.font = '600 8.8px "JetBrains Mono", monospace';
-        ctx.fillText(s.sub, x, y + 12);
+        ctx.globalAlpha = lit ? ledPulse : 0.4;
+        ctx.beginPath(); ctx.arc(x + 12, y + 14, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.font = '700 8.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = lit ? s.col : '#64748b';
+        ctx.fillText(s.step, x + 20, y + 17);
+
+        // Right metric pill
+        ctx.textAlign = 'right';
+        ctx.fillStyle = lit ? '#ffffff' : '#64748b';
+        ctx.fillText(lit ? s.metric : 'WAIT', x + bw - 10, y + 17);
+
+        // Module name + subtitle
+        ctx.textAlign = 'left';
+        ctx.fillStyle = lit ? '#f8fafc' : '#94a3b8';
+        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        ctx.fillText(s.label, x + 10, y + 33);
+
+        ctx.fillStyle = lit ? '#cbd5e1' : '#64748b';
+        ctx.font = '500 8.2px "JetBrains Mono", monospace';
+        ctx.fillText(s.sub, x + 10, y + 45);
+
+        // Internal micro-progress bar at bottom of card
+        const barW = bw - 20;
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+        ctx.fillRect(x + 10, y + bh - 7, barW, 3);
+        if (nodeFill > 0) {
+          ctx.fillStyle = accent;
+          ctx.fillRect(x + 10, y + bh - 7, barW * nodeFill, 3);
+        }
       });
 
-      // Status banner
+      // 7. Bottom Animated Mission Timeline Bar
+      ctx.fillStyle = 'rgba(9, 14, 26, 0.88)';
+      ctx.fillRect(0, H - 28, W, 28);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.beginPath(); ctx.moveTo(0, H - 28); ctx.lineTo(W, H - 28); ctx.stroke();
+
+      // Progress track
+      const trackX = 14, trackW = W - 28;
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+      ctx.fillRect(trackX, H - 23, trackW, 3.5);
+      const tGrad = ctx.createLinearGradient(trackX, 0, trackX + trackW, 0);
+      tGrad.addColorStop(0, '#38bdf8');
+      tGrad.addColorStop(0.55, '#a3e635');
+      tGrad.addColorStop(1, isDestroy ? '#f87171' : '#5ef2c0');
+      ctx.fillStyle = tGrad;
+      ctx.fillRect(trackX, H - 23, trackW * progress, 3.5);
+
       ctx.textAlign = 'left';
-      ctx.font = '700 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = isDestroy ? '#f87171' : '#a3e635';
-      ctx.fillText(
-        isDestroy ? 'PHASE: tofu destroy -> 5 DESTROYED -> $0 IDLE STATE VERIFIED' : 'PHASE: make apply HOURS=1 -> 5 RESOURCES PROVISIONED -> 1,505.2 TOK/S LIVE',
-        16, H - 10,
-      );
+      ctx.font = '700 9.2px "JetBrains Mono", monospace';
+      if (hovIdx >= 0) {
+        const hs = stages[hovIdx];
+        ctx.fillStyle = hs.col;
+        ctx.fillText(`INSPECT [${hs.step} ${hs.label}]: ${hs.res}`, 14, H - 7);
+      } else {
+        ctx.fillStyle = isDestroy ? '#f87171' : '#a3e635';
+        ctx.fillText(
+          isDestroy
+            ? 'PHASE: tofu destroy -auto-approve -> 5 DESTROYED -> 0 TIMERS -> $0.00 IDLE VERIFIED'
+            : 'PHASE: make apply HOURS=1 -> 5 RESOURCES ONLINE (1m54s) -> 1,505.2 TOK/S LIVE · HOVER ANY NODE',
+          14, H - 7,
+        );
+      }
 
       requestAnimationFrame(drawDag);
     };
