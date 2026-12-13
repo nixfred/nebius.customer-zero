@@ -241,7 +241,7 @@
     const nEl = document.getElementById('ft-bubble-note');
     if (kEl) { kEl.textContent = beat.kicker || ''; kEl.style.color = pal.hex; }
     if (tEl) tEl.textContent = beat.title || '';
-    if (nEl) nEl.textContent = beat.note ? `— ${beat.note}` : '';
+    if (nEl) nEl.textContent = beat.note ? `| ${beat.note}` : '';
     if (typeof window.setFabricFocusTier === 'function') {
       window.setFabricFocusTier(beat.fabricTier || null);
     }

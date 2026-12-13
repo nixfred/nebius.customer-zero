@@ -1,5 +1,5 @@
 /* ==========================================================================
-   nebius.nixfred.com — Coupled 3-Tier Hybrid AI Fabric + $100 FinOps Cockpit
+   nebius.nixfred.com | Coupled 3-Tier Hybrid AI Fabric + $100 FinOps Cockpit
    ========================================================================== */
 (() => {
   // ── 1. COSMIC STARFIELD BACKGROUND ────────────────────────────────────────
@@ -39,26 +39,7 @@
     drawStars();
   }
 
-  // ── 2. MONDAY 4PM EST COUNTDOWN ───────────────────────────────────────────
-  const cdEl = document.getElementById('monday-countdown');
-  if (cdEl) {
-    const target = new Date('2026-12-14T16:00:00-05:00').getTime();
-    const tick = () => {
-      const diff = target - Date.now();
-      if (diff <= 0) {
-        cdEl.textContent = 'LIVE CALL WINDOW';
-        return;
-      }
-      const h = Math.floor(diff / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      cdEl.textContent = `T-${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
-    };
-    tick();
-    setInterval(tick, 1000);
-  }
-
-  // ── 3. ONE SHARED COUPLED STATE (FABRIC CANVAS + FINOPS SIMULATOR) ────────
+  // ── 2. ONE SHARED COUPLED STATE (FABRIC CANVAS + FINOPS SIMULATOR) ────────
   const state = {
     preset: '1gpu-16vcpu-200gb',
     gpus: 1,
@@ -159,14 +140,14 @@
     if (elVerdictBox) elVerdictBox.classList.toggle('refused', over || unprotectedReboot);
 
     if (unprotectedReboot) {
-      if (elVerdictTitle) elVerdictTitle.textContent = 'FINDING F3: HOST REBOOTED — TRANSIENT TIMER LOST!';
+      if (elVerdictTitle) elVerdictTitle.textContent = 'FINDING F3: HOST REBOOTED | TRANSIENT TIMER LOST!';
       if (elVerdictDesc) {
         elVerdictDesc.textContent =
           `systemd-run timer vanished on reboot while H200 nodes stayed lit ($${hourly.toFixed(2)}/hr). Click "With Nebius F3 Fix (Cloud TTL)" to see how our proposed cloud-side TTL solves this.`;
       }
       if (elCmd) elCmd.textContent = '# MANUAL RECOVERY REQUIRED: make destroy   (local timer lost on host reboot)';
     } else if (protectedReboot) {
-      if (elVerdictTitle) elVerdictTitle.textContent = `FINDING F3 FIXED — NEBIUS CLOUD TTL KILLED GPU @ ${state.hours}h ($0 BURN)`;
+      if (elVerdictTitle) elVerdictTitle.textContent = `FINDING F3 FIXED: NEBIUS CLOUD TTL KILLED GPU @ ${state.hours}h ($0 BURN)`;
       if (elVerdictDesc) {
         elVerdictDesc.textContent =
           `Local workstation rebooted, but Nebius native cloud-side max_lifetime_hours=${state.hours} auto-destroyed the H200 node group on schedule. Spend stopped cleanly at $${projected.toFixed(2)}.`;
@@ -184,8 +165,8 @@
     } else {
       if (elVerdictTitle) {
         elVerdictTitle.textContent = state.cloudTtl
-          ? `APPROVED — NEBIUS CLOUD TTL ARMED FOR ${state.hours}h (REBOOT-PROOF)`
-          : `APPROVED — ARMS ${state.hours}h AUTO-DESTROY TIMER`;
+          ? `APPROVED: NEBIUS CLOUD TTL ARMED FOR ${state.hours}h (REBOOT-PROOF)`
+          : `APPROVED: ARMS ${state.hours}h AUTO-DESTROY TIMER`;
       }
       if (elVerdictDesc) {
         elVerdictDesc.textContent = state.cloudTtl
@@ -476,8 +457,8 @@
         destX, t0Y, destW, 72,
         '#ffb347', 'rgba(255, 179, 71, 0.34)',
         'Tier 0: Local hex (128 GB)',
-        'PII / Sensitive locked 100% on-prem',
-        'SOVEREIGN // $0 EGRESS',
+        'Flagged PII routed locally (demo policy)',
+        'LOCAL-FIRST // POLICY ROUTE',
         { focused: ft === 't0', dimmed: Boolean(ft && ft !== 't0'), rate: '55 tok/s', util: 0.44 }
       );
 
@@ -504,7 +485,7 @@
         is8x ? `Tier 2: MK8s 8x H200 (x${state.nodes})` : `Tier 2: MK8s 1x H200 (x${state.nodes})`,
         t2RebootFixed
           ? 'HOST REBOOTED -> NEBIUS CLOUD TTL KILLED GPU!'
-          : (t2RebootBurn ? 'HOST REBOOTED — TIMER GONE, BILLING LIVE!' : (is8x ? 'Quantum-2 400 Gb/s IB + NVSwitch' : `141 GB HBM3e ($${(state.spot ? 2.5 : 5.4).toFixed(2)}/GPU-hr)`)),
+          : (t2RebootBurn ? 'HOST REBOOTED | TIMER GONE, BILLING LIVE!' : (is8x ? 'Quantum-2 400 Gb/s IB + NVSwitch' : `141 GB HBM3e ($${(state.spot ? 2.5 : 5.4).toFixed(2)}/GPU-hr)`)),
         t2RebootFixed ? 'CLOUD TTL FIXED' : (t2RebootBurn ? 'NO CLOUD TTL' : (is8x ? 'us-central1-a // IB' : 'us-central1 // H200')),
         { focused: ft === 't2', dimmed: Boolean(ft && ft !== 't2'), rate: t2Rate, util: state.hostRebooted ? 0 : 0.92 }
       );
@@ -689,7 +670,7 @@
       {
         id: 'graf',
         label: 'grafana',
-        role: 'LGTM+P Stack · grafana.nixfred.com (62 H200 reqs live)',
+        role: 'LGTM+P Stack · graf.nixnet.dev (62 H200 reqs live)',
         tier: 'hex-guest',
         accent: '#ff8a2b',
         cpuPct: 48,
@@ -713,7 +694,7 @@
       {
         id: 'fnix',
         label: 'tier0-hex',
-        role: 'Local Sovereign AI · 55.0 tok/s · PII Hard-Lock ($0 egress)',
+        role: 'Local AI Box · 55.0 tok/s · Demo PII Local Policy Route',
         tier: 'workstation',
         accent: '#c084fc',
         cpuPct: 72,
@@ -864,14 +845,14 @@
       fsi: {
         name: 'Financial Services (FSI)',
         stack: 'Nebius MK8s H200 + Cilium Multi-Tenant Isolation + Fine-Tuned Risk/Compliance LoRAs + cuQuantum Monte Carlo',
-        useCase: 'Real-time fraud scoring, SEC/FINRA filing synthesis, and isolated client advisory models with zero cross-tenant data leakage.',
-        winPlay: 'Replace $15/1M frontier APIs with fine-tuned 32B AWQ on dedicated H200s ($0.997/1M burst) while keeping MNPI locked on Tier 0.',
+        useCase: 'Real-time fraud scoring, SEC/FINRA filing synthesis, and isolated client advisory models designed for tenant isolation via Cilium policies & dedicated LoRA adapters.',
+        winPlay: 'Replace $15/1M frontier APIs with fine-tuned 32B AWQ on dedicated H200s ($0.997/1M burst) while routing MNPI locally on Tier 0.',
       },
       healthcare: {
         name: 'Healthcare & Behavioral Health',
-        stack: 'Tier 0 On-Prem ePHI Hard-Lock (42 CFR Part 2 / HIPAA) + Nebius MK8s H200 for De-Identified Clinical & Research Inference',
+        stack: 'Tier 0 Local-First Policy Routing (HIPAA / 42 CFR Part 2 reference pattern) + Nebius MK8s H200 for De-Identified Clinical & Research Inference',
         useCase: 'EHR intake triage, clinical discharge coding, prior-auth automation, and cuQuantum molecular docking on de-identified cohorts.',
-        winPlay: 'Pass Legal & CISO review on Day 1 with 2ms inline ePHI data segmentation so zero protected patient bytes cross the BAA boundary.',
+        winPlay: 'Accelerate Legal & CISO architecture review with an inline local-first routing pattern designed to keep sensitive patient fields local (production requires audited DLP, signed BAA, and compliance validation).',
       },
       manufacturing: {
         name: 'Manufacturing & Industrial',
@@ -922,7 +903,7 @@
         cardsHtml = `
           <div class="exec-horizon-grid">
             <div class="exec-horizon"><div class="eh-t">LAND &amp; EXPAND VELOCITY</div><p>Start with a $100-$500 Customer Zero proof in 48 hours; expand to 8x H200 HGX + 400G IB with a 3-line Terraform change.</p></div>
-            <div class="exec-horizon"><div class="eh-t">LEGAL / CISO UNBLOCKER</div><p>Bring-your-own-data local workbench + 2ms inline PII/ePHI firewall removes the #1 enterprise security stall on call one.</p></div>
+            <div class="exec-horizon"><div class="eh-t">LEGAL / CISO UNBLOCKER</div><p>Local in-browser ROI workbench + reference inline PII/ePHI routing pattern jumpstarts enterprise security review on call one.</p></div>
             <div class="exec-horizon"><div class="eh-t">MULTI-TENANT REVENUE</div><p>Package your fine-tuned vertical model as secure multi-tenant Inference-as-a-Service for downstream Customers at software margins.</p></div>
           </div>`;
       }
@@ -947,7 +928,7 @@
         </div>
         ${cardsHtml}
         <div class="exec-vert-box">
-          <strong>${v.name} Playbook &mdash; Recommended Nebius Stack:</strong> ${v.stack}.<br>
+          <strong>${v.name} Playbook | Recommended Nebius Stack:</strong> ${v.stack}.<br>
           <strong>High-ROI Use Case:</strong> ${v.useCase} <strong>Win Play:</strong> ${v.winPlay}
         </div>
       `;

@@ -35,8 +35,8 @@
           "target": "#fabric-canvas",
           "theme": "amber",
           "kicker": "TIER 0 // ON-PREM SOVEREIGN",
-          "title": "PII Prompts Hard-Locked Locally",
-          "note": "100% traffic locked on-prem. Zero bytes leave premise.",
+          "title": "Flagged PII Prompts Routed Locally",
+          "note": "Demo policy routes sensitive prompts to Tier 0 local (reference pattern).",
           "fabricTier": "t0",
           "bubblePos": "left"
         },
@@ -104,7 +104,7 @@
           "theme": "amber",
           "kicker": "03 // ENTERPRISE FINOPS",
           "title": "4-Layer Guard + PII Firewall",
-          "note": "Anti-bypass $100 cap, fail-safe TTL, 12 Infisical keys & live SSN hard-lock.",
+          "note": "Anti-bypass $100 cap, auto-destroy TTL, 12 Infisical keys & demo PII router.",
           "bubblePos": "top-left"
         },
         {
@@ -150,7 +150,7 @@
           "target": "#exec-workbench",
           "theme": "cyan",
           "kicker": "CFO / CEO / CRO BRING-YOUR-OWN-DATA WORKBENCH",
-          "title": "100% In-Browser ROI & Vertical Playbooks (Zero Upload)",
+          "title": "In-Browser ROI & Vertical Playbooks (No Form Upload)",
           "note": "Test short, mid & long-term P&L across FSI, Healthcare, Manufacturing & Distribution.",
           "click": "[data-exec-role='cfo']",
           "bubblePos": "top-left"
@@ -229,7 +229,7 @@
           "target": ".topo-viewport",
           "theme": "violet",
           "kicker": "ORBIT 01 // tier0-hex (128GB MINISFORUM)",
-          "title": "Local Sovereign AI Box (Zero Cloud Egress)",
+          "title": "Local AI Box (Tier 0 Policy Route)",
           "note": "128 GB unified-memory Minisforum local box keeping sensitive data on-prem.",
           "topoPlanet": "fnix",
           "bubblePos": "top-left"
@@ -347,7 +347,7 @@
           "theme": "amber",
           "kicker": "HOP 02 // 3-TIER ROUTER -> PII FIREWALL (2ms)",
           "title": "Data Star Hits the Patient Privacy Firewall",
-          "note": "2ms inline ePHI / 42 CFR Part 2 inspection before any byte leaves premise.",
+          "note": "Demo regex inspection (2ms) illustrating local-first routing before cloud calls.",
           "dataStar": {
             "from": "hybrid-router",
             "to": "pii-firewall",
@@ -362,7 +362,7 @@
           "theme": "violet",
           "kicker": "HOP 03A // PII FIREWALL -> TIER 0 LOCAL",
           "title": "Sensitive Prompts Stay Local on Tier 0 ($0 Egress)",
-          "note": "Hard-locked on-prem inside the BAA boundary.",
+          "note": "Routed locally by demo policy (prod pairs with audited DLP + BAA).",
           "dataStar": {
             "from": "pii-firewall",
             "to": "tier0-local",
@@ -448,17 +448,17 @@
           "target": "#pii-sandbox",
           "theme": "cyan",
           "kicker": "HEALTHCARE & ENTERPRISE DATA SOVEREIGNTY",
-          "title": "Patient ePHI / 42 CFR Part 2 Egress Firewall",
-          "note": "Enforces HIPAA & Part 2 data segmentation on Day 1.",
+          "title": "Patient ePHI / 42 CFR Part 2 Demo Policy Router",
+          "note": "Reference pattern for HIPAA & Part 2 local-first routing (prod uses audited DLP).",
           "bubblePos": "top-right"
         },
         {
           "atSec": 10.8,
           "target": "#pii-verdict",
           "theme": "red",
-          "kicker": "PATIENT ePHI INTERCEPTED // BAA BOUNDARY ENFORCED",
-          "title": "MRN + 42 CFR Part 2 -> Hard-Locked On-Prem",
-          "note": "Zero-retention Tier 0 local execution. Zero bytes leave premise.",
+          "kicker": "PATIENT ePHI FLAGGED // DEMO POLICY ROUTE",
+          "title": "MRN + 42 CFR Part 2 -> Routed Locally (Tier 0)",
+          "note": "Demo firewall routes flagged payload to Tier 0 local (no cloud call in demo).",
           "click": "[data-pii-preset='ephi']",
           "bubblePos": "top-left"
         },

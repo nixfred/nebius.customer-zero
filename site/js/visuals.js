@@ -290,7 +290,7 @@
         ctx.fillStyle = '#f87171';
         ctx.font = '800 10.5px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('FINDING F3 BREACH: LOCAL TIMER LOST ON REBOOT — UNBOUNDED BURN!', pad.l + cw * 0.5, y100 - 10);
+        ctx.fillText('FINDING F3 BREACH: LOCAL TIMER LOST ON REBOOT | UNBOUNDED BURN!', pad.l + cw * 0.5, y100 - 10);
       }
 
       requestAnimationFrame(drawFin);
@@ -1030,7 +1030,7 @@
   const piiMetrics = document.getElementById('pii-metrics');
 
   const PII_PRESETS = {
-    ephi: 'CONFIDENTIAL EHR Intake — Patient MRN-482910 (DOB 04/12/1984) 42 CFR Part 2 SUD clinical discharge note. Summarize treatment plan.',
+    ephi: 'CONFIDENTIAL EHR Intake: Patient MRN-482910 (DOB 04/12/1984) 42 CFR Part 2 SUD clinical discharge note. Summarize treatment plan.',
     hipaa: 'Patient Jane Doe (jane.doe@hospital.org) HIPAA EHR oncology chart review for care-team consult.',
     key: 'Rotate service key sk-live-9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c before production deploy.',
     clean: 'Explain why 141 GB HBM3e (4.8 TB/s) on NVIDIA H200 SXM scales 32B AWQ serving to 1,505 tok/s at c=32.',
@@ -1047,9 +1047,9 @@
     if (hit) {
       piiVerdict.classList.add('blocked');
       piiBadge.className = 'pii-badge blocked';
-      piiBadge.textContent = 'INTERCEPTED -> TIER 0: ON-PREM SOVEREIGN ($0 CLOUD EGRESS)';
-      piiReason.textContent = `reason: ${hit} // BAA/QSOA boundary enforced despite x-nixnet-tier: h200`;
-      piiMetrics.textContent = 'Target: Local Sovereign AI (Tier 0) • Zero-Retention On-Prem • 55.0 tok/s • 0 bytes left premise';
+      piiBadge.textContent = 'INTERCEPTED (DEMO POLICY) -> TIER 0 LOCAL';
+      piiReason.textContent = `reason: ${hit} // demo regex routed locally despite x-nixnet-tier: h200 (prod uses audited DLP + BAA)`;
+      piiMetrics.textContent = 'Target: Local AI Box (Tier 0) • 55.0 tok/s • Routed locally in demo (no cloud API call)';
     } else {
       piiVerdict.classList.remove('blocked');
       piiBadge.className = 'pii-badge ok';
@@ -1116,7 +1116,7 @@
         },
         {
           id: 'pii-hard-lock',
-          label: 'Patient ePHI / 42 CFR Part 2 Hard-Lock -> Tier 0 Sovereign ($0 Egress)',
+          label: 'Patient ePHI / 42 CFR Part 2 Demo Policy -> Tier 0 Local',
           hops: [
             { from: 'customer-app', to: 'hybrid-router', ms: 5 },
             { from: 'hybrid-router', to: 'pii-firewall', ms: 2 },
@@ -1127,7 +1127,7 @@
       ],
       recentSpans: [
         { traceIdShort: 'h200-c32', service: 'nebius-mk8s', peerService: 'vllm-h200', operation: 'POST /v1/chat/completions (1,505 tok/s)', durationMs: 195, status: 'ok' },
-        { traceIdShort: 'ephi-pt2', service: 'pii-firewall', peerService: 'tier0-local', operation: 'ephi_part2_segmentation ($0 egress)', durationMs: 2, status: 'ok' },
+        { traceIdShort: 'ephi-pt2', service: 'pii-firewall', peerService: 'tier0-local', operation: 'ephi_part2_demo_policy (local route)', durationMs: 2, status: 'ok' },
         { traceIdShort: 's3-sha',   service: 'vllm-h200', peerService: 's3-bucket', operation: 'PUT/GET SHA-256 (5,631B)', durationMs: 38, status: 'ok' },
         { traceIdShort: 'graf-pr',  service: 'hybrid-router', peerService: 'grafana-lgtmp', operation: 'Prometheus scrape (62 H200 reqs)', durationMs: 15, status: 'ok' },
       ],
