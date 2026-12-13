@@ -251,6 +251,13 @@
     if (typeof window.setDagFocusNode === 'function') {
       window.setDagFocusNode(beat.dagFocus || null, beat.dagFocusMode || 'glow');
     }
+    if (typeof window.flySynapseDataStar === 'function') {
+      if (beat.dataStar && beat.dataStar.from && beat.dataStar.to) {
+        window.flySynapseDataStar(beat.dataStar.from, beat.dataStar.to, beat.dataStar.color, beat.dataStar.label);
+      } else {
+        window.flySynapseDataStar(null, null);
+      }
+    }
   }
 
   function renderFrame() {
@@ -388,7 +395,7 @@
       state.audio.pause();
       state.audio.onended = null;
     }
-    const audio = new Audio(`${ch.audio}?v=20261212-44`);
+    const audio = new Audio(`${ch.audio}?v=20261212-46`);
     audio.preload = 'auto';
     audio.onended = () => {
       if (!state.active || state.pausedByUser) return;
@@ -428,6 +435,7 @@
     if (typeof window.setFabricFocusTier === 'function') window.setFabricFocusTier(null);
     if (typeof window.setNebiusScale8x === 'function') window.setNebiusScale8x(false);
     if (typeof window.setDagFocusNode === 'function') window.setDagFocusNode(null);
+    if (typeof window.flySynapseDataStar === 'function') window.flySynapseDataStar(null, null);
     if (state.audio) {
       state.audio.pause();
       state.audio.onended = null;
@@ -496,7 +504,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261212-44');
+      const res = await fetch('tour/chapters.json?v=20261212-46');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }

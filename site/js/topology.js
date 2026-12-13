@@ -1626,7 +1626,6 @@
       hgx8Group.rotation.set(0.32, 0, -0.14);
       hgx8Group.visible = false;
       const hgxCores = [];
-      const ibSpokes = [];
       const coreGeo = new THREE.SphereGeometry(21, 24, 24);
       const coreHaloGeo = new THREE.TorusGeometry(27, 1.5, 12, 48);
       const coreHaloMat = new THREE.MeshBasicMaterial({
@@ -1636,14 +1635,19 @@
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
-      const spokeGeo = new THREE.CylinderGeometry(1.5, 1.5, 132, 8);
-      const spokeMat = new THREE.MeshBasicMaterial({
+      const spokeMat = new THREE.LineBasicMaterial({
         color: 0x38bdf8,
         transparent: true,
-        opacity: 0.78,
+        opacity: 0.85,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
+      const spokePos = new Float32Array(7 * 2 * 3); // 7 radial 400G IB spokes from sun to sibling cores
+      const spokeGeo = new THREE.BufferGeometry();
+      spokeGeo.setAttribute('position', new THREE.BufferAttribute(spokePos, 3));
+      const ibSpokeLines = new THREE.LineSegments(spokeGeo, spokeMat);
+      hgx8Group.add(ibSpokeLines);
+
       for (let hi = 0; hi < 7; hi++) {
         const ang = (hi / 7) * Math.PI * 2;
         const cGroup = new THREE.Group();
@@ -1654,13 +1658,6 @@
         cGroup.add(cHalo);
         hgx8Group.add(cGroup);
         hgxCores.push({ group: cGroup, mesh: cMesh, halo: cHalo, angle: ang });
-
-        const spoke = new THREE.Mesh(spokeGeo, spokeMat);
-        // Orient cylinder along radial direction from origin toward (cos(ang), 0, sin(ang))
-        spoke.rotation.z = Math.PI * 0.5;
-        spoke.rotation.y = -ang;
-        hgx8Group.add(spoke);
-        ibSpokes.push({ mesh: spoke, angle: ang });
       }
 
       const ibRing1 = new THREE.Mesh(
@@ -1693,7 +1690,7 @@
       this._hgxTarget = 0;
       this._hgxMix = 0;
 
-      this.hexRig = { group, sunMesh, coronaMesh, coronaMat, rayPlane, prominences, gyro1, gyro2, hexMoons, hgx8Group, hgxCores, ibSpokes, ibRing1, ibRing2, spokeMat, coreHaloMat };
+      this.hexRig = { group, sunMesh, coronaMesh, coronaMat, rayPlane, prominences, gyro1, gyro2, hexMoons, hgx8Group, hgxCores, ibSpokeLines, spokePos, ibRing1, ibRing2, spokeMat, coreHaloMat };
     }
 
     /**
@@ -3648,19 +3645,23 @@
             this.hexRig.spokeMat.opacity = 0.76 * e * ibPulse;
             this.hexRig.coreHaloMat.opacity = 0.85 * e;
             const ringR = 18 + 114 * e;
+            const sPos = this.hexRig.spokePos;
             for (let hi = 0; hi < this.hexRig.hgxCores.length; hi++) {
               const c = this.hexRig.hgxCores[hi];
-              const waveY = Math.sin(sec * 3.2 + hi * 1.1) * 10 * e;
-              c.group.position.set(Math.cos(c.angle) * ringR, waveY, Math.sin(c.angle) * ringR);
+              const cx = Math.cos(c.angle) * ringR;
+              const cy = Math.sin(sec * 3.2 + hi * 1.1) * 10 * e;
+              const cz = Math.sin(c.angle) * ringR;
+              c.group.position.set(cx, cy, cz);
               const sc = Math.max(0.04, e * (0.94 + 0.08 * Math.sin(sec * 4.5 + hi)));
               c.group.scale.setScalar(sc);
               c.mesh.rotation.y += dt * 0.65;
               c.halo.rotation.z += dt * 1.1;
 
-              const sp = this.hexRig.ibSpokes[hi];
-              sp.mesh.position.set(Math.cos(sp.angle) * ringR * 0.5, waveY * 0.5, Math.sin(sp.angle) * ringR * 0.5);
-              sp.mesh.scale.set(1, Math.max(0.01, e), 1);
+              const base = hi * 6;
+              sPos[base] = 0; sPos[base + 1] = 0; sPos[base + 2] = 0;
+              sPos[base + 3] = cx; sPos[base + 4] = cy; sPos[base + 5] = cz;
             }
+            this.hexRig.ibSpokeLines.geometry.attributes.position.needsUpdate = true;
           } else {
             this.hexRig.hgx8Group.visible = false;
           }

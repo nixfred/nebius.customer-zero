@@ -2401,12 +2401,172 @@
       if (!isPoll) {
         const targets = [...new Set(waveHops.filter((h) => h.stage >= 2).map((h) => h.to))];
         this._liveBannerText = pulse.blocked
-          ? 'LIVE TRACE · invoke_agent -> guardrail (blocked)'
-          : `LIVE TRACE · invoke_agent -> execute_tool -> ${targets.slice(0, 4).join(' · ') || 'prometheus'}`;
+          ? 'LIVE TRACE · ePHI Firewall -> Tier 0 Local ($0 Egress)'
+          : `LIVE TRACE · 3-Tier Router -> ${targets.slice(0, 4).join(' -> ') || 'vllm-h200'}`;
         this._lastLiveBannerMs = now;
         this._syncHudMeta();
       }
       this._ensureLoop();
+    }
+
+    _ensureDataStar() {
+      if (this._dataStar) return this._dataStar;
+      const THREE = this.THREE;
+      const group = new THREE.Group();
+      group.visible = false;
+
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const core = new THREE.Mesh(new THREE.SphereGeometry(14, 18, 18), coreMat);
+      group.add(core);
+
+      const coronaMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.56,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const corona = new THREE.Mesh(new THREE.SphereGeometry(27, 18, 18), coronaMat);
+      group.add(corona);
+
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x5ef2c0,
+        transparent: true,
+        opacity: 0.92,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(34, 2.2, 12, 48), ringMat);
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(34, 1.8, 12, 48), ringMat);
+      ring2.rotation.x = Math.PI * 0.5;
+      group.add(ring1);
+      group.add(ring2);
+      this.pulsesGroup.add(group);
+
+      const trail = [];
+      for (let i = 0; i < 6; i++) {
+        const tMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.72 - i * 0.1,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const tMesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(3.5, 11 - i * 1.3), 12, 12), tMat);
+        tMesh.visible = false;
+        this.pulsesGroup.add(tMesh);
+        trail.push({ mesh: tMesh, mat: tMat });
+      }
+
+      this._dataStar = {
+        group, core, corona, coronaMat, ring1, ring2, ringMat, trail,
+        active: false, fromId: null, toId: null, u: 0, dur: 1.1, arrived: false,
+        curve: null, p0: new THREE.Vector3(), p1: new THREE.Vector3(), mid: new THREE.Vector3(),
+      };
+      return this._dataStar;
+    }
+
+    flyDataStar(fromId, toId, colorHex = '#38bdf8', label = '') {
+      const ds = this._ensureDataStar();
+      const sFrom = this.starMap.get(fromId);
+      const sTo = this.starMap.get(toId);
+      if (!sFrom || !sTo) return;
+      const col = new this.THREE.Color(colorHex || '#38bdf8');
+      ds.coronaMat.color.copy(col);
+      ds.ringMat.color.copy(col);
+      ds.trail.forEach((tr) => tr.mat.color.copy(col));
+
+      const ed = this.edgeMap.get(`${fromId}->${toId}`) || this.edgeMap.get(`${toId}->${fromId}`);
+      ds.curve = (ed && ed.curve && ed.source === fromId) ? ed.curve : null;
+      ds.p0.copy(sFrom.pos);
+      ds.p1.copy(sTo.pos);
+      ds.mid.copy(sFrom.pos).add(sTo.pos).multiplyScalar(0.5);
+      ds.mid.y += 65;
+
+      ds.fromId = fromId;
+      ds.toId = toId;
+      ds.u = 0;
+      ds.dur = 1.05;
+      ds.arrived = false;
+      ds.active = true;
+      ds.group.visible = true;
+      ds.group.position.copy(ds.p0);
+      this._flareStar(fromId, 1.35, false);
+
+      if (label) {
+        this._liveBannerText = `DATA STAR · ${label}`;
+        this._lastLiveBannerMs = performance.now();
+        this._syncHudMeta();
+      }
+      this._ensureLoop();
+    }
+
+    clearDataStar() {
+      if (!this._dataStar) return;
+      this._dataStar.active = false;
+      this._dataStar.group.visible = false;
+      this._dataStar.trail.forEach((tr) => { tr.mesh.visible = false; });
+    }
+
+    _sampleDataStar(ds, u, out) {
+      if (ds.curve) {
+        ds.curve.getPoint(Math.max(0, Math.min(1, u)), out);
+      } else {
+        const m = 1 - u;
+        out.set(
+          m * m * ds.p0.x + 2 * m * u * ds.mid.x + u * u * ds.p1.x,
+          m * m * ds.p0.y + 2 * m * u * ds.mid.y + u * u * ds.p1.y,
+          m * m * ds.p0.z + 2 * m * u * ds.mid.z + u * u * ds.p1.z,
+        );
+      }
+      return out;
+    }
+
+    _stepDataStar(dt, sec) {
+      const ds = this._dataStar;
+      if (!ds || !ds.active) return;
+      ds.ring1.rotation.z += dt * 3.8;
+      ds.ring1.rotation.x += dt * 1.4;
+      ds.ring2.rotation.y -= dt * 3.2;
+
+      if (ds.u < 1) {
+        ds.u = Math.min(1, ds.u + dt / ds.dur);
+        const ease = ds.u < 0.5 ? 2 * ds.u * ds.u : 1 - Math.pow(-2 * ds.u + 2, 2) / 2;
+        this._sampleDataStar(ds, ease, ds.group.position);
+        const pulse = 1 + 0.16 * Math.sin(sec * 16);
+        ds.group.scale.setScalar(pulse);
+        for (let i = 0; i < ds.trail.length; i++) {
+          const tu = Math.max(0, ease - (i + 1) * 0.055);
+          ds.trail[i].mesh.visible = ease > 0.04;
+          this._sampleDataStar(ds, tu, ds.trail[i].mesh.position);
+        }
+        if (ds.u >= 1 && !ds.arrived) {
+          ds.arrived = true;
+          this._flareStar(ds.toId, 1.9, false);
+        }
+      } else {
+        // Orbit tightly around the destination service globe while Fred talks about it!
+        const dest = this.starMap.get(ds.toId);
+        if (dest) {
+          const r = (dest.radius || 28) + 26;
+          const a = sec * 3.2;
+          ds.group.position.set(
+            dest.pos.x + Math.cos(a) * r,
+            dest.pos.y + Math.sin(a * 1.5) * 14,
+            dest.pos.z + Math.sin(a) * r,
+          );
+          ds.group.scale.setScalar(0.85 + 0.15 * Math.sin(sec * 10));
+          for (let i = 0; i < ds.trail.length; i++) {
+            const ta = a - (i + 1) * 0.24;
+            ds.trail[i].mesh.visible = true;
+            ds.trail[i].mesh.position.set(
+              dest.pos.x + Math.cos(ta) * r,
+              dest.pos.y + Math.sin(ta * 1.5) * 14,
+              dest.pos.z + Math.sin(ta) * r,
+            );
+          }
+        }
+      }
     }
 
     triggerLiveRequestInFlight(engine, forceFollow = false) {
@@ -3512,6 +3672,8 @@
           cr.mesh.rotation.y += dt * cr.sy;
         }
       }
+
+      this._stepDataStar(dt, sec);
 
       // Active alert choreography periodic fault burst + clean expiration
       if (this._alertChoreo.active) {

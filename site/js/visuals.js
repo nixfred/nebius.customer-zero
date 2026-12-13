@@ -1058,6 +1058,15 @@
     };
     sg.updateData(sgPayload);
 
+    // Expose live 3D Data Star flight controller for voice walkthrough sync
+    window.flySynapseDataStar = (fromId, toId, colorHex, label) => {
+      if (!fromId || !toId) {
+        if (typeof sg.clearDataStar === 'function') sg.clearDataStar();
+        return;
+      }
+      if (typeof sg.flyDataStar === 'function') sg.flyDataStar(fromId, toId, colorHex, label);
+    };
+
     // Continuously fire live glowing data-service pulses across all 8 services so traffic visibly streams!
     let pulseSeq = 0;
     const fireNebiusPulse = (isPii = false) => {

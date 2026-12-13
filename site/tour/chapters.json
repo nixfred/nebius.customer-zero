@@ -10,7 +10,7 @@
       "scrollTop": true,
       "section": "#fabric",
       "audio": "audio/tour-01.mp3",
-      "durationSec": 45.56,
+      "durationSec": 43.89,
       "beats": [
         {
           "atSec": 0,
@@ -22,7 +22,7 @@
           "bubblePos": "bottom-right"
         },
         {
-          "atSec": 24.9,
+          "atSec": 23.6,
           "target": "#fabric-canvas",
           "theme": "cyan",
           "kicker": "LIVE 3-TIER HYBRID AI FABRIC",
@@ -31,7 +31,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 28.1,
+          "atSec": 26.8,
           "target": "#fabric-canvas",
           "theme": "amber",
           "kicker": "TIER 0 // ON-PREM SOVEREIGN",
@@ -41,7 +41,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 33.3,
+          "atSec": 31.7,
           "target": "#fabric-canvas",
           "theme": "cyan",
           "kicker": "TIER 1 // NEBIUS TOKEN FACTORY",
@@ -51,7 +51,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 36.3,
+          "atSec": 35.0,
           "target": "#fabric-canvas",
           "theme": "lime",
           "kicker": "TIER 2 // DEDICATED MK8s H200 SXM",
@@ -69,7 +69,7 @@
       "title": "4 Core Pillars Proven on Real Silicon",
       "section": "#pillars",
       "audio": "audio/tour-02.mp3",
-      "durationSec": 61.31,
+      "durationSec": 62.75,
       "beats": [
         {
           "atSec": 0,
@@ -90,7 +90,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.7,
+          "atSec": 22.9,
           "target": "#pillars .jd-card:nth-child(2)",
           "theme": "cyan",
           "kicker": "02 // HANDS-ON AI INFRA",
@@ -99,7 +99,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 41.8,
+          "atSec": 42.8,
           "target": "#pillars .jd-card:nth-child(3)",
           "theme": "amber",
           "kicker": "03 // ENTERPRISE FINOPS",
@@ -108,7 +108,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 52.4,
+          "atSec": 53.7,
           "target": "#pillars .jd-card:nth-child(4)",
           "theme": "violet",
           "kicker": "04 // PRODUCT FEEDBACK LOOP",
@@ -125,7 +125,7 @@
       "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
       "section": "#constellation",
       "audio": "audio/tour-03.mp3",
-      "durationSec": 56.03,
+      "durationSec": 57.08,
       "beats": [
         {
           "atSec": 0,
@@ -139,7 +139,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 15.8,
+          "atSec": 16.0,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "NEBIUS US-CENTRAL1 WARP-GATE",
@@ -149,7 +149,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 28.5,
+          "atSec": 29.0,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "WATCH THE CENTER H200 CORE",
@@ -160,12 +160,12 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 37.3,
+          "atSec": 38.0,
           "target": ".topo-viewport",
           "theme": "violet",
           "kicker": "8x H200 HGX + 400G QUANTUM-2 IB IGNITED",
           "title": "7 Sibling H200 Cores + Twin 400G IB Rings Live",
-          "note": "587W -> 4,696W · 141 GB -> 1.1 TB HBM3e · 3-line Terraform change, zero re-arch.",
+          "note": "587W -> 4,696W \u00b7 141 GB -> 1.1 TB HBM3e \u00b7 3-line Terraform change, zero re-arch.",
           "scale8x": true,
           "bubblePos": "top-right"
         }
@@ -178,7 +178,7 @@
       "title": "3D SYNAPSE Distributed Trace Flight",
       "section": "#trace-flight",
       "audio": "audio/tour-04.mp3",
-      "durationSec": 27.48,
+      "durationSec": 26.91,
       "beats": [
         {
           "atSec": 0,
@@ -191,23 +191,109 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 13.2,
+          "atSec": 7.4,
           "target": ".sg-viewport",
-          "theme": "lime",
-          "kicker": "WARP TRAIL // LIVE INFERENCE FLIGHT",
-          "title": "2ms PII Firewall -> Tier 0 Local or H200 SXM",
-          "note": "Switching to Warp Trail mode: watch live spans tear from MK8s into vLLM.",
-          "click": "#sg-cam-presets [data-sg-mode='warp']",
+          "theme": "cyan",
+          "kicker": "HOP 01 // CUSTOMER APP -> 3-TIER ROUTER",
+          "title": "Data Star Enters the 3-Tier Router",
+          "note": "Every OpenAI-compatible prompt lands in the sovereign gateway first.",
+          "dataStar": {
+            "from": "customer-app",
+            "to": "hybrid-router",
+            "color": "#38bdf8",
+            "label": "Customer App -> 3-Tier Router"
+          },
           "bubblePos": "top-left"
         },
         {
-          "atSec": 20.8,
+          "atSec": 9.7,
+          "target": ".sg-viewport",
+          "theme": "amber",
+          "kicker": "HOP 02 // 3-TIER ROUTER -> PII FIREWALL (2ms)",
+          "title": "Data Star Hits the Patient Privacy Firewall",
+          "note": "2ms inline ePHI / 42 CFR Part 2 inspection before any byte leaves premise.",
+          "dataStar": {
+            "from": "hybrid-router",
+            "to": "pii-firewall",
+            "color": "#ffb347",
+            "label": "3-Tier Router -> PII Firewall (2ms)"
+          },
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 13.2,
           "target": ".sg-viewport",
           "theme": "violet",
-          "kicker": "THOUGHT STREAM // S3 + PROMETHEUS TELEMETRY",
-          "title": "Verified S3 Artifacts -> Live Grafana Metrics",
-          "note": "Steady wide Thought Stream view: end-to-end distributed spans across all 8 nodes.",
+          "kicker": "HOP 03A // PII FIREWALL -> TIER 0 LOCAL",
+          "title": "Sensitive Prompts Stay Local on Tier 0 ($0 Egress)",
+          "note": "Hard-locked on-prem inside the BAA boundary.",
+          "dataStar": {
+            "from": "pii-firewall",
+            "to": "tier0-local",
+            "color": "#c084fc",
+            "label": "PII Firewall -> Tier 0 Local ($0 Egress)"
+          },
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 15.4,
+          "target": ".sg-viewport",
+          "theme": "lime",
+          "kicker": "HOP 03B // PII FIREWALL -> NEBIUS MK8s",
+          "title": "Clean Prompts Fly into Nebius Managed Kubernetes",
+          "note": "De-identified traffic clears straight into us-central1 MK8s.",
+          "dataStar": {
+            "from": "pii-firewall",
+            "to": "nebius-mk8s",
+            "color": "#a3e635",
+            "label": "PII Firewall -> Nebius MK8s"
+          },
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 17.6,
+          "target": ".sg-viewport",
+          "theme": "cyan",
+          "kicker": "HOP 04 // NEBIUS MK8s -> vLLM H200 SXM",
+          "title": "Data Star Hits vLLM on H200 SXM (1,505 tok/s)",
+          "note": "Sustained GPU serving at $0.997 / 1M output tokens.",
+          "dataStar": {
+            "from": "nebius-mk8s",
+            "to": "vllm-h200",
+            "color": "#5ef2c0",
+            "label": "Nebius MK8s -> vLLM H200 SXM"
+          },
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 20.2,
+          "target": ".sg-viewport",
+          "theme": "amber",
+          "kicker": "HOP 05 // vLLM H200 -> S3 OBJECT STORAGE",
+          "title": "Verified Artifacts Written to S3 Object Storage",
+          "note": "PUT 200 / GET 200 checksum-verified telemetry persisted to Nebius S3.",
+          "dataStar": {
+            "from": "vllm-h200",
+            "to": "s3-bucket",
+            "color": "#ffb347",
+            "label": "vLLM H200 -> S3 Object Store"
+          },
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 23.5,
+          "target": ".sg-viewport",
+          "theme": "violet",
+          "kicker": "HOP 06 // PROMETHEUS & GRAFANA LGTM+P",
+          "title": "Live Metrics Stream Straight into Grafana",
+          "note": "Steady Thought Stream view: end-to-end observability across all 8 services.",
           "click": "#sg-cam-presets [data-sg-mode='thought']",
+          "dataStar": {
+            "from": "hybrid-router",
+            "to": "grafana-lgtmp",
+            "color": "#ff8a2b",
+            "label": "3-Tier Router -> Grafana LGTM+P"
+          },
           "bubblePos": "top-left"
         }
       ],
@@ -219,7 +305,7 @@
       "title": "Interactive PII Egress Firewall Sandbox",
       "section": "#pii-sandbox",
       "audio": "audio/tour-05.mp3",
-      "durationSec": 37.25,
+      "durationSec": 36.83,
       "beats": [
         {
           "atSec": 0,
@@ -231,7 +317,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 11.0,
+          "atSec": 10.8,
           "target": "#pii-verdict",
           "theme": "red",
           "kicker": "PATIENT ePHI INTERCEPTED // BAA BOUNDARY ENFORCED",
@@ -241,7 +327,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 29.1,
+          "atSec": 28.8,
           "target": "#pii-verdict",
           "theme": "lime",
           "kicker": "DE-IDENTIFIED PROMPT // CLEARED FOR H200",
@@ -259,7 +345,7 @@
       "title": "$100 Prepaid FinOps Guardrails & Finding F3",
       "section": "#finops",
       "audio": "audio/tour-06.mp3",
-      "durationSec": 34.35,
+      "durationSec": 34.51,
       "beats": [
         {
           "atSec": 0,
@@ -271,7 +357,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 22.2,
+          "atSec": 8.4,
           "target": "#finops-viz-canvas",
           "theme": "red",
           "kicker": "HONEST CAVEAT // FINDING F3",
@@ -281,7 +367,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 30.2,
+          "atSec": 22.6,
           "target": "#finops-viz-canvas",
           "theme": "lime",
           "kicker": "GUARD RESTORED",
@@ -299,7 +385,7 @@
       "title": "Live H200 SXM Benchmarks & Real Console Proof",
       "section": "#blueprint",
       "audio": "audio/tour-07.mp3",
-      "durationSec": 41.87,
+      "durationSec": 41.56,
       "beats": [
         {
           "atSec": 0,
@@ -312,7 +398,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 25.8,
+          "atSec": 28.8,
           "target": "#h200-bench-canvas",
           "theme": "cyan",
           "kicker": "UNIT ECONOMICS COLLAPSE",
@@ -322,7 +408,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 35.4,
+          "atSec": 35.6,
           "target": "#h200-bench-canvas",
           "theme": "violet",
           "kicker": "141 GB HBM3e (4.8 TB/s)",
@@ -332,7 +418,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 39.4,
+          "atSec": 39.0,
           "target": ".console-proof-grid",
           "theme": "amber",
           "kicker": "REAL NEBIUS CONSOLE CAPTURES",
@@ -350,7 +436,7 @@
       "title": "OpenTofu Provisioning DAG & 3D Telemetry DNA",
       "section": "#tofu-dag-canvas",
       "audio": "audio/tour-08.mp3",
-      "durationSec": 30.04,
+      "durationSec": 30.93,
       "beats": [
         {
           "atSec": 0,
@@ -362,7 +448,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 4.7,
+          "atSec": 4.6,
           "target": "#tofu-dag-canvas",
           "theme": "cyan",
           "kicker": "MODULE 01 // modules/vpc",
@@ -384,7 +470,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 7.3,
+          "atSec": 7.4,
           "target": "#tofu-dag-canvas",
           "theme": "violet",
           "kicker": "MODULE 03 // gpu-node-group",
@@ -395,7 +481,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 8.7,
+          "atSec": 8.8,
           "target": "#tofu-dag-canvas",
           "theme": "amber",
           "kicker": "MODULE 04 // object-storage",
@@ -406,7 +492,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 10.2,
+          "atSec": 10.5,
           "target": "#tofu-dag-canvas",
           "theme": "cyan",
           "kicker": "FULL PROVISIONING FLOW ONLINE",
@@ -415,7 +501,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 14.0,
+          "atSec": 14.6,
           "target": "#tofu-dag-canvas",
           "theme": "violet",
           "kicker": "VERIFIED BOOT // 1m54s READY",
@@ -426,7 +512,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 19.4,
+          "atSec": 20.1,
           "target": "#tofu-dag-canvas",
           "theme": "amber",
           "kicker": "VERIFIED STORAGE // SHA-256",
@@ -437,7 +523,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.2,
+          "atSec": 24.5,
           "target": ".dna-viewport",
           "theme": "lime",
           "kicker": "3D WEBGL2 TELEMETRY GENOME",
@@ -454,7 +540,7 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 41.33,
+      "durationSec": 41.4,
       "beats": [
         {
           "atSec": 0,
@@ -466,7 +552,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.0,
+          "atSec": 22.9,
           "target": "#btn-live-slides",
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
