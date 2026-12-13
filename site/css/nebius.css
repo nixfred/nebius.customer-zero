@@ -1208,11 +1208,11 @@ input[type="range"] {
 }
 .fred-tour-ring {
   position: fixed;
-  border: 2px solid #a3e635;
+  border: 2.5px solid #a3e635;
   border-radius: 14px;
-  box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.14), 0 0 32px rgba(163, 230, 53, 0.42);
-  transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease;
+  box-shadow: 0 0 0 9999px rgba(2, 5, 14, 0.54), 0 0 28px rgba(163, 230, 53, 0.42);
   pointer-events: none;
+  z-index: 96;
 }
 .fred-tour-svg {
   position: fixed;
@@ -1220,21 +1220,55 @@ input[type="range"] {
   width: 100vw;
   height: 100vh;
   pointer-events: none;
+  z-index: 97;
 }
-.fred-tour-tag {
+.ft-arrow-dash {
+  stroke-dasharray: 10 6;
+  animation: ftDashFlow 0.85s linear infinite;
+}
+@keyframes ftDashFlow {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
+}
+.fred-tour-bubble {
   position: fixed;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(5, 11, 20, 0.94);
+  width: min(315px, calc(100vw - 28px));
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: rgba(10, 22, 14, 0.95);
   border: 1.5px solid #a3e635;
-  color: #bef264;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
   pointer-events: none;
-  white-space: nowrap;
+  z-index: 98;
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), top 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+.fred-tour-bubble.pop {
+  animation: ftBubblePop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ftBubblePop {
+  0% { transform: scale(0.92); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.ft-bubble-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #a3e635;
+}
+.ft-bubble-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-top: 3px;
+  line-height: 1.2;
+}
+.ft-bubble-note {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-top: 5px;
+  line-height: 1.35;
 }
 .fred-tour-dock {
   position: fixed;
@@ -1249,6 +1283,7 @@ input[type="range"] {
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(12px);
   pointer-events: auto;
+  z-index: 99;
 }
 .ft-dock-top {
   display: flex;
