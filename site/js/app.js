@@ -456,7 +456,9 @@
 
       const totalGpus = Math.max(1, (state.gpus || 1) * (state.nodes || 1));
       const estTps = 1505 * totalGpus;
-      const t2Rate = totalGpus === 1 ? '1,505 tok/s' : (estTps >= 10000 ? `~${(estTps / 1000).toFixed(1)}k tok/s` : `~${estTps.toLocaleString()} tok/s`);
+      const t2Rate = state.hostRebooted
+        ? '0 tok/s · IDLE BURN'
+        : (totalGpus === 1 ? '1,505 tok/s' : (estTps >= 10000 ? `~${(estTps / 1000).toFixed(1)}k tok/s` : `~${estTps.toLocaleString()} tok/s`));
       drawNode(
         destX, t2Y, destW, 108,
         t2Color, state.hostRebooted ? 'rgba(248, 113, 113, 0.48)' : 'rgba(163, 230, 53, 0.40)',
