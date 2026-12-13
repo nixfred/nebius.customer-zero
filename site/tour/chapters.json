@@ -710,7 +710,7 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 77.32,
+      "durationSec": 78.21,
       "beats": [
         {
           "atSec": 0,
@@ -722,7 +722,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 11.7,
+          "atSec": 11.5,
           "target": "#feedback-matrix-canvas",
           "theme": "cyan",
           "kicker": "FINDING F1 // OPENTOFU REGISTRY MIRROR",
@@ -734,7 +734,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 14.0,
+          "atSec": 13.6,
           "target": "#feedback-matrix-canvas",
           "theme": "amber",
           "kicker": "FINDING F2 // SPOT PRICINGPOLICY LOCK",
@@ -746,7 +746,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 16.0,
+          "atSec": 15.4,
           "target": "#feedback-matrix-canvas",
           "theme": "red",
           "kicker": "FINDING F6 // SINGLE-NODE GPU TAINT",
@@ -758,7 +758,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 18.6,
+          "atSec": 17.9,
           "target": "#feedback-matrix-canvas",
           "theme": "violet",
           "kicker": "FINDING F8 // OS-TO-CUDA COUPLING",
@@ -770,7 +770,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 20.5,
+          "atSec": 19.8,
           "target": "#feedback-matrix-canvas",
           "theme": "lime",
           "kicker": "5 QUICK WINS READY THIS SPRINT",
@@ -786,26 +786,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 27.9,
-          "target": "#btn-findings-sheet",
-          "theme": "lime",
-          "kicker": "DETAILED 8-FINDINGS GOOGLE SHEET",
-          "title": "Click to Open the Full F1-F8 Product Feedback Sheet",
-          "note": "Full repro steps, workarounds & PM proposals | happy to send to Nebius Product.",
-          "radarBeacons": [
-            "F1",
-            "F2",
-            "F3",
-            "F4",
-            "F5",
-            "F6",
-            "F7",
-            "F8"
-          ],
-          "bubblePos": "top-left"
-        },
-        {
-          "atSec": 34.9,
+          "atSec": 22.4,
           "target": "#btn-live-slides",
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
@@ -814,7 +795,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 44.2,
+          "atSec": 35.5,
           "target": "#btn-hero-findings-sheet",
           "theme": "cyan",
           "kicker": "ENGINEERING HANDOFF // 8 FINDINGS SHEET",
@@ -823,7 +804,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 51.3,
+          "atSec": 51.5,
           "target": "#topo-fullscreen-btn",
           "theme": "violet",
           "kicker": "TRY THIS #1 // 3D H200 & QUANTUM-2 IB UNIVERSE FULL-SCREEN",
@@ -832,16 +813,16 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 57.0,
+          "atSec": 57.6,
           "target": "#pii-sandbox",
           "theme": "red",
-          "kicker": "TRY THIS #2 // 2ms PRIVACY FIREWALL SANDBOX",
+          "kicker": "TRY THIS #2 // DEMO PII POLICY ROUTER",
           "title": "Drop a Test Patient Record or API Key Right Here",
           "note": "Watch demo policy route flagged payloads locally to Tier 0 in 2ms.",
           "bubblePos": "top-right"
         },
         {
-          "atSec": 64.8,
+          "atSec": 65.6,
           "target": "#btn-sim-reboot-fin",
           "theme": "cyan",
           "kicker": "TRY THIS #3 // $100 FINOPS SLIDERS + REBOOT SIM",
@@ -850,7 +831,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 69.0,
+          "atSec": 69.6,
           "target": "#thank-you",
           "theme": "lime",
           "kicker": "THANK YOU // CONNECT WITH FRED NIX",
@@ -859,7 +840,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. All eight findings have their own technical deep-dive slide in the deck and are tracked in the Google Sheet linked right here for Nebius devs to update and merge, and I'd be happy to send them over to the right folks at Nebius. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, per-finding dev slides, live H200 benchmarks, and Day-2 roadmap. And after this tour wraps up, try three things yourself on the page: spin the 3D planet topology and flip the eight-GPU InfiniBand scale switch, drop a test patient record or API key into the Privacy Firewall Sandbox to watch it block cloud egress in two milliseconds, and drag the hundred-dollar FinOps sliders to simulate a host reboot. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. Before you go, check out the full presentation right here: click the Google Slides button I am pointing to for the architecture infographics, per-finding dev slides, live H200 benchmarks, and Day-2 roadmap. And right beside it is the 8 Findings Google Sheet, tracking every reproduction step and engineering patch spec for Nebius devs to review and merge, and I would be happy to send it straight over to the right folks at Nebius. After this tour wraps up, try three things yourself on the page: launch the 3D planet universe full-screen and flip the eight-GPU InfiniBand scale switch, drop a test patient record or API key into the demo privacy policy router to watch it route locally in two milliseconds, and drag the hundred-dollar FinOps sliders to simulate a host reboot. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
     }
   ]
 }

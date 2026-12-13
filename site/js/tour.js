@@ -417,7 +417,7 @@
       state.audio.pause();
       state.audio.onended = null;
     }
-    const audio = new Audio(`${ch.audio}?v=20261213-73`);
+    const audio = new Audio(`${ch.audio}?v=20261213-78`);
     audio.preload = 'auto';
     audio.onended = () => {
       if (!state.active || state.pausedByUser) return;
@@ -587,7 +587,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261213-77');
+      const res = await fetch('tour/chapters.json?v=20261213-78');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }
