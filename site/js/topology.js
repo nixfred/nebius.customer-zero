@@ -1621,7 +1621,79 @@
         hexMoons.push({ mesh: mMesh, dist: 108 + mi * 12, angle: mi * 3.1, speed: 0.65 - mi * 0.14, tilt: mi === 0 ? 0.45 : -0.52 });
       });
 
-      this.hexRig = { group, sunMesh, coronaMesh, coronaMat, rayPlane, prominences, gyro1, gyro2, hexMoons };
+      // 8x H200 HGX + 400G Quantum-2 InfiniBand 3D Cluster Expansion Rig (ignites in 8x scale mode!)
+      const hgx8Group = new THREE.Group();
+      hgx8Group.rotation.set(0.32, 0, -0.14);
+      hgx8Group.visible = false;
+      const hgxCores = [];
+      const ibSpokes = [];
+      const coreGeo = new THREE.SphereGeometry(21, 24, 24);
+      const coreHaloGeo = new THREE.TorusGeometry(27, 1.5, 12, 48);
+      const coreHaloMat = new THREE.MeshBasicMaterial({
+        color: 0xc084fc,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const spokeGeo = new THREE.CylinderGeometry(1.5, 1.5, 132, 8);
+      const spokeMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      for (let hi = 0; hi < 7; hi++) {
+        const ang = (hi / 7) * Math.PI * 2;
+        const cGroup = new THREE.Group();
+        const cMesh = new THREE.Mesh(coreGeo, sunMesh.material);
+        const cHalo = new THREE.Mesh(coreHaloGeo, coreHaloMat);
+        cHalo.rotation.x = Math.PI * 0.5;
+        cGroup.add(cMesh);
+        cGroup.add(cHalo);
+        hgx8Group.add(cGroup);
+        hgxCores.push({ group: cGroup, mesh: cMesh, halo: cHalo, angle: ang });
+
+        const spoke = new THREE.Mesh(spokeGeo, spokeMat);
+        // Orient cylinder along radial direction from origin toward (cos(ang), 0, sin(ang))
+        spoke.rotation.z = Math.PI * 0.5;
+        spoke.rotation.y = -ang;
+        hgx8Group.add(spoke);
+        ibSpokes.push({ mesh: spoke, angle: ang });
+      }
+
+      const ibRing1 = new THREE.Mesh(
+        new THREE.TorusGeometry(132, 2.8, 16, 112),
+        new THREE.MeshBasicMaterial({
+          color: 0x5ef2c0,
+          transparent: true,
+          opacity: 0.0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      ibRing1.rotation.x = Math.PI * 0.5;
+      hgx8Group.add(ibRing1);
+
+      const ibRing2 = new THREE.Mesh(
+        new THREE.TorusGeometry(140, 1.8, 14, 112),
+        new THREE.MeshBasicMaterial({
+          color: 0xc084fc,
+          transparent: true,
+          opacity: 0.0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      ibRing2.rotation.x = Math.PI * 0.5;
+      hgx8Group.add(ibRing2);
+
+      group.add(hgx8Group);
+      this._hgxTarget = 0;
+      this._hgxMix = 0;
+
+      this.hexRig = { group, sunMesh, coronaMesh, coronaMat, rayPlane, prominences, gyro1, gyro2, hexMoons, hgx8Group, hgxCores, ibSpokes, ibRing1, ibRing2, spokeMat, coreHaloMat };
     }
 
     /**
@@ -2494,6 +2566,13 @@
       });
     }
 
+    setScale8x(enable8x) {
+      this._hgxTarget = enable8x ? 1 : 0;
+      const hexP = this.planets.get('hex');
+      if (hexP) hexP._labelKey = '';
+      this._syncHudBadges();
+    }
+
     updateData(fleet, hexPowerW, hexGpuTempC, unifi) {
       this.nodes = fleet || [];
       if (Number.isFinite(hexPowerW)) this.hexPowerW = hexPowerW;
@@ -3040,11 +3119,15 @@
         bwBadge.textContent = `LARGEST WORLD: ${this.topBwNode.label || this.topBwNode.id} · ${rate}`;
       }
       if (solarEl) {
-        solarEl.textContent = `H200 CORE: ${Math.round(this.hexPowerW)}W · ${Math.round(this.hexGpuTempC)}°C`;
+        solarEl.textContent = this._hgxTarget > 0.5
+          ? `8x H200 HGX: ${Math.round(this.hexPowerW)}W · 1.1 TB HBM3e · 400G IB`
+          : `H200 CORE: ${Math.round(this.hexPowerW)}W · ${Math.round(this.hexGpuTempC)}°C`;
       }
       if (gateEl && window.GrafCharts) {
         if (this.unifi && this.unifi.available) {
-          gateEl.textContent = `NEBIUS GATE: ${window.GrafCharts.fmtBytesRate(this.unifi.wan.totalBps, true)} · IB ${window.GrafCharts.fmtBytesRate(this.unifi.lan.totalBps, true)}`;
+          gateEl.textContent = this._hgxTarget > 0.5
+            ? `NEBIUS GATE: ${window.GrafCharts.fmtBytesRate(this.unifi.wan.totalBps, true)} · 400G QUANTUM-2 IB`
+            : `NEBIUS GATE: ${window.GrafCharts.fmtBytesRate(this.unifi.wan.totalBps, true)} · IB ${window.GrafCharts.fmtBytesRate(this.unifi.lan.totalBps, true)}`;
         } else {
           gateEl.textContent = 'NEBIUS GATE: us-central1 LIVE';
         }
@@ -3544,6 +3627,43 @@
             Math.sin(m.angle) * m.dist * Math.sin(m.tilt),
             Math.sin(m.angle) * m.dist * Math.cos(m.tilt),
           );
+        }
+
+        // Animate 8x H200 HGX 7-core sibling ring + 400G Quantum-2 InfiniBand mesh
+        if (this.hexRig.hgx8Group) {
+          const targetMix = this._hgxTarget || 0;
+          this._hgxMix = (this._hgxMix || 0) + (targetMix - (this._hgxMix || 0)) * Math.min(1, dt * 3.4);
+          const mix = this._hgxMix;
+          if (mix > 0.005) {
+            this.hexRig.hgx8Group.visible = true;
+            const e = 1 - Math.pow(1 - mix, 3);
+            this.hexRig.hgx8Group.rotation.y += dt * (0.42 + 0.22 * e);
+            this.hexRig.ibRing1.rotation.z += dt * 0.85;
+            this.hexRig.ibRing2.rotation.z -= dt * 0.65;
+            this.hexRig.ibRing1.scale.setScalar(0.18 + 0.82 * e);
+            this.hexRig.ibRing2.scale.setScalar(0.18 + 0.82 * e);
+            const ibPulse = 0.78 + 0.22 * Math.sin(sec * 6.5);
+            this.hexRig.ibRing1.material.opacity = 0.88 * e * ibPulse;
+            this.hexRig.ibRing2.material.opacity = 0.72 * e;
+            this.hexRig.spokeMat.opacity = 0.76 * e * ibPulse;
+            this.hexRig.coreHaloMat.opacity = 0.85 * e;
+            const ringR = 18 + 114 * e;
+            for (let hi = 0; hi < this.hexRig.hgxCores.length; hi++) {
+              const c = this.hexRig.hgxCores[hi];
+              const waveY = Math.sin(sec * 3.2 + hi * 1.1) * 10 * e;
+              c.group.position.set(Math.cos(c.angle) * ringR, waveY, Math.sin(c.angle) * ringR);
+              const sc = Math.max(0.04, e * (0.94 + 0.08 * Math.sin(sec * 4.5 + hi)));
+              c.group.scale.setScalar(sc);
+              c.mesh.rotation.y += dt * 0.65;
+              c.halo.rotation.z += dt * 1.1;
+
+              const sp = this.hexRig.ibSpokes[hi];
+              sp.mesh.position.set(Math.cos(sp.angle) * ringR * 0.5, waveY * 0.5, Math.sin(sp.angle) * ringR * 0.5);
+              sp.mesh.scale.set(1, Math.max(0.01, e), 1);
+            }
+          } else {
+            this.hexRig.hgx8Group.visible = false;
+          }
         }
       }
 
@@ -4614,7 +4734,7 @@
 
         // Bucket sprite raster radius to clean 4px steps at exact device pixel ratio
         const rBucket = Math.max(12, Math.round(r / 4) * 4);
-        const spriteKey = `${rBucket}|${dpr}|${isTop ? 1 : 0}|${isHover ? 1 : 0}|${bwStr}|${latStr}|${cpuStr}|${hexMeta}`;
+        const spriteKey = `${rBucket}|${dpr}|${n.label || ''}|${isTop ? 1 : 0}|${isHover ? 1 : 0}|${bwStr}|${latStr}|${cpuStr}|${hexMeta}`;
         if (p._labelKey !== spriteKey) {
           p._labelSide = this._buildPlanetLabelSprite(p, rBucket, isHex, isTop, isHover, isGraf, bwStr, latStr, cpuStr, dpr);
           p._labelKey = spriteKey;

@@ -125,7 +125,7 @@
       "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
       "section": "#constellation",
       "audio": "audio/tour-03.mp3",
-      "durationSec": 47.96,
+      "durationSec": 56.03,
       "beats": [
         {
           "atSec": 0,
@@ -139,7 +139,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 13.7,
+          "atSec": 15.8,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "NEBIUS US-CENTRAL1 WARP-GATE",
@@ -149,29 +149,28 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 29.3,
-          "target": ".topo-viewport",
-          "theme": "violet",
-          "kicker": "8x H200 HGX + 400G INFINIBAND SURGE",
-          "title": "587W -> 4,696W Core + 400G Quantum-2 RDMA",
-          "note": "3-line Terraform switch scales the entire 3D silicon envelope with zero re-arch.",
-          "scale8x": true,
-          "click": "#topo-cam-presets [data-preset='orbit']",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 45.0,
+          "atSec": 28.5,
           "target": ".topo-viewport",
           "theme": "cyan",
-          "kicker": "RETURN TO 1x H200 POC",
-          "title": "Same VPC, MK8s & S3 Across Both Tiers",
-          "note": "Precondition guards prevent accidental InfiniBand mismatches at plan time.",
+          "kicker": "WATCH THE CENTER H200 CORE",
+          "title": "Framing the Single H200 SXM PoC Node (587W)",
+          "note": "Pulling to wide orbit right before the 8-GPU HGX cluster ignites.",
           "scale8x": false,
-          "click": "#topo-cam-presets [data-preset='director']",
+          "click": "#topo-cam-presets [data-preset='orbit']",
           "bubblePos": "top-left"
+        },
+        {
+          "atSec": 37.3,
+          "target": ".topo-viewport",
+          "theme": "violet",
+          "kicker": "8x H200 HGX + 400G QUANTUM-2 IB IGNITED",
+          "title": "7 Sibling H200 Cores + Twin 400G IB Rings Live",
+          "note": "587W -> 4,696W · 141 GB -> 1.1 TB HBM3e · 3-line Terraform change, zero re-arch.",
+          "scale8x": true,
+          "bubblePos": "top-right"
         }
       ],
-      "text": "Here is the live hardware-accelerated WebGL topology I built to visualize the entire stack. In the center is the NVIDIA H200 SXM core I rented on Nebius running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with my 128-gigabyte Minisforum local box, vLLM serving, Managed Kubernetes, S3 Object Storage, Infisical secrets vault, and Grafana orbiting around it. Now watch what happens when a Customer scales from a single H200 proof-of-concept node to an eight-GPU HGX node with four hundred gigabit Quantum-2 InfiniBand. It is a three-line change in the Terraform variables I built, zero re-architecture, and the entire silicon envelope scales cleanly."
+      "text": "Here is the live hardware-accelerated WebGL topology I built to visualize the entire stack. In the center is the NVIDIA H200 SXM core I rented on Nebius running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with my 128-gigabyte Minisforum local box, vLLM serving, Managed Kubernetes, S3 Object Storage, Infisical secrets vault, and Grafana orbiting around it. Now watch the center sun right here as a Customer scales from one H200 proof-of-concept node to an eight-GPU HGX cluster. Seven more H200 cores ignite right around the center, locking together with glowing four hundred gigabit Quantum-2 InfiniBand rings as power jumps to forty-six hundred watts and over a terabyte of HBM3e memory, all from a three-line Terraform variable change I built, with zero re-architecture."
     },
     {
       "id": 4,

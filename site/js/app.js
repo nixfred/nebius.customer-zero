@@ -731,50 +731,32 @@
 
     // Re-sync 3D sphere immediately when 1x <-> 8x H200 or F3 Reboot toggles fire
     document.querySelectorAll('#btn-toggle-scale, #btn-sim-reboot, [data-preset]').forEach((el) => {
-      el.addEventListener('click', () => setTimeout(() => pushTopoUpdate(topoTick + 1), 40));
+      el.addEventListener('click', () => setTimeout(() => {
+        pushTopoUpdate(topoTick + 1);
+        if (webglTopo && typeof webglTopo.setScale8x === 'function') {
+          webglTopo.setScale8x(state.gpus === 8);
+        }
+      }, 40));
     });
 
-    // Deterministic scale trigger for voice walkthrough (never gets inverted!)
+    // Deterministic scale trigger for voice walkthrough (ignites 7 sibling H200 cores + 400G IB rings in 3D!)
     window.setNebiusScale8x = (enable8x) => {
       state.preset = enable8x ? '8gpu-128vcpu-1600gb' : '1gpu-16vcpu-200gb';
       state.gpus = enable8x ? 8 : 1;
       syncUI();
       pushTopoUpdate(topoTick + 1);
-
-      // Visibly swell the 3D molten H200 core mesh so the scale-up is unmistakable in WebGL!
-      const hexP = webglTopo?.planets?.get?.('hex');
-      if (hexP && hexP.group) {
-        hexP.group.scale.setScalar(enable8x ? 1.42 : 1.0);
+      if (webglTopo && typeof webglTopo.setScale8x === 'function') {
+        webglTopo.setScale8x(Boolean(enable8x));
       }
 
       const vp = document.querySelector('.topo-viewport');
       if (vp) {
         vp.style.transition = 'box-shadow 0.45s ease';
         vp.style.boxShadow = enable8x
-          ? 'inset 0 0 90px rgba(192, 132, 252, 0.52), 0 0 42px rgba(192, 132, 252, 0.42)'
+          ? 'inset 0 0 80px rgba(192, 132, 252, 0.45), 0 0 36px rgba(94, 242, 192, 0.35)'
           : '';
-
-        let banner = document.getElementById('topo-scale-banner');
-        if (!banner) {
-          banner = document.createElement('div');
-          banner.id = 'topo-scale-banner';
-          banner.className = 'topo-scale-banner';
-          banner.innerHTML = `
-            <div class="tsb-head">
-              <span class="tsb-dot"></span>
-              <span>SCALE SURGE ACTIVE // 1x H200 PoC &rarr; 8x H200 HGX + 400G QUANTUM-2 IB</span>
-            </div>
-            <div class="tsb-grid">
-              <div class="tsb-cell"><span>SILICON</span><strong>1 &rarr; 8 H200 SXM</strong></div>
-              <div class="tsb-cell"><span>HBM3e POOL</span><strong>141 GB &rarr; 1.1 TB</strong></div>
-              <div class="tsb-cell"><span>THERMAL</span><strong>587W &rarr; 4,696W</strong></div>
-              <div class="tsb-cell"><span>FABRIC</span><strong>PCIe &rarr; 400G RDMA</strong></div>
-            </div>
-            <div class="tsb-code">gpu_preset = "8gpu-128vcpu-1600gb"  &bull;  gpu_node_count = 2  &bull;  enable_infiniband_gpu_cluster = true</div>
-          `;
-          vp.appendChild(banner);
-        }
-        banner.classList.toggle('show', Boolean(enable8x));
+        const oldBanner = document.getElementById('topo-scale-banner');
+        if (oldBanner) oldBanner.remove();
       }
     };
   }
