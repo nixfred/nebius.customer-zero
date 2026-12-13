@@ -634,7 +634,7 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 49.01,
+      "durationSec": 55.25,
       "beats": [
         {
           "atSec": 0,
@@ -682,7 +682,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 18.2,
+          "atSec": 18.1,
           "target": "#feedback-matrix-canvas",
           "theme": "violet",
           "kicker": "FINDING F8 // OS-TO-CUDA COUPLING",
@@ -694,7 +694,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 20.1,
+          "atSec": 20.0,
           "target": "#feedback-matrix-canvas",
           "theme": "lime",
           "kicker": "5 QUICK WINS READY THIS SPRINT",
@@ -710,7 +710,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 24.1,
+          "atSec": 27.2,
           "target": "#btn-findings-sheet",
           "theme": "lime",
           "kicker": "DETAILED 8-FINDINGS GOOGLE SHEET",
@@ -729,16 +729,16 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 29.5,
+          "atSec": 34.1,
           "target": "#btn-live-slides",
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
-          "title": "Click Open Live Google Slides Deck (v2.0)",
-          "note": "All-dark infographic deck + live H200 proof \u00b7 nixfred.com \u00b7 frednix@gmail.com",
+          "title": "Click Open Live Google Slides Deck (v2.1)",
+          "note": "21 dark slides (incl. 1 technical slide per finding) \u00b7 nixfred.com \u00b7 frednix@gmail.com",
           "bubblePos": "top-left"
         }
       ],
-      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. All eight findings are detailed in the Google Sheet linked right here, and I'd be happy to send them over to the right folks at Nebius. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, live H200 benchmarks, and Day-2 roadmap. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. All eight findings have their own technical deep-dive slide in the deck and are tracked in the Google Sheet linked right here for Nebius devs to update and merge, and I'd be happy to send them over to the right folks at Nebius. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, per-finding dev slides, live H200 benchmarks, and Day-2 roadmap. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
     }
   ]
 }

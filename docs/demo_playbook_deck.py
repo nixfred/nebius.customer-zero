@@ -60,7 +60,7 @@ BODY = "Carlito"
 MONO = "DejaVu Sans Mono"
 
 deck = Deck(
-    "Nebius Customer Zero v2.0 - 3-Tier Hybrid AI Cloud on H200 SXM",
+    "Nebius Customer Zero v2.1 - 3-Tier Hybrid AI Cloud on H200 SXM",
     palette="midnight_exec",
     icon_family="fa-solid",
 )
@@ -81,7 +81,7 @@ def chrome(s, kicker, title, slide_num):
         size=19.0, font=TITLE, bold=True, color=C["white"], anchor="top",
     )
     s.text(
-        "NEBIUS CUSTOMER ZERO v2.0  |  FRED NIX (@nixfred)  |  nebius.nixfred.com",
+        "NEBIUS CUSTOMER ZERO v2.1  |  FRED NIX (@nixfred)  |  nebius.nixfred.com",
         0.45, 5.29, 7.6, 0.24,
         size=8.0, font=MONO, bold=True, char_spacing=1.0, color=C["slate500"],
     )
@@ -645,13 +645,13 @@ s11.text("STRATEGIC PLATFORM", qx + qw / 2 + 0.12, qy + 0.12, 1.95, 0.24, size=8
 s11.text("LOW EFFORT ->", qx + 0.14, qy + qh - 0.28, 1.60, 0.22, size=8.0, font=MONO, color=C["slate500"])
 s11.text("HIGH EFFORT ->", qx + qw - 1.50, qy + qh - 0.28, 1.40, 0.22, size=8.0, font=MONO, color=C["slate500"], align="right")
 
-# Plot F1-F8 nodes inside quadrant
+# Plot F1-F8 nodes inside quadrant (spaced cleanly with zero border touch)
 dots = [
-    ("F1", 0.22, 0.26, C["cyan"]),
-    ("F5", 0.36, 0.34, C["red"]),
-    ("F6", 0.18, 0.40, C["red"]),
-    ("F7", 0.34, 0.18, C["neon"]),
-    ("F8", 0.16, 0.18, C["neon"]),
+    ("F1", 0.26, 0.29, C["cyan"]),
+    ("F5", 0.39, 0.36, C["red"]),
+    ("F6", 0.16, 0.41, C["red"]),
+    ("F7", 0.36, 0.17, C["neon"]),
+    ("F8", 0.15, 0.17, C["neon"]),
     ("F2", 0.68, 0.28, C["amber"]),
     ("F3", 0.80, 0.20, C["amber"]),
     ("F4", 0.72, 0.42, C["cyan"]),
@@ -690,10 +690,153 @@ s11.notes(
 
 
 # =============================================================================
-# SLIDE 12: DAY-2 PRODUCTION ROADMAP (DARK VISUAL UPGRADE PIPELINE)
+# SLIDES 12-19: DEDICATED ENGINEERING DEEP-DIVE SLIDE PER FINDING (F1-F8)
+# =============================================================================
+FINDING_SPECS = [
+    {
+        "id": "F1", "col": C["cyan"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
+        "resource": "OpenTofu v1.13.11 / registry.opentofu.org",
+        "title": "OpenTofu Default Registry Resolution Gap",
+        "symptom": "Running `tofu init` with `source = \"nebius/nebius\"` fails immediately because registry.opentofu.org does not mirror the Nebius provider.",
+        "repro": "required_providers {\n  nebius = {\n    source  = \"nebius/nebius\"\n    version = \"~> 0.6\"\n  }\n}\n# Error: Failed to query available provider packages",
+        "workaround": "Pinned the fully qualified registry path `source = \"registry.terraform.io/nebius/nebius\"` in `versions.tf` (works identically in both OpenTofu and Terraform).",
+        "fix": "Publish a mirror entry for `nebius/nebius` on registry.opentofu.org and note the FQDN source in official Nebius Terraform docs.",
+        "note": "Finding F1 technical handoff: OpenTofu adoption is growing rapidly across enterprise platform teams. During Customer Zero Day-1 init on OpenTofu v1.13.11, the short provider source `nebius/nebius` failed resolution against registry.opentofu.org. Pinning the fully qualified `registry.terraform.io/nebius/nebius` resolved cleanly and validated all 5 resources. Publishing a mirror manifest to the OpenTofu Registry is a low-effort, high-leverage fix that removes Day-1 friction for every OpenTofu shop. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+    },
+    {
+        "id": "F2", "col": C["amber"], "quad": "STRATEGIC", "sev": "HIGH", "eff": "MED-HIGH",
+        "resource": "nebius_billing_v1_pricing_policy",
+        "title": "Spot PricingPolicy Mutability Lock While VMs Run",
+        "symptom": "Editing or deleting `nebius_billing_v1_pricing_policy` while `running_vm_count > 0` throws `FAILED_PRECONDITION` at apply time with no plan-time warning.",
+        "repro": "resource \"nebius_billing_v1_pricing_policy\" \"spot\" {\n  max_price = \"2.500\" # change -> 2.750 while active\n}\n# Error: FAILED_PRECONDITION (policy in use by active VMs)",
+        "workaround": "Added 3-decimal USD regex validation in `modules/gpu-node-group` plus a scale-to-zero runbook before rotating or deleting a spot policy.",
+        "fix": "Support atomic pricing policy rotation on MK8s node groups, or emit a provider plan-time validation warning when attached VMs > 0.",
+        "note": "Finding F2 technical handoff: Nebius provider v0.6.96 enforces a strict lock on `nebius_billing_v1_pricing_policy` whenever running VMs reference the policy ID. Attempting to adjust max_price or destroy the policy mid-run fails with `FAILED_PRECONDITION` during apply rather than flagging at plan time. Our module documents the scale-to-zero workflow and validates 3-decimal USD formatting upfront. Supporting atomic policy rotation or a plan-time check prevents mid-maintenance apply failures. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+    },
+    {
+        "id": "F3", "col": C["amber"], "quad": "STRATEGIC", "sev": "CRITICAL", "eff": "HIGH",
+        "resource": "nebius_mk8s_v1_node_group / Billing Alerts",
+        "title": "No Native Cloud-Side Spend Cap or GPU Node TTL",
+        "symptom": "Nebius Console budget alerts only send email; they do not stop runaway PoC GPU spend overnight. Local `systemd-run` timers vanish if the workstation reboots.",
+        "repro": "# 1x H200 = $5.40/hr ($129.60/day) | 8x H200 = $43.20/hr\n# Budget alert hits $100 -> email only, nodes stay UP\n# Host reboot -> local systemd-run timer lost -> unbounded burn",
+        "workaround": "Built 4-layer local guardrail: mandatory `HOURS`, `$100` cap, override block (`TF_VAR_*` / `-var`), and failure-safe `systemd-run` auto-destroy timer.",
+        "fix": "Add an optional cloud-side `max_lifetime_hours` / auto-TTL attribute on MK8s GPU node groups plus an optional hard prepaid stop policy.",
+        "note": "Finding F3 technical handoff: Enterprise CFOs and platform leads hesitate to approve GPU PoCs when budget alerts only send email. While our local 4-layer guardrail protected our $100 prepaid balance (spending ~$2.50 across two live runs and even arming the destroy timer on a partial apply failure), any workstation-bound timer is lost on host reboot. A native cloud-side `max_lifetime_hours` TTL on `nebius_mk8s_v1_node_group` eliminates forgotten GPU burn across all PoC and dev accounts. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+    },
+    {
+        "id": "F4", "col": C["cyan"], "quad": "STRATEGIC", "sev": "MEDIUM", "eff": "MEDIUM",
+        "resource": "Token Factory + Nebius CLI",
+        "title": "Fragmented Token Factory Ledger & CLI Packaging Gap",
+        "symptom": "Token Factory uses a separate billing ledger from Nebius AI Cloud prepaid balance, and `nebius` CLI lacks native Debian/Arch apt/pacman packages.",
+        "repro": "# AI Cloud prepaid balance ($100) != Token Factory balance\n# command -v nebius -> not found on Debian 13 / Arch Linux\n# Blocks automated `nebius billing cost-estimate` in CI",
+        "workaround": "Built static `pricing.json` cost-guard (`$5.40/hr` 1x, `$43.20/hr` 8x) and modularized Tier 1 Token Factory as a clean router toggle.",
+        "fix": "Unify Token Factory and AI Cloud prepaid billing under one tenant ledger and publish signed `.deb` / `.pkg` packages for `nebius` CLI.",
+        "note": "Finding F4 technical handoff: Customers adopting a hybrid serverless + dedicated GPU architecture expect one unified credit pool across Token Factory and MK8s GPU clusters. Separate billing ledgers add procurement friction during initial PoCs, and missing Linux apt/pacman packages prevent automated CLI cost estimation in hardened CI runners. Unifying billing and shipping signed Linux packages directly accelerates hybrid enterprise onboarding. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+    },
+    {
+        "id": "F5", "col": C["red"], "quad": "QUICK WIN", "sev": "LOW-MED", "eff": "LOW",
+        "resource": "nebius_storage_v1_bucket / S3 SDK Docs",
+        "title": "Object Storage Endpoint Scheme Ambiguity",
+        "symptom": "S3-compatible endpoint docs and outputs mix bare hostnames with `https://` prefixes; boto3 and AWS SDKs reject bare hostnames without an explicit scheme.",
+        "repro": "endpoint_url = \"storage.us-central1.nebius.cloud\"\n# ValueError: Invalid endpoint: missing https:// scheme\n# Expected: https://storage.us-central1.nebius.cloud:443",
+        "workaround": "Normalized `https://storage.us-central1.nebius.cloud:443` in preflight and S3 verification scripts (PUT 200 / GET 200 / DELETE 204 SHA-256 verified).",
+        "fix": "Standardize full `https://` scheme URLs across all Nebius Object Storage provider outputs, CLI helpers, and SDK quickstarts.",
+        "note": "Finding F5 technical handoff: During live S3 SigV4 verification against `nixnet-customer-zero-2026`, mixing bare hostnames with full HTTPS URLs caused immediate client validation errors in standard S3 SDKs. Explicitly normalizing `https://storage.us-central1.nebius.cloud:443` passed a 5,631-byte PUT/GET/DELETE SHA-256 round-trip cleanly. Standardizing full `https://` endpoint URLs in docs and Terraform outputs is a trivial quick win for Nebius DX. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+    },
+    {
+        "id": "F6", "col": C["red"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
+        "resource": "nebius_mk8s_v1_node_group (taints / PDBs)",
+        "title": "Single-Node GPU Taint Deadlock on System Pods",
+        "symptom": "On a 1-node GPU PoC cluster, default `nvidia.com/gpu:NoSchedule` taints block Cilium/CoreDNS/metrics pods; removing taints causes kube-system PDBs to stall node drain.",
+        "repro": "# 1x GPU node + default GPU taint -> CoreDNS Pending\n# taints = [] -> pods schedule, but `tofu destroy` hangs\n# draining 6 kube-system PodDisruptionBudgets",
+        "workaround": "Scheduled PoC with `taints = []`, cleared system PDBs before teardown, and documented a dedicated CPU system pool for production.",
+        "fix": "Add a single-node PoC warning and an optional lightweight CPU system node-group toggle in official Nebius Solutions Library MK8s modules.",
+        "note": "Finding F6 technical handoff: Most enterprise evaluations start with a single GPU node before scaling to 8x H200 clusters. On `customer-zero-mk8s` v1.36.6, default GPU taints prevented system pods from scheduling until removed, which in turn caused 6 kube-system PDBs to stall node drain during destroy. Adding a clear single-node note and a 1-flag CPU system pool option in Nebius Solutions Library templates saves hours on Day 1. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+    },
+    {
+        "id": "F7", "col": C["neon"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
+        "resource": "nebius_mk8s_v1_node_group.gpu_settings",
+        "title": "Driverless Default on MK8s GPU Node Groups",
+        "symptom": "Omitting `gpu_settings.drivers_preset` boots an H200 SXM node without NVIDIA drivers, leaving `nvidia-smi` missing and `nvidia.com/gpu: 0` unallocatable.",
+        "repro": "template {\n  resources { platform = \"gpu-h200-sxm\"; preset = \"1gpu-16vcpu-200gb\" }\n  # gpu_settings omitted -> node boots with 0 allocatable GPUs!\n}",
+        "workaround": "Explicitly pinned `gpu_settings { drivers_preset = \"cuda13.0\" }` with variable validation in `modules/gpu-node-group/main.tf`.",
+        "fix": "Default `drivers_preset` to the recommended CUDA release whenever a `gpu-*` platform is selected (with an explicit opt-out flag for custom images).",
+        "note": "Finding F7 technical handoff: During Run #1 on live Nebius us-central1, omitting `drivers_preset` provisioned a healthy-looking H200 SXM node that had zero allocatable GPUs in Kubernetes because no NVIDIA driver stack was installed. Pinning `drivers_preset = \"cuda13.0\"` brought Driver 580.196.07 and `nvidia.com/gpu: 1` online in 1 minute 54 seconds. Defaulting `drivers_preset` on GPU platforms eliminates a guaranteed first-time trap. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+    },
+    {
+        "id": "F8", "col": C["neon"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
+        "resource": "mk8s_v1_node_group (os + cuda)",
+        "title": "Implicit Ubuntu OS to CUDA Version Coupling",
+        "symptom": "Run #2 failed mid-apply when pairing `ubuntu24.04` with `cuda12.8`; the valid OS-to-CUDA matrix for K8s 1.36 is only surfaced at apply time via API error.",
+        "repro": "template {\n  os = \"ubuntu24.04\"\n  gpu_settings { drivers_preset = \"cuda12.8\" }\n}\n# Apply Error: incompatible OS + drivers_preset on K8s 1.36",
+        "workaround": "Pinned `template.os = \"ubuntu24.04\"` + `drivers_preset = \"cuda13.0\"` explicitly; failure-safe guard still armed auto-destroy on partial apply.",
+        "fix": "Auto-map compatible OS + CUDA presets in the Nebius provider or validate the supported OS/CUDA matrix during `terraform plan`.",
+        "note": "Finding F8 technical handoff: In Run #2, pairing `ubuntu24.04` with `cuda12.8` passed `tofu plan` cleanly and only failed mid-apply after VPC and MK8s cluster creation — proving our failure-safe auto-destroy guardrail works under real failure. Switching to `ubuntu24.04` + `cuda13.0` booted Ready in 1m54s. Validating the OS-to-CUDA matrix at plan time (or auto-selecting the compatible image) removes wasted apply cycles. Tracked in the shared Google Sheet for Nebius engineering to update and merge.",
+    },
+]
+
+for idx_f, f in enumerate(FINDING_SPECS):
+    s_num = 12 + idx_f
+    sf = deck.add_slide(bg=C["bgDark"], anchor=f"finding-{f['id'].lower()}")
+    chrome(sf, f"Finding {f['id']} // Engineering Handoff", f"{f['id']}: {f['title']}", s_num)
+
+    # Top Metadata Pill Bar
+    pills = [
+        (f"ID: {f['id']}", f["col"], 0.92),
+        (f["quad"], f["col"], 1.32),
+        (f"SEV: {f['sev']}", C["amber"] if f["sev"] != "CRITICAL" else C["red"], 1.32),
+        (f"EFFORT: {f['eff']}", C["slate200"], 1.44),
+        (f"TARGET: {f['resource']}", C["cyan"], 3.74),
+    ]
+    px = 0.45
+    for label, pcol, pw in pills:
+        sf.rect(px, 1.06, pw, 0.30, fill=C["cardAlt"], line=pcol, line_w=0.9)
+        sf.text(label, px + 0.08, 1.08, pw - 0.16, 0.26, size=8.0, font=MONO, bold=True, color=pcol, align="center", anchor="middle")
+        px += pw + 0.09
+
+    # Left Column: Symptom + Exact Repro Code Well
+    lx, lw = 0.45, 4.45
+    sf.rect(lx, 1.48, lw, 1.38, fill=C["card"], line=C["borderHi"], line_w=1)
+    sf.rect(lx, 1.48, 0.08, 1.38, fill=C["red"])
+    sf.text("LIVE SYMPTOM & ROOT CAUSE", lx + 0.18, 1.56, lw - 0.28, 0.24, size=8.4, font=MONO, bold=True, color=C["red"])
+    sf.text(f["symptom"], lx + 0.18, 1.84, lw - 0.28, 0.94, size=9.4, font=BODY, color=C["slate200"])
+
+    sf.rect(lx, 2.98, lw, 1.54, fill=C["cardAlt"], line=C["borderHi"], line_w=1)
+    sf.text("MINIMAL REPRO / OBSERVED ERROR", lx + 0.16, 3.05, lw - 0.28, 0.22, size=8.2, font=MONO, bold=True, color=C["amber"])
+    sf.text(f["repro"], lx + 0.16, 3.30, lw - 0.28, 1.16, size=8.2, font=MONO, color=C["slate200"])
+
+    # Right Column: Proven Workaround + Recommended Nebius Dev Fix
+    rx, rw = 5.08, 4.47
+    sf.rect(rx, 1.48, rw, 1.38, fill=C["card"], line=C["borderHi"], line_w=1)
+    sf.rect(rx, 1.48, 0.08, 1.38, fill=C["cyan"])
+    sf.text("PROVEN WORKAROUND (CUSTOMER ZERO)", rx + 0.18, 1.56, rw - 0.28, 0.24, size=8.4, font=MONO, bold=True, color=C["cyan"])
+    sf.text(f["workaround"], rx + 0.18, 1.84, rw - 0.28, 0.94, size=9.4, font=BODY, color=C["slate200"])
+
+    sf.rect(rx, 2.98, rw, 1.54, fill=C["cardLime"], line=C["neon"], line_w=1.1)
+    sf.rect(rx, 2.98, 0.08, 1.54, fill=C["neon"])
+    sf.text("RECOMMENDED NEBIUS ENGINEERING FIX", rx + 0.18, 3.06, rw - 0.28, 0.24, size=8.4, font=MONO, bold=True, color=C["neon"])
+    sf.text(f["fix"], rx + 0.18, 3.36, rw - 0.28, 1.08, size=9.6, font=BODY, bold=True, color=C["white"])
+
+    # Bottom Dev Handoff Tracker Banner
+    sf.rect(0.45, 4.64, 9.10, 0.48, fill=C["cardAlt"], line=f["col"], line_w=1.0)
+    sf.text(
+        "DEV HANDOFF TRACKER: Full repro, workaround & fix spec are in the shared Google Sheet for Nebius devs to update & merge.",
+        0.58, 4.72, 8.84, 0.32, size=8.6, font=MONO, bold=True, color=f["col"], align="center", anchor="middle",
+    )
+    sf.notes(
+        f"{f['note']} "
+        f"VERIFICATION CONTEXT: Reproduced live on Nebius AI Cloud us-central1 (Project NixNet, OpenTofu v1.13.11, provider registry.terraform.io/nebius/nebius v0.6.96). "
+        f"Severity: {f['sev']} | Engineering Effort: {f['eff']} | Quadrant: {f['quad']} | Target: {f['resource']}. "
+        f"Dev Handoff Sheet (for Nebius engineering to update and merge): https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit | "
+        f"Live Interactive Portal: https://nebius.nixfred.com."
+    )
+
+
+# =============================================================================
+# SLIDE 20: DAY-2 PRODUCTION ROADMAP (DARK VISUAL UPGRADE PIPELINE)
 # =============================================================================
 s12 = deck.add_slide(bg=C["bgDark"], anchor="diff")
-chrome(s12, "Day-2 Architecture Critique", "PoC -> Fortune 500 Production: 5 deliberate upgrades", 12)
+chrome(s12, "Day-2 Architecture Critique", "PoC -> Fortune 500 Production: 5 deliberate upgrades", 20)
 
 s12.rect(0.45, 1.12, 1.85, 0.36, fill=C["cardAlt"], line=C["borderHi"], line_w=0.8)
 s12.text("DOMAIN", 0.55, 1.14, 1.65, 0.32, size=8.6, font=MONO, bold=True, color=C["slate400"], anchor="middle")
@@ -736,10 +879,10 @@ s12.notes(
 
 
 # =============================================================================
-# SLIDE 13: ENTERPRISE Q&A & LIVE ARTIFACTS (ALL-DARK EXECUTIVE CLOSE)
+# SLIDE 21: ENTERPRISE Q&A & LIVE ARTIFACTS (ALL-DARK EXECUTIVE CLOSE)
 # =============================================================================
 s13 = deck.add_slide(bg=C["bgDark"], anchor="last")
-chrome(s13, "Enterprise Readiness", "Hard Customer questions answered + live artifacts", 13)
+chrome(s13, "Enterprise Readiness", "Hard Customer questions answered + live artifacts", 21)
 
 qas = [
     ("Why Nebius over hyperscalers?", C["neon"],
