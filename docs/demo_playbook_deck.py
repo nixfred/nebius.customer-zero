@@ -1,5 +1,5 @@
 """
-Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v1.4)
+Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v1.5)
 Built with super-preso (10 x 5.625 in, brief register + 2 editorial hero beats).
 - Visible slides: Executive-ready for Nebius recruiter (Jerrod Bogert), Hiring Manager,
   and enterprise Customers. Zero internal agent/host chatter.

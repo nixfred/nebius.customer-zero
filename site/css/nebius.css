@@ -1174,30 +1174,142 @@ input[type="range"] {
 .pii-badge.ok { background: rgba(163, 230, 53, 0.16); color: var(--lime); border: 1px solid rgba(163, 230, 53, 0.5); }
 .pii-badge.blocked { background: rgba(248, 113, 113, 0.18); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.6); }
 
-/* ── FRED INTERACTIVE VOICE WALKTHROUGH (ARROW + CHAPTER DOCK + MODAL) ────── */
+/* ── FRED INTERACTIVE VOICE WALKTHROUGH (IMPOSSIBLE-TO-MISS MAGNETIC CTA) ─── */
 .tour-launch-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   cursor: pointer;
-  background: rgba(163, 230, 53, 0.16);
-  border-color: rgba(163, 230, 53, 0.65);
-  color: var(--lime);
-  font-weight: 700;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: linear-gradient(135deg, rgba(163, 230, 53, 0.28), rgba(34, 197, 94, 0.24));
+  border: 1.5px solid #bef264 !important;
+  color: #ecfccb !important;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  animation: tourPillThrob 1.85s ease-in-out infinite;
+  transition: transform 0.15s ease;
 }
-.tour-launch-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 18px rgba(163, 230, 53, 0.35);
+.tour-launch-pill:hover { transform: scale(1.04); }
+.tour-eq-mini { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+.tour-eq-mini i { display: block; width: 2.5px; background: #bef264; border-radius: 2px; animation: ftEq 0.7s ease-in-out infinite alternate; }
+.tour-eq-mini i:nth-child(2) { animation-delay: 0.18s; }
+.tour-eq-mini i:nth-child(3) { animation-delay: 0.36s; }
+
+.tour-hero-cta-wrap {
+  position: relative;
+  margin-top: 16px;
+  margin-bottom: 10px;
 }
 .btn-tour-hero {
-  background: linear-gradient(135deg, #84cc16 0%, #22c55e 100%);
-  color: #041008 !important;
-  border: 1px solid #bef264 !important;
-  font-weight: 800;
-  box-shadow: 0 0 24px rgba(132, 204, 22, 0.35);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a3e635 0%, #22c55e 55%, #06b6d4 100%);
+  color: #031208;
+  border: 2px solid #ecfccb;
   cursor: pointer;
+  text-align: left;
+  animation: tourHeroThrob 1.9s ease-in-out infinite;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.btn-tour-hero::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 16px;
+  border: 2px solid #a3e635;
+  animation: tourSonar 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  pointer-events: none;
+}
+.btn-tour-hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  animation: tourSheen 2.8s ease-in-out infinite;
+  pointer-events: none;
 }
 .btn-tour-hero:hover {
-  box-shadow: 0 0 34px rgba(132, 204, 22, 0.6);
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.08);
+}
+.tour-play-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #04130a;
+  color: #bef264;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(4, 19, 10, 0.55);
+}
+.tour-hero-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tour-hero-main {
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: #031208;
+}
+.tour-hero-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #052e16;
+  margin-top: 3px;
+}
+.tour-eq-hero { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; flex-shrink: 0; }
+.tour-eq-hero i {
+  display: block; width: 4px; background: #04130a; border-radius: 2px;
+  animation: ftEqHero 0.65s ease-in-out infinite alternate;
+}
+.tour-eq-hero i:nth-child(2) { animation-delay: 0.15s; }
+.tour-eq-hero i:nth-child(3) { animation-delay: 0.30s; }
+.tour-eq-hero i:nth-child(4) { animation-delay: 0.45s; }
+@keyframes ftEqHero { from { height: 5px; } to { height: 22px; } }
+@keyframes tourHeroThrob {
+  0%, 100% {
+    box-shadow: 0 0 22px rgba(163, 230, 53, 0.55), 0 0 48px rgba(34, 197, 94, 0.28);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(163, 230, 53, 0.92), 0 0 72px rgba(56, 189, 248, 0.45);
+    transform: scale(1.012);
+  }
+}
+@keyframes tourPillThrob {
+  0%, 100% { box-shadow: 0 0 10px rgba(163, 230, 53, 0.45); }
+  50% { box-shadow: 0 0 24px rgba(163, 230, 53, 0.95), 0 0 36px rgba(56, 189, 248, 0.45); }
+}
+@keyframes tourSonar {
+  0% { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(1.06, 1.24); opacity: 0; }
+}
+@keyframes tourSheen {
+  0%, 55% { left: -75%; }
+  100% { left: 135%; }
+}
+body.fred-tour-running .btn-tour-hero,
+body.fred-tour-running .tour-launch-pill {
+  animation: none !important;
+}
+body.fred-tour-running .btn-tour-hero::before,
+body.fred-tour-running .btn-tour-hero::after {
+  animation: none !important;
+  opacity: 0;
 }
 .fred-tour-overlay[hidden] { display: none !important; }
 .fred-tour-overlay {

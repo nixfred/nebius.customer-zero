@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/nebius.css?v=20261212-16">
+  <link rel="stylesheet" href="css/nebius.css?v=20261212-17">
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -42,7 +42,10 @@
       </nav>
 
       <div class="hud-pills">
-        <button type="button" class="sig-pill tour-launch-pill" data-start-fred-tour>&#9654; FRED WALKTHROUGH (3.5m)</button>
+        <button type="button" class="sig-pill tour-launch-pill" data-start-fred-tour>
+          <span class="tour-eq-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+          START FRED WALKTHROUGH
+        </button>
         <span class="sig-pill"><span class="sig-dot"></span>H200 SXM PROVEN: 1,505 TOK/S</span>
         <span class="sig-pill cyan" id="monday-countdown">MON 4PM EST</span>
       </div>
@@ -82,12 +85,19 @@
             </div>
           </div>
 
-          <div class="cta-row">
-            <button type="button" class="btn btn-tour-hero" data-start-fred-tour>
-              &#9654; Let Fred Walk You Through This (3.5 min Audio Tour)
+          <div class="tour-hero-cta-wrap">
+            <button type="button" class="btn-tour-hero" data-start-fred-tour>
+              <span class="tour-play-orb" aria-hidden="true">&#9654;</span>
+              <span class="tour-hero-text">
+                <span class="tour-hero-main">LET FRED WALK YOU THROUGH THIS</span>
+                <span class="tour-hero-sub">Click for live voice-narrated, self-driving tour &bull; 9 skippable chapters</span>
+              </span>
+              <span class="tour-eq-hero" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </button>
+          </div>
+          <div class="cta-row">
             <a class="btn btn-primary" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit" target="_blank" rel="noopener">
-              Open Live Google Slides Deck (v1.1)
+              Open Live Google Slides Deck (v1.5)
             </a>
             <a class="btn" href="https://grafana.nixfred.com" target="_blank" rel="noopener">
               Open Live Grafana Stack &rarr;
@@ -722,6 +732,6 @@
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
   <script src="js/app.js?v=20261212-11" defer></script>
   <script src="js/visuals.js?v=20261212-11" defer></script>
-  <script src="js/tour.js?v=20261212-16" defer></script>
+  <script src="js/tour.js?v=20261212-17" defer></script>
 </body>
 </html>

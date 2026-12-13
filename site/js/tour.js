@@ -412,6 +412,7 @@
     state.active = false;
     state.pausedByUser = false;
     state.ringRect = null;
+    document.body.classList.remove('fred-tour-running');
     if (state.audio) {
       state.audio.pause();
       state.audio.onended = null;
@@ -487,6 +488,7 @@
     state.active = true;
     state.pausedByUser = false;
     state.ringRect = null;
+    document.body.classList.add('fred-tour-running');
     document.getElementById('fred-tour-overlay').hidden = false;
     attachListeners();
     jumpChapter(0);
