@@ -3969,26 +3969,19 @@
       sctx.textBaseline = 'middle';
       sctx.lineJoin = 'round';
 
-      sctx.fillStyle = isFocus ? 'rgba(6, 10, 26, 0.92)' : 'rgba(6, 9, 22, 0.78)';
-      sctx.strokeStyle = isFocus ? '#ffffff' : `${accentHex}75`;
-      sctx.lineWidth = isFocus ? 1.25 : 0.9;
-      sctx.beginPath();
-      if (sctx.roundRect) sctx.roundRect(pad, pad, bw, bh, 6);
-      else sctx.rect(pad, pad, bw, bh);
-      sctx.fill();
-      sctx.stroke();
-
+      // Clean in-globe outlined typography (no floating pill boxes!)
       const cx = snapPx(pad + bw * 0.5);
       sctx.font = titleFont;
-      sctx.strokeStyle = 'rgba(3, 5, 14, 0.95)';
-      sctx.lineWidth = 2.6;
+      sctx.strokeStyle = 'rgba(2, 5, 14, 0.96)';
+      sctx.lineWidth = 4.2;
       const ty = snapPx(sub ? pad + (compact ? 9 : 10.5) : pad + bh * 0.5);
       sctx.strokeText(title, cx, ty);
-      sctx.fillStyle = isFocus ? '#ffffff' : '#eef5ff';
+      sctx.fillStyle = '#ffffff';
       sctx.fillText(title, cx, ty);
 
       if (sub) {
         sctx.font = subFont;
+        sctx.lineWidth = 3.6;
         const sy = snapPx(pad + (compact ? 20 : 22));
         sctx.strokeText(sub, cx, sy);
         sctx.fillStyle = accentHex;
@@ -4189,10 +4182,7 @@
           st.id === this.follow.armedService ||
           st.pulseExcite > 0.32;
         const title = n.label;
-        const errStr = `${(n.errorRatePct || 0).toFixed(n.errorRatePct > 0 ? 1 : 0)}%e`;
-        const sub = compact
-          ? `${fmtRate(n.reqPerSec, n.callsInWindow)} · ${errStr}`
-          : `${fmtRate(n.reqPerSec, n.callsInWindow)} · ${fmtLat(n.p95Ms)} · ${errStr}`;
+        const sub = fmtRate(n.reqPerSec, n.callsInWindow);
         const accentHex = st.errorFlash > 0.2 ? '#FF2A14' : errorRateColorHex(n.errorRatePct || 0);
         const key = `${title}|${sub}|${accentHex}|${isFocus ? 1 : 0}|${compact ? 1 : 0}|${dpr}`;
         if (st._labelKey !== key) {
@@ -4200,9 +4190,9 @@
           st._labelKey = key;
         }
         const m = st._labelMetrics;
-        const topSafe = compact ? 98 : 66;
+        const topSafe = compact ? 54 : 44;
         const lx = Math.max(8, Math.min(this.w - m.drawW - 8, it.sx - m.drawW * 0.5));
-        const ly = Math.max(topSafe, Math.min(this.h - m.drawH - bottomSafe, it.sy + Math.min(52, it.screenR) + 14));
+        const ly = Math.max(topSafe, Math.min(this.h - m.drawH - 24, it.sy - m.drawH * 0.5));
         const box = { x: lx, y: ly, w: m.drawW, h: m.drawH };
 
         let targetAlpha = 1;
