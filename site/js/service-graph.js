@@ -1547,7 +1547,7 @@
           const glowMat = new THREE.MeshBasicMaterial({
             color: col.clone(),
             transparent: true,
-            opacity: 0.14,
+            opacity: 0.28,
             blending: THREE.AdditiveBlending,
             depthWrite: false,
           });
@@ -1559,7 +1559,7 @@
             srcStar.pos.clone().add(dstStar.pos).multiplyScalar(0.5),
             dstStar.pos.clone(),
           );
-          const pulseCount = Math.max(1, Math.min(4, Math.round(1 + rateNorm * 3)));
+          const pulseCount = Math.max(4, Math.min(8, Math.round(4 + rateNorm * 4)));
           const ambientPulses = [];
           for (let k = 0; k < pulseCount; k++) {
             ambientPulses.push({ t: (k / pulseCount + Math.random() * 0.15) % 1 });
@@ -1579,7 +1579,7 @@
             curve,
             baseColor: col,
             tubeR,
-            speed: 0.28 + rateNorm * 1.02,
+            speed: 0.45 + rateNorm * 1.15,
             ambientPulses,
             excite: 0,
             heat: 0.25,

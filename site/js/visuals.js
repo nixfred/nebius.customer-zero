@@ -21,7 +21,7 @@
     return { ctx, W: w, H: heightPx };
   }
 
-  /* ── 1. FINOPS BURN-RATE OSCILLOSCOPE (#finops-viz-canvas) ────────────────── */
+  /* ── 1. FINOPS 3-CURVE RISK CONSOLE (#finops-viz-canvas) ─────────────────── */
   const finCanvas = document.getElementById('finops-viz-canvas');
   if (finCanvas) {
     let t = 0;
@@ -39,21 +39,59 @@
     };
 
     const drawFin = () => {
-      t += 0.03;
+      t += 0.032;
       const { hourly, hours, projected, rebooted } = readFinState();
-      const { ctx, W, H } = sizeCanvas(finCanvas, 230);
+      const { ctx, W, H } = sizeCanvas(finCanvas, 286);
       ctx.clearRect(0, 0, W, H);
 
-      const pad = { l: 56, r: 26, t: 28, b: 36 };
+      const pad = { l: 54, r: 24, t: 54, b: 36 };
       const cw = W - pad.l - pad.r;
       const ch = H - pad.t - pad.b;
       const maxH = 24;
-      const maxUsd = Math.max(130, projected * 1.15, rebooted ? hourly * 14 : 130);
+      const maxUsd = Math.max(150, projected * 1.18, rebooted ? hourly * 14 : 150);
 
-      const xFor = (h) => pad.l + (h / maxH) * cw;
-      const yFor = (usd) => pad.t + ch - Math.min(1, usd / maxUsd) * ch;
+      const xFor = (h) => pad.l + (Math.min(maxH, Math.max(0, h)) / maxH) * cw;
+      const yFor = (usd) => pad.t + ch - Math.min(1, Math.max(0, usd / maxUsd)) * ch;
 
-      // Subtle grid
+      // 1. Top 4 Live FinOps Telemetry Pills
+      const saved24 = Math.max(0, hourly * 24 - projected);
+      const pills = [
+        { k: 'ACTUAL SPENT TODAY', v: '~$2.50', c: '#a3e635' },
+        { k: 'PREPAID BALANCE INTACT', v: '~$97.50 / $100', c: '#38bdf8' },
+        { k: 'SAVED vs 24h FORGOTTEN', v: rebooted ? '$0 (F3 BREACH!)' : `$${saved24.toFixed(2)}`, c: rebooted ? '#f87171' : '#5ef2c0' },
+        { k: 'H200 COST (c=32 BURST)', v: '$0.997 / 1M TOK', c: '#c084fc' },
+      ];
+      const gap = 10;
+      const pw = (W - pad.l - pad.r - gap * 3) / 4;
+      pills.forEach((p, i) => {
+        const px = pad.l + i * (pw + gap);
+        ctx.fillStyle = 'rgba(10, 16, 30, 0.92)';
+        ctx.strokeStyle = `${p.c}55`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(px, 6, pw, 36, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = p.c;
+        ctx.fillRect(px + 8, 6, pw - 16, 2);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 8px "JetBrains Mono", monospace';
+        ctx.fillText(p.k, px + 9, 19);
+        ctx.fillStyle = p.c;
+        ctx.font = '800 11.5px "JetBrains Mono", monospace';
+        ctx.fillText(p.v, px + 9, 34);
+      });
+
+      // 2. Danger zone shading above $100 cap
+      const y100 = yFor(100);
+      const dangerGrad = ctx.createLinearGradient(0, pad.t, 0, y100);
+      dangerGrad.addColorStop(0, 'rgba(248, 113, 113, 0.22)');
+      dangerGrad.addColorStop(1, 'rgba(248, 113, 113, 0.04)');
+      ctx.fillStyle = dangerGrad;
+      ctx.fillRect(pad.l, pad.t, cw, Math.max(0, y100 - pad.t));
+
+      // Subtle grid + sweeping scanline
       ctx.strokeStyle = 'rgba(148,163,184,0.10)';
       ctx.lineWidth = 1;
       for (let g = 0; g <= 4; g++) {
@@ -61,7 +99,7 @@
         ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
         const val = Math.round(maxUsd * (1 - g / 4));
         ctx.fillStyle = '#64748b';
-        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
         ctx.textAlign = 'right';
         ctx.fillText(`$${val}`, pad.l - 8, y + 3);
       }
@@ -69,100 +107,171 @@
         const x = xFor(hr);
         ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ch); ctx.stroke();
         ctx.fillStyle = '#64748b';
-        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(`${hr}h`, x, H - 12);
       }
 
-      // $100 Prepaid Budget Redline
-      const y100 = yFor(100);
+      // Sweeping holographic scanner
+      const scanX = pad.l + ((t * 48) % cw);
+      const sg = ctx.createLinearGradient(scanX - 35, 0, scanX + 35, 0);
+      sg.addColorStop(0, 'rgba(56,189,248,0)');
+      sg.addColorStop(0.5, 'rgba(56,189,248,0.08)');
+      sg.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(Math.max(pad.l, scanX - 35), pad.t, 70, ch);
+
+      // 3. CURVE A (RED): Unguarded 8x H200 HGX ($43.20/hr) -> breaches $100 in 2.3h!
+      const h8xTop = Math.min(maxH, maxUsd / 43.2);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(248, 113, 113, 0.72)';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xFor(0), yFor(0));
+      ctx.lineTo(xFor(h8xTop), yFor(h8xTop * 43.2));
+      ctx.stroke();
+      ctx.restore();
+      const x8x100 = xFor(100 / 43.2);
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath(); ctx.arc(x8x100, y100, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('8x H200 UNGUARDED: BREACHES $100 IN 2.3h ($43.20/hr)', x8x100 + 8, pad.t + 14);
+
+      // 4. CURVE B (AMBER): Unguarded 1x H200 ($5.40/hr) -> breaches $100 in 18.5h ($129.60/day!)
+      const h1xEnd = 24;
+      const y1x24 = yFor(5.4 * 24);
+      const x1x100 = xFor(100 / 5.4);
+      const stopH = Math.min(maxH, hours);
+      const xStop = xFor(stopH);
+      const yStop = yFor(hourly * stopH);
+
+      // Shaded PROTECTED SAVINGS ZONE between unguarded 1x H200 curve and your $0 post-destroy line
+      if (!rebooted) {
+        const savGrad = ctx.createLinearGradient(xStop, pad.t, xStop, pad.t + ch);
+        savGrad.addColorStop(0, 'rgba(94, 242, 192, 0.16)');
+        savGrad.addColorStop(1, 'rgba(94, 242, 192, 0.03)');
+        ctx.beginPath();
+        ctx.moveTo(xStop, yFor(5.4 * stopH));
+        ctx.lineTo(xFor(h1xEnd), y1x24);
+        ctx.lineTo(xFor(h1xEnd), yFor(0));
+        ctx.lineTo(xStop, yFor(0));
+        ctx.closePath();
+        ctx.fillStyle = savGrad;
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(94, 242, 192, 0.78)';
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          `PROTECTED BY AUTO-DESTROY TTL ($${saved24.toFixed(0)} SAVED vs 24h FORGOTTEN)`,
+          (xStop + xFor(24)) * 0.5,
+          yFor(34),
+        );
+      }
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 179, 71, 0.80)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xFor(0), yFor(0));
+      ctx.lineTo(xFor(h1xEnd), y1x24);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#ffb347';
+      ctx.beginPath(); ctx.arc(x1x100, y100, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('1x H200 FORGOTTEN: $100 @ 18.5h ($129.60/day)', xFor(24) - 4, y1x24 - 6);
+
+      // 5. $100 Prepaid Budget Redline
       ctx.save();
       ctx.setLineDash([6, 4]);
-      ctx.strokeStyle = 'rgba(248,113,113,0.85)';
+      ctx.strokeStyle = 'rgba(248,113,113,0.92)';
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(pad.l, y100); ctx.lineTo(W - pad.r, y100); ctx.stroke();
       ctx.restore();
       ctx.fillStyle = '#f87171';
-      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.font = '800 9.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillText('$100 PREPAID CAP', W - pad.r - 4, y100 - 6);
+      ctx.fillText('$100 PREPAID HARD CAP', W - pad.r - 4, y100 + 13);
 
-      // Guarded ramp area up to HOURS
-      const stopH = Math.min(maxH, hours);
-      const xStop = xFor(stopH);
-      const yStop = yFor(hourly * stopH);
+      // 6. CURVE C (NEON LIME / RED): Your Guarded Active Run + Auto-Destroy TTL Laser Gate
       const overCap = projected > 100;
       const lineCol = rebooted || overCap ? '#f87171' : '#a3e635';
 
-      const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ch);
-      grad.addColorStop(0, rebooted || overCap ? 'rgba(248,113,113,0.34)' : 'rgba(163,230,53,0.30)');
-      grad.addColorStop(1, 'rgba(5,9,18,0.02)');
-      ctx.beginPath();
-      ctx.moveTo(xFor(0), yFor(0));
-      ctx.lineTo(xStop, yStop);
-      ctx.lineTo(xStop, yFor(0));
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // Glowing burn curve
       ctx.save();
       ctx.shadowColor = lineCol;
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = 14;
       ctx.strokeStyle = lineCol;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 3.2;
       ctx.beginPath();
       ctx.moveTo(xFor(0), yFor(0));
       ctx.lineTo(xStop, yStop);
       ctx.stroke();
       ctx.restore();
 
-      // Animated pulse comet riding along burn ramp
-      const frac = (t * 0.35) % 1;
+      // Animated comet riding active burn ramp
+      const frac = (t * 0.45) % 1;
       const px = xFor(stopH * frac);
       const py = yFor(hourly * stopH * frac);
       ctx.save();
       ctx.shadowColor = lineCol;
-      ctx.shadowBlur = 14;
+      ctx.shadowBlur = 16;
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
       if (!rebooted) {
-        // Auto-Destroy TTL Laser Gate
+        // Cyan TTL Laser Gate + pulsing beacon
         ctx.save();
         ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.2;
         ctx.setLineDash([4, 3]);
         ctx.beginPath(); ctx.moveTo(xStop, pad.t); ctx.lineTo(xStop, pad.t + ch); ctx.stroke();
         ctx.restore();
 
-        // Flat $0 post-destroy line
-        ctx.strokeStyle = 'rgba(94,242,192,0.55)';
-        ctx.lineWidth = 2;
+        const pulseR = 5 + ((t * 14) % 14);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(xStop, yStop, pulseR, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // Crisp $0 post-destroy emerald flatline
+        ctx.save();
+        ctx.strokeStyle = '#5ef2c0';
+        ctx.shadowColor = '#5ef2c0';
+        ctx.shadowBlur = 8;
+        ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.moveTo(xStop, yFor(0) - 2); ctx.lineTo(W - pad.r, yFor(0) - 2); ctx.stroke();
+        ctx.restore();
 
         ctx.fillStyle = '#38bdf8';
-        ctx.font = '700 10px "JetBrains Mono", monospace';
-        ctx.textAlign = xStop > W - 165 ? 'right' : 'left';
-        const lx = xStop > W - 165 ? xStop - 6 : xStop + 6;
-        ctx.fillText(`AUTO-DESTROY @ ${hours}h ($${projected.toFixed(0)})`, lx, pad.t + 12);
+        ctx.font = '800 9.5px "JetBrains Mono", monospace';
+        ctx.textAlign = xStop > W - 210 ? 'right' : 'left';
+        const lx = xStop > W - 210 ? xStop - 8 : xStop + 8;
+        ctx.fillText(`TTL KILL @ ${hours}h ($${projected.toFixed(2)}) -> $0 IDLE`, lx, yStop - 8);
       } else {
         // F3 Runaway breach curve past HOURS!
-        const pulseAlpha = 0.55 + 0.45 * Math.sin(t * 4);
+        const pulseAlpha = 0.55 + 0.45 * Math.sin(t * 5);
         ctx.save();
         ctx.strokeStyle = `rgba(248,113,113,${pulseAlpha})`;
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([6, 4]);
+        ctx.shadowColor = '#f87171';
+        ctx.shadowBlur = 16;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 4]);
         ctx.beginPath();
         ctx.moveTo(xStop, yStop);
         ctx.lineTo(xFor(maxH), yFor(hourly * maxH));
         ctx.stroke();
         ctx.restore();
         ctx.fillStyle = '#f87171';
-        ctx.font = '700 10.5px "JetBrains Mono", monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText('F3 BREACH: TIMER LOST ON REBOOT — UNBOUNDED BURN!', pad.l + 8, pad.t + 14);
+        ctx.font = '800 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('FINDING F3 BREACH: LOCAL TIMER LOST ON REBOOT — UNBOUNDED BURN!', pad.l + cw * 0.5, y100 - 10);
       }
 
       requestAnimationFrame(drawFin);
@@ -859,14 +968,14 @@
     const sgPayload = {
       summary: { serviceCount: 8, edgeCount: 7, avgErrorPct: 0.0, maxP95Ms: 195 },
       nodes: [
-        { id: 'customer-app',   label: 'Customer App',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-340, 20, 60] },
-        { id: 'hybrid-router',  label: '3-Tier Router',  reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-160, 45, -20] },
-        { id: 'pii-firewall',   label: 'PII Firewall',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-20, 120, 40] },
-        { id: 'tier0-local',    label: 'Tier 0 Local',   reqPerSec: 4,  callsInWindow: 12,  errorRatePct: 0, anchor: [40, 210, -80] },
-        { id: 'nebius-mk8s',    label: 'Nebius MK8s',    reqPerSec: 16, callsInWindow: 88,  errorRatePct: 0, anchor: [110, -25, 30] },
-        { id: 'vllm-h200',      label: 'vLLM H200 SXM',  reqPerSec: 32, callsInWindow: 100, errorRatePct: 0, anchor: [270, 15, -10] },
-        { id: 's3-bucket',      label: 'S3 Object Store',reqPerSec: 6,  callsInWindow: 24,  errorRatePct: 0, anchor: [220, -155, 80] },
-        { id: 'grafana-lgtmp',  label: 'Grafana LGTM+P', reqPerSec: 14, callsInWindow: 64,  errorRatePct: 0, anchor: [40, -165, -90] },
+        { id: 'customer-app',   label: 'Customer App',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-560,  35,  90] },
+        { id: 'hybrid-router',  label: '3-Tier Router',  reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [-290,  55, -50] },
+        { id: 'pii-firewall',   label: 'PII Firewall',   reqPerSec: 18, callsInWindow: 100, errorRatePct: 0, anchor: [ -30, 175,  70] },
+        { id: 'tier0-local',    label: 'Tier 0 Local',   reqPerSec: 4,  callsInWindow: 12,  errorRatePct: 0, anchor: [ 190, 265, -90] },
+        { id: 'nebius-mk8s',    label: 'Nebius MK8s',    reqPerSec: 16, callsInWindow: 88,  errorRatePct: 0, anchor: [ 210, -25,  65] },
+        { id: 'vllm-h200',      label: 'vLLM H200 SXM',  reqPerSec: 32, callsInWindow: 100, errorRatePct: 0, anchor: [ 520,  65, -35] },
+        { id: 's3-bucket',      label: 'S3 Object Store',reqPerSec: 6,  callsInWindow: 24,  errorRatePct: 0, anchor: [ 410,-215,  95] },
+        { id: 'grafana-lgtmp',  label: 'Grafana LGTM+P', reqPerSec: 14, callsInWindow: 64,  errorRatePct: 0, anchor: [-160,-230, -85] },
       ],
       edges: [
         { id: 'customer-app->hybrid-router', source: 'customer-app', target: 'hybrid-router', reqPerSec: 18, p95Ms: 8 },
@@ -926,8 +1035,8 @@
         false,
       );
     };
-    setTimeout(() => fireNebiusPulse(false), 600);
-    setInterval(() => fireNebiusPulse(pulseSeq % 3 === 0), 3400);
+    setTimeout(() => fireNebiusPulse(false), 500);
+    setInterval(() => fireNebiusPulse(pulseSeq % 3 === 0), 1400);
 
     // Couple PII Firewall preset clicks directly to live 3D trace pulses!
     document.querySelectorAll('[data-pii-preset]').forEach((btn) => {
