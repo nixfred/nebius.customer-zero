@@ -1,0 +1,49 @@
+=== TIMESTAMP_UTC ===
+2026-12-12T18:01:10Z
+=== NODES ===
+NAME                                 STATUS   ROLES    AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+computeinstance-u00r71ny67egq8zkdj   Ready    <none>   4m21s   v1.36.6   10.97.0.14    <none>        Ubuntu 24.04.5 LTS   7.0.0-1025-nvidia (amd64)   containerd://2.3.3
+=== NODE ALLOCATABLE & GPU LABELS ===
+{
+  "name": "computeinstance-u00r71ny67egq8zkdj",
+  "kubelet": "v1.36.6",
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "7.0.0-1025-nvidia",
+  "containerRuntime": "containerd://2.3.3",
+  "capacity": {
+    "cpu": "16",
+    "ephemeral-storage": "202051056Ki",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "206119012Ki",
+    "nvidia.com/gpu": "1",
+    "pods": "110"
+  },
+  "allocatable": {
+    "cpu": "15900m",
+    "ephemeral-storage": "185136511078",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "194630756Ki",
+    "nvidia.com/gpu": "1",
+    "pods": "110"
+  }
+}
+=== SYSTEM PODS ===
+NAMESPACE       NAME                                                      READY   STATUS              RESTARTS   AGE     IP             NODE                                 NOMINATED NODE   READINESS GATES
+customer-zero   vllm-h200-6bbf9887cd-wk7nn                                0/1     ContainerCreating   0          3m25s   <none>         computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     cilium-envoy-l4jtj                                        1/1     Running             0          4m21s   10.97.0.14     computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     cilium-operator-868c8df997-8snh9                          0/1     Pending             0          6m23s   <none>         <none>                               <none>           <none>
+kube-system     cilium-operator-868c8df997-c2hpp                          1/1     Running             0          6m23s   10.97.0.14     computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     cilium-xvsvp                                              1/1     Running             0          4m21s   10.97.0.14     computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     compute-csi-node-6drr4                                    2/2     Running             0          4m21s   10.97.0.14     computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     container-runtime-monitor-installer-ggcz6                 1/1     Running             0          4m21s   10.97.0.14     computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     coredns-6f8b498c44-qk4bh                                  1/1     Running             0          6m25s   10.97.43.127   computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     coredns-autoscaler-5b95dc57d8-28l6v                       1/1     Running             0          6m25s   10.97.43.179   computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     coredns-autoscaler-5b95dc57d8-r7262                       1/1     Running             0          6m25s   10.97.43.176   computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     hubble-relay-5c9c944b5b-9lcxl                             1/1     Running             0          6m23s   10.97.43.151   computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     hubble-ui-6f5dfb794f-pvwsr                                2/2     Running             0          6m23s   10.97.43.173   computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     metrics-server-bfbf479f6-nngn6                            1/1     Running             0          6m25s   10.97.43.10    computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     metrics-server-bfbf479f6-x9fg8                            1/1     Running             0          6m25s   10.97.43.78    computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     nebius-node-problem-detector-gpu-nnbjv                    1/1     Running             0          3m48s   10.97.0.14     computeinstance-u00r71ny67egq8zkdj   <none>           <none>
+kube-system     nvidia-device-plugin-computeinstance-u00r71ny67egq8zkdj   1/1     Running             0          4m20s   10.97.43.18    computeinstance-u00r71ny67egq8zkdj   <none>           <none>

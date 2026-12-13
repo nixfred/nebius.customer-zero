@@ -1,0 +1,199 @@
+{
+  "timestamp_utc": "2026-12-12T18:05:02Z",
+  "cluster": "customer-zero-mk8s (us-central1)",
+  "node_preset": "1gpu-16vcpu-200gb (ubuntu24.04 + cuda13.0)",
+  "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+  "gpu_idle": {
+    "name": "NVIDIA H200",
+    "driver_version": "580.196.07",
+    "memory_total_mib": 143771,
+    "memory_used_mib": 129811,
+    "memory_free_mib": 13346,
+    "util_gpu_pct": 0,
+    "util_mem_pct": 0,
+    "power_draw_w": 119.37,
+    "power_limit_w": 700.0,
+    "temp_c": 35,
+    "clock_sm_mhz": 1980,
+    "clock_mem_mhz": 3201
+  },
+  "concurrency_sweep": [
+    {
+      "concurrency": 1,
+      "wall_seconds": 2.2,
+      "total_completion_tokens": 174,
+      "aggregate_tok_per_sec": 79.0,
+      "per_req_avg_tok_per_sec": 79.1,
+      "latency_p50_ms": 2200.2,
+      "latency_p95_ms": 2200.2,
+      "gpu_under_load": {
+        "name": "NVIDIA H200",
+        "driver_version": "580.196.07",
+        "memory_total_mib": 143771,
+        "memory_used_mib": 129811,
+        "memory_free_mib": 13346,
+        "util_gpu_pct": 94,
+        "util_mem_pct": 40,
+        "power_draw_w": 488.57,
+        "power_limit_w": 700.0,
+        "temp_c": 46,
+        "clock_sm_mhz": 1980,
+        "clock_mem_mhz": 3201
+      }
+    },
+    {
+      "concurrency": 4,
+      "wall_seconds": 3.4,
+      "total_completion_tokens": 769,
+      "aggregate_tok_per_sec": 226.0,
+      "per_req_avg_tok_per_sec": 58.1,
+      "latency_p50_ms": 3340.8,
+      "latency_p95_ms": 3401.5,
+      "gpu_under_load": {
+        "name": "NVIDIA H200",
+        "driver_version": "580.196.07",
+        "memory_total_mib": 143771,
+        "memory_used_mib": 129811,
+        "memory_free_mib": 13346,
+        "util_gpu_pct": 93,
+        "util_mem_pct": 40,
+        "power_draw_w": 510.33,
+        "power_limit_w": 700.0,
+        "temp_c": 47,
+        "clock_sm_mhz": 1980,
+        "clock_mem_mhz": 3201
+      }
+    },
+    {
+      "concurrency": 8,
+      "wall_seconds": 2.87,
+      "total_completion_tokens": 1522,
+      "aggregate_tok_per_sec": 530.9,
+      "per_req_avg_tok_per_sec": 70.0,
+      "latency_p50_ms": 2776.3,
+      "latency_p95_ms": 2862.8,
+      "gpu_under_load": {
+        "name": "NVIDIA H200",
+        "driver_version": "580.196.07",
+        "memory_total_mib": 143771,
+        "memory_used_mib": 129811,
+        "memory_free_mib": 13346,
+        "util_gpu_pct": 93,
+        "util_mem_pct": 40,
+        "power_draw_w": 527.08,
+        "power_limit_w": 700.0,
+        "temp_c": 50,
+        "clock_sm_mhz": 1980,
+        "clock_mem_mhz": 3201
+      }
+    },
+    {
+      "concurrency": 16,
+      "wall_seconds": 3.09,
+      "total_completion_tokens": 3043,
+      "aggregate_tok_per_sec": 984.0,
+      "per_req_avg_tok_per_sec": 64.9,
+      "latency_p50_ms": 3043.6,
+      "latency_p95_ms": 3087.3,
+      "gpu_under_load": {
+        "name": "NVIDIA H200",
+        "driver_version": "580.196.07",
+        "memory_total_mib": 143771,
+        "memory_used_mib": 129811,
+        "memory_free_mib": 13346,
+        "util_gpu_pct": 91,
+        "util_mem_pct": 40,
+        "power_draw_w": 545.89,
+        "power_limit_w": 700.0,
+        "temp_c": 51,
+        "clock_sm_mhz": 1980,
+        "clock_mem_mhz": 3201
+      }
+    },
+    {
+      "concurrency": 32,
+      "wall_seconds": 4.06,
+      "total_completion_tokens": 6104,
+      "aggregate_tok_per_sec": 1505.2,
+      "per_req_avg_tok_per_sec": 48.8,
+      "latency_p50_ms": 3993.3,
+      "latency_p95_ms": 4051.1,
+      "gpu_under_load": {
+        "name": "NVIDIA H200",
+        "driver_version": "580.196.07",
+        "memory_total_mib": 143771,
+        "memory_used_mib": 129811,
+        "memory_free_mib": 13346,
+        "util_gpu_pct": 91,
+        "util_mem_pct": 35,
+        "power_draw_w": 586.78,
+        "power_limit_w": 700.0,
+        "temp_c": 54,
+        "clock_sm_mhz": 1980,
+        "clock_mem_mhz": 3201
+      }
+    }
+  ],
+  "context_length_sweep": {
+    "short": {
+      "latency_ms": 984.5,
+      "prompt_tokens": 52,
+      "completion_tokens": 67,
+      "tok_per_sec": 68.1,
+      "routed_tier": null,
+      "routed_reason": null
+    },
+    "long": {
+      "latency_ms": 2748.2,
+      "prompt_tokens": 6607,
+      "completion_tokens": 77,
+      "tok_per_sec": 28.0,
+      "routed_tier": null,
+      "routed_reason": null
+    }
+  },
+  "head_to_head": {
+    "tier0_hex_local": {
+      "latency_ms": 3272.1,
+      "prompt_tokens": 40,
+      "completion_tokens": 180,
+      "tok_per_sec": 55.0,
+      "routed_tier": "tier0_hex_local",
+      "routed_reason": "default_local_first"
+    },
+    "tier2_nebius_h200": {
+      "latency_ms": 2366.1,
+      "prompt_tokens": 53,
+      "completion_tokens": 180,
+      "tok_per_sec": 76.1,
+      "routed_tier": "tier2_nebius_h200",
+      "routed_reason": "explicit_h200_tier"
+    },
+    "pii_hard_lock": {
+      "latency_ms": 1221.7,
+      "prompt_tokens": 44,
+      "completion_tokens": 64,
+      "tok_per_sec": 52.4,
+      "routed_tier": "tier0_hex_local",
+      "routed_reason": "pii_hard_lock_ssn"
+    }
+  },
+  "vllm_metrics": {
+    "vllm:time_to_first_token_seconds_sum": 19.5199,
+    "vllm:time_to_first_token_seconds_count": 100.0,
+    "vllm:time_per_output_token_seconds_sum": 260.9943,
+    "vllm:time_per_output_token_seconds_count": 17744.0,
+    "vllm:prompt_tokens_total": 23481.0,
+    "vllm:generation_tokens_total": 17844.0,
+    "vllm:num_requests_running": 0.0,
+    "vllm:num_requests_waiting": 0.0,
+    "vllm:gpu_cache_usage_perc": 0.0,
+    "avg_ttft_ms": 195.2,
+    "avg_tpot_ms": 14.71
+  },
+  "economics": {
+    "hourly_gpu_usd": 5.4,
+    "peak_aggregate_tok_per_sec": 1505.2,
+    "effective_usd_per_1m_output_tokens_at_peak": 0.997
+  }
+}

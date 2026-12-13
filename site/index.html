@@ -635,22 +635,42 @@
         </div>
       </div>
 
-      <div class="console-proof-grid" style="margin-bottom:18px;">
+      <div class="console-proof-grid" style="margin-bottom:14px;">
         <figure class="console-card">
-          <div class="console-card-head"><span>NEBIUS CONSOLE // MK8s CLUSTER</span><span class="badge-ok">1m54s BOOT</span></div>
-          <img src="/img/nebius-mk8s.png" alt="Nebius Console showing customer-zero-mk8s cluster" loading="lazy">
-          <figcaption>customer-zero-mk8s (K8s v1.36.6) &rarr; 1x H200 SXM Ready with nvidia.com/gpu=1</figcaption>
+          <div class="console-card-head"><span>NEBIUS CONSOLE // MK8s CLUSTER</span><span class="badge-ok">PROVISIONING SNAPSHOT</span></div>
+          <img src="/img/nebius-mk8s.png" alt="Nebius Console showing customer-zero-mk8s cluster during provisioning" loading="lazy">
+          <figcaption>Captured mid-provision (12:53 ET) as <span class="mono">customer-zero-mk8s</span> spun up in <span class="mono">us-central1</span>. Ready state (<span class="mono">v1.36.6</span>, <span class="mono">nvidia.com/gpu=1</span>) verified in raw <span class="mono">kubectl</span> &amp; <span class="mono">nvidia-smi</span> logs directly below.</figcaption>
         </figure>
         <figure class="console-card">
-          <div class="console-card-head"><span>NEBIUS CONSOLE // S3 BUCKET</span><span class="badge-ok">PUT/GET 200</span></div>
-          <img src="/img/nebius-s3.png" alt="Nebius Console showing nixnet-customer-zero-2026 S3 bucket" loading="lazy">
-          <figcaption>nixnet-customer-zero-2026 (500 GiB cap) &rarr; 5,631B SHA-256 round-trip verified</figcaption>
+          <div class="console-card-head"><span>NEBIUS CONSOLE // S3 BUCKET</span><span class="badge-ok">500 GiB CAP</span></div>
+          <img src="/img/nebius-s3.png" alt="Nebius Console showing nixnet-customer-zero-2026 S3 bucket with 500 GiB quota" loading="lazy">
+          <figcaption><span class="mono">nixnet-customer-zero-2026</span> (500 GiB quota) captured at 0 objects after automated <span class="mono">PUT 200 &rarr; GET 200 &rarr; DELETE 204</span> cleanup of the 5,631B telemetry JSON (raw artifact linked below).</figcaption>
         </figure>
         <figure class="console-card">
-          <div class="console-card-head"><span>NEBIUS CONSOLE // OBSERVABILITY</span><span class="badge-ok">GRAFANA LIVE</span></div>
-          <img src="/img/nebius-obs.png" alt="Nebius Console Observability Overview" loading="lazy">
-          <figcaption>Nebius native metrics paired with grafana.nixfred.com Prometheus/Loki/Tempo</figcaption>
+          <div class="console-card-head"><span>NEBIUS CONSOLE // OBSERVABILITY</span><span class="badge-ok">PROJECT NIXNET</span></div>
+          <img src="/img/nebius-obs.png" alt="Nebius Console Observability Overview for Project NixNet" loading="lazy">
+          <figcaption>Nebius Console Observability view of Project NixNet, paired with external Prometheus/Grafana at <span class="mono">grafana.nixfred.com</span>.</figcaption>
         </figure>
+      </div>
+
+      <div class="glass-panel" id="raw-silicon-proof" style="padding:16px 18px; margin-bottom:18px; border:1px solid rgba(163,230,53,0.34);">
+        <div class="panel-head" style="margin-bottom:10px; flex-wrap:wrap; gap:10px;">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            VERBATIM RAW SILICON &amp; CLUSTER PROOF (DEC 12 2026 &bull; LIVE H200 SXM RUN)
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn" style="padding:4px 10px; font-size:0.72rem;" href="/proofs/nvidia-smi-h200.txt" target="_blank" rel="noopener">Raw nvidia-smi (.txt) &rarr;</a>
+            <a class="btn" style="padding:4px 10px; font-size:0.72rem;" href="/proofs/cluster-snapshot.txt" target="_blank" rel="noopener">Raw kubectl snapshot (.txt) &rarr;</a>
+            <a class="btn" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(163,230,53,0.55); color:var(--lime);" href="/proofs/h200-full-telemetry.json" target="_blank" rel="noopener">Raw 5,631B telemetry (.json) &rarr;</a>
+          </div>
+        </div>
+        <pre class="mono" style="margin:0; padding:12px 14px; background:rgba(5,9,18,0.88); border:1px solid var(--line); border-radius:10px; font-size:0.74rem; line-height:1.45; color:#cbd5e1; overflow-x:auto;"># kubectl get nodes -o wide (2026-12-12T18:01:10Z — customer-zero-mk8s, us-central1)
+computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.0-1025-nvidia   allocatable: nvidia.com/gpu=1
+
+# nvidia-smi inside vllm-h200 pod (Sat Dec 12 10:03:53 2026)
+| NVIDIA-SMI 580.196.07   Driver Version: 580.196.07   CUDA Version: 13.0 |
+|   0  NVIDIA H200   On  |  34C  P0  118W / 700W  |  127739MiB / 143771MiB  |  PID 80 /usr/bin/python3 (vLLM) |</pre>
       </div>
 
       <div class="glass-panel viz-card" style="margin-bottom:18px;">
