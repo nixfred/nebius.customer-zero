@@ -1194,5 +1194,25 @@
       { id: 'token-factory',tier: 'workstation', accent: '#38bdf8', cpuPct: 14, memPct: 20, latencyMs: 4.80, meshRxBps: 28_000_000,  meshTxBps: 24_000_000 },
     ];
     dna.updateData(dnaFleet, 587, 35, { available: true, wan: { totalBps: 265_000_000 }, lan: { totalBps: 1_250_000_000 } });
+
+    const dnaStage = document.getElementById('dna-stage');
+    const dnaFsBtn = document.getElementById('dna-fs-btn');
+    if (dnaStage && dnaFsBtn) {
+      const syncDnaFs = () => {
+        const isFs = document.fullscreenElement === dnaStage;
+        dnaStage.classList.toggle('is-fullscreen', isFs);
+        dnaFsBtn.setAttribute('aria-pressed', String(isFs));
+        dnaFsBtn.textContent = isFs ? 'Exit Fullscreen' : 'Fullscreen';
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+      };
+      dnaFsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement === dnaStage) {
+          document.exitFullscreen?.().catch(() => {});
+        } else {
+          dnaStage.requestFullscreen?.().catch(() => {});
+        }
+      });
+      document.addEventListener('fullscreenchange', syncDnaFs);
+    }
   }
 })();

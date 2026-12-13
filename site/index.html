@@ -725,7 +725,7 @@
         The entire Nebius Customer Zero telemetry genome rendered as a twisting WebGL2 double helix: <span class="mono">Mint Strand = H200 Inference / InfiniBand RX</span>, <span class="mono">Flame Strand = Observability / S3 TX</span>, nucleotide size = throughput, sequence order = latency from H200 core, and cross-rung pulse = GPU/CPU load.
       </p>
 
-      <div class="topo-stage glass-panel dna-stage">
+      <div class="topo-stage glass-panel dna-stage" id="dna-stage">
         <div class="dna-viewport">
           <div class="topo-hud-top">
             <span class="topo-hud-pill mint" id="dna-hud-status">3D DNA GENOME &middot; HELIX FLY</span>
@@ -753,6 +753,7 @@
             <div class="topo-cam-actions">
               <button type="button" class="hud-btn topo-ctl" id="dna-orient-btn" aria-pressed="false">Horizontal</button>
               <button type="button" class="hud-btn topo-ctl" id="dna-pause-btn" aria-pressed="false">Pause Twist</button>
+              <button type="button" class="hud-btn topo-ctl" id="dna-fs-btn" aria-pressed="false">Fullscreen</button>
             </div>
           </div>
         </div>
@@ -904,7 +905,7 @@
   <script src="js/service-graph.js?v=20261212-46" defer></script>
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
   <script src="js/app.js?v=20261213-67" defer></script>
-  <script src="js/visuals.js?v=20261212-63" defer></script>
+  <script src="js/visuals.js?v=20261213-68" defer></script>
   <script src="js/tour.js?v=20261213-66" defer></script>
 </body>
 </html>
