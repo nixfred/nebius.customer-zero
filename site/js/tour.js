@@ -245,6 +245,9 @@
     if (typeof window.setFabricFocusTier === 'function') {
       window.setFabricFocusTier(beat.fabricTier || null);
     }
+    if (typeof beat.scale8x === 'boolean' && typeof window.setNebiusScale8x === 'function') {
+      window.setNebiusScale8x(beat.scale8x);
+    }
   }
 
   function renderFrame() {
@@ -382,7 +385,7 @@
       state.audio.pause();
       state.audio.onended = null;
     }
-    const audio = new Audio(`${ch.audio}?v=20261212-22`);
+    const audio = new Audio(`${ch.audio}?v=20261212-29`);
     audio.preload = 'auto';
     audio.onended = () => {
       if (!state.active || state.pausedByUser) return;
@@ -420,6 +423,7 @@
     state.ringRect = null;
     document.body.classList.remove('fred-tour-running');
     if (typeof window.setFabricFocusTier === 'function') window.setFabricFocusTier(null);
+    if (typeof window.setNebiusScale8x === 'function') window.setNebiusScale8x(false);
     if (state.audio) {
       state.audio.pause();
       state.audio.onended = null;

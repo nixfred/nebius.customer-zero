@@ -733,5 +733,24 @@
     document.querySelectorAll('#btn-toggle-scale, #btn-sim-reboot, [data-preset]').forEach((el) => {
       el.addEventListener('click', () => setTimeout(() => pushTopoUpdate(topoTick + 1), 40));
     });
+
+    // Deterministic scale trigger for voice walkthrough (never gets inverted!)
+    window.setNebiusScale8x = (enable8x) => {
+      state.preset = enable8x ? '8gpu-128vcpu-1600gb' : '1gpu-16vcpu-200gb';
+      state.gpus = enable8x ? 8 : 1;
+      syncUI();
+      pushTopoUpdate(topoTick + 1);
+      const vp = document.querySelector('.topo-viewport');
+      const status = document.getElementById('topo-cam-status');
+      if (vp) {
+        vp.style.transition = 'box-shadow 0.45s ease';
+        vp.style.boxShadow = enable8x
+          ? 'inset 0 0 80px rgba(192, 132, 252, 0.45), 0 0 36px rgba(192, 132, 252, 0.35)'
+          : '';
+      }
+      if (status && enable8x) {
+        status.textContent = '8x H200 HGX · 400G QUANTUM-2 IB · 4,696W SURGE';
+      }
+    };
   }
 })();

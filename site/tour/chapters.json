@@ -125,7 +125,7 @@
       "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
       "section": "#constellation",
       "audio": "audio/tour-03.mp3",
-      "durationSec": 40.83,
+      "durationSec": 41.25,
       "beats": [
         {
           "atSec": 0,
@@ -133,31 +133,45 @@
           "theme": "lime",
           "kicker": "WEBGL2 CELESTIAL SPHERE",
           "title": "Molten H200 SXM Core (587W Peak)",
-          "note": "Live topology linking Nebius us-central1 Gate, vLLM, MK8s, S3 & Grafana.",
+          "note": "Live 3D topology of vLLM, MK8s, S3, Infisical & Grafana around the H200 core.",
+          "scale8x": false,
+          "click": "#topo-cam-presets [data-preset='orbit']",
           "bubblePos": "top-left"
         },
         {
-          "atSec": 22.7,
+          "atSec": 11.8,
+          "target": ".topo-viewport",
+          "theme": "cyan",
+          "kicker": "NEBIUS US-CENTRAL1 WARP-GATE",
+          "title": "Camera Swoop -> Nebius us-central1 Gateway",
+          "note": "High-speed uplink linking local sovereign AI to live Nebius cloud silicon.",
+          "click": "#topo-cam-presets [data-preset='warpgate']",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 23.1,
           "target": ".topo-viewport",
           "theme": "violet",
-          "kicker": "3-LINE TERRAFORM SCALE SWITCH",
-          "title": "1x H200 -> 8x H200 HGX + 400G InfiniBand",
-          "note": "Watch the silicon envelope surge to 4,696W + Quantum-2 RDMA with zero re-arch.",
-          "click": "#btn-toggle-scale",
+          "kicker": "8x H200 HGX + 400G INFINIBAND SURGE",
+          "title": "587W -> 4,696W Core + 400G Quantum-2 RDMA",
+          "note": "3-line Terraform switch scales the entire 3D silicon envelope with zero re-arch.",
+          "scale8x": true,
+          "click": "#topo-cam-presets [data-preset='orbit']",
           "bubblePos": "top-right"
         },
         {
-          "atSec": 37.8,
+          "atSec": 38.2,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "RETURN TO 1x H200 POC",
           "title": "Same VPC, MK8s & S3 Across Both Tiers",
           "note": "Precondition guards prevent accidental InfiniBand mismatches at plan time.",
-          "click": "#btn-toggle-scale",
+          "scale8x": false,
+          "click": "#topo-cam-presets [data-preset='director']",
           "bubblePos": "top-left"
         }
       ],
-      "text": "Here is the live hardware-accelerated WebGL topology of the entire stack. In the center is our NVIDIA H200 SXM core running at five hundred eighty-seven watts peak, connected to the Nebius US Central One gateway on the left, with vLLM, MK8s, S3 Object Storage, Infisical, and Grafana orbiting around it. Now watch what happens when a Customer scales from a single H200 PoC node to an eight-GPU HGX node with four hundred gigabit Quantum-2 InfiniBand. It is a three-line change in Terraform variables, zero re-architecture, and the entire silicon envelope scales cleanly."
+      "text": "Here is the live hardware-accelerated WebGL topology of the entire stack. In the center is our NVIDIA H200 SXM core running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with vLLM, MK8s, S3 Object Storage, Infisical, and Grafana orbiting around it. Now watch what happens when a Customer scales from a single H200 PoC node to an eight-GPU HGX node with four hundred gigabit Quantum-2 InfiniBand. It is a three-line change in Terraform variables, zero re-architecture, and the entire silicon envelope scales cleanly."
     },
     {
       "id": 4,
@@ -174,15 +188,27 @@
           "kicker": "3D SYNAPSE TRACE ENGINE",
           "title": "8 Named Services \u00b7 0.0% Error \u00b7 195ms P95",
           "note": "Real-time request trajectories from Customer App through PII Firewall to H200.",
+          "click": "#sg-cam-presets [data-sg-mode='synapse']",
           "bubblePos": "top-right"
         },
         {
-          "atSec": 19.7,
-          "target": ".sg-ticker-bar",
+          "atSec": 13.0,
+          "target": ".sg-viewport",
           "theme": "lime",
-          "kicker": "LIVE SPAN TELEMETRY",
-          "title": "Every Hop Measured End-to-End",
-          "note": "2ms PII check -> 195ms vLLM TTFT -> 38ms S3 SHA-256 -> 15ms Grafana scrape.",
+          "kicker": "WARP TRAIL // LIVE INFERENCE FLIGHT",
+          "title": "2ms PII Firewall -> Tier 0 Local or H200 SXM",
+          "note": "Switching to Warp Trail mode: watch live spans tear from MK8s into vLLM.",
+          "click": "#sg-cam-presets [data-sg-mode='warp']",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 19.7,
+          "target": ".sg-viewport",
+          "theme": "violet",
+          "kicker": "FLIGHT PATH // S3 + PROMETHEUS TELEMETRY",
+          "title": "Verified S3 Artifacts -> Live Grafana Metrics",
+          "note": "Switching to Flight Path mode: end-to-end distributed spans across all 8 nodes.",
+          "click": "#sg-cam-presets [data-sg-mode='flight']",
           "bubblePos": "top-left"
         }
       ],
