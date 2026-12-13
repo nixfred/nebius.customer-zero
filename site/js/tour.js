@@ -309,7 +309,7 @@
         if (!state.ringRect) {
           state.ringRect = { x: gx, y: gy, w: gw, h: gh };
         } else {
-          const k = 0.20;
+          const k = 0.34;
           state.ringRect.x += (gx - state.ringRect.x) * k;
           state.ringRect.y += (gy - state.ringRect.y) * k;
           state.ringRect.w += (gw - state.ringRect.w) * k;

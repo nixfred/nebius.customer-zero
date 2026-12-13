@@ -22,7 +22,16 @@
           "bubblePos": "bottom-right"
         },
         {
-          "atSec": 19.0,
+          "atSec": 24.9,
+          "target": "#fabric-canvas",
+          "theme": "cyan",
+          "kicker": "LIVE 3-TIER HYBRID AI FABRIC",
+          "title": "Single OpenAI API -> Policy-Driven Routing",
+          "note": "Real-time routing across Tier 0 Local, Tier 1 Burst & Tier 2 H200 SXM.",
+          "bubblePos": "left"
+        },
+        {
+          "atSec": 28.1,
           "target": "#fabric-canvas",
           "theme": "amber",
           "kicker": "TIER 0 // ON-PREM SOVEREIGN",
@@ -32,7 +41,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 26.0,
+          "atSec": 33.3,
           "target": "#fabric-canvas",
           "theme": "cyan",
           "kicker": "TIER 1 // NEBIUS TOKEN FACTORY",
@@ -42,7 +51,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 31.5,
+          "atSec": 36.3,
           "target": "#fabric-canvas",
           "theme": "lime",
           "kicker": "TIER 2 // DEDICATED MK8s H200 SXM",
@@ -64,6 +73,15 @@
       "beats": [
         {
           "atSec": 0,
+          "target": "#pillars",
+          "theme": "lime",
+          "kicker": "4 CORE PILLARS PROVEN LIVE",
+          "title": "Provisioned, Benchmarked & Torn Down to $0",
+          "note": "Every pillar below was proven on live H200 silicon in us-central1.",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 7.0,
           "target": "#pillars .jd-card:nth-child(1)",
           "theme": "lime",
           "kicker": "01 // CUSTOMER DISCOVERY",
@@ -72,7 +90,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 19.5,
+          "atSec": 22.6,
           "target": "#pillars .jd-card:nth-child(2)",
           "theme": "cyan",
           "kicker": "02 // HANDS-ON AI INFRA",
@@ -81,7 +99,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 37.0,
+          "atSec": 41.4,
           "target": "#pillars .jd-card:nth-child(3)",
           "theme": "amber",
           "kicker": "03 // ENTERPRISE FINOPS",
@@ -90,7 +108,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 48.5,
+          "atSec": 52.1,
           "target": "#pillars .jd-card:nth-child(4)",
           "theme": "violet",
           "kicker": "04 // PRODUCT FEEDBACK LOOP",
@@ -119,7 +137,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 18.0,
+          "atSec": 22.7,
           "target": ".topo-viewport",
           "theme": "violet",
           "kicker": "3-LINE TERRAFORM SCALE SWITCH",
@@ -129,7 +147,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 33.0,
+          "atSec": 37.8,
           "target": ".topo-viewport",
           "theme": "cyan",
           "kicker": "RETURN TO 1x H200 POC",
@@ -159,7 +177,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 13.0,
+          "atSec": 19.7,
           "target": ".sg-ticker-bar",
           "theme": "lime",
           "kicker": "LIVE SPAN TELEMETRY",
@@ -188,7 +206,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 6.5,
+          "atSec": 11.5,
           "target": "#pii-verdict",
           "theme": "red",
           "kicker": "PII INTERCEPTED // CLOUD BLOCKED",
@@ -198,7 +216,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 18.0,
+          "atSec": 20.4,
           "target": "#pii-verdict",
           "theme": "lime",
           "kicker": "CLEAN PROMPT // CLEARED FOR H200",
@@ -228,7 +246,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 16.5,
+          "atSec": 22.2,
           "target": "#finops-viz-canvas",
           "theme": "red",
           "kicker": "HONEST CAVEAT // FINDING F3",
@@ -238,7 +256,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 29.0,
+          "atSec": 30.2,
           "target": "#finops-viz-canvas",
           "theme": "lime",
           "kicker": "GUARD RESTORED",
@@ -269,7 +287,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 18.0,
+          "atSec": 24.5,
           "target": "#h200-bench-canvas",
           "theme": "cyan",
           "kicker": "UNIT ECONOMICS COLLAPSE",
@@ -279,7 +297,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 27.5,
+          "atSec": 34.0,
           "target": "#h200-bench-canvas",
           "theme": "violet",
           "kicker": "141 GB HBM3e (4.8 TB/s)",
@@ -289,7 +307,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 34.0,
+          "atSec": 37.8,
           "target": ".console-proof-grid",
           "theme": "amber",
           "kicker": "REAL NEBIUS CONSOLE CAPTURES",
@@ -320,7 +338,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 15.0,
+          "atSec": 22.0,
           "target": ".dna-viewport",
           "theme": "lime",
           "kicker": "3D WEBGL2 TELEMETRY GENOME",
@@ -349,7 +367,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 21.0,
+          "atSec": 22.0,
           "target": "#btn-live-slides",
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
