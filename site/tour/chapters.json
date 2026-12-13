@@ -391,20 +391,52 @@
           "atSec": 0,
           "target": "#h200-bench-canvas",
           "theme": "lime",
-          "kicker": "LIVE H200 SXM TELEMETRY",
-          "title": "19x Concurrency Jump: 79 -> 1,505.2 tok/s",
-          "note": "Qwen2.5-32B-AWQ on vLLM \u00b7 Power moved only 489W -> 587W of 700W TDP.",
+          "kicker": "LIVE NEBIUS H200 SXM PROOF",
+          "title": "Qwen2.5-32B-AWQ on vLLM (100 Live Requests)",
+          "note": "Real benchmark sweep across concurrency c=1 through c=32 on us-central1.",
           "click": "[data-bench-mode='tps']",
+          "benchBar": -1,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 10.8,
+          "target": "#h200-bench-canvas",
+          "theme": "cyan",
+          "kicker": "SINGLE STREAM BASELINE // c=1",
+          "title": "79 tok/s @ 2.20s p50 (489W)",
+          "note": "Clean single-user baseline on dedicated H200 SXM.",
+          "benchBar": 0,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 14.5,
+          "target": "#h200-bench-canvas",
+          "theme": "lime",
+          "kicker": "19x THROUGHPUT SURGE // c=32",
+          "title": "1,505.2 tok/s While Power Moves Only 489W -> 587W",
+          "note": "Batching unlocks 19x throughput with only +98W thermal draw.",
+          "benchBar": 4,
           "bubblePos": "top-right"
         },
         {
           "atSec": 28.8,
           "target": "#h200-bench-canvas",
-          "theme": "cyan",
-          "kicker": "UNIT ECONOMICS COLLAPSE",
-          "title": "$18.99 -> $0.997 / 1M Output Tokens",
-          "note": "GPU-only burst ($5.40/hr @ c=32) \u2014 batching unlocks sub-$1 sovereign serving.",
+          "theme": "amber",
+          "kicker": "UNIT ECONOMICS // c=1 BASELINE",
+          "title": "Starts at $18.99 / 1M Output Tokens (c=1)",
+          "note": "GPU-only compute cost at $5.40/hr before batching.",
           "click": "[data-bench-mode='cost']",
+          "benchBar": 0,
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 31.4,
+          "target": "#h200-bench-canvas",
+          "theme": "lime",
+          "kicker": "UNIT ECONOMICS // c=32 COLLAPSE",
+          "title": "Collapses 19x Down to $0.997 / 1M Output Tokens",
+          "note": "Sub-$1 sovereign serving on dedicated Nebius H200 SXM.",
+          "benchBar": 4,
           "bubblePos": "top-right"
         },
         {
@@ -415,6 +447,7 @@
           "title": "126.8 / 141 GB HBM3e (AWQ + KV Pool)",
           "note": "Massive KV-cache headroom holds 32 concurrent streams under 4s p50.",
           "click": "[data-bench-mode='vram']",
+          "benchBar": -1,
           "bubblePos": "top-right"
         },
         {
@@ -425,6 +458,7 @@
           "title": "MK8s + S3 Bucket + Observability Verified",
           "note": "Actual screenshots from Project NixNet in us-central1.",
           "click": "[data-bench-mode='tps']",
+          "benchBar": -1,
           "bubblePos": "top-left"
         }
       ],

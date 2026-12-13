@@ -251,6 +251,9 @@
     if (typeof window.setDagFocusNode === 'function') {
       window.setDagFocusNode(beat.dagFocus || null, beat.dagFocusMode || 'glow');
     }
+    if (typeof window.setBenchFocusBar === 'function') {
+      window.setBenchFocusBar(typeof beat.benchBar === 'number' ? beat.benchBar : -1);
+    }
     if (typeof window.flySynapseDataStar === 'function') {
       if (beat.dataStar && beat.dataStar.from && beat.dataStar.to) {
         window.flySynapseDataStar(beat.dataStar.from, beat.dataStar.to, beat.dataStar.color, beat.dataStar.label);
@@ -435,6 +438,7 @@
     if (typeof window.setFabricFocusTier === 'function') window.setFabricFocusTier(null);
     if (typeof window.setNebiusScale8x === 'function') window.setNebiusScale8x(false);
     if (typeof window.setDagFocusNode === 'function') window.setDagFocusNode(null);
+    if (typeof window.setBenchFocusBar === 'function') window.setBenchFocusBar(-1);
     if (typeof window.flySynapseDataStar === 'function') window.flySynapseDataStar(null, null);
     if (state.audio) {
       state.audio.pause();
@@ -504,7 +508,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261212-46');
+      const res = await fetch('tour/chapters.json?v=20261212-48');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }

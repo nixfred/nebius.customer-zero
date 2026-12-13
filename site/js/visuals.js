@@ -291,7 +291,12 @@
     ];
     let mode = 'tps'; // 'tps' | 'cost' | 'vram'
     let hoverIdx = -1;
+    let focusBarIdx = -1;
     let anim = 0;
+
+    window.setBenchFocusBar = (idx) => {
+      focusBarIdx = Number.isInteger(idx) ? idx : -1;
+    };
 
     document.querySelectorAll('[data-bench-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -411,6 +416,8 @@
         const bx = cx - barW / 2;
         const by = pad.t + ch - bh;
         const isHov = i === hoverIdx;
+        const isFocused = i === focusBarIdx;
+        const barCol = mode === 'tps' ? (i === 4 ? '#a3e635' : '#38bdf8') : (i === 4 ? '#5ef2c0' : '#f59e0b');
 
         const g = ctx.createLinearGradient(0, by, 0, pad.t + ch);
         if (mode === 'tps') {
@@ -421,35 +428,51 @@
           g.addColorStop(1, i === 4 ? 'rgba(94,242,192,0.16)' : 'rgba(245,158,11,0.12)');
         }
 
+        // Pulsing outer neon aura when Fred calls out this specific bar!
+        if (isFocused) {
+          const haloPulse = 0.55 + 0.45 * Math.sin(t * 7.5);
+          ctx.save();
+          ctx.strokeStyle = barCol;
+          ctx.globalAlpha = 0.45 + haloPulse * 0.55;
+          ctx.shadowColor = barCol;
+          ctx.shadowBlur = 32;
+          ctx.lineWidth = 2.8;
+          ctx.strokeRect(bx - 5, by - 5, barW + 10, bh + 10);
+          ctx.restore();
+        }
+
         ctx.save();
-        if (isHov || i === 4) {
-          ctx.shadowColor = mode === 'tps' ? '#a3e635' : '#5ef2c0';
-          ctx.shadowBlur = isHov ? 20 : 12;
+        if (isFocused || isHov || i === 4) {
+          ctx.shadowColor = barCol;
+          ctx.shadowBlur = isFocused ? 30 : (isHov ? 20 : 12);
         }
         ctx.fillStyle = g;
         ctx.fillRect(bx, by, barW, bh);
-        ctx.strokeStyle = isHov ? '#ffffff' : (i === 4 ? '#a3e635' : 'rgba(56,189,248,0.6)');
-        ctx.lineWidth = isHov ? 2 : 1.2;
+        ctx.strokeStyle = (isFocused || isHov) ? '#ffffff' : (i === 4 ? barCol : 'rgba(56,189,248,0.6)');
+        ctx.lineWidth = isFocused ? 2.6 : (isHov ? 2 : 1.2);
         ctx.strokeRect(bx, by, barW, bh);
         ctx.restore();
 
         // Value label above bar
-        ctx.fillStyle = '#eef3fb';
-        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.save();
+        if (isFocused) { ctx.shadowColor = barCol; ctx.shadowBlur = 12; }
+        ctx.fillStyle = isFocused ? '#ffffff' : '#eef3fb';
+        ctx.font = `${isFocused ? '800 12.5px' : '700 11px'} "JetBrains Mono", monospace`;
         ctx.textAlign = 'center';
-        ctx.fillText(mode === 'tps' ? `${d.tps.toFixed(0)} tok/s` : `$${d.cost1m}`, cx, by - 8);
+        ctx.fillText(mode === 'tps' ? `${d.tps.toFixed(0)} tok/s` : `$${d.cost1m}`, cx, by - 9);
+        ctx.restore();
 
         // X-axis concurrency + p50
-        ctx.fillStyle = isHov ? '#ffffff' : '#cbd5e1';
-        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = (isFocused || isHov) ? barCol : '#cbd5e1';
+        ctx.font = `${isFocused ? '800 12px' : '700 11px'} "JetBrains Mono", monospace`;
         ctx.fillText(d.c, cx, pad.t + ch + 18);
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = isFocused ? '#e2e8f0' : '#64748b';
         ctx.font = '600 9.5px "JetBrains Mono", monospace';
         ctx.fillText(`${d.p50.toFixed(2)}s p50`, cx, pad.t + ch + 32);
 
         // Power curve coordinate (450W -> 700W)
         const py = pad.t + ch - ((d.watts - 450) / 250) * ch;
-        powerPts.push({ x: cx, y: py, w: d.watts });
+        powerPts.push({ x: cx, y: py, w: d.watts, barTop: by });
       });
 
       // Overlay animated GPU power curve (489W -> 587W)
@@ -464,12 +487,15 @@
       for (const p of powerPts) {
         ctx.fillStyle = '#ffb347';
         ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(5, 9, 18, 0.85)';
-        ctx.fillRect(p.x - 19, p.y + 6, 38, 13);
+        // Place wattage pill ABOVE the orange dot if below it would collide with the bar's value label
+        const putAbove = Math.abs((p.y + 12) - (p.barTop - 9)) < 18;
+        const pillY = putAbove ? (p.y - 20) : (p.y + 6);
+        ctx.fillStyle = 'rgba(5, 9, 18, 0.88)';
+        ctx.fillRect(p.x - 19, pillY, 38, 13);
         ctx.fillStyle = '#ffd999';
         ctx.font = '700 9.5px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`${p.w}W`, p.x, p.y + 16);
+        ctx.fillText(`${p.w}W`, p.x, pillY + 10);
       }
       ctx.restore();
 
