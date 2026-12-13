@@ -740,16 +740,41 @@
       state.gpus = enable8x ? 8 : 1;
       syncUI();
       pushTopoUpdate(topoTick + 1);
+
+      // Visibly swell the 3D molten H200 core mesh so the scale-up is unmistakable in WebGL!
+      const hexP = webglTopo?.planets?.get?.('hex');
+      if (hexP && hexP.group) {
+        hexP.group.scale.setScalar(enable8x ? 1.42 : 1.0);
+      }
+
       const vp = document.querySelector('.topo-viewport');
-      const status = document.getElementById('topo-cam-status');
       if (vp) {
         vp.style.transition = 'box-shadow 0.45s ease';
         vp.style.boxShadow = enable8x
-          ? 'inset 0 0 80px rgba(192, 132, 252, 0.45), 0 0 36px rgba(192, 132, 252, 0.35)'
+          ? 'inset 0 0 90px rgba(192, 132, 252, 0.52), 0 0 42px rgba(192, 132, 252, 0.42)'
           : '';
-      }
-      if (status && enable8x) {
-        status.textContent = '8x H200 HGX · 400G QUANTUM-2 IB · 4,696W SURGE';
+
+        let banner = document.getElementById('topo-scale-banner');
+        if (!banner) {
+          banner = document.createElement('div');
+          banner.id = 'topo-scale-banner';
+          banner.className = 'topo-scale-banner';
+          banner.innerHTML = `
+            <div class="tsb-head">
+              <span class="tsb-dot"></span>
+              <span>SCALE SURGE ACTIVE // 1x H200 PoC &rarr; 8x H200 HGX + 400G QUANTUM-2 IB</span>
+            </div>
+            <div class="tsb-grid">
+              <div class="tsb-cell"><span>SILICON</span><strong>1 &rarr; 8 H200 SXM</strong></div>
+              <div class="tsb-cell"><span>HBM3e POOL</span><strong>141 GB &rarr; 1.1 TB</strong></div>
+              <div class="tsb-cell"><span>THERMAL</span><strong>587W &rarr; 4,696W</strong></div>
+              <div class="tsb-cell"><span>FABRIC</span><strong>PCIe &rarr; 400G RDMA</strong></div>
+            </div>
+            <div class="tsb-code">gpu_preset = "8gpu-128vcpu-1600gb"  &bull;  gpu_node_count = 2  &bull;  enable_infiniband_gpu_cluster = true</div>
+          `;
+          vp.appendChild(banner);
+        }
+        banner.classList.toggle('show', Boolean(enable8x));
       }
     };
   }
