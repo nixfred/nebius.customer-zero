@@ -220,7 +220,7 @@
       "title": "Interactive PII Egress Firewall Sandbox",
       "section": "#pii-sandbox",
       "audio": "audio/tour-05.mp3",
-      "durationSec": 27.4,
+      "durationSec": 26.91,
       "beats": [
         {
           "atSec": 0,
@@ -232,7 +232,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 11.5,
+          "atSec": 10.4,
           "target": "#pii-verdict",
           "theme": "red",
           "kicker": "PII INTERCEPTED // CLOUD BLOCKED",
@@ -242,7 +242,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 20.4,
+          "atSec": 19.7,
           "target": "#pii-verdict",
           "theme": "lime",
           "kicker": "CLEAN PROMPT // CLEARED FOR H200",
@@ -252,7 +252,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "This is how you keep regulated enterprise Customers comfortable adopting cloud GPUs. Watch what happens when an application explicitly requests H200, but the prompt contains a Social Security Number. Our firewall intercepts it immediately and hard-locks it to Tier Zero local with zero bytes leaving premise. The moment a clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
+      "text": "This is how you keep regulated enterprise Customers comfortable adopting cloud GPUs. When an application explicitly requests H200, but the prompt contains a Social Security Number, our egress firewall intercepts it immediately and hard-locks it to Tier Zero local with zero bytes leaving premise. The moment a clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
     },
     {
       "id": 6,
