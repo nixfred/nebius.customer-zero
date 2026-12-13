@@ -523,11 +523,6 @@
     const modal = document.getElementById('fred-tour-modal');
     if (modal) modal.hidden = true;
     detachListeners();
-    try {
-      if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
-    } catch (_) {}
   }
 
   function isInsideTourUi(target) {
@@ -571,32 +566,17 @@
     }
   }
 
-  function onFullscreenChange() {
-    if (!state.active || state.pausedByUser) return;
-    if (!document.fullscreenElement && Date.now() > state.graceUntil) {
-      triggerPauseModal('exited fullscreen (ESC)', true);
-    }
-  }
-
   function attachListeners() {
     window.addEventListener('click', onClick, true);
     window.addEventListener('keydown', onKeyDown);
-    document.addEventListener('fullscreenchange', onFullscreenChange);
   }
 
   function detachListeners() {
     window.removeEventListener('click', onClick, true);
     window.removeEventListener('keydown', onKeyDown);
-    document.removeEventListener('fullscreenchange', onFullscreenChange);
   }
 
   async function startTour() {
-    // Kick browser into cinematic fullscreen on the user's click gesture
-    try {
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      }
-    } catch (_) {}
     ensureOverlay();
     if (!state.chapters.length) {
       const res = await fetch('tour/chapters.json?v=20261213-71');
