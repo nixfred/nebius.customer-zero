@@ -121,6 +121,64 @@
     },
     {
       "id": 3,
+      "slug": "executive-strategy",
+      "title": "C-Suite ROI, Multi-Tenant Inference, AI Ops & cuQuantum",
+      "section": "#executive",
+      "audio": "audio/tour-exec.mp3",
+      "durationSec": 74.03,
+      "beats": [
+        {
+          "atSec": 0,
+          "target": ".exec-thesis-grid",
+          "theme": "lime",
+          "kicker": "FIRST-MOVER ADVANTAGE // DOT-COM LESSON",
+          "title": "Fine-Tune -> Secure Multi-Tenant Inference-as-a-Service",
+          "note": "Single-customer datacenters are DOA; shared multi-tenant H200 fleets win.",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 27.2,
+          "target": "#exec-workbench",
+          "theme": "cyan",
+          "kicker": "CFO / CEO / CRO BRING-YOUR-OWN-DATA WORKBENCH",
+          "title": "100% In-Browser ROI & Vertical Playbooks (Zero Upload)",
+          "note": "Test short, mid & long-term P&L across FSI, Healthcare, Manufacturing & Distribution.",
+          "click": "[data-exec-role='cfo']",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 45.3,
+          "target": "#exec-workbench",
+          "theme": "lime",
+          "kicker": "VERTICAL PLAYBOOKS // FSI \u00b7 HEALTHCARE \u00b7 MFG \u00b7 DIST",
+          "title": "Switch Executive Lens & Industry Vertical Live",
+          "note": "Private local calculation respects legal & NDA boundaries on call one.",
+          "click": "[data-exec-vert='healthcare']",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 48.6,
+          "target": "#exec-ai-ops",
+          "theme": "violet",
+          "kicker": "WHY AI OPS IS NOT CLOUD OPS",
+          "title": "Silicon Economics, Team Impact & Skills Matrix",
+          "note": "Stateful 141 GB HBM3e KV-cache, continuous evals & token FinOps.",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 58.5,
+          "target": "#exec-quantum",
+          "theme": "cyan",
+          "kicker": "GPU-ACCELERATED QUANTUM SIMULATION",
+          "title": "NVIDIA cuQuantum & CUDA-Q Containers on Nebius H200s",
+          "note": "Simulate 30-40+ qubit circuits today on H200 clusters with zero cryogenic wait.",
+          "bubblePos": "top-left"
+        }
+      ],
+      "text": "Before we dive into the 3D visuals, let us talk real business economics. Building an entire datacenter for a single customer is DOA, just like paying for dark fiber in the dot-com bust. The real first-mover advantage is taking a fine-tuned model and running secure, multi-tenant Inference-as-a-Service on shared Nebius H200 silicon across many teams and Customers. Right here is an interactive CFO, CEO, and CRO workbench where a prospective Customer can plug in their own seat counts and token volume locally in the browser with zero data uploaded, respecting legal and NDA boundaries, to see short, mid, and long-term P and L impact across FSI, Healthcare, Manufacturing, and Distribution. Below that, I spell out why AI Ops is fundamentally different from traditional Cloud Ops, how it impacts your current teams, and the exact skills they need. And finally, using containerized NVIDIA cuQuantum and CUDA-Q on Nebius H200 clusters, Customers can simulate thirty to forty qubit circuits right now, giving them quantum-grade optimization without waiting years for a physical quantum computer."
+    },
+    {
+      "id": 4,
       "slug": "3d-celestial-sphere",
       "title": "3D H200 SXM Celestial Sphere & 8x IB Scale",
       "section": "#constellation",
@@ -233,7 +291,7 @@
       "text": "Here is the live hardware-accelerated WebGL topology I built to visualize the entire stack. In the center is the NVIDIA H200 SXM core I rented on Nebius running at five hundred eighty-seven watts peak, connected straight to the Nebius US Central One Warp-Gate, with my 128-gigabyte Minisforum local box, vLLM serving, Managed Kubernetes, S3 Object Storage, Infisical secrets vault, and Grafana orbiting around it. Now watch the center sun right here as a Customer scales from one H200 proof-of-concept node to an eight-GPU HGX cluster. Seven more H200 cores ignite right around the center, locking together with glowing four hundred gigabit Quantum-2 InfiniBand rings as power jumps to forty-six hundred watts and over a terabyte of HBM3e memory, all from a three-line Terraform variable change I built, with zero re-architecture."
     },
     {
-      "id": 4,
+      "id": 5,
       "slug": "synapse-trace-flight",
       "title": "3D SYNAPSE Distributed Trace Flight",
       "section": "#trace-flight",
@@ -360,7 +418,7 @@
       "text": "Below that is the 3D SYNAPSE trace engine I built to show real service-to-service traffic across all eight components. Every prompt enters my three-tier router, hits my patient privacy firewall in two milliseconds, and either stays local on Tier Zero or flies through Nebius Managed Kubernetes into vLLM on H200, writes verified artifacts to S3 Object Storage, and streams live metrics straight into Prometheus and Grafana."
     },
     {
-      "id": 5,
+      "id": 6,
       "slug": "pii-firewall-sandbox",
       "title": "Interactive PII Egress Firewall Sandbox",
       "section": "#pii-sandbox",
@@ -400,7 +458,7 @@
       "text": "This is how you keep regulated healthcare and behavioral health Customers comfortable adopting cloud GPUs. When a clinical workflow requests H200, but the prompt contains patient ePHI, a Medical Record Number, or 42 CFR Part 2 protected EHR data, the egress firewall I built intercepts it immediately and enforces data segmentation to Tier Zero on-premise with zero bytes leaving the BAA boundary. The moment a de-identified, clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
     },
     {
-      "id": 6,
+      "id": 7,
       "slug": "finops-guardrails",
       "title": "$100 Prepaid FinOps Guardrails & Finding F3",
       "section": "#finops",
@@ -440,7 +498,7 @@
       "text": "CFOs always ask one question first: how do you stop engineers from burning fifty grand on forgotten GPUs overnight? I built a four-layer local guardrail that requires an explicit runtime window, blocks CLI and environment overrides, and arms an automatic destroy timer even if an apply fails halfway through. One important catch with any local timer: if your workstation reboots before it fires, that timer is gone and the cloud GPU keeps running. That is why in production I move auto-shutdown enforcement to a cloud-hosted controller, and why I logged a product request for a native Nebius GPU kill switch."
     },
     {
-      "id": 7,
+      "id": 8,
       "slug": "h200-benchmarks-console",
       "title": "Live H200 SXM Benchmarks & Real Console Proof",
       "section": "#blueprint",
@@ -525,7 +583,7 @@
       "text": "These are real numbers from my live Nebius H200 SXM run serving Qwen two-point-five, thirty-two billion parameter AWQ on vLLM. Single-stream speed starts at seventy-nine tokens per second. At thirty-two concurrent requests, throughput jumps nineteen-x to fifteen hundred and five tokens per second while power only climbs from four eighty-nine to five eighty-seven watts. On GPU compute alone at five-forty an hour, unit cost collapses from nineteen dollars down to ninety-nine point seven cents per million output tokens, backed by one hundred forty-one gigabytes of HBM3e and real Nebius Console captures right below."
     },
     {
-      "id": 8,
+      "id": 9,
       "slug": "opentofu-dag-dna",
       "title": "OpenTofu Provisioning DAG & 3D Telemetry DNA",
       "section": "#tofu-dag-canvas",
@@ -629,7 +687,7 @@
       "text": "Here is the exact four-module OpenTofu dependency graph I built: VPC, Managed Kubernetes, GPU Node Group, and Object Storage. With Ubuntu twenty-four oh-four and CUDA thirteen pinned, the rented Nebius H200 node booted Ready in one minute and fifty-four seconds, passed an S3 checksum round-trip check, fed live Prometheus metrics into the 3D Telemetry DNA strand I built below, and tore cleanly back down to zero resources."
     },
     {
-      "id": 9,
+      "id": 10,
       "slug": "product-feedback-close",
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",

@@ -857,4 +857,121 @@
       });
     }
   }
+  // ── 6. INTERACTIVE CFO / CEO / CRO EXECUTIVE WORKBENCH (100% LOCAL) ───────
+  const execOut = document.getElementById('exec-output-panel');
+  if (execOut) {
+    const VERTICALS = {
+      fsi: {
+        name: 'Financial Services (FSI)',
+        stack: 'Nebius MK8s H200 + Cilium Multi-Tenant Isolation + Fine-Tuned Risk/Compliance LoRAs + cuQuantum Monte Carlo',
+        useCase: 'Real-time fraud scoring, SEC/FINRA filing synthesis, and isolated client advisory models with zero cross-tenant data leakage.',
+        winPlay: 'Replace $15/1M frontier APIs with fine-tuned 32B AWQ on dedicated H200s ($0.997/1M burst) while keeping MNPI locked on Tier 0.',
+      },
+      healthcare: {
+        name: 'Healthcare & Behavioral Health',
+        stack: 'Tier 0 On-Prem ePHI Hard-Lock (42 CFR Part 2 / HIPAA) + Nebius MK8s H200 for De-Identified Clinical & Research Inference',
+        useCase: 'EHR intake triage, clinical discharge coding, prior-auth automation, and cuQuantum molecular docking on de-identified cohorts.',
+        winPlay: 'Pass Legal & CISO review on Day 1 with 2ms inline ePHI data segmentation so zero protected patient bytes cross the BAA boundary.',
+      },
+      manufacturing: {
+        name: 'Manufacturing & Industrial',
+        stack: 'Nebius MK8s H200 + Multi-Tenant Vision/Telemetry LoRAs + S3 Object Storage + cuQuantum Materials Simulation',
+        useCase: 'Predictive maintenance across plants, CAD/SOP copilot fine-tuned on proprietary manuals, and defect inspection at line speed.',
+        winPlay: 'Fine-tune once on proprietary engineering specs and serve all factories from one shared multi-tenant Nebius GPU fleet.',
+      },
+      distribution: {
+        name: 'Distribution & Logistics',
+        stack: 'Nebius Token Factory (Peak Season Burst) + MK8s H200 Multi-Tenant Inference + cuQuantum Combinatorial Routing',
+        useCase: 'Dynamic warehouse slotting, carrier contract negotiation copilots, demand forecasting, and multi-stop route optimization.',
+        winPlay: 'Absorb holiday demand spikes on Token Factory ($0 idle) while running steady baseline inference on shared H200 silicon.',
+      },
+    };
+
+    const execState = { role: 'cfo', vert: 'fsi' };
+
+    const renderExec = () => {
+      const users = Math.max(10, Number(document.getElementById('exec-users')?.value || 500));
+      const prompts = Math.max(1, Number(document.getElementById('exec-prompts')?.value || 25));
+      const tokPerPrompt = Math.max(50, Number(document.getElementById('exec-tokens')?.value || 600));
+      const apiRate = Math.max(1, Number(document.getElementById('exec-api-rate')?.value || 15));
+
+      const monthlyTokensM = (users * prompts * 22 * tokPerPrompt) / 1e6; // 22 business days
+      const frontierMonthly = monthlyTokensM * apiRate;
+      const nebiusMonthly = Math.max(390, monthlyTokensM * 1.15); // ~$0.997/1M GPU + ~15% control plane/S3 overhead
+      const annualSavings = Math.max(0, (frontierMonthly - nebiusMonthly) * 12);
+      const pctDrop = frontierMonthly > 0 ? Math.max(0, Math.round(((frontierMonthly - nebiusMonthly) / frontierMonthly) * 100)) : 0;
+      const h200Nodes = Math.max(1, Math.ceil(monthlyTokensM / 1800));
+      const v = VERTICALS[execState.vert] || VERTICALS.fsi;
+
+      let cardsHtml = '';
+      if (execState.role === 'cfo') {
+        cardsHtml = `
+          <div class="exec-horizon-grid">
+            <div class="exec-horizon"><div class="eh-t">SHORT TERM (0-90 DAYS)</div><p>Pilot fine-tuned 32B model + Token Factory burst ($0 idle) with hard $100-$2k TTL caps. Zero stranded CapEx.</p></div>
+            <div class="exec-horizon"><div class="eh-t">MID TERM (3-12 MONTHS)</div><p>Graduate steady traffic onto ${h200Nodes}x Nebius H200 SXM (~$${Math.round(nebiusMonthly).toLocaleString()}/mo vs $${Math.round(frontierMonthly).toLocaleString()}/mo frontier APIs).</p></div>
+            <div class="exec-horizon"><div class="eh-t">LONG TERM (12-36 MONTHS)</div><p>Multi-tenant Inference-as-a-Service across business units &amp; Customers: shared GPU fleet + LoRA adapters = compounding gross margin.</p></div>
+          </div>`;
+      } else if (execState.role === 'ceo') {
+        cardsHtml = `
+          <div class="exec-horizon-grid">
+            <div class="exec-horizon"><div class="eh-t">FIRST-MOVER MOAT</div><p>Competitors renting generic chat APIs have zero moat. Fine-tuning on your proprietary data + serving on sovereign H200s builds durable IP.</p></div>
+            <div class="exec-horizon"><div class="eh-t">AVOID THE DOT-COM TRAP</div><p>Never build a single-tenant datacenter-for-one. Share one secure multi-tenant Nebius GPU fabric across every division and Customer.</p></div>
+            <div class="exec-horizon"><div class="eh-t">ORG READINESS</div><p>Upskill existing K8s/Platform teams into AI Ops (vLLM, DRA, evals, FinOps TTL) in weeks instead of hiring a separate siloed team.</p></div>
+          </div>`;
+      } else {
+        cardsHtml = `
+          <div class="exec-horizon-grid">
+            <div class="exec-horizon"><div class="eh-t">LAND &amp; EXPAND VELOCITY</div><p>Start with a $100-$500 Customer Zero proof in 48 hours; expand to 8x H200 HGX + 400G IB with a 3-line Terraform change.</p></div>
+            <div class="exec-horizon"><div class="eh-t">LEGAL / CISO UNBLOCKER</div><p>Bring-your-own-data local workbench + 2ms inline PII/ePHI firewall removes the #1 enterprise security stall on call one.</p></div>
+            <div class="exec-horizon"><div class="eh-t">MULTI-TENANT REVENUE</div><p>Package your fine-tuned vertical model as secure multi-tenant Inference-as-a-Service for downstream Customers at software margins.</p></div>
+          </div>`;
+      }
+
+      execOut.innerHTML = `
+        <div class="exec-kpi-row">
+          <div class="exec-kpi">
+            <div class="ek-l">EST. MONTHLY VOLUME</div>
+            <div class="ek-v cyan">${monthlyTokensM.toFixed(1)}M tok</div>
+            <div class="ek-s">${users.toLocaleString()} seats &bull; ${prompts}/day &bull; ${tokPerPrompt} tok</div>
+          </div>
+          <div class="exec-kpi">
+            <div class="ek-l">ANNUAL SAVINGS vs $${apiRate}/1M API</div>
+            <div class="ek-v">$${Math.round(annualSavings).toLocaleString()}/yr</div>
+            <div class="ek-s">${pctDrop}% unit-cost reduction on Nebius H200</div>
+          </div>
+          <div class="exec-kpi">
+            <div class="ek-l">RIGHT-SIZED SILICON</div>
+            <div class="ek-v amber">${h200Nodes}x H200 SXM</div>
+            <div class="ek-s">Multi-tenant MK8s + LoRA isolation</div>
+          </div>
+        </div>
+        ${cardsHtml}
+        <div class="exec-vert-box">
+          <strong>${v.name} Playbook &mdash; Recommended Nebius Stack:</strong> ${v.stack}.<br>
+          <strong>High-ROI Use Case:</strong> ${v.useCase} <strong>Win Play:</strong> ${v.winPlay}
+        </div>
+      `;
+    };
+
+    document.querySelectorAll('[data-exec-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-exec-role]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        execState.role = btn.dataset.execRole;
+        renderExec();
+      });
+    });
+    document.querySelectorAll('[data-exec-vert]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-exec-vert]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        execState.vert = btn.dataset.execVert;
+        renderExec();
+      });
+    });
+    ['exec-users', 'exec-prompts', 'exec-tokens', 'exec-api-rate'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', renderExec);
+    });
+    renderExec();
+  }
 })();

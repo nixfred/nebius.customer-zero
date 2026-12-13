@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/nebius.css?v=20261213-64">
+  <link rel="stylesheet" href="css/nebius.css?v=20261213-65">
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -57,6 +57,7 @@
 
       <nav class="hud-nav" aria-label="Primary navigation">
         <a href="#pillars">4 Pillars</a>
+        <a href="#executive">C-Suite &amp; AI Ops</a>
         <a href="#constellation">3D Sphere</a>
         <a href="#trace-flight">3D Trace</a>
         <a href="#finops">$100 FinOps</a>
@@ -116,7 +117,7 @@
               <span class="tour-play-orb" aria-hidden="true">&#9654;</span>
               <span class="tour-hero-text">
                 <span class="tour-hero-main">LET FRED WALK YOU THROUGH THIS</span>
-                <span class="tour-hero-sub">Click for live voice-narrated, self-driving tour &bull; 9 skippable chapters</span>
+                <span class="tour-hero-sub">Click for live voice-narrated, self-driving tour &bull; 10 skippable chapters</span>
               </span>
               <span class="tour-eq-hero" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </button>
@@ -212,6 +213,123 @@
             <div class="jd-t">8 Reproducible Findings (F1&ndash;F8)</div>
             <div class="jd-d">Day-1 IaC + live silicon findings (PricingPolicy lock, taint deadlock, OS/CUDA coupling) with fixes &amp; PM proposals.</div>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXECUTIVE STRATEGY, MULTI-TENANT INFERENCE-AS-A-SERVICE, AI OPS & CUQUANTUM -->
+    <section id="executive">
+      <div class="sec-kicker">Business Thesis &amp; Executive Workbench // Beyond Graphics to P&amp;L</div>
+      <h2 class="sec-title">First-Mover Advantage: Fine-Tune &rarr; Multi-Tenant Inference-as-a-Service</h2>
+      <p class="sec-lead">
+        Building an entire datacenter for a single customer is DOA &mdash; the exact dot-com lesson from 2000 when companies paid for dark fiber while the real winners ran <strong style="color:var(--text);">multi-tenant infrastructure</strong>. The next wave isn&apos;t just training foundation models; it&apos;s taking a domain fine-tuned model and unleashing <strong style="color:var(--lime);">secure, multi-tenant Inference-as-a-Service</strong> across teams and Customers on shared Nebius H200 silicon.
+      </p>
+
+      <!-- 1. FIRST-MOVER THESIS + DOT-COM LESSON -->
+      <div class="exec-thesis-grid">
+        <div class="glass-panel exec-card dead">
+          <div class="exec-k red">DEAD MODEL // DOT-COM DARK FIBER TRAP</div>
+          <h3>Single-Tenant Datacenter-for-One</h3>
+          <p>Dedicated single-customer clusters sit idle between training runs, burn CapEx on stranded power, and lock capital into wires instead of scalable margin. Many providers sell raw training capacity; few build a repeatable multi-tenant inference business.</p>
+        </div>
+        <div class="glass-panel exec-card win">
+          <div class="exec-k lime">FIRST-MOVER MOAT // NEBIUS MULTI-TENANT IAAS</div>
+          <h3>Fine-Tune Once &rarr; Serve Many Securely</h3>
+          <p>Take an open-weight model (Qwen, Llama, Nemotron), fine-tune on proprietary domain data, and serve isolated LoRA adapters on shared Nebius MK8s H200s (Cilium network policy + MIG/DRA + vLLM). Same GPU fleet, multiple orgs &amp; Customers, compounding gross margin.</p>
+        </div>
+      </div>
+
+      <!-- 2. INTERACTIVE CFO / CEO / CRO BRING-YOUR-OWN-DATA WORKBENCH -->
+      <div class="glass-panel exec-workbench" id="exec-workbench">
+        <div class="panel-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="panel-head-title">
+            <span class="sig-dot"></span>
+            INTERACTIVE CFO / CEO / CRO WORKBENCH &mdash; PROVE IT WITH YOUR OWN DATA
+          </div>
+          <span class="mono safe-harbor-badge">100% IN-BROWSER &bull; ZERO DATA UPLOADED (LEGAL SAFE HARBOR)</span>
+        </div>
+
+        <div class="exec-controls-bar">
+          <div class="exec-tab-group" role="tablist" aria-label="Executive lens">
+            <button type="button" class="pill-tab active" data-exec-role="cfo">CFO: P&amp;L &amp; Horizon</button>
+            <button type="button" class="pill-tab" data-exec-role="ceo">CEO: Moat &amp; Org Impact</button>
+            <button type="button" class="pill-tab" data-exec-role="cro">CRO: Vertical Win Plays</button>
+          </div>
+          <div class="exec-tab-group" role="tablist" aria-label="Industry vertical">
+            <button type="button" class="pill-tab active" data-exec-vert="fsi">FSI</button>
+            <button type="button" class="pill-tab" data-exec-vert="healthcare">Healthcare</button>
+            <button type="button" class="pill-tab" data-exec-vert="manufacturing">Manufacturing</button>
+            <button type="button" class="pill-tab" data-exec-vert="distribution">Distribution</button>
+          </div>
+        </div>
+
+        <div class="exec-body-grid">
+          <div class="exec-inputs">
+            <div class="exec-in-k">ENTER YOUR OWN NUMBERS (PRIVATE LOCAL CALC)</div>
+            <label class="exec-field">
+              <span>Active Users / Seats</span>
+              <input type="number" id="exec-users" min="10" max="100000" step="50" value="500">
+            </label>
+            <label class="exec-field">
+              <span>Prompts / User / Day</span>
+              <input type="number" id="exec-prompts" min="1" max="500" step="5" value="25">
+            </label>
+            <label class="exec-field">
+              <span>Avg Output Tokens / Prompt</span>
+              <input type="number" id="exec-tokens" min="50" max="8000" step="50" value="600">
+            </label>
+            <label class="exec-field">
+              <span>Current Frontier API Rate ($ / 1M out)</span>
+              <input type="number" id="exec-api-rate" min="1" max="100" step="1" value="15">
+            </label>
+            <div class="exec-legal-note">
+              <strong>Legal &amp; NDA Safe Harbor:</strong> All math runs locally in your browser memory. Zero Customer inputs are transmitted, logged, or stored. Ready for live prospect discovery calls.
+            </div>
+          </div>
+
+          <div class="exec-output" id="exec-output-panel">
+            <!-- Dynamically populated by app.js based on Role (CFO/CEO/CRO) + Vertical + Customer Numbers -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. WHY AI OPS != CLOUD OPS + TEAM IMPACT & SKILLS -->
+      <div class="exec-ops-grid" id="exec-ai-ops">
+        <div class="glass-panel exec-ops-card">
+          <div class="exec-k cyan">WHY AI OPS IS NOT CLOUD OPS</div>
+          <h3>Cloud Ops Manages Stateless VMs. AI Ops Manages Silicon Economics.</h3>
+          <div class="ops-compare">
+            <div class="ops-row"><span class="ops-tag">STATE</span><span><strong>Cloud Ops:</strong> Stateless pods &amp; horizontal CPU autoscale.<br><strong>AI Ops:</strong> 141 GB HBM3e KV-cache state, model weights &amp; 400G RDMA fabric.</span></div>
+            <div class="ops-row"><span class="ops-tag">QUALITY</span><span><strong>Cloud Ops:</strong> Deterministic 200 OK uptime.<br><strong>AI Ops:</strong> Non-deterministic drift, continuous evals, hallucination &amp; PII guardrails.</span></div>
+            <div class="ops-row"><span class="ops-tag">COST</span><span><strong>Cloud Ops:</strong> $/VM-month.<br><strong>AI Ops:</strong> $/1M tokens, batch concurrency (19x swing c=1&rarr;c=32), watts/token &amp; hard TTLs.</span></div>
+          </div>
+        </div>
+
+        <div class="glass-panel exec-ops-card">
+          <div class="exec-k violet">TEAM IMPACT &amp; SKILLS MATRIX</div>
+          <h3>What Changes for Your Current Teams (and What Skills They Need)</h3>
+          <div class="ops-compare">
+            <div class="ops-row"><span class="ops-tag">PLATFORM</span><span>Keep Kubernetes (MK8s), add GPU Operator, DRA, Cilium multi-tenant isolation &amp; OpenTofu GPU presets.</span></div>
+            <div class="ops-row"><span class="ops-tag">ML / DATA</span><span>Shift from notebook training to LoRA fine-tuning, vLLM PagedAttention serving &amp; automated eval gates.</span></div>
+            <div class="ops-row"><span class="ops-tag">SEC / FINOPS</span><span>Add 2ms inline ePHI/PII data segmentation, Infisical vault discipline &amp; cloud-side GPU TTL budgets.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. GPU-ACCELERATED QUANTUM SIMULATION (NVIDIA cuQuantum ON NEBIUS H200s) -->
+      <div class="glass-panel exec-quantum" id="exec-quantum">
+        <div class="exec-q-left">
+          <div class="exec-k lime">NEXT HORIZON // GPU-ACCELERATED QUANTUM SIMULATION (NVIDIA cuQuantum + CUDA-Q)</div>
+          <h3>With Enough H200 GPUs, Do You Even Need a Quantum Computer Today?</h3>
+          <p>
+            Fault-tolerant cryogenic QPUs are still years away from enterprise SLAs, but <strong style="color:var(--text);">containerized NVIDIA cuQuantum &amp; CUDA-Q workloads on Nebius MK8s</strong> let you simulate <strong style="color:var(--cyan);">30&ndash;40+ qubit state-vector &amp; tensor-network circuits</strong> on H200 clusters right now &mdash; using 141 GB HBM3e per GPU (1.1 TB per 8x HGX node) and 400 Gb/s Quantum-2 InfiniBand for noise-free, AI-guided quantum simulation in standard Kubernetes containers.
+          </p>
+        </div>
+        <div class="exec-q-pills">
+          <div class="q-pill"><strong>FSI</strong><span>Portfolio Monte Carlo &amp; derivatives pricing</span></div>
+          <div class="q-pill"><strong>Healthcare</strong><span>Molecular docking &amp; protein folding</span></div>
+          <div class="q-pill"><strong>Manufacturing</strong><span>Materials &amp; battery chemistry sim</span></div>
+          <div class="q-pill"><strong>Distribution</strong><span>Combinatorial fleet &amp; route optimization</span></div>
         </div>
       </div>
     </section>
@@ -785,8 +903,8 @@
   <script src="js/topology.js?v=20261212-50" defer></script>
   <script src="js/service-graph.js?v=20261212-46" defer></script>
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
-  <script src="js/app.js?v=20261212-63" defer></script>
+  <script src="js/app.js?v=20261213-65" defer></script>
   <script src="js/visuals.js?v=20261212-63" defer></script>
-  <script src="js/tour.js?v=20261212-56" defer></script>
+  <script src="js/tour.js?v=20261213-65" defer></script>
 </body>
 </html>

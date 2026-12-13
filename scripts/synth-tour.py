@@ -76,6 +76,12 @@ def apply_pronunciation(text):
         (r"\bBAA\b", "B-A-A"),
         (r"\bMRN\b", "M-R-N"),
         (r"\bPoC\b", "proof-of-concept"),
+        (r"\bcuQuantum\b", "koo-Quantum"),
+        (r"\bCUDA-Q\b", "Koo-dah Q"),
+        (r"\bLoRA\b", "Law-rah"),
+        (r"\bFSI\b", "F-S-I"),
+        (r"\bCapEx\b", "Cap-Ex"),
+        (r"\bDOA\b", "D-O-A"),
     ]
     out = text
     for pat, rep in repls:
