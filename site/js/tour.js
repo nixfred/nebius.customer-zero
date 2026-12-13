@@ -456,12 +456,24 @@
           <div class="ft-modal-actions" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
             <a class="ft-btn" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">Google Slides (v2.2)</a>
             <a class="ft-btn" href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">8-Findings Sheet</a>
-            <button type="button" class="ft-btn" id="ft-pt-close">Explore Free</button>
+            <button type="button" class="ft-btn" id="ft-pt-close">Explore Free (ESC)</button>
           </div>
         </div>
       `;
       document.body.appendChild(card);
-      card.querySelector('#ft-pt-close').addEventListener('click', () => { card.hidden = true; });
+      const closePicker = () => {
+        card.hidden = true;
+      };
+      card.querySelector('#ft-pt-close').addEventListener('click', closePicker);
+      card.addEventListener('click', (e) => {
+        if (e.target === card) closePicker();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !card.hidden) {
+          e.preventDefault();
+          closePicker();
+        }
+      });
       card.querySelectorAll('[data-pt-jump]').forEach((btn) => {
         btn.addEventListener('click', () => {
           card.hidden = true;
