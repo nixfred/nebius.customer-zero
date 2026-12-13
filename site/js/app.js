@@ -454,6 +454,8 @@
         { dashed: true, focused: ft === 't1', dimmed: Boolean(ft && ft !== 't1'), rate: 'BURST', util: 0.25 }
       );
 
+      const totalGpus = Math.max(1, (state.gpus || 1) * (state.nodes || 1));
+      const t2Rate = totalGpus === 1 ? '1,505 tok/s' : `~${(1505 * totalGpus).toLocaleString()} tok/s est.`;
       drawNode(
         destX, t2Y, destW, 108,
         t2Color, state.hostRebooted ? 'rgba(248, 113, 113, 0.48)' : 'rgba(163, 230, 53, 0.40)',
@@ -462,7 +464,7 @@
           ? 'HOST REBOOTED — TIMER GONE, BILLING LIVE!'
           : (is8x ? 'Quantum-2 400 Gb/s IB + NVSwitch' : `141 GB HBM3e ($${(state.spot ? 2.5 : 5.4).toFixed(2)}/GPU-hr)`),
         state.hostRebooted ? 'FINDING F3 // NO CLOUD TTL' : (is8x ? 'us-central1-a // RDMA MESH' : 'us-central1 // H200 SXM'),
-        { focused: ft === 't2', dimmed: Boolean(ft && ft !== 't2'), rate: '1,505 tok/s', util: 0.92 }
+        { focused: ft === 't2', dimmed: Boolean(ft && ft !== 't2'), rate: t2Rate, util: 0.92 }
       );
 
       const chipCount = is8x ? 8 : 1;
