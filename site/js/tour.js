@@ -388,7 +388,7 @@
       state.audio.pause();
       state.audio.onended = null;
     }
-    const audio = new Audio(`${ch.audio}?v=20261212-37`);
+    const audio = new Audio(`${ch.audio}?v=20261212-41`);
     audio.preload = 'auto';
     audio.onended = () => {
       if (!state.active || state.pausedByUser) return;

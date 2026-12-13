@@ -37,16 +37,18 @@ def apply_pronunciation(text):
     # Pronunciation-only phonetic overrides for ElevenLabs (keeps visible captions clean!)
     repls = [
         (r"\bNebius\b", "Nebb-ee-us"),
-        (r"\bMK8s\b", "M-K-8-s"),
-        (r"\bvLLM\b", "v-L-L-M"),
-        (r"\bHBM3e\b", "H-B-M-3-E"),
+        (r"\bQwen\b", "Kwen"),
+        (r"\bMK8s\b", "Managed Kubernetes"),
+        (r"\bvLLM\b", "vee-L-L-M"),
+        (r"\bHBM3e\b", "H-B-M three E"),
         (r"\bAWQ\b", "A-W-Q"),
-        (r"\bInfisical\b", "In-fizz-ih-cal"),
+        (r"\bInfisical\b", "In-fiz-ih-kul"),
         (r"\bePHI\b", "E-P-H-I"),
         (r"\bCFR\b", "C-F-R"),
         (r"\bEHR\b", "E-H-R"),
         (r"\bBAA\b", "B-A-A"),
         (r"\bMRN\b", "M-R-N"),
+        (r"\bPoC\b", "proof-of-concept"),
     ]
     out = text
     for pat, rep in repls:
