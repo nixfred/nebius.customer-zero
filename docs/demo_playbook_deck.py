@@ -1,11 +1,11 @@
 """
-Nebius Customer Zero - Dual-Audience Executive Deck & Presenter Playbook (v2.0)
+Nebius Customer Zero - Architecture & Field Proof Deck (v2.0)
 ALL-DARK Obsidian Infographic Edition.
 Built with super-preso (10 x 5.625 in, 100% dark canvas, high-signal visuals).
 - Visible slides: Executive-ready, minimal copy, infographic-first for Nebius
-  Leadership, Hiring Manager, and enterprise Customers.
-- Speaker notes: Full presenter talk tracks, Nebius vocabulary cues, call pacing,
-  and Hiring Manager Q&A defense for Fred Nix.
+  Leadership and enterprise Customers.
+- Companion notes: Clean, share-safe technical architecture details, live H200
+  telemetry methodology, FinOps guardrails, and Day-2 production roadmap.
 
 v2.0 Overhaul:
 - 100% dark obsidian-navy canvas (#090E1A) across all 13 slides (zero light slides)
@@ -151,14 +151,13 @@ s1.text(
 )
 
 s1.notes(
-    "PRESENTER COACHING (FOR FRED - CALL OPENER, 30 SECONDS): "
-    "This v2.0 all-dark deck is built for both audiences: crisp visual slides you can hand straight to Jerrod Bogert and the Nebius Hiring Manager, "
-    "paired with presenter talk tracks and Q&A defense in these Speaker Notes. "
-    "OPENER: 'I wanted to show up to our conversation as Customer Zero. Instead of just reading Nebius docs, I put my own $100 prepaid balance "
-    "on Nebius AI Cloud in us-central1, built a modular OpenTofu landing zone for Managed Service for Kubernetes on NVIDIA H200 SXM, pushed 100 "
-    "live inference requests through vLLM to 1,505 tokens/sec, enforced a live PII egress firewall, wired Prometheus/Grafana observability, tore "
-    "it back down to $0, logged 8 concrete product findings, and mapped out exactly what I would change for a Fortune 500 Day-2 production rollout.' "
-    "VOCABULARY CUE: Always lead with 'AI-native, full-stack AI cloud' and 'Managed Service for Kubernetes (MK8s)'."
+    "EXECUTIVE SUMMARY — NEBIUS CUSTOMER ZERO (us-central1, Project NixNet): "
+    "Built from scratch on a personal $100 prepaid balance on Nebius AI Cloud in us-central1 to validate how a regulated enterprise Customer "
+    "transitions from a local sovereign AI box onto Managed Service for Kubernetes (MK8s) running NVIDIA H200 SXM silicon. "
+    "Everything in this deck was provisioned via modular OpenTofu (v1.13.11 + registry.terraform.io/nebius/nebius v0.6.96), benchmarked live "
+    "with 100 vLLM inference requests reaching 1,505.2 tokens/sec, protected by a live Patient ePHI / 42 CFR Part 2 egress firewall and 4-layer "
+    "FinOps guardrails, streamed into Prometheus and Grafana, and cleanly torn back down to 0 active resources ($0 idle spend). "
+    "Interactive portal: https://nebius.nixfred.com | Detailed F1-F8 Findings Sheet: https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit."
 )
 
 
@@ -187,14 +186,14 @@ for (y, h), (num, pillar, col, proof, ref_txt) in zip(rows(5, 1.14, 3.92, gap=0.
     s2.text(ref_txt, x + 8.00, y + 0.18, 0.94, 0.32, size=8.2, font=MONO, bold=True, color=col, align="center", anchor="middle")
 
 s2.notes(
-    "HOW TO USE THIS AGENDA SLIDE IN THE FIRST 2 MINUTES (GROK-VALIDATED PACING): "
-    "Use this slide as your exact agenda with Jerrod and the Hiring Manager. Every single row maps directly to the Remote US Solutions "
-    "Architect Job Description — zero fluff, zero generic resume claims. "
-    "TALK TRACK: 'I structured this entire Customer Zero build around the five things a Nebius US Solutions Architect actually does in the field: "
-    "1) framing hybrid AI economics for regulated Customers, 2) standing up real MK8s + H200 + vLLM + S3 infrastructure with IaC, 3) locking down "
-    "PII and GPU spend before dollar one, 4) feeding crisp reproducible friction back to Product, and 5) knowing exactly what we would architect "
-    "differently when taking a PoC to Fortune 500 production.' "
-    "PAUSE AND ASK: 'Which of these five areas do you want to spend the most time on today?'"
+    "CUSTOMER ZERO ARCHITECTURE OVERVIEW: "
+    "This build is organized around five practical pillars for enterprise AI cloud adoption on Nebius: "
+    "1) Hybrid AI Economics — keeping regulated patient and enterprise data on-prem (Tier 0), bursting spiky workloads to Nebius Token Factory "
+    "(Tier 1), and landing sustained inference on dedicated MK8s H200 SXM (Tier 2). "
+    "2) Hands-On AI Infrastructure — 4-module OpenTofu landing zone (VPC, MK8s v1.36.6, H200 SXM node group with Ubuntu 24.04 + CUDA 13.0, and S3 Object Storage). "
+    "3) Enterprise FinOps & Sovereignty — mandatory runtime TTL guardrails, $100 prepaid hard cap, Infisical vault key hygiene, and 2ms inline ePHI firewall. "
+    "4) Product Feedback Loop — 8 real, reproducible Day-1 onboarding findings (F1-F8) with engineered workarounds and constructive product proposals. "
+    "5) Day-2 Production Roadmap — exact upgrades required to graduate this PoC into a Fortune 500 multi-node deployment."
 )
 
 
@@ -242,14 +241,15 @@ for (y, h), (badge, name, col, speed, cost, meter_frac, desc) in zip(rows(3, 1.1
     bar_meter(s3, x + 0.78, y + 0.84, 5.45, 0.16, meter_frac, col)
 
 s3.notes(
-    "WHY THIS 3-TIER THESIS WINS SA INTERVIEWS: "
-    "Nebius hires Solutions Architects who can land GPU deals AND keep the Customer's regulated data inside the deal. "
-    "TALK TRACK: 'Regulated Customers never move 100% of prompts to cloud on Day 1. Our single OpenAI-compatible router enforces PII sovereignty "
-    "locally on Tier 0 (55 tok/s, $0 egress — we proved an SSN request forced Tier 0 even when the caller explicitly requested H200). Spiky "
-    "non-sensitive traffic belongs on Nebius Token Factory ($0 idle). Once sustained concurrency or large KV-cache wins on unit economics, "
-    "Tier 2 dedicated MK8s on H200 SXM hits 1,505 tok/s.' "
-    "NEBIUS VOCABULARY CUES TO DROP NATURALLY: 'Managed Service for Kubernetes (MK8s)', 'NVIDIA H200 NVLink (141 GB HBM3e, 4.8 TB/s)', "
-    "'Quantum-2 400 Gb/s InfiniBand GPUDirect RDMA', 'Nebius Solutions Library', and 'Soperator (Slurm on K8s)'."
+    "3-TIER HYBRID AI ROUTING ARCHITECTURE: "
+    "Regulated healthcare and enterprise Customers rarely move 100% of inference traffic to the cloud on Day 1. A single OpenAI-compatible router "
+    "solves both data sovereignty and unit economics cleanly: "
+    "Tier 0 (Local Sovereign AI): 128 GB unified-memory local box serving at 55 tok/s with $0 cloud egress. Any prompt containing Patient ePHI, "
+    "MRN identifiers, 42 CFR Part 2 clinical data, or secret keys is intercepted in 2ms and hard-locked on-prem inside the BAA boundary even if the "
+    "caller explicitly requests H200. "
+    "Tier 1 (Nebius Token Factory): Serverless burst layer ($0 idle, pay-per-token) for spiky, de-identified workloads cleared by data protection policy. "
+    "Tier 2 (Nebius MK8s + NVIDIA H200 SXM): Dedicated GPU serving (141 GB HBM3e @ 4.8 TB/s) delivering 1,505.2 tok/s at c=32, with a 3-line "
+    "Terraform upgrade path to 8x H200 HGX + Quantum-2 400 Gb/s InfiniBand GPUDirect RDMA."
 )
 
 
@@ -281,15 +281,14 @@ for (x, w), (ic, head, col, desc) in zip(cols(3, 0.45, 9.1, gap=0.20), pillars):
     s4.text(desc, x + 0.20, y + 0.50, w - 0.34, 0.40, size=9.2, font=BODY, color=C["slate200"], anchor="middle")
 
 s4.notes(
-    "LIVE SCREEN-SHARE MOMENT (GROK-VALIDATED FRAMING): "
-    "Before anyone comments on the WebGL visuals, say this line verbatim: "
-    "'This is the live map of the exact same stack in the next slides. I will show one service, the metric it is bound to, and flip the control "
-    "that changes that metric.' "
-    "DEMO SEQUENCE (2 MINUTES): "
-    "1) On `https://nebius.nixfred.com/#trace-flight`, let Jerrod pick the HIPAA or API-key preset in the PII Firewall Sandbox and watch the "
-    "router block cloud egress while firing a live 3D packet to Tier 0 Local. "
-    "2) Click `Scale: 1x -> 8x H200 + IB` to watch the H200 core surge from 587W to 4,696W in the 3D Celestial Sphere. "
-    "3) Point out the 9-chapter voice-narrated walkthrough so the Hiring Manager can tour the site asynchronously in 3.5 minutes, and leave the 3D Celestial Sphere running on Director Tour behind you during live Q&A."
+    "INTERACTIVE LIVE PORTAL & OBSERVABILITY (https://nebius.nixfred.com): "
+    "The live showcase binds real Nebius H200 telemetry and OpenTofu architecture directly to interactive WebGL2 and Canvas visualizations: "
+    "1) Interactive Patient ePHI / 42 CFR Part 2 Firewall Sandbox (#pii-sandbox): Test clinical ePHI, HIPAA, secret-key, and clean de-identified "
+    "prompts live to see 2ms interception and zero-egress routing to Tier 0 Local. "
+    "2) 3D Celestial Sphere (#topology): Real-time 3D topology around the rented H200 SXM core, with live 1x -> 8x H200 HGX + 400G Quantum-2 "
+    "InfiniBand cluster expansion (7 sibling H200 cores + twin 400G IB rings igniting in 3D). "
+    "3) 3D SYNAPSE Trace Engine (#trace-flight) & Self-Driving Audio Walkthrough: 9 skippable chapters with synchronized visual focus and live "
+    "Prometheus/Grafana metrics at https://grafana.nixfred.com."
 )
 
 
@@ -335,13 +334,14 @@ s5.text(
 )
 
 s5.notes(
-    "ARCHITECTURE WALKTHROUGH (60 SECONDS): Walk left-to-right across the 4 OpenTofu modules. "
-    "Drop two concrete Nebius provider details that prove hands-on depth: "
-    "1) `nebius_mk8s_v1_node_group.parent_id` takes the MK8s Cluster ID, whereas VPC, MK8s cluster, GPU Cluster, PricingPolicy, and Bucket "
-    "all take the Nebius Project ID (`NixNet` in `us-central1`). "
-    "2) Setting `template.os = \"ubuntu24.04\"` + `gpu_settings.drivers_preset = \"cuda13.0\"` brought our 1x H200 SXM node to `Ready` with "
-    "`nvidia.com/gpu: 1` and NVIDIA Driver 580.196.07 in 1 minute 54 seconds. "
-    "3) Point out that `nebius.nixfred.com` also has an animated OpenTofu Apply -> Destroy DAG, Grafana Alloy scrapes the 3-tier router every 15s into Prometheus/Grafana (`grafana.nixfred.com`), and zero secrets are committed to git (all 12 keys backed up in Infisical vault)."
+    "MODULAR OPENTOFU LANDING ZONE (us-central1): "
+    "Four isolated modules provision 5 core Nebius resources cleanly and repeatably: "
+    "1) Provider Hierarchy: `nebius_mk8s_v1_node_group.parent_id` takes the MK8s Cluster ID, whereas VPC, MK8s cluster, GPU Cluster, "
+    "PricingPolicy, and Object Storage Bucket all take the Nebius Project ID (`NixNet` in `us-central1`). "
+    "2) Verified GPU Boot: Explicitly pinning `template.os = \"ubuntu24.04\"` + `gpu_settings.drivers_preset = \"cuda13.0\"` brought the "
+    "1x H200 SXM node to `Ready` with `nvidia.com/gpu: 1` and NVIDIA Driver 580.196.07 in 1 minute 54 seconds. "
+    "3) Observability & Secret Hygiene: Grafana Alloy scrapes the 3-tier router every 15s into Prometheus/Grafana (`grafana.nixfred.com`), "
+    "and zero credentials are committed to git (all 12 keys vaulted in Infisical with strict `chmod 600` local key files)."
 )
 
 
@@ -398,13 +398,14 @@ s6.text("TIER 0 vs TIER 2 SPEEDUP", 6.36, 4.26, 3.05, 0.26, size=10.2, font=TITL
 s6.text("Local 55 tok/s ($0) vs H200 76 -> 1,505 tok/s", 6.36, 4.58, 3.05, 0.34, size=8.8, font=BODY, color=C["slate200"])
 
 s6.notes(
-    "THE MONEY SLIDE (SELF-DEFENDING NUMBERS): "
-    "Every number is measured live on Nebius AI Cloud us-central1 on Dec 12, 2026 (`docs/proofs/h200-full-telemetry.json`). "
-    "TALK TRACK: 'Why does 141 GB HBM3e (143,771 MiB nvidia-smi, 4.8 TB/s) matter in real enterprise serving? Look at the batch curve on 1x H200 SXM "
-    "running Qwen2.5-32B-AWQ on vLLM: single-user speed is 79 tok/s (~$19/1M), and at 32 concurrent users aggregate throughput jumps 19x to "
-    "1,505.2 tok/s (48.8 tok/s per user) while p50 latency stays under 4s and power moves only 489W -> 587W of 700W TDP.' "
-    "PROACTIVE DEFENSE: State upfront that $0.997/1M is GPU $/hr only (excluding MK8s control plane & storage) over a 4.1s closed-loop burst, "
-    "not a 1-hour steady-state `vllm bench`; TTFT (195.2ms) and TPOT (14.71ms) are pod-lifetime means over 100 vLLM requests."
+    "LIVE H200 SXM BENCHMARK METHODOLOGY & ECONOMICS: "
+    "All metrics were measured live on Nebius AI Cloud us-central1 on Dec 12, 2026 (`docs/proofs/h200-full-telemetry.json`) serving "
+    "Qwen2.5-32B-AWQ on vLLM across 100 live requests (17,844 output tokens): "
+    "Single-stream baseline (c=1) delivers 79.0 tok/s (~$18.99 / 1M output tokens). At 32 concurrent streams (c=32), aggregate throughput "
+    "scales 19x to 1,505.2 tok/s (48.8 tok/s per user) while median latency stays under 4s and GPU power moves only 489W -> 587W of 700W TDP, "
+    "backed by 141 GB HBM3e (4.8 TB/s bandwidth) holding 126.8 GB of AWQ weights + PagedAttention KV-cache. "
+    "Methodology note: $0.997 / 1M output tokens reflects GPU compute ($5.40/hr) over a 4.1s closed-loop burst excluding MK8s control plane and "
+    "storage; TTFT (195.2ms) and TPOT (14.71ms) are pod-lifetime averages across all 100 vLLM requests."
 )
 
 
@@ -442,14 +443,14 @@ s7.text(
 )
 
 s7.notes(
-    "HOW TO WALK THIS PROOF SLIDE (45 SECONDS): "
-    "This slide removes all doubt that Customer Zero is a real deployment and not slideware. "
-    "Point to the three real Nebius Console captures from Project NixNet (`us-central1`): "
-    "1) Top-left: `customer-zero-mk8s` provisioned via OpenTofu, with the H200 node joining on K8s v1.36.6 in 1m54s. "
-    "2) Top-right: `nixnet-customer-zero-2026` S3 bucket enforcing our 500 GiB quota cap, verified with an end-to-end SigV4 PUT/GET/DELETE of "
-    "the live telemetry JSON (5,631 bytes, SHA-256 verified). "
-    "3) Bottom-left: Nebius Observability tracking the live bucket and cluster alongside our external Prometheus/Grafana stack (`grafana.nixfred.com`). "
-    "4) Bottom-right: The exact `nvidia-smi` telemetry from inside the `vllm-h200` pod — plus clean teardown back to 0 resources and $0 idle spend."
+    "LIVE NEBIUS CONSOLE & SILICON VERIFICATION: "
+    "Direct captures from Project NixNet (`us-central1`) verifying end-to-end execution across compute, storage, and observability: "
+    "1) Managed Service for Kubernetes: `customer-zero-mk8s` provisioned via OpenTofu with the H200 SXM node joining K8s v1.36.6 in 1m54s. "
+    "2) Object Storage: `nixnet-customer-zero-2026` enforcing a 500 GiB quota ceiling, verified with an end-to-end SigV4 PUT 200 / GET 200 / "
+    "DELETE 204 round-trip of the 5,631-byte live telemetry JSON (SHA-256 checksum matched). "
+    "3) Observability: Nebius native bucket and cluster telemetry paired with external Prometheus/Grafana (`grafana.nixfred.com`). "
+    "4) GPU Telemetry & Teardown: `nvidia-smi` inside `vllm-h200` confirmed 141 GB HBM3e, Driver 580.196.07, 35C idle / 587W peak, followed by "
+    "clean `tofu destroy` back to 0 resources and $0 idle spend."
 )
 
 
@@ -511,14 +512,14 @@ s8.text(
 )
 
 s8.notes(
-    "HOW TO PRESENT THE SCALE SWITCH: Emphasize zero re-architecture. "
-    "The exact same OpenTofu repo scales from a $5.40/hr single-GPU validation node to a multi-node HGX H200 + Quantum-2 InfiniBand "
-    "training cluster with a 3-line edit in `terraform.tfvars` — keeping the exact same VPC, MK8s control plane, S3 Object Storage bucket, "
-    "and observability stack untouched. "
-    "Mention the Terraform lifecycle precondition in `modules/gpu-node-group/main.tf`: turning on `enable_infiniband_gpu_cluster = true` "
-    "on `1gpu-16vcpu-200gb` fails fast at plan time before touching the Nebius API. "
-    "TECHNICAL DETAIL TO DROP: Inside an 8x H200 node, GPUs communicate over 4th-gen NVLink/NVSwitch at 900 GB/s per GPU; across nodes, "
-    "ConnectX-7 NICs deliver 400 Gb/s per GPU over Quantum-2 InfiniBand with GPUDirect RDMA (zero CPU bounce) for multi-node NCCL AllReduce."
+    "ZERO RE-ARCHITECTURE SCALE PATH (1x H200 PoC -> 8x H200 HGX + 400G INFINIBAND): "
+    "The same OpenTofu codebase scales from a $5.40/hr single-GPU validation node to a multi-node HGX H200 + Quantum-2 InfiniBand training "
+    "cluster with a 3-line variable change in `terraform.tfvars` — preserving the exact same VPC, MK8s control plane, S3 Object Storage bucket, "
+    "and observability stack. "
+    "Plan-time safety: A Terraform lifecycle precondition in `modules/gpu-node-group/main.tf` blocks `enable_infiniband_gpu_cluster = true` on "
+    "`1gpu-16vcpu-200gb` before touching the Nebius API. "
+    "Interconnect architecture: Intra-node GPUs communicate over 4th-gen NVLink/NVSwitch at 900 GB/s per GPU; inter-node traffic runs over "
+    "ConnectX-7 NICs at 400 Gb/s per GPU on Quantum-2 InfiniBand with GPUDirect RDMA for multi-node NCCL AllReduce."
 )
 
 
@@ -562,13 +563,14 @@ for idx, (st, sub, col) in enumerate(steps_f2):
         s9.icon("arrow-right", sx + 2.02, 4.34, 0.16, color=C["amber"])
 
 s9.notes(
-    "WHY THIS SLIDE EARNS INSTANT RESPECT: Knowing the `nebius_billing_v1_pricing_policy` mutability lock before hitting it in front of a "
-    "Customer proves deep familiarity with Nebius's v1 Billing API and prevents a mid-demo `FAILED_PRECONDITION` surprise. "
-    "EXPLAINING SPOT TO CUSTOMERS: Nebius provider v0.6.96 cleanly separates `on_demand`, `follows_spot_price`, and `spot_pricing_policy` "
-    "(mutually exclusive blocks on `nebius_mk8s_v1_node_group.template`). When a Customer supplies a max price cap, our module creates "
-    "`nebius_billing_v1_pricing_policy` and wires its ID into the node group automatically. If market spot exceeds the cap, Nebius preempts "
-    "cleanly instead of blowing the budget — ideal for checkpointed training with Kueue or torch-elastic, while keeping on-demand for live demos. "
-    "Our cost-guard automatically uses your max price cap as the worst-case ceiling in `make plan` and `make apply`."
+    "PREEMPTIBLE SPOT PRICING & F2 MUTABILITY LOCK WORKFLOW: "
+    "Nebius provider v0.6.96 separates `on_demand`, `follows_spot_price`, and `spot_pricing_policy` as mutually exclusive blocks on "
+    "`nebius_mk8s_v1_node_group.template`. When a Customer provides a max price cap, the module provisions `nebius_billing_v1_pricing_policy` "
+    "and wires its ID into the node group automatically. If market spot exceeds the cap, Nebius preempts cleanly instead of breaching budget — "
+    "well-suited for checkpointed training with Kueue or torch-elastic, while keeping on-demand for interactive inference demos. "
+    "Operational caveat (Finding F2): A PricingPolicy cannot be modified or deleted while `running_vm_count > 0` (`FAILED_PRECONDITION`). "
+    "The documented runbook scales the node group to 0 first, rotates or removes the policy, and scales back up; the cost-guard enforces the "
+    "configured max price cap as the ceiling in `make plan` and `make apply`."
 )
 
 
@@ -611,14 +613,15 @@ s10.text(
 )
 
 s10.notes(
-    "WHY CFOs & PLATFORM LEADS LOVE THIS SLIDE: GPU sprawl is the #1 blocker to approving AI cloud PoCs. "
-    "Walk through how we engineered FinOps protection before spending dollar #1: nobody can sneak an 8x H200 past the estimator via "
-    "`TF_VAR_gpu_preset`, `-var`, `*.auto.tfvars`, or a stale `tfplan.out`, and `make apply` refuses outright without an explicit `HOURS=<n>` "
+    "4-LAYER FINOPS GUARDRAIL ARCHITECTURE ($100 PREPAID CAP): "
+    "Unbounded GPU spend is a primary enterprise objection during AI cloud PoCs. This repository enforces four layers before dollar #1: "
+    "1) Preflight checks verify 600 key permissions and zero git secret leaks. "
+    "2) Anti-bypass estimator blocks `TF_VAR_gpu_*`, `-var`, `*.auto.tfvars`, and stale plans, refusing `make apply` without an explicit `HOURS=<n>` "
     "that fits inside `BUDGET_USD`. "
-    "REAL PROOF POINT FROM OUR OWN RUN: When our Run #2 apply failed halfway through on the `cuda12.8` OS-coupling error (Finding F8), "
-    "our failure-safe guard actually fired in production — detected non-empty state via `tofu state list`, printed a loud warning, armed "
-    "the 1-hour auto-destroy timer automatically, and exited non-zero! "
-    f"Pair this with Slide {deck.ref('diff')} where we show how we replace local systemd-run with a cloud-hosted TTL controller in production."
+    "3) Failure-safe auto-destroy: During Run #2, when apply failed mid-flight on the `cuda12.8` OS-coupling error (Finding F8), the guardrail "
+    "detected non-empty state via `tofu state list`, emitted a loud warning, automatically armed the 1-hour `systemd-run` auto-destroy timer, and "
+    "exited non-zero. "
+    f"4) Production evolution (Slide {deck.ref('diff')}): Replaces workstation-bound local timers (Finding F3) with a cloud-hosted TTL controller."
 )
 
 
@@ -676,13 +679,13 @@ for (y, h), (fid, title, col, desc) in zip(rows(4, 1.14, 3.92, gap=0.14), findin
     s11.text(desc, x + 0.18, y + 0.48, w - 0.30, 0.34, size=9.2, font=BODY, color=C["slate200"], anchor="middle")
 
 s11.notes(
-    "YOUR SECRET WEAPON WITH JERROD & PRODUCT LEADERSHIP: "
-    "Jerrod specifically highlighted closing the feedback loop from Customers back to Nebius Product. Every candidate says 'I love giving "
-    "product feedback.' You brought 8 reproducible, real-world findings (F1-F8) from actual OpenTofu + live H200 MK8s runs — each with a "
-    "clear symptom, clean engineered workaround, and constructive product proposal. "
-    "HIGHLIGHT F7 & F8 SPECIFICALLY: Both came straight from our live H200 SXM deployment — discovering that omitting `drivers_preset` boots "
-    "a driverless node and that setting `drivers_preset` requires explicit `template.os = \"ubuntu24.04\"` + `cuda13.0` on K8s 1.36. "
-    "TONE COACHING: Keep it 100% partner-like and constructive, NEVER complainy. Say: 'None of these stopped us — we engineered clean fixes for all 8 and hit 1,505 tok/s on H200 SXM — and every single one is a high-leverage friction point I would feed straight to Product.'"
+    "PRODUCT FEEDBACK LOG (F1-F8) — CLOSING THE LOOP TO NEBIUS PRODUCT: "
+    "Eight real, reproducible onboarding findings captured directly from live OpenTofu + H200 MK8s runs on us-central1, each paired with an "
+    "engineered workaround and a constructive product proposal. Five are high-impact, low-effort Quick Wins (F1, F5, F6, F7, F8): "
+    "F1 OpenTofu registry mirror | F2 Spot PricingPolicy mutability lock | F3 Cloud-side GPU node-group TTL | F4 Unified Token Factory billing & "
+    "CLI packaging | F5 S3 endpoint https:// scheme standardization | F6 Single-node GPU taint guidance | F7 Default `drivers_preset` on GPU node "
+    "groups | F8 Implicit Ubuntu OS-to-CUDA matrix validation at plan time. "
+    "Full detailed table with repro steps, workarounds, and product proposals: https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit."
 )
 
 
@@ -720,16 +723,15 @@ for (y, h), (dom, poc, prod) in zip(rows(5, 1.58, 3.48, gap=0.09), diffs):
     s12.text(prod, 5.78, y + 0.08, 3.67, h - 0.16, size=9.4, font=BODY, bold=True, color=C["white"], anchor="middle")
 
 s12.notes(
-    "THE PRINCIPAL SOLUTIONS ARCHITECT DIFFERENTIATOR (USE THIS WHEN ASKED 'WHAT WOULD YOU CHANGE?'): "
-    "Junior engineers defend their PoC; Principal SAs proactively call out every PoC shortcut and explain the exact Day-2 production architecture. "
-    "Walk through the 5 concrete upgrades: "
-    "1) TOPOLOGY: Our single-node PoC ran `taints=[]` so Cilium/CoreDNS could schedule, which also caused 6 `kube-system` PDBs to stall node drain "
-    "during destroy until we cleared them. Production ALWAYS separates a small CPU system pool from tainted GPU pools + 3-node HA etcd + DRA. "
-    "2) FINOPS & STATE: Move OpenTofu state to an encrypted Nebius S3 backend with locking, and replace laptop-bound `systemd-run` timers (F3) "
-    "with a cloud-side TTL sweeper. "
-    "3) BENCHMARKS: Graduate from a 4.1s closed-loop burst to a 1-hour steady-state `vllm bench` with full TCO (control plane + disk + S3) "
-    "and a 2-node 8x H200 Quantum-2 InfiniBand `all_reduce_perf` NCCL validation. "
-    "4) SECURITY: Lock MK8s to private endpoint + VPN/Tailscale bastion + in-cluster gateway with OIDC + DCGM GPU metrics."
+    "DAY-2 FORTUNE 500 PRODUCTION ROADMAP (PoC -> ENTERPRISE): "
+    "Five concrete architectural upgrades to graduate this single-node Customer Zero PoC into multi-tenant Fortune 500 production: "
+    "1) Cluster Topology: Separate a dedicated CPU system node pool (for Cilium, CoreDNS, ingress, and Prometheus) from tainted GPU pools "
+    "(`nvidia.com/gpu:NoSchedule`) with 3-node HA etcd and Dynamic Resource Allocation (DRA), eliminating the single-node PDB drain stall seen in PoC. "
+    "2) FinOps & State: Migrate OpenTofu state to an encrypted Nebius S3 backend with state locking, and replace local `systemd-run` timers (F3) "
+    "with a cloud-hosted TTL controller. "
+    "3) Benchmarking: Graduate from a 4.1s closed-loop burst to a 1-hour steady-state `vllm bench` with full TCO accounting and a 2-node 8x H200 "
+    "Quantum-2 InfiniBand `all_reduce_perf` NCCL validation. "
+    "4) Security: Private MK8s API endpoint, bastion/Tailscale access, OIDC gateway auth, and native DCGM GPU telemetry."
 )
 
 
@@ -766,14 +768,13 @@ s13.text(
 )
 
 s13.notes(
-    "CLOSING & Q&A COACHING (FOR FRED): "
-    "End strong, calm, and crisp: 'Everything in this deck is real, repeatable, and torn down to $0 idle. I built it the way I would onboard "
-    "a Fortune 500 Customer onto Nebius AI Cloud on Day 1: sovereign PII boundaries, proven H200 SXM economics, hard FinOps controls, a "
-    "constructive feedback loop back to Product, and a clear Day-2 production roadmap. Where would you like to dive deepest next?' "
-    "IF ASKED ABOUT INFINIBAND FABRICS: `us-central1-a` is the H200 NVLink fabric (`us-central1-b` is B200) — always confirm active project "
-    "fabric quota before provisioning multi-node 8x H200 clusters. "
-    "IF ASKED ABOUT SECURITY & COMPLIANCE: Point to zero secrets in git, `chmod 600` local key files, Infisical vault backup (12 keys SHA-256 "
-    "verified), `make preflight` automated secret-leak checks, and our live Tier 0 PII regex hard-lock preventing sensitive data egress."
+    "NEXT STEPS & TECHNICAL APPENDIX: "
+    "All resources from this Customer Zero deployment are repeatable via OpenTofu and verified torn down to $0 idle spend. "
+    "InfiniBand Fabric Note: In `us-central1`, `us-central1-a` serves the H200 NVLink fabric (`us-central1-b` serves B200); always confirm active "
+    "project fabric quota before provisioning multi-node 8x H200 clusters. "
+    "Security & Compliance Summary: Zero credentials in git, `chmod 600` local key files, Infisical vault backup (12 keys SHA-256 verified), "
+    "`make preflight` automated secret-leak checks, and a live 2ms Tier 0 Patient ePHI / 42 CFR Part 2 firewall enforcing zero cloud egress. "
+    "Live Portal: https://nebius.nixfred.com | Findings Sheet: https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit | Contact: frednix@gmail.com."
 )
 
 out_path = ROOT / "nebius-customer-zero-demo-playbook.pptx"
