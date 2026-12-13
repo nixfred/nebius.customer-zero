@@ -788,10 +788,16 @@ input[type="range"] {
 }
 .topo-stage.is-fullscreen .topo-viewport,
 .topo-stage:fullscreen .topo-viewport,
-.topo-stage:-webkit-full-screen .topo-viewport {
+.topo-stage:-webkit-full-screen .topo-viewport,
+.topo-stage.is-fullscreen .sg-viewport,
+.topo-stage:fullscreen .sg-viewport,
+.topo-stage:-webkit-full-screen .sg-viewport,
+.topo-stage.is-fullscreen .dna-viewport,
+.topo-stage:fullscreen .dna-viewport,
+.topo-stage:-webkit-full-screen .dna-viewport {
   flex: 1 1 100%;
   width: 100vw;
-  height: 100dvh;
+  height: 100dvh !important;
   min-height: 0;
 }
 .topo-stage.is-fullscreen .topo-dock,
