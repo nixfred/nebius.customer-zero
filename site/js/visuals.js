@@ -463,6 +463,7 @@
         ctx.restore();
 
         // X-axis concurrency + p50
+        ctx.textAlign = 'center';
         ctx.fillStyle = (isFocused || isHov) ? barCol : '#cbd5e1';
         ctx.font = `${isFocused ? '800 12px' : '700 11px'} "JetBrains Mono", monospace`;
         ctx.fillText(d.c, cx, pad.t + ch + 18);
