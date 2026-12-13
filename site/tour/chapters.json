@@ -574,7 +574,7 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 41.4,
+      "durationSec": 45.87,
       "beats": [
         {
           "atSec": 0,
@@ -586,7 +586,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.9,
+          "atSec": 26.3,
           "target": "#btn-live-slides",
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
@@ -595,7 +595,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight concrete, reproducible findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, live H200 benchmarks, and Day-2 roadmap. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. I'd be happy to send all eight over to the right folks at Nebius. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, live H200 benchmarks, and Day-2 roadmap. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
     }
   ]
 }
