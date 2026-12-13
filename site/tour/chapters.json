@@ -22,23 +22,33 @@
           "bubblePos": "bottom-right"
         },
         {
-          "atSec": 14.0,
+          "atSec": 19.0,
           "target": "#fabric-canvas",
           "theme": "amber",
           "kicker": "TIER 0 // ON-PREM SOVEREIGN",
           "title": "PII Prompts Hard-Locked Locally",
-          "note": "Zero bytes leave premise. Regex firewall intercepts SSN/HIPAA/keys.",
-          "click": "#btn-sim-t0",
+          "note": "100% traffic locked on-prem. Zero bytes leave premise.",
+          "fabricTier": "t0",
           "bubblePos": "left"
         },
         {
           "atSec": 26.0,
           "target": "#fabric-canvas",
           "theme": "cyan",
-          "kicker": "TIER 1 -> TIER 2 // HYBRID BURST",
-          "title": "Token Factory Burst -> Dedicated H200 SXM",
-          "note": "Pay-per-token burst, then 1,505 tok/s dedicated MK8s when volume wins.",
-          "click": "#btn-sim-t2",
+          "kicker": "TIER 1 // NEBIUS TOKEN FACTORY",
+          "title": "Serverless Burst ($0 Idle, Pay-Per-Token)",
+          "note": "Spiky non-sensitive inference floods Token Factory on demand.",
+          "fabricTier": "t1",
+          "bubblePos": "left"
+        },
+        {
+          "atSec": 31.5,
+          "target": "#fabric-canvas",
+          "theme": "lime",
+          "kicker": "TIER 2 // DEDICATED MK8s H200 SXM",
+          "title": "Sustained Volume -> 1,505 tok/s ($0.997 / 1M)",
+          "note": "Dedicated H200 SXM wins on unit economics when concurrency scales.",
+          "fabricTier": "t2",
           "bubblePos": "left"
         }
       ],

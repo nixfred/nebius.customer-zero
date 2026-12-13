@@ -69,7 +69,9 @@
     onDemandPerGpu: 5.40,
     spotCapPerGpu: 2.50,
     hostRebooted: false,
+    focusTier: null,
     packets: [],
+    impacts: [],
     counts: { t0: 142, t1: 0, t2: 64 },
     frame: 0,
   };
@@ -165,13 +167,15 @@
     }
   }
 
-  function spawnPacket(tier, burst = 4) {
+  function spawnPacket(tier, burst = 6) {
     const colors = { t0: '#ffb347', t1: '#38bdf8', t2: '#a3e635' };
     for (let i = 0; i < burst; i++) {
       state.packets.push({
         tier,
-        t: -i * 0.14,
-        speed: 0.018 + Math.random() * 0.006,
+        t: -i * 0.065,
+        speed: 0.022 + Math.random() * 0.014,
+        lane: (Math.random() - 0.5) * 9,
+        size: 2.6 + Math.random() * 2.1,
         color: colors[tier],
       });
     }
@@ -179,7 +183,16 @@
     syncUI();
   }
 
-  // ── 4. CANVAS RENDERER ────────────────────────────────────────────────────
+  window.setFabricFocusTier = (tier) => {
+    state.focusTier = tier || null;
+    if (tier) {
+      // Clear stale packets from other tiers so the voice-locked stream is unmistakable immediately
+      state.packets = state.packets.filter((p) => p.tier === tier);
+      spawnPacket(tier, 18);
+    }
+  };
+
+  // ── 4. CYBERPUNK 3-TIER PLASMA FABRIC RENDERER ────────────────────────────
   const fCanvas = document.getElementById('fabric-canvas');
   const fctx = fCanvas ? fCanvas.getContext('2d') : null;
 
@@ -194,45 +207,109 @@
     resizeFabric();
     window.addEventListener('resize', resizeFabric);
 
-    // Ambient traffic only on active tiers (T0 local + T2 MK8s; T1 is parked until preview clicked)
+    // High-volume data engine: 100% voice-locked when focusTier is set, rich multi-tier ambient otherwise
     setInterval(() => {
-      spawnPacket(Math.random() < 0.55 ? 't0' : 't2', 1);
-    }, 1700);
+      if (state.focusTier) {
+        spawnPacket(state.focusTier, 3);
+      } else {
+        spawnPacket(Math.random() < 0.52 ? 't0' : 't2', 2);
+      }
+    }, 180);
 
-    const drawNode = (x, y, w, h, border, glow, title, sub, badge, dashed = false) => {
-      fctx.save();
-      fctx.shadowColor = glow;
-      fctx.shadowBlur = dashed ? 8 : 18;
-      fctx.fillStyle = dashed ? 'rgba(10, 15, 28, 0.72)' : 'rgba(10, 15, 28, 0.92)';
-      fctx.strokeStyle = border;
-      fctx.lineWidth = 1.5;
-      if (dashed) fctx.setLineDash([5, 4]);
+    const drawChamferRect = (x, y, w, h, cut = 9) => {
       fctx.beginPath();
-      fctx.roundRect(x, y, w, h, 10);
+      fctx.moveTo(x + cut, y);
+      fctx.lineTo(x + w - cut, y);
+      fctx.lineTo(x + w, y + cut);
+      fctx.lineTo(x + w, y + h - cut);
+      fctx.lineTo(x + w - cut, y + h);
+      fctx.lineTo(x + cut, y + h);
+      fctx.lineTo(x, y + h - cut);
+      fctx.lineTo(x, y + cut);
+      fctx.closePath();
+    };
+
+    const drawNode = (x, y, w, h, border, glow, title, sub, badge, opts = {}) => {
+      const { dashed = false, focused = false, dimmed = false, rate = '', util = 0.6 } = opts;
+      fctx.save();
+      fctx.globalAlpha = dimmed ? 0.36 : 1;
+      fctx.shadowColor = glow;
+      fctx.shadowBlur = focused ? 30 : (dashed ? 8 : 16);
+      const grad = fctx.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, focused ? 'rgba(18, 29, 52, 0.98)' : 'rgba(9, 15, 29, 0.94)');
+      grad.addColorStop(1, 'rgba(5, 9, 18, 0.98)');
+      fctx.fillStyle = grad;
+      fctx.strokeStyle = border;
+      fctx.lineWidth = focused ? 2.4 : 1.4;
+      if (dashed && !focused) fctx.setLineDash([5, 4]);
+      drawChamferRect(x, y, w, h, 9);
       fctx.fill();
       fctx.stroke();
       fctx.restore();
 
+      // Top energy rail
+      fctx.save();
+      fctx.globalAlpha = dimmed ? 0.25 : 1;
       fctx.fillStyle = border;
-      fctx.font = '700 10px "JetBrains Mono", monospace';
-      fctx.fillText(badge, x + 12, y + 18);
+      fctx.fillRect(x + 12, y + 1, w - 24, focused ? 3 : 2);
 
-      fctx.fillStyle = '#eef3fb';
+      // Pulsing status LED
+      const pulse = 0.55 + 0.45 * Math.sin(state.frame * (focused ? 0.18 : 0.08));
+      fctx.fillStyle = border;
+      fctx.globalAlpha = dimmed ? 0.25 : pulse;
+      fctx.beginPath();
+      fctx.arc(x + 14, y + 15, focused ? 4 : 3, 0, Math.PI * 2);
+      fctx.fill();
+
+      fctx.globalAlpha = dimmed ? 0.40 : 1;
+      fctx.fillStyle = border;
+      fctx.font = '700 9.5px "JetBrains Mono", monospace';
+      fctx.fillText(badge, x + 23, y + 18);
+
+      if (rate) {
+        fctx.textAlign = 'right';
+        fctx.fillStyle = focused ? '#ffffff' : border;
+        fctx.font = '700 9.5px "JetBrains Mono", monospace';
+        fctx.fillText(rate, x + w - 12, y + 18);
+        fctx.textAlign = 'left';
+      }
+
+      fctx.fillStyle = '#f8fafc';
       fctx.font = '700 13px "Kanit", sans-serif';
       fctx.fillText(title, x + 12, y + 36);
 
-      fctx.fillStyle = '#9eb0c9';
-      fctx.font = '400 10.5px "IBM Plex Sans", sans-serif';
-      fctx.fillText(sub, x + 12, y + 53);
+      fctx.fillStyle = focused ? '#e2e8f0' : '#9eb0c9';
+      fctx.font = '500 10px "IBM Plex Sans", sans-serif';
+      fctx.fillText(sub, x + 12, y + 51);
+
+      // Live throughput meter strip inside card
+      if (h <= 76) {
+        const mw = w - 24;
+        const liveUtil = Math.max(0.08, Math.min(1, util + Math.sin(state.frame * 0.14) * (focused ? 0.12 : 0.04)));
+        fctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+        fctx.fillRect(x + 12, y + h - 8, mw, 3.5);
+        fctx.fillStyle = border;
+        fctx.fillRect(x + 12, y + h - 8, mw * (focused ? Math.max(0.78, liveUtil) : liveUtil), 3.5);
+      }
+      fctx.restore();
     };
 
-    const drawCurve = (x1, y1, x2, y2, color, dashed = false) => {
+    const drawCurve = (x1, y1, x2, y2, color, dashed = false, focused = false, dimmed = false) => {
       const cx1 = x1 + (x2 - x1) * 0.5;
+      // Outer plasma aura
       fctx.save();
       fctx.strokeStyle = color;
-      fctx.lineWidth = dashed ? 1.3 : 2.1;
-      fctx.globalAlpha = dashed ? 0.30 : 0.55;
-      if (dashed) fctx.setLineDash([5, 5]);
+      fctx.lineWidth = focused ? 10 : (dashed ? 2 : 5);
+      fctx.globalAlpha = dimmed ? 0.04 : (focused ? 0.24 : 0.10);
+      fctx.beginPath();
+      fctx.moveTo(x1, y1);
+      fctx.bezierCurveTo(cx1, y1, cx1, y2, x2, y2);
+      fctx.stroke();
+
+      // Core fiber conduit
+      fctx.lineWidth = focused ? 3.0 : (dashed ? 1.3 : 1.9);
+      fctx.globalAlpha = dimmed ? 0.14 : (focused ? 0.92 : (dashed ? 0.34 : 0.58));
+      if (dashed && !focused) fctx.setLineDash([5, 5]);
       fctx.beginPath();
       fctx.moveTo(x1, y1);
       fctx.bezierCurveTo(cx1, y1, cx1, y2, x2, y2);
@@ -255,108 +332,173 @@
       const H = 360;
       fctx.clearRect(0, 0, W, H);
 
-      fctx.strokeStyle = 'rgba(255,255,255,0.03)';
+      // Blueprint grid + sweeping holographic scanline
+      fctx.strokeStyle = 'rgba(56,189,248,0.05)';
       fctx.lineWidth = 1;
-      for (let gx = 0; gx < W; gx += 36) { fctx.beginPath(); fctx.moveTo(gx, 0); fctx.lineTo(gx, H); fctx.stroke(); }
-      for (let gy = 0; gy < H; gy += 36) { fctx.beginPath(); fctx.moveTo(0, gy); fctx.lineTo(W, gy); fctx.stroke(); }
+      for (let gx = 0; gx < W; gx += 32) { fctx.beginPath(); fctx.moveTo(gx, 0); fctx.lineTo(gx, H); fctx.stroke(); }
+      for (let gy = 0; gy < H; gy += 32) { fctx.beginPath(); fctx.moveTo(0, gy); fctx.lineTo(W, gy); fctx.stroke(); }
 
-      const routerX = 24;
-      const routerY = H / 2 - 42;
-      const routerW = Math.min(176, W * 0.28);
-      const routerH = 84;
+      const scanX = ((state.frame * 2.2) % (W + 140)) - 70;
+      const scanG = fctx.createLinearGradient(scanX - 50, 0, scanX + 50, 0);
+      scanG.addColorStop(0, 'rgba(56,189,248,0)');
+      scanG.addColorStop(0.5, 'rgba(56,189,248,0.07)');
+      scanG.addColorStop(1, 'rgba(56,189,248,0)');
+      fctx.fillStyle = scanG;
+      fctx.fillRect(scanX - 50, 0, 100, H);
+
+      const routerX = 20;
+      const routerY = H / 2 - 46;
+      const routerW = Math.min(182, W * 0.29);
+      const routerH = 92;
       const srcX = routerX + routerW;
       const srcY = routerY + routerH / 2;
 
-      const destW = Math.min(242, W * 0.40);
-      const destX = W - destW - 22;
+      const destW = Math.min(256, W * 0.42);
+      const destX = W - destW - 18;
 
-      const t0Y = 26;
-      const t1Y = 128;
-      const t2Y = 230;
+      const t0Y = 22;
+      const t1Y = 122;
+      const t2Y = 222;
 
       const is8x = state.gpus === 8;
       const t2Color = state.hostRebooted ? '#f87171' : '#a3e635';
+      const ft = state.focusTier;
 
-      drawCurve(srcX, srcY, destX, t0Y + 34, '#ffb347', false);
-      drawCurve(srcX, srcY, destX, t1Y + 34, '#38bdf8', true);
-      drawCurve(srcX, srcY, destX, t2Y + 48, t2Color, false);
+      // Active tier ambient radial glow pool
+      if (ft) {
+        const fy = ft === 't0' ? t0Y + 36 : ft === 't1' ? t1Y + 36 : t2Y + 52;
+        const fc = ft === 't0' ? '#ffb347' : ft === 't1' ? '#38bdf8' : t2Color;
+        const rad = fctx.createRadialGradient(destX + destW * 0.5, fy, 12, destX + destW * 0.5, fy, 175);
+        rad.addColorStop(0, `${fc}28`);
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        fctx.fillStyle = rad;
+        fctx.beginPath(); fctx.arc(destX + destW * 0.5, fy, 175, 0, Math.PI * 2); fctx.fill();
+      }
 
-      state.packets = state.packets.filter((p) => p.t <= 1.02);
-      for (const p of state.packets) {
-        p.t += p.speed;
-        if (p.t < 0 || p.t > 1) continue;
-        const ty = p.tier === 't0' ? t0Y + 34 : p.tier === 't1' ? t1Y + 34 : t2Y + 48;
-        const pt = bezierPoint(p.t, srcX, srcY, destX, ty);
+      drawCurve(srcX, srcY, destX, t0Y + 36, '#ffb347', false, ft === 't0', Boolean(ft && ft !== 't0'));
+      drawCurve(srcX, srcY, destX, t1Y + 36, '#38bdf8', true,  ft === 't1', Boolean(ft && ft !== 't1'));
+      drawCurve(srcX, srcY, destX, t2Y + 52, t2Color,   false, ft === 't2', Boolean(ft && ft !== 't2'));
+
+      // Arrival shockwave impacts
+      for (let i = state.impacts.length - 1; i >= 0; i--) {
+        const im = state.impacts[i];
+        im.r += 1.6;
+        im.a *= 0.91;
+        if (im.a < 0.03) { state.impacts.splice(i, 1); continue; }
         fctx.save();
-        fctx.shadowColor = p.color;
-        fctx.shadowBlur = 14;
-        fctx.fillStyle = p.color;
-        fctx.beginPath();
-        fctx.arc(pt.x, pt.y, 4.2, 0, Math.PI * 2);
-        fctx.fill();
+        fctx.strokeStyle = im.color;
+        fctx.globalAlpha = im.a;
+        fctx.lineWidth = 1.8;
+        fctx.beginPath(); fctx.arc(im.x, im.y, im.r, 0, Math.PI * 2); fctx.stroke();
         fctx.restore();
       }
 
+      // High-density comet-tail photon packets
+      const nextPackets = [];
+      for (const p of state.packets) {
+        p.t += p.speed;
+        const ty = p.tier === 't0' ? t0Y + 36 : p.tier === 't1' ? t1Y + 36 : t2Y + 52;
+        if (p.t >= 1) {
+          if (state.impacts.length < 18) {
+            state.impacts.push({ x: destX, y: ty + p.lane * 0.4, r: 4, a: 0.72, color: p.color });
+          }
+          continue;
+        }
+        nextPackets.push(p);
+        if (p.t < 0) continue;
+
+        // 5-segment glowing comet tail
+        for (let s = 4; s >= 0; s--) {
+          const tu = Math.max(0, p.t - s * 0.024);
+          const pt = bezierPoint(tu, srcX, srcY, destX, ty);
+          const py = pt.y + p.lane * Math.sin(tu * Math.PI);
+          fctx.save();
+          fctx.fillStyle = s === 0 ? '#ffffff' : p.color;
+          fctx.globalAlpha = s === 0 ? 1 : (0.62 - s * 0.12);
+          if (s === 0) {
+            fctx.shadowColor = p.color;
+            fctx.shadowBlur = 14;
+          }
+          fctx.beginPath();
+          fctx.arc(pt.x, py, s === 0 ? p.size : Math.max(1, p.size - s * 0.42), 0, Math.PI * 2);
+          fctx.fill();
+          fctx.restore();
+        }
+      }
+      state.packets = nextPackets;
+
       drawNode(
         routerX, routerY, routerW, routerH,
-        '#5ef2c0', 'rgba(94, 242, 192, 0.30)',
+        '#5ef2c0', 'rgba(94, 242, 192, 0.36)',
         'NixNet AI Router',
-        'Single OpenAI-compat API',
-        'INGRESS // POLICY'
+        '2ms PII Firewall + Policy',
+        'INGRESS // API',
+        { focused: Boolean(ft), rate: ft ? ft.toUpperCase() + ' LOCK' : 'LIVE', util: 0.72 }
       );
 
       drawNode(
-        destX, t0Y, destW, 68,
-        '#ffb347', 'rgba(255, 179, 71, 0.28)',
+        destX, t0Y, destW, 72,
+        '#ffb347', 'rgba(255, 179, 71, 0.34)',
         'Tier 0: Local hex (128 GB)',
-        'PII / Sensitive stays 100% on-prem',
-        'SOVEREIGN // $0 EGRESS'
+        'PII / Sensitive locked 100% on-prem',
+        'SOVEREIGN // $0 EGRESS',
+        { focused: ft === 't0', dimmed: Boolean(ft && ft !== 't0'), rate: '55 tok/s', util: 0.44 }
       );
 
       drawNode(
-        destX, t1Y, destW, 68,
-        '#38bdf8', 'rgba(56, 189, 248, 0.18)',
+        destX, t1Y, destW, 72,
+        '#38bdf8', 'rgba(56, 189, 248, 0.30)',
         'Tier 1: Nebius Token Factory',
         'Serverless burst ($0 idle, pay/token)',
-        'PARKED // SEPARATE BILLING',
-        true
+        ft === 't1' ? 'SERVERLESS BURST LIVE' : 'BURST // $0 IDLE',
+        { dashed: true, focused: ft === 't1', dimmed: Boolean(ft && ft !== 't1'), rate: 'BURST', util: 0.25 }
       );
 
       drawNode(
-        destX, t2Y, destW, 102,
-        t2Color, state.hostRebooted ? 'rgba(248, 113, 113, 0.45)' : 'rgba(163, 230, 53, 0.35)',
+        destX, t2Y, destW, 108,
+        t2Color, state.hostRebooted ? 'rgba(248, 113, 113, 0.48)' : 'rgba(163, 230, 53, 0.40)',
         is8x ? `Tier 2: MK8s 8x H200 (x${state.nodes})` : `Tier 2: MK8s 1x H200 (x${state.nodes})`,
         state.hostRebooted
           ? 'HOST REBOOTED — TIMER GONE, BILLING LIVE!'
           : (is8x ? 'Quantum-2 400 Gb/s IB + NVSwitch' : `141 GB HBM3e ($${(state.spot ? 2.5 : 5.4).toFixed(2)}/GPU-hr)`),
-        state.hostRebooted ? 'FINDING F3 // NO CLOUD TTL' : (is8x ? 'us-central1-a // RDMA MESH' : 'us-central1 // PLAN: 5 TO ADD')
+        state.hostRebooted ? 'FINDING F3 // NO CLOUD TTL' : (is8x ? 'us-central1-a // RDMA MESH' : 'us-central1 // H200 SXM'),
+        { focused: ft === 't2', dimmed: Boolean(ft && ft !== 't2'), rate: '1,505 tok/s', util: 0.92 }
       );
 
       const chipCount = is8x ? 8 : 1;
-      const chipY = t2Y + 66;
-      const chipW = is8x ? Math.floor((destW - 24 - 7 * 4) / 8) : 54;
+      const chipY = t2Y + 68;
+      const chipW = is8x ? Math.floor((destW - 24 - 7 * 4) / 8) : 64;
+      fctx.save();
+      fctx.globalAlpha = (ft && ft !== 't2') ? 0.32 : 1;
       for (let i = 0; i < chipCount; i++) {
         const cx = destX + 12 + i * (chipW + 4);
-        const pulse = 0.55 + 0.45 * Math.sin(state.frame * 0.08 + i * 0.7);
+        const pulse = 0.55 + 0.45 * Math.sin(state.frame * (ft === 't2' ? 0.18 : 0.08) + i * 0.7);
         fctx.fillStyle = state.hostRebooted
           ? `rgba(248, 113, 113, ${0.28 + pulse * 0.45})`
-          : `rgba(163, 230, 53, ${0.22 + pulse * 0.45})`;
+          : `rgba(163, 230, 53, ${0.24 + pulse * 0.50})`;
         fctx.strokeStyle = t2Color;
-        fctx.lineWidth = 1;
+        fctx.lineWidth = 1.2;
         fctx.beginPath();
-        fctx.roundRect(cx, chipY, chipW, 22, 4);
+        fctx.roundRect(cx, chipY, chipW, 24, 5);
         fctx.fill();
         fctx.stroke();
+
+        if (!is8x) {
+          fctx.fillStyle = '#071108';
+          fctx.font = '800 9px "JetBrains Mono", monospace';
+          fctx.fillText('H200', cx + 18, chipY + 15);
+        }
 
         if (is8x && i < 7) {
           fctx.strokeStyle = `rgba(167, 139, 250, ${0.5 + pulse * 0.5})`;
           fctx.lineWidth = 2;
           fctx.beginPath();
-          fctx.moveTo(cx + chipW, chipY + 11);
-          fctx.lineTo(cx + chipW + 4, chipY + 11);
+          fctx.moveTo(cx + chipW, chipY + 12);
+          fctx.lineTo(cx + chipW + 4, chipY + 12);
           fctx.stroke();
         }
       }
+      fctx.restore();
 
       requestAnimationFrame(renderFabric);
     };
@@ -366,9 +508,9 @@
   }
 
   // Wire all interactive controls to the ONE shared state
-  document.getElementById('btn-sim-t0')?.addEventListener('click', () => spawnPacket('t0', 5));
-  document.getElementById('btn-sim-t1')?.addEventListener('click', () => spawnPacket('t1', 5));
-  document.getElementById('btn-sim-t2')?.addEventListener('click', () => spawnPacket('t2', 5));
+  document.getElementById('btn-sim-t0')?.addEventListener('click', () => spawnPacket('t0', 18));
+  document.getElementById('btn-sim-t1')?.addEventListener('click', () => spawnPacket('t1', 18));
+  document.getElementById('btn-sim-t2')?.addEventListener('click', () => spawnPacket('t2', 18));
 
   btnScale?.addEventListener('click', () => {
     const next8x = state.gpus !== 8;

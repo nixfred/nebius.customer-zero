@@ -242,6 +242,9 @@
     if (kEl) { kEl.textContent = beat.kicker || ''; kEl.style.color = pal.hex; }
     if (tEl) tEl.textContent = beat.title || '';
     if (nEl) nEl.textContent = beat.note ? `— ${beat.note}` : '';
+    if (typeof window.setFabricFocusTier === 'function') {
+      window.setFabricFocusTier(beat.fabricTier || null);
+    }
   }
 
   function renderFrame() {
@@ -416,6 +419,7 @@
     state.pausedByUser = false;
     state.ringRect = null;
     document.body.classList.remove('fred-tour-running');
+    if (typeof window.setFabricFocusTier === 'function') window.setFabricFocusTier(null);
     if (state.audio) {
       state.audio.pause();
       state.audio.onended = null;
