@@ -118,8 +118,8 @@
       btnReboot.style.background = state.hostRebooted ? 'rgba(248,113,113,0.22)' : 'rgba(255,255,255,0.04)';
     }
 
-    // Sync preset buttons
-    document.querySelectorAll('[data-preset]').forEach((b) => {
+    // Sync GPU preset buttons only (never match 3D camera presets!)
+    document.querySelectorAll('[data-preset][data-gpus]').forEach((b) => {
       b.classList.toggle('selected', b.dataset.preset === state.preset);
     });
 
@@ -525,10 +525,12 @@
     syncUI();
   });
 
-  document.querySelectorAll('[data-preset]').forEach((btn) => {
+  document.querySelectorAll('[data-preset][data-gpus]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      const g = Number(btn.dataset.gpus);
+      if (!Number.isFinite(g) || g <= 0) return;
       state.preset = btn.dataset.preset;
-      state.gpus = Number(btn.dataset.gpus);
+      state.gpus = g;
       syncUI();
       spawnPacket('t2', 4);
     });
@@ -730,7 +732,7 @@
     }, 2500);
 
     // Re-sync 3D sphere immediately when 1x <-> 8x H200 or F3 Reboot toggles fire
-    document.querySelectorAll('#btn-toggle-scale, #btn-sim-reboot, [data-preset]').forEach((el) => {
+    document.querySelectorAll('#btn-toggle-scale, #btn-sim-reboot, [data-preset][data-gpus]').forEach((el) => {
       el.addEventListener('click', () => setTimeout(() => {
         pushTopoUpdate(topoTick + 1);
         if (webglTopo && typeof webglTopo.setScale8x === 'function') {

@@ -26,7 +26,7 @@
   if (finCanvas) {
     let t = 0;
     const readFinState = () => {
-      const presetBtn = document.querySelector('[data-preset].selected');
+      const presetBtn = document.querySelector('[data-preset][data-gpus].selected');
       const priceBtn = document.querySelector('[data-pricing].selected');
       const gpus = Number(presetBtn?.dataset.gpus || 1);
       const pricing = priceBtn?.dataset.pricing || 'ondemand';

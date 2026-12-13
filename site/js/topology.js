@@ -1644,7 +1644,7 @@
       });
       const spokePos = new Float32Array(7 * 2 * 3); // 7 radial 400G IB spokes from sun to sibling cores
       const spokeGeo = new THREE.BufferGeometry();
-      spokeGeo.setAttribute('position', new THREE.BufferAttribute(spokePos, 3));
+      spokeGeo.setAttribute('position', new THREE.Float32BufferAttribute(spokePos, 3));
       const ibSpokeLines = new THREE.LineSegments(spokeGeo, spokeMat);
       hgx8Group.add(ibSpokeLines);
 
