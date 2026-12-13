@@ -736,6 +736,42 @@
           "title": "Click Open Live Google Slides Deck (v2.1)",
           "note": "21 dark slides (incl. 1 technical slide per finding) \u00b7 nixfred.com \u00b7 frednix@gmail.com",
           "bubblePos": "top-left"
+        },
+        {
+          "atSec": 51.3,
+          "target": "#btn-toggle-scale",
+          "theme": "violet",
+          "kicker": "TRY THIS #1 // 3D PLANET TOPOLOGY + 8x IB",
+          "title": "Spin the 3D Sphere & Flip the 8x H200 Scale Switch",
+          "note": "Right here: click to ignite 7 sibling H200 cores + 400G Quantum-2 IB rings.",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 57.0,
+          "target": "#pii-sandbox",
+          "theme": "red",
+          "kicker": "TRY THIS #2 // 2ms PRIVACY FIREWALL SANDBOX",
+          "title": "Drop a Test Patient Record or API Key Right Here",
+          "note": "Watch cloud egress get hard-blocked to Tier 0 Local in 2 milliseconds.",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 64.8,
+          "target": "#btn-sim-reboot",
+          "theme": "cyan",
+          "kicker": "TRY THIS #3 // $100 FINOPS GUARD + REBOOT SIM",
+          "title": "Drag the FinOps Sliders & Click Simulate Host Reboot",
+          "note": "Watch the guarded burn curve vs an unguarded host reboot breach.",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 69.0,
+          "target": "#btn-live-slides",
+          "theme": "lime",
+          "kicker": "THANKS FOR TAKING THE WALKTHROUGH",
+          "title": "nixfred.com \u00b7 frednix@gmail.com \u00b7 Google Slides (v2.1)",
+          "note": "Post-tour quick-jump launcher opens automatically in a moment.",
+          "bubblePos": "top-left"
         }
       ],
       "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. All eight findings have their own technical deep-dive slide in the deck and are tracked in the Google Sheet linked right here for Nebius devs to update and merge, and I'd be happy to send them over to the right folks at Nebius. Before you go, check out the full presentation right here \u2014 click the Google Slides button I'm pointing to for the architecture infographics, per-finding dev slides, live H200 benchmarks, and Day-2 roadmap. And after this tour wraps up, try three things yourself on the page: spin the 3D planet topology and flip the eight-GPU InfiniBand scale switch, drop a test patient record or API key into the Privacy Firewall Sandbox to watch it block cloud egress in two milliseconds, and drag the hundred-dollar FinOps sliders to simulate a host reboot. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
