@@ -814,14 +814,22 @@
           "bubblePos": "top-left"
         },
         {
+          "atSec": 44.2,
+          "target": "#btn-hero-findings-sheet",
+          "theme": "cyan",
+          "kicker": "ENGINEERING HANDOFF // 8 FINDINGS SHEET",
+          "title": "Click 8 Findings Sheet (F1-F8) Right Beside the Slides",
+          "note": "3-tab Google Sheet with repro steps, dev PR patch specs & live H200 proof.",
+          "bubblePos": "top-left"
+        },
+        {
           "atSec": 51.3,
           "target": "#topo-fullscreen-btn",
           "theme": "violet",
           "kicker": "TRY THIS #1 // 3D H200 & QUANTUM-2 IB UNIVERSE FULL-SCREEN",
           "title": "Launch the 3D Universe Full-Screen & Ignite 8x H200 IB",
-          "note": "Scroll down here to go full-screen and ignite 7 sibling H200 cores + 400G IB rings.",
-          "bubblePos": "top-left",
-          "scrollTo": "#constellation"
+          "note": "Click Fullscreen here and ignite 7 sibling H200 cores + 400G IB rings.",
+          "bubblePos": "top-left"
         },
         {
           "atSec": 57.0,
@@ -839,8 +847,7 @@
           "kicker": "TRY THIS #3 // $100 FINOPS SLIDERS + REBOOT SIM",
           "title": "Drag the FinOps Sliders & Click Simulate Host Reboot",
           "note": "Compare the guarded burn curve vs an unguarded host reboot breach.",
-          "bubblePos": "top-left",
-          "scrollTo": "#finops"
+          "bubblePos": "top-left"
         },
         {
           "atSec": 69.0,

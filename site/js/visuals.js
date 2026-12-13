@@ -59,7 +59,7 @@
       // 1. Top 4 Live FinOps Telemetry Pills
       const saved24 = Math.max(0, hourly * 24 - projected);
       const pills = [
-        { k: 'ACTUAL SPENT TODAY', v: '~$2.50', c: '#a3e635' },
+        { k: 'CURRENT CLOUD STATE', v: '$0 IDLE (TORN DOWN)', c: '#a3e635' },
         { k: 'ACTIVE BUDGET CAP', v: `$${budget.toLocaleString()} HARD CAP`, c: '#38bdf8' },
         {
           k: (rawReboot && cloudTtl) ? 'SAVED BY NEBIUS CLOUD TTL' : 'SAVED vs 24h FORGOTTEN',
