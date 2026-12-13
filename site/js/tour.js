@@ -297,7 +297,7 @@
         arrowGlow.setAttribute('d', d);
       } else {
         ring.style.opacity = '1';
-        const padBot = (beat.target === '.topo-viewport' || beat.target === '.sg-viewport') ? -2 : pad;
+        const padBot = (beat.target === '.topo-viewport' || beat.target === '.sg-viewport' || beat.target === '.dna-viewport') ? -2 : pad;
         const gx = Math.max(8, r.left - pad);
         const gy = Math.max(band.top, r.top - pad);
         const gw = Math.max(50, Math.min(vw - gx - 8, r.width + pad * 2));

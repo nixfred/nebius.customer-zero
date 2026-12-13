@@ -311,12 +311,11 @@
         },
         {
           "atSec": 15.0,
-          "target": "#dna-strand .dna-stage",
+          "target": ".dna-viewport",
           "theme": "lime",
           "kicker": "3D WEBGL2 TELEMETRY GENOME",
           "title": "Every Service Encoded as a Live Double-Helix",
           "note": "RX/InfiniBand vs TX/Grafana strands sized by real throughput and latency.",
-          "scrollTo": "#dna-strand",
           "bubblePos": "top-left"
         }
       ],
@@ -342,7 +341,6 @@
         {
           "atSec": 21.0,
           "target": "#btn-live-slides",
-          "scrollTop": true,
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
           "title": "Click Open Live Google Slides Deck (v2.0)",
