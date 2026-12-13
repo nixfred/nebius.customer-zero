@@ -10,7 +10,7 @@
       "scrollTop": true,
       "section": "#fabric",
       "audio": "audio/tour-01.mp3",
-      "durationSec": 55.25,
+      "durationSec": 55.41,
       "beats": [
         {
           "atSec": 0,
@@ -31,7 +31,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 28.5,
+          "atSec": 29.1,
           "target": "#fabric-canvas",
           "theme": "amber",
           "kicker": "TIER 0 // ON-PREM SOVEREIGN",
@@ -41,7 +41,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 35.0,
+          "atSec": 35.4,
           "target": "#fabric-canvas",
           "theme": "cyan",
           "kicker": "TIER 1 // NEBIUS TOKEN FACTORY",
@@ -51,7 +51,7 @@
           "bubblePos": "left"
         },
         {
-          "atSec": 45.5,
+          "atSec": 45.8,
           "target": "#fabric-canvas",
           "theme": "lime",
           "kicker": "TIER 2 // DEDICATED MK8s H200 SXM",
@@ -61,7 +61,7 @@
           "bubblePos": "left"
         }
       ],
-      "text": "Hi, I'm Fred Nix, an AI Infrastructure Architect who builds sovereign, production-grade GPU systems from bare metal to the cloud. Welcome to Nebius Customer Zero, where I put my own hundred dollar prepaid balance on Nebius AI Cloud in US Central One to prove how a regulated enterprise Customer goes from a local AI box to live NVIDIA H200 SXM silicon. Watch this three-tier fabric right here. In this reference architecture, flagged sensitive prompts route locally to Tier Zero on-prem so they stay off the cloud API. When your data protection policy allows a prompt to go to the cloud, Nebius Token Factory is the design tier for spiky burst traffic, noted as separate billing in Finding F4. And when sustained throughput wins on unit economics, cleared traffic lands straight on dedicated Managed Service for Kubernetes running NVIDIA H200 SXM."
+      "text": "Hi, I'm Fred Nix, an AI Infrastructure Architect who builds sovereign, production-grade GPU systems from bare metal to the cloud. Welcome to Nebius Customer Zero, where I put my own hundred dollar prepaid balance on Nebius AI Cloud in US Central One to prove how a regulated enterprise Customer goes from a local AI box to live NVIDIA H200 SXM silicon. Watch the three-tier fabric I built right here. In my reference architecture, flagged sensitive prompts route locally to Tier Zero on-prem so they stay off the cloud API. When your data protection policy allows a prompt to go to the cloud, Nebius Token Factory is the design tier for spiky burst traffic, noted as separate billing in Finding F4. And when sustained throughput wins on unit economics, cleared traffic lands straight on dedicated Managed Service for Kubernetes running NVIDIA H200 SXM."
     },
     {
       "id": 2,
@@ -69,7 +69,7 @@
       "title": "4 Core Pillars Proven on Real Silicon",
       "section": "#pillars",
       "audio": "audio/tour-02.mp3",
-      "durationSec": 62.59,
+      "durationSec": 62.35,
       "beats": [
         {
           "atSec": 0,
@@ -81,7 +81,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 8.6,
+          "atSec": 8.7,
           "target": "#pillars .jd-card:nth-child(1)",
           "theme": "lime",
           "kicker": "01 // CUSTOMER DISCOVERY",
@@ -99,7 +99,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 43.0,
+          "atSec": 42.7,
           "target": "#pillars .jd-card:nth-child(3)",
           "theme": "amber",
           "kicker": "03 // ENTERPRISE FINOPS",
@@ -108,7 +108,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 53.7,
+          "atSec": 53.5,
           "target": "#pillars .jd-card:nth-child(4)",
           "theme": "violet",
           "kicker": "04 // PRODUCT FEEDBACK LOOP",
@@ -117,7 +117,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Every single one of these four pillars was built end-to-end on my hundred dollar Nebius account and torn back down to zero idle spend. First, Customer Discovery and 3-Tier Hybrid AI Economics: routing flagged sensitive data locally on Tier Zero, designing spiky burst around Token Factory, and landing sustained volume on H200 SXM. Second, Hands-On AI Infrastructure: modular OpenTofu I built with Ubuntu twenty-four oh-four and CUDA thirteen booted a rented Nebius H200 node in one minute fifty-four seconds, pushed fifteen hundred and five tokens per second on vLLM, and passed S3 checksum verification. Third, Enterprise FinOps: my four-layer budget guard, failure-safe auto-destroy timer, twelve Infisical vault keys, and live demo policy router. And fourth, closing the Product Feedback Loop: eight reproducible findings from my live runs, each with an engineered fix and a clean product proposal."
+      "text": "I built every single one of these four pillars end-to-end on my hundred dollar Nebius account and tore it back down to zero idle spend. First, Customer Discovery and 3-Tier Hybrid AI Economics: routing flagged sensitive data locally on Tier Zero, designing spiky burst around Token Factory, and landing sustained volume on H200 SXM. Second, Hands-On AI Infrastructure: modular OpenTofu I built with Ubuntu twenty-four oh-four and CUDA thirteen booted a rented Nebius H200 node in one minute fifty-four seconds, pushed fifteen hundred and five tokens per second on vLLM, and passed S3 checksum verification. Third, Enterprise FinOps: my four-layer budget guard, failure-safe auto-destroy timer, twelve Infisical vault keys, and my live demo policy router. And fourth, closing the Product Feedback Loop: eight reproducible findings from my live runs, each with an engineered fix and a clean product proposal."
     },
     {
       "id": 3,
@@ -441,7 +441,7 @@
       "title": "Interactive PII Egress Firewall Sandbox",
       "section": "#pii-sandbox",
       "audio": "audio/tour-05.mp3",
-      "durationSec": 38.43,
+      "durationSec": 37.56,
       "beats": [
         {
           "atSec": 0,
@@ -453,7 +453,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 10.5,
+          "atSec": 10.7,
           "target": "#pii-verdict",
           "theme": "red",
           "kicker": "PATIENT ePHI FLAGGED // DEMO POLICY ROUTE",
@@ -463,7 +463,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 30.6,
+          "atSec": 29.8,
           "target": "#pii-verdict",
           "theme": "lime",
           "kicker": "DE-IDENTIFIED PROMPT // CLEARED FOR H200",
@@ -473,7 +473,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "This is how you help regulated healthcare and behavioral health Customers evaluate cloud GPUs safely. When a clinical workflow requests H200, but the prompt contains a Medical Record Number or 42 CFR Part 2 clinical text, this demo regex classifier intercepts it immediately and routes it locally to Tier Zero instead of sending it to the cloud. In production, you pair this exact local-first routing pattern with audited DLP and a signed BAA. The moment a de-identified, clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
+      "text": "This is how you help regulated healthcare and behavioral health Customers evaluate cloud GPUs safely. When a clinical workflow requests H200, but the prompt contains a Medical Record Number or 42 CFR Part 2 clinical text, the demo regex classifier I built intercepts it immediately and routes it locally to Tier Zero instead of sending it to the cloud. In production, you pair my local-first routing pattern with audited DLP and a signed BAA. The moment a de-identified, clean inference prompt comes through, it clears straight to Nebius H200 SXM at full speed."
     },
     {
       "id": 7,

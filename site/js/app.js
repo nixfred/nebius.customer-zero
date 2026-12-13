@@ -143,7 +143,7 @@
       if (elVerdictTitle) elVerdictTitle.textContent = 'FINDING F3: HOST REBOOTED | TRANSIENT TIMER LOST!';
       if (elVerdictDesc) {
         elVerdictDesc.textContent =
-          `systemd-run timer vanished on reboot while H200 nodes stayed lit ($${hourly.toFixed(2)}/hr). Click "With Nebius F3 Fix (Cloud TTL)" to see how our proposed cloud-side TTL solves this.`;
+          `systemd-run timer vanished on reboot while H200 nodes stayed lit ($${hourly.toFixed(2)}/hr). Click "With Nebius F3 Fix (Cloud TTL)" to see how my proposed cloud-side TTL solves this.`;
       }
       if (elCmd) elCmd.textContent = '# MANUAL RECOVERY REQUIRED: make destroy   (local timer lost on host reboot)';
     } else if (protectedReboot) {
