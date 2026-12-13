@@ -205,10 +205,10 @@
           "atSec": 20.8,
           "target": ".sg-viewport",
           "theme": "violet",
-          "kicker": "FLIGHT PATH // S3 + PROMETHEUS TELEMETRY",
+          "kicker": "THOUGHT STREAM // S3 + PROMETHEUS TELEMETRY",
           "title": "Verified S3 Artifacts -> Live Grafana Metrics",
-          "note": "Switching to Flight Path mode: end-to-end distributed spans across all 8 nodes.",
-          "click": "#sg-cam-presets [data-sg-mode='flight']",
+          "note": "Steady wide Thought Stream view: end-to-end distributed spans across all 8 nodes.",
+          "click": "#sg-cam-presets [data-sg-mode='thought']",
           "bubblePos": "top-left"
         }
       ],
@@ -370,6 +370,7 @@
           "title": "VPC Network + Private IPv4 Subnet (1.2s)",
           "note": "nebius_vpc_v1_network + subnet feeding MK8s and GPU nodes.",
           "dagFocus": "vpc",
+          "dagFocusMode": "intro",
           "bubblePos": "top-right"
         },
         {
@@ -380,6 +381,7 @@
           "title": "Managed Service for Kubernetes (v1.36.6)",
           "note": "Cilium CNI + auto-generated kubeconfig.",
           "dagFocus": "mk8s",
+          "dagFocusMode": "intro",
           "bubblePos": "top-right"
         },
         {
@@ -390,6 +392,7 @@
           "title": "NVIDIA H200 SXM Node Pool (141 GB HBM3e)",
           "note": "Ubuntu 24.04 + CUDA 13.0 pinned; 1x -> 8x + IB ready.",
           "dagFocus": "h200",
+          "dagFocusMode": "intro",
           "bubblePos": "top-right"
         },
         {
@@ -400,6 +403,16 @@
           "title": "S3-Compatible Object Storage (500 GiB Cap)",
           "note": "nixnet-customer-zero-2026 with hard quota ceiling.",
           "dagFocus": "s3",
+          "dagFocusMode": "intro",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 10.2,
+          "target": "#tofu-dag-canvas",
+          "theme": "cyan",
+          "kicker": "FULL PROVISIONING FLOW ONLINE",
+          "title": "Ubuntu 24.04 + CUDA 13.0 Pinned Across the Stack",
+          "note": "All 5 Nebius resources live and streaming telemetry end-to-end.",
           "bubblePos": "top-right"
         },
         {
@@ -410,6 +423,7 @@
           "title": "H200 SXM Node Online in 1m54s",
           "note": "Driver 580.196.07 + CUDA 13.0 ready for vLLM serving.",
           "dagFocus": "h200",
+          "dagFocusMode": "glow",
           "bubblePos": "top-right"
         },
         {
@@ -420,6 +434,7 @@
           "title": "S3 PUT 200 / GET 200 / DELETE 204 Passed",
           "note": "5,631-byte live telemetry JSON round-trip verified.",
           "dagFocus": "s3",
+          "dagFocusMode": "glow",
           "bubblePos": "top-right"
         },
         {

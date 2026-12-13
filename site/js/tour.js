@@ -249,7 +249,7 @@
       window.setNebiusScale8x(beat.scale8x);
     }
     if (typeof window.setDagFocusNode === 'function') {
-      window.setDagFocusNode(beat.dagFocus || null);
+      window.setDagFocusNode(beat.dagFocus || null, beat.dagFocusMode || 'glow');
     }
   }
 
@@ -496,7 +496,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261212-16');
+      const res = await fetch('tour/chapters.json?v=20261212-42');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }

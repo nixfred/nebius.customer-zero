@@ -625,12 +625,14 @@
     let t = 0;
     let hovIdx = -1;
     let focusId = null;
+    let focusMode = 'glow'; // 'intro' (solo spotlight) | 'glow' (full graph lit + extra glow on focused node)
     const hitBoxes = [];
     const ripples = [];
     let lastLit = -1;
 
-    window.setDagFocusNode = (id) => {
+    window.setDagFocusNode = (id, mode = 'glow') => {
       focusId = id || null;
+      focusMode = mode === 'intro' ? 'intro' : 'glow';
       if (focusId) {
         const st = stages.find((s) => s.id === focusId);
         if (st && dagCanvas) {
@@ -685,6 +687,8 @@
       const { ctx, W, H } = sizeCanvas(dagCanvas, 268);
       ctx.clearRect(0, 0, W, H);
 
+      const isIntroSolo = Boolean(focusId && focusMode === 'intro');
+      const isGlowFocus = Boolean(focusId && focusMode === 'glow');
       const isDestroy = !focusId && phase > 0.96;
       const isHold = Boolean(focusId) || (phase >= 0.72 && phase <= 0.96);
       const progress = focusId ? 1 : (isDestroy
@@ -740,13 +744,15 @@
 
       // 3. Soft radial nebula behind lit nodes
       stages.forEach((s, i) => {
-        if (focusId ? s.id !== focusId : activeIdx < i) return;
+        const isFocused = Boolean(focusId && s.id === focusId);
+        if (isIntroSolo ? !isFocused : (!isGlowFocus && activeIdx < i)) return;
         const x = s.x * W, y = s.y * H;
-        const rad = ctx.createRadialGradient(x, y, 8, x, y, focusId ? 120 : 86);
-        rad.addColorStop(0, `${s.col}${focusId ? '36' : '22'}`);
+        const radius = isFocused ? 132 : 86;
+        const rad = ctx.createRadialGradient(x, y, 8, x, y, radius);
+        rad.addColorStop(0, `${s.col}${isFocused ? '44' : '22'}`);
         rad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rad;
-        ctx.beginPath(); ctx.arc(x, y, focusId ? 120 : 86, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
       });
 
       // 4. Expanding shockwave rings on stage completion
@@ -773,18 +779,19 @@
         const dx = Math.max(36, (bx - ax) * 0.52);
         const c1x = ax + dx, c1y = ay;
         const c2x = bx - dx, c2y = by;
-        const lit = focusId ? (nb.id === focusId) : (activeIdx >= b);
+        const isFocusLink = Boolean(focusId && nb.id === focusId);
+        const lit = isIntroSolo ? isFocusLink : (isGlowFocus ? true : (activeIdx >= b));
         const col = isDestroy ? '#f87171' : (lit ? nb.col : '#334155');
 
         // Outer plasma glow
         ctx.save();
-        ctx.strokeStyle = lit ? `${col}38` : 'rgba(148,163,184,0.08)';
-        ctx.lineWidth = lit ? 7 : 2;
+        ctx.strokeStyle = lit ? `${col}${isFocusLink ? '58' : '38'}` : 'rgba(148,163,184,0.08)';
+        ctx.lineWidth = isFocusLink ? 10 : (lit ? 7 : 2);
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.bezierCurveTo(c1x, c1y, c2x, c2y, bx, by); ctx.stroke();
 
         // Crisp core conduit
         ctx.strokeStyle = lit ? col : 'rgba(148,163,184,0.22)';
-        ctx.lineWidth = lit ? 2.1 : 1.1;
+        ctx.lineWidth = isFocusLink ? 3.0 : (lit ? 2.1 : 1.1);
         if (!lit) ctx.setLineDash([4, 5]);
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.bezierCurveTo(c1x, c1y, c2x, c2y, bx, by); ctx.stroke();
         ctx.restore();
@@ -816,33 +823,48 @@
         const x = cx - bw / 2, y = cy - bh / 2;
         hitBoxes.push({ x, y, w: bw, h: bh });
 
-        const lit = focusId ? (s.id === focusId) : (activeIdx >= i);
-        const dimmed = Boolean(focusId && s.id !== focusId);
+        const isFocused = Boolean(focusId && s.id === focusId);
+        const lit = isIntroSolo ? isFocused : (isGlowFocus ? true : (activeIdx >= i));
+        const dimmed = Boolean(isIntroSolo && !isFocused);
         const building = !focusId && !isDestroy && activeIdx === i - 1;
         const isHov = hovIdx === i;
         const nodeFill = lit ? 1 : (building ? Math.max(0, Math.min(1, activeFloat - i)) : (dimmed ? 0.35 : 0));
         const accent = isDestroy && !lit ? '#f87171' : (lit || isHov ? s.col : '#334155');
 
+        // Pulsing outer neon halo when this specific node is being discussed
+        if (isFocused) {
+          const haloPulse = 0.52 + 0.48 * Math.sin(t * 7);
+          ctx.save();
+          drawChamfer(ctx, x - 5, y - 5, bw + 10, bh + 10, 10);
+          ctx.strokeStyle = s.col;
+          ctx.globalAlpha = 0.35 + haloPulse * 0.55;
+          ctx.shadowColor = s.col;
+          ctx.shadowBlur = 26;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
         ctx.save();
-        ctx.globalAlpha = dimmed ? 0.32 : 1;
+        ctx.globalAlpha = dimmed ? 0.42 : 1;
         drawChamfer(ctx, x, y, bw, bh, 8);
         const bg = ctx.createLinearGradient(x, y, x, y + bh);
-        bg.addColorStop(0, (lit && focusId) || isHov ? 'rgba(20, 34, 58, 0.99)' : 'rgba(9, 15, 29, 0.96)');
+        bg.addColorStop(0, isFocused || isHov ? 'rgba(24, 42, 72, 0.99)' : 'rgba(9, 15, 29, 0.96)');
         bg.addColorStop(1, 'rgba(5, 9, 18, 0.98)');
         ctx.fillStyle = bg;
         if (lit || isHov) {
           ctx.shadowColor = accent;
-          ctx.shadowBlur = (lit && focusId) ? 28 : (isHov ? 22 : 14);
+          ctx.shadowBlur = isFocused ? 32 : (isHov ? 22 : 14);
         }
         ctx.fill();
-        ctx.strokeStyle = accent;
-        ctx.lineWidth = (lit && focusId) ? 2.6 : (isHov ? 2.2 : (lit ? 1.6 : 1));
+        ctx.strokeStyle = isFocused ? '#ffffff' : accent;
+        ctx.lineWidth = isFocused ? 2.8 : (isHov ? 2.2 : (lit ? 1.6 : 1));
         ctx.stroke();
         ctx.restore();
 
-        // Top accent energy bar + text (dimmed cleanly when another module is focused)
+        // Top accent energy bar + text (dimmed softly only during intro solo)
         ctx.save();
-        ctx.globalAlpha = dimmed ? 0.22 : 1;
+        ctx.globalAlpha = dimmed ? 0.38 : 1;
         ctx.fillStyle = lit ? accent : 'rgba(148,163,184,0.18)';
         ctx.fillRect(x + 10, y + 1, bw - 20, 2.5);
 
