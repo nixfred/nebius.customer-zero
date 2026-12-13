@@ -358,9 +358,68 @@
           "target": "#tofu-dag-canvas",
           "theme": "cyan",
           "kicker": "MODULAR OPENTOFU DAG",
-          "title": "5 Resources -> 1m54s H200 Boot -> $0 Destroy",
-          "note": "VPC -> MK8s v1.36.6 -> Ubuntu 24.04/CUDA 13.0 GPU Pool -> S3 Bucket.",
-          "click": "#btn-dag-replay",
+          "title": "4 Modules -> 5 Resources -> $0 Destroy",
+          "note": "Exact dependency graph provisioned live on Nebius us-central1.",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 4.1,
+          "target": "#tofu-dag-canvas",
+          "theme": "cyan",
+          "kicker": "MODULE 01 // modules/vpc",
+          "title": "VPC Network + Private IPv4 Subnet (1.2s)",
+          "note": "nebius_vpc_v1_network + subnet feeding MK8s and GPU nodes.",
+          "dagFocus": "vpc",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 5.2,
+          "target": "#tofu-dag-canvas",
+          "theme": "lime",
+          "kicker": "MODULE 02 // modules/mk8s",
+          "title": "Managed Service for Kubernetes (v1.36.6)",
+          "note": "Cilium CNI + auto-generated kubeconfig.",
+          "dagFocus": "mk8s",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 6.7,
+          "target": "#tofu-dag-canvas",
+          "theme": "violet",
+          "kicker": "MODULE 03 // gpu-node-group",
+          "title": "NVIDIA H200 SXM Node Pool (141 GB HBM3e)",
+          "note": "Ubuntu 24.04 + CUDA 13.0 pinned; 1x -> 8x + IB ready.",
+          "dagFocus": "h200",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 8.0,
+          "target": "#tofu-dag-canvas",
+          "theme": "amber",
+          "kicker": "MODULE 04 // object-storage",
+          "title": "S3-Compatible Object Storage (500 GiB Cap)",
+          "note": "nixnet-customer-zero-2026 with hard quota ceiling.",
+          "dagFocus": "s3",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 13.5,
+          "target": "#tofu-dag-canvas",
+          "theme": "violet",
+          "kicker": "VERIFIED BOOT // 1m54s READY",
+          "title": "H200 SXM Node Online in 1m54s",
+          "note": "Driver 580.196.07 + CUDA 13.0 ready for vLLM serving.",
+          "dagFocus": "h200",
+          "bubblePos": "top-right"
+        },
+        {
+          "atSec": 18.1,
+          "target": "#tofu-dag-canvas",
+          "theme": "amber",
+          "kicker": "VERIFIED STORAGE // SHA-256",
+          "title": "S3 PUT 200 / GET 200 / DELETE 204 Passed",
+          "note": "5,631-byte live telemetry JSON round-trip verified.",
+          "dagFocus": "s3",
           "bubblePos": "top-right"
         },
         {

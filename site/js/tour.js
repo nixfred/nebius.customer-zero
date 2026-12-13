@@ -248,6 +248,9 @@
     if (typeof beat.scale8x === 'boolean' && typeof window.setNebiusScale8x === 'function') {
       window.setNebiusScale8x(beat.scale8x);
     }
+    if (typeof window.setDagFocusNode === 'function') {
+      window.setDagFocusNode(beat.dagFocus || null);
+    }
   }
 
   function renderFrame() {
@@ -424,6 +427,7 @@
     document.body.classList.remove('fred-tour-running');
     if (typeof window.setFabricFocusTier === 'function') window.setFabricFocusTier(null);
     if (typeof window.setNebiusScale8x === 'function') window.setNebiusScale8x(false);
+    if (typeof window.setDagFocusNode === 'function') window.setDagFocusNode(null);
     if (state.audio) {
       state.audio.pause();
       state.audio.onended = null;

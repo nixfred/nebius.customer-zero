@@ -624,9 +624,21 @@
     let phase = 0; // 0..1.30 continuous apply -> live -> destroy cycle
     let t = 0;
     let hovIdx = -1;
+    let focusId = null;
     const hitBoxes = [];
     const ripples = [];
     let lastLit = -1;
+
+    window.setDagFocusNode = (id) => {
+      focusId = id || null;
+      if (focusId) {
+        const st = stages.find((s) => s.id === focusId);
+        if (st && dagCanvas) {
+          const W = dagCanvas.getBoundingClientRect().width || 900;
+          ripples.push({ x: st.x * W, y: st.y * 268, col: st.col, r: 16, a: 0.95 });
+        }
+      }
+    };
 
     document.getElementById('btn-dag-replay')?.addEventListener('click', () => {
       phase = 0;
@@ -673,13 +685,13 @@
       const { ctx, W, H } = sizeCanvas(dagCanvas, 268);
       ctx.clearRect(0, 0, W, H);
 
-      const isDestroy = phase > 0.96;
-      const isHold = phase >= 0.72 && phase <= 0.96;
-      const progress = isDestroy
+      const isDestroy = !focusId && phase > 0.96;
+      const isHold = Boolean(focusId) || (phase >= 0.72 && phase <= 0.96);
+      const progress = focusId ? 1 : (isDestroy
         ? Math.max(0, 1 - (phase - 0.96) / 0.36)
-        : Math.min(1, phase / 0.72);
+        : Math.min(1, phase / 0.72));
       const activeFloat = progress * stages.length;
-      const activeIdx = isDestroy ? Math.floor(activeFloat) - 1 : Math.floor(activeFloat);
+      const activeIdx = focusId ? stages.length : (isDestroy ? Math.floor(activeFloat) - 1 : Math.floor(activeFloat));
 
       if (!isDestroy && activeIdx > lastLit && activeIdx >= 0 && activeIdx < stages.length) {
         lastLit = activeIdx;
@@ -804,25 +816,27 @@
         const x = cx - bw / 2, y = cy - bh / 2;
         hitBoxes.push({ x, y, w: bw, h: bh });
 
-        const lit = activeIdx >= i;
-        const building = !isDestroy && activeIdx === i - 1;
+        const lit = focusId ? (s.id === focusId) : (activeIdx >= i);
+        const dimmed = Boolean(focusId && s.id !== focusId);
+        const building = !focusId && !isDestroy && activeIdx === i - 1;
         const isHov = hovIdx === i;
-        const nodeFill = lit ? 1 : (building ? Math.max(0, Math.min(1, activeFloat - i)) : 0);
+        const nodeFill = lit ? 1 : (building ? Math.max(0, Math.min(1, activeFloat - i)) : (dimmed ? 0.35 : 0));
         const accent = isDestroy && !lit ? '#f87171' : (lit || isHov ? s.col : '#334155');
 
         ctx.save();
+        ctx.globalAlpha = dimmed ? 0.32 : 1;
         drawChamfer(ctx, x, y, bw, bh, 8);
         const bg = ctx.createLinearGradient(x, y, x, y + bh);
-        bg.addColorStop(0, isHov ? 'rgba(18, 28, 48, 0.98)' : 'rgba(9, 15, 29, 0.96)');
+        bg.addColorStop(0, (lit && focusId) || isHov ? 'rgba(20, 34, 58, 0.99)' : 'rgba(9, 15, 29, 0.96)');
         bg.addColorStop(1, 'rgba(5, 9, 18, 0.98)');
         ctx.fillStyle = bg;
         if (lit || isHov) {
           ctx.shadowColor = accent;
-          ctx.shadowBlur = isHov ? 22 : 14;
+          ctx.shadowBlur = (lit && focusId) ? 28 : (isHov ? 22 : 14);
         }
         ctx.fill();
         ctx.strokeStyle = accent;
-        ctx.lineWidth = isHov ? 2.2 : (lit ? 1.6 : 1);
+        ctx.lineWidth = (lit && focusId) ? 2.6 : (isHov ? 2.2 : (lit ? 1.6 : 1));
         ctx.stroke();
         ctx.restore();
 
