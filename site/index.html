@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/nebius.css?v=20261212-19">
+  <link rel="stylesheet" href="css/nebius.css?v=20261212-20">
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -57,31 +57,33 @@
     <section id="fabric">
       <div class="hero-grid">
         <div class="glass-panel hero-copy">
-          <div>
-            <div class="hero-badge">CUSTOMER ZERO // NEBIUS AI CLOUD ARCHITECTURE // FRED NIX (@nixfred)</div>
-            <h1 class="hero-h1" style="margin-top:14px;">
-              Customer Zero on <span class="accent">Nebius AI Cloud</span>
-            </h1>
-            <p class="hero-desc" style="margin-top:14px;">
-              Onboarding a data-sensitive Customer from a local AI box onto Managed Service for Kubernetes (MK8s) on NVIDIA H200 SXM GPUs, with 4-layer FinOps guardrails, Infisical vault discipline, Grafana observability, and a real Day-1 Product Feedback Log.
-            </p>
-          </div>
+          <div class="hero-intro">
+            <div>
+              <div class="hero-badge">CUSTOMER ZERO // NEBIUS AI CLOUD ARCHITECTURE // FRED NIX (@nixfred)</div>
+              <h1 class="hero-h1" style="margin-top:12px;">
+                Customer Zero on <span class="accent">Nebius AI Cloud</span>
+              </h1>
+              <p class="hero-desc" style="margin-top:10px;">
+                Onboarding a data-sensitive Customer from a local AI box onto Managed Service for Kubernetes (MK8s) on NVIDIA H200 SXM GPUs, with 4-layer FinOps guardrails, Infisical vault discipline, Grafana observability, and a real Day-1 Product Feedback Log.
+              </p>
+            </div>
 
-          <div class="kpi-strip">
-            <div class="kpi-box">
-              <div class="kpi-label">Peak H200 SXM</div>
-              <div class="kpi-val">1,505 tok/s</div>
-              <div class="kpi-sub">c=32 // $0.997 / 1M out</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-label">vLLM TTFT / TPOT</div>
-              <div class="kpi-val cyan">195 ms</div>
-              <div class="kpi-sub">14.7 ms/tok // 141 GB HBM3e</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-label">Prepaid Guard</div>
-              <div class="kpi-val amber">$100 Cap</div>
-              <div class="kpi-sub">Torn down to $0 idle</div>
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="kpi-label">Peak H200 SXM</div>
+                <div class="kpi-val">1,505 tok/s</div>
+                <div class="kpi-sub">c=32 // $0.997 / 1M out</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">vLLM TTFT / TPOT</div>
+                <div class="kpi-val cyan">195 ms</div>
+                <div class="kpi-sub">14.7 ms/tok // 141 GB HBM3e</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Prepaid Guard</div>
+                <div class="kpi-val amber">$100 Cap</div>
+                <div class="kpi-sub">Torn down to $0 idle</div>
+              </div>
             </div>
           </div>
 
@@ -732,6 +734,6 @@
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
   <script src="js/app.js?v=20261212-11" defer></script>
   <script src="js/visuals.js?v=20261212-11" defer></script>
-  <script src="js/tour.js?v=20261212-19" defer></script>
+  <script src="js/tour.js?v=20261212-20" defer></script>
 </body>
 </html>

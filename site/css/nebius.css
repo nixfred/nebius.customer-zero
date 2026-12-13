@@ -1539,6 +1539,18 @@ body.fred-tour-running .hud-pills {
   pointer-events: none;
   transition: opacity 0.2s ease;
 }
+body.fred-tour-running {
+  padding-bottom: 84px;
+}
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fred-tour-dock {
+  bottom: 6px !important;
+  padding: 5px 12px 6px !important;
+}
 footer {
   border-top: 1px solid var(--line);
   padding: 24px;

@@ -14,7 +14,7 @@
       "beats": [
         {
           "atSec": 0,
-          "target": ".hero-copy",
+          "target": ".hero-intro",
           "theme": "lime",
           "kicker": "CUSTOMER ZERO // FRED NIX",
           "title": "Sovereign Bare Metal -> Nebius H200 SXM",
