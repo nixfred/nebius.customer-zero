@@ -82,6 +82,9 @@
   const elRouted = document.getElementById('ft-routed');
   const btnScale = document.getElementById('btn-toggle-scale');
   const btnReboot = document.getElementById('btn-sim-reboot');
+  const btnRebootFin = document.getElementById('btn-sim-reboot-fin');
+  const btnCloudTtl = document.getElementById('btn-cloud-ttl');
+  const btnCloudTtlFin = document.getElementById('btn-cloud-ttl-fin');
 
   const elNodesVal = document.getElementById('fin-nodes-val');
   const elHoursVal = document.getElementById('fin-hours-val');
@@ -95,9 +98,11 @@
 
   function syncUI() {
     const is8x = state.gpus === 8;
+    const unprotectedReboot = Boolean(state.hostRebooted && !state.cloudTtl);
+    const protectedReboot = Boolean(state.hostRebooted && state.cloudTtl);
     const ratePerGpu = state.spot ? state.spotCapPerGpu : state.onDemandPerGpu;
     const hourly = ratePerGpu * state.gpus * state.nodes;
-    const projected = state.hostRebooted ? state.budget + hourly * 6 : hourly * state.hours;
+    const projected = unprotectedReboot ? state.budget + hourly * 6 : hourly * state.hours;
     const pct = Math.min(100, (projected / state.budget) * 100);
     const over = projected > state.budget;
 
@@ -113,10 +118,18 @@
       btnScale.classList.toggle('active', is8x);
       btnScale.textContent = is8x ? 'Scale: 8x H200 + IB (Active)' : 'Scale: 1x -> 8x H200 + IB';
     }
-    if (btnReboot) {
-      btnReboot.textContent = state.hostRebooted ? 'Restore Timer (Reset F3)' : 'Simulate Host Reboot (F3)';
-      btnReboot.style.background = state.hostRebooted ? 'rgba(248,113,113,0.22)' : 'rgba(255,255,255,0.04)';
-    }
+    [btnReboot, btnRebootFin].forEach((b) => {
+      if (!b) return;
+      b.classList.toggle('active', Boolean(state.hostRebooted));
+      b.textContent = state.hostRebooted ? 'Restore Host (Reset Reboot)' : 'Simulate Host Reboot (F3)';
+      b.style.background = state.hostRebooted ? 'rgba(248,113,113,0.22)' : 'rgba(255,255,255,0.04)';
+    });
+    [btnCloudTtl, btnCloudTtlFin].forEach((b) => {
+      if (!b) return;
+      b.classList.toggle('active', Boolean(state.cloudTtl));
+      b.textContent = state.cloudTtl ? 'Nebius F3 Cloud TTL: ON' : 'With Nebius F3 Fix (Cloud TTL)';
+      b.style.background = state.cloudTtl ? 'rgba(94,242,192,0.22)' : 'rgba(255,255,255,0.04)';
+    });
 
     // Sync GPU preset buttons only (never match 3D camera presets!)
     document.querySelectorAll('[data-preset][data-gpus]').forEach((b) => {
@@ -128,41 +141,55 @@
     if (elHoursVal) elHoursVal.textContent = `${state.hours} hour(s)`;
     if (elHourly) elHourly.textContent = `$${hourly.toFixed(2)}/hr`;
     if (elProjected) {
-      elProjected.textContent = state.hostRebooted
+      elProjected.textContent = unprotectedReboot
         ? `DRAINING ($${projected.toFixed(2)} > $${state.budget})`
         : `$${projected.toFixed(2)} / $${state.budget}`;
     }
 
     if (elBarFill) {
       elBarFill.style.width = `${pct}%`;
-      elBarFill.classList.toggle('over', over || state.hostRebooted);
+      elBarFill.classList.toggle('over', over || unprotectedReboot);
     }
-    if (elVerdictBox) elVerdictBox.classList.toggle('refused', over || state.hostRebooted);
+    if (elVerdictBox) elVerdictBox.classList.toggle('refused', over || unprotectedReboot);
 
-    if (state.hostRebooted) {
+    if (unprotectedReboot) {
       if (elVerdictTitle) elVerdictTitle.textContent = 'FINDING F3: HOST REBOOTED — TRANSIENT TIMER LOST!';
       if (elVerdictDesc) {
         elVerdictDesc.textContent =
-          `systemd-run timer vanished on reboot while H200 nodes stayed lit ($${hourly.toFixed(2)}/hr). Nebius budget alerts only email — this is why Finding F3 proposes a cloud-side GPU node-group TTL.`;
+          `systemd-run timer vanished on reboot while H200 nodes stayed lit ($${hourly.toFixed(2)}/hr). Click "With Nebius F3 Fix (Cloud TTL)" to see how our proposed cloud-side TTL solves this.`;
       }
-      if (elCmd) elCmd.textContent = '# MANUAL RECOVERY REQUIRED: make destroy   (timer did not survive host reboot)';
-    } else if (over) {
-      if (elVerdictTitle) elVerdictTitle.textContent = 'REFUSED BEFORE TOFU RUNS (EXCEEDS $100 PREPAID CAP)';
+      if (elCmd) elCmd.textContent = '# MANUAL RECOVERY REQUIRED: make destroy   (local timer lost on host reboot)';
+    } else if (protectedReboot) {
+      if (elVerdictTitle) elVerdictTitle.textContent = `FINDING F3 FIXED — NEBIUS CLOUD TTL KILLED GPU @ ${state.hours}h ($0 BURN)`;
       if (elVerdictDesc) {
         elVerdictDesc.textContent =
-          `Projected $${projected.toFixed(2)} exceeds BUDGET_USD=$${state.budget}. Lower HOURS, switch to 1x H200, or enable Preemptible Max Price.`;
+          `Local workstation rebooted, but Nebius native cloud-side max_lifetime_hours=${state.hours} auto-destroyed the H200 node group on schedule. Spend stopped cleanly at $${projected.toFixed(2)}.`;
+      }
+      if (elCmd) elCmd.textContent = `nebius_mk8s_v1_node_group { max_lifetime_hours = ${state.hours} }  # Proposed Nebius F3 cloud-side TTL`;
+    } else if (over) {
+      if (elVerdictTitle) elVerdictTitle.textContent = `REFUSED BEFORE TOFU RUNS (EXCEEDS $${state.budget.toLocaleString()} BUDGET CAP)`;
+      if (elVerdictDesc) {
+        elVerdictDesc.textContent =
+          `Projected $${projected.toFixed(2)} exceeds BUDGET_USD=$${state.budget}. Lower HOURS, raise budget, or enable Preemptible Max Price.`;
       }
       if (elCmd) {
         elCmd.textContent = `# BLOCKED: make apply HOURS=${state.hours} BUDGET_USD=${state.budget}  ($${projected.toFixed(2)} > $${state.budget})`;
       }
     } else {
-      if (elVerdictTitle) elVerdictTitle.textContent = `APPROVED — ARMS ${state.hours}h AUTO-DESTROY TIMER`;
+      if (elVerdictTitle) {
+        elVerdictTitle.textContent = state.cloudTtl
+          ? `APPROVED — NEBIUS CLOUD TTL ARMED FOR ${state.hours}h (REBOOT-PROOF)`
+          : `APPROVED — ARMS ${state.hours}h AUTO-DESTROY TIMER`;
+      }
       if (elVerdictDesc) {
-        elVerdictDesc.textContent =
-          `Projected $${projected.toFixed(2)} fits inside $${state.budget} cap. Preflight passes, apply runs, and systemd-run schedules nebius-customer-zero-autodestroy.timer.`;
+        elVerdictDesc.textContent = state.cloudTtl
+          ? `Projected $${projected.toFixed(2)} fits inside $${state.budget} cap. Cloud-side max_lifetime_hours=${state.hours} guarantees $0 idle burn even if your laptop reboots.`
+          : `Projected $${projected.toFixed(2)} fits inside $${state.budget} cap. Preflight passes, apply runs, and systemd-run schedules nebius-customer-zero-autodestroy.timer.`;
       }
       if (elCmd) {
-        elCmd.textContent = `make apply HOURS=${state.hours} BUDGET_USD=${state.budget}  # ${state.preset} x${state.nodes} (${state.spot ? 'spot cap $2.500/GPU-hr' : 'on-demand'})`;
+        elCmd.textContent = state.cloudTtl
+          ? `nebius_mk8s_v1_node_group { max_lifetime_hours = ${state.hours} }  # BUDGET_USD=${state.budget} (reboot-proof F3 fix)`
+          : `make apply HOURS=${state.hours} BUDGET_USD=${state.budget}  # ${state.preset} x${state.nodes} (${state.spot ? 'spot cap $2.500/GPU-hr' : 'on-demand'})`;
       }
     }
   }
@@ -459,18 +486,21 @@
 
       const totalGpus = Math.max(1, (state.gpus || 1) * (state.nodes || 1));
       const estTps = 1505 * totalGpus;
-      const t2Rate = state.hostRebooted
-        ? '0 tok/s · IDLE BURN'
-        : (totalGpus === 1 ? '1,505 tok/s' : (estTps >= 10000 ? `~${(estTps / 1000).toFixed(1)}k tok/s` : `~${estTps.toLocaleString()} tok/s`));
+      const t2RebootFixed = Boolean(state.hostRebooted && state.cloudTtl);
+      const t2RebootBurn = Boolean(state.hostRebooted && !state.cloudTtl);
+      const t2CardColor = t2RebootFixed ? '#5ef2c0' : (t2RebootBurn ? '#f87171' : t2Color);
+      const t2Rate = t2RebootFixed
+        ? '0 tok/s · $0.00 IDLE'
+        : (t2RebootBurn ? '0 tok/s · IDLE BURN' : (totalGpus === 1 ? '1,505 tok/s' : (estTps >= 10000 ? `~${(estTps / 1000).toFixed(1)}k tok/s` : `~${estTps.toLocaleString()} tok/s`)));
       drawNode(
         destX, t2Y, destW, 108,
-        t2Color, state.hostRebooted ? 'rgba(248, 113, 113, 0.48)' : 'rgba(163, 230, 53, 0.40)',
+        t2CardColor, t2RebootFixed ? 'rgba(94, 242, 192, 0.45)' : (t2RebootBurn ? 'rgba(248, 113, 113, 0.48)' : 'rgba(163, 230, 53, 0.40)'),
         is8x ? `Tier 2: MK8s 8x H200 (x${state.nodes})` : `Tier 2: MK8s 1x H200 (x${state.nodes})`,
-        state.hostRebooted
-          ? 'HOST REBOOTED — TIMER GONE, BILLING LIVE!'
-          : (is8x ? 'Quantum-2 400 Gb/s IB + NVSwitch' : `141 GB HBM3e ($${(state.spot ? 2.5 : 5.4).toFixed(2)}/GPU-hr)`),
-        state.hostRebooted ? 'NO CLOUD TTL' : (is8x ? 'us-central1-a // IB' : 'us-central1 // H200'),
-        { focused: ft === 't2', dimmed: Boolean(ft && ft !== 't2'), rate: t2Rate, util: 0.92 }
+        t2RebootFixed
+          ? 'HOST REBOOTED -> NEBIUS CLOUD TTL KILLED GPU!'
+          : (t2RebootBurn ? 'HOST REBOOTED — TIMER GONE, BILLING LIVE!' : (is8x ? 'Quantum-2 400 Gb/s IB + NVSwitch' : `141 GB HBM3e ($${(state.spot ? 2.5 : 5.4).toFixed(2)}/GPU-hr)`)),
+        t2RebootFixed ? 'CLOUD TTL FIXED' : (t2RebootBurn ? 'NO CLOUD TTL' : (is8x ? 'us-central1-a // IB' : 'us-central1 // H200')),
+        { focused: ft === 't2', dimmed: Boolean(ft && ft !== 't2'), rate: t2Rate, util: state.hostRebooted ? 0 : 0.92 }
       );
 
       const chipCount = is8x ? 8 : 1;
@@ -528,13 +558,22 @@
     spawnPacket('t2', 6);
   });
 
-  btnReboot?.addEventListener('click', () => {
+  const toggleReboot = () => {
     state.hostRebooted = !state.hostRebooted;
     if (state.hostRebooted) {
       state.packets = state.packets.filter((p) => p.tier !== 't2');
     }
     syncUI();
-  });
+  };
+  btnReboot?.addEventListener('click', toggleReboot);
+  btnRebootFin?.addEventListener('click', toggleReboot);
+
+  const toggleCloudTtl = () => {
+    state.cloudTtl = !state.cloudTtl;
+    syncUI();
+  };
+  btnCloudTtl?.addEventListener('click', toggleCloudTtl);
+  btnCloudTtlFin?.addEventListener('click', toggleCloudTtl);
 
   document.querySelectorAll('[data-preset][data-gpus]').forEach((btn) => {
     btn.addEventListener('click', () => {

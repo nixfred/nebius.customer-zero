@@ -33,15 +33,17 @@
       const nodes = Number(document.getElementById('fin-nodes')?.value || 1);
       const hours = Number(document.getElementById('fin-hours')?.value || 2);
       const budget = Math.max(10, Number(document.getElementById('fin-budget')?.value || 100));
-      const rebooted = Boolean(document.getElementById('btn-sim-reboot')?.classList.contains('active'));
+      const rawReboot = Boolean(document.getElementById('btn-sim-reboot')?.classList.contains('active'));
+      const cloudTtl = Boolean(document.getElementById('btn-cloud-ttl')?.classList.contains('active'));
+      const rebooted = rawReboot && !cloudTtl;
       const ratePerGpu = pricing === 'spot' ? 2.5 : 5.4;
       const hourly = gpus * nodes * ratePerGpu;
-      return { gpus, pricing, nodes, hours, budget, rebooted, hourly, projected: hourly * hours };
+      return { gpus, pricing, nodes, hours, budget, rawReboot, cloudTtl, rebooted, hourly, projected: hourly * hours };
     };
 
     const drawFin = () => {
       t += 0.032;
-      const { hourly, hours, budget, projected, rebooted } = readFinState();
+      const { hourly, hours, budget, rawReboot, cloudTtl, rebooted, projected } = readFinState();
       const { ctx, W, H } = sizeCanvas(finCanvas, 286);
       ctx.clearRect(0, 0, W, H);
 
@@ -59,7 +61,11 @@
       const pills = [
         { k: 'ACTUAL SPENT TODAY', v: '~$2.50', c: '#a3e635' },
         { k: 'ACTIVE BUDGET CAP', v: `$${budget.toLocaleString()} HARD CAP`, c: '#38bdf8' },
-        { k: 'SAVED vs 24h FORGOTTEN', v: rebooted ? '$0 (F3 BREACH!)' : `$${saved24.toFixed(2)}`, c: rebooted ? '#f87171' : '#5ef2c0' },
+        {
+          k: (rawReboot && cloudTtl) ? 'SAVED BY NEBIUS CLOUD TTL' : 'SAVED vs 24h FORGOTTEN',
+          v: rebooted ? '$0 (F3 BREACH!)' : `$${saved24.toFixed(2)}`,
+          c: rebooted ? '#f87171' : '#5ef2c0',
+        },
         { k: 'H200 COST (c=32 BURST)', v: '$0.997 / 1M TOK', c: '#c084fc' },
       ];
       const gap = 10;
@@ -257,11 +263,16 @@
         ctx.beginPath(); ctx.moveTo(xStop, yFor(0) - 2); ctx.lineTo(W - pad.r, yFor(0) - 2); ctx.stroke();
         ctx.restore();
 
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = (rawReboot && cloudTtl) ? '#5ef2c0' : '#38bdf8';
         ctx.font = '800 9.5px "JetBrains Mono", monospace';
-        ctx.textAlign = xStop > W - 210 ? 'right' : 'left';
-        const lx = xStop > W - 210 ? xStop - 8 : xStop + 8;
-        ctx.fillText(`TTL KILL @ ${hours}h ($${projected.toFixed(2)}) -> $0 IDLE`, lx, yStop - 8);
+        ctx.textAlign = xStop > W - 260 ? 'right' : 'left';
+        const lx = xStop > W - 260 ? xStop - 8 : xStop + 8;
+        ctx.fillText(
+          (rawReboot && cloudTtl)
+            ? `NEBIUS CLOUD TTL KILL @ ${hours}h ($${projected.toFixed(2)}) -> $0 IDLE (SURVIVED REBOOT!)`
+            : `TTL KILL @ ${hours}h ($${projected.toFixed(2)}) -> $0 IDLE`,
+          lx, yStop - 8,
+        );
       } else {
         // F3 Runaway breach curve past HOURS!
         const pulseAlpha = 0.55 + 0.45 * Math.sin(t * 5);

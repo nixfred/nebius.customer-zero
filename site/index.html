@@ -157,6 +157,7 @@
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn-sim violet" id="btn-toggle-scale" type="button">Scale: 1x &rarr; 8x H200 + IB</button>
               <button class="btn-sim" id="btn-sim-reboot" type="button" style="border-color:rgba(248,113,113,0.45); color:var(--red);">Simulate Host Reboot (F3)</button>
+              <button class="btn-sim" id="btn-cloud-ttl" type="button" style="border-color:rgba(94,242,192,0.45); color:#5ef2c0;">With Nebius F3 Fix (Cloud TTL)</button>
             </div>
           </div>
 
@@ -479,7 +480,10 @@
             <span class="sig-dot"></span>
             LIVE $100 BURN-RATE OSCILLOSCOPE &amp; AUTO-DESTROY TTL GATE (COUPLED TO SLIDERS ABOVE)
           </div>
-          <span class="mono" style="font-size:0.72rem; color:var(--muted);">Drag sliders or click Simulate Host Reboot (F3)</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-sim" id="btn-sim-reboot-fin" type="button" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(248,113,113,0.45); color:var(--red);">Simulate Host Reboot (F3)</button>
+            <button class="btn-sim" id="btn-cloud-ttl-fin" type="button" style="padding:4px 10px; font-size:0.72rem; border-color:rgba(94,242,192,0.45); color:#5ef2c0;">With Nebius F3 Fix (Cloud TTL)</button>
+          </div>
         </div>
         <div class="viz-canvas-wrap">
           <canvas id="finops-viz-canvas" aria-label="Interactive FinOps burn-rate and budget runway curve"></canvas>
@@ -780,8 +784,8 @@
   <script src="js/topology.js?v=20261212-50" defer></script>
   <script src="js/service-graph.js?v=20261212-46" defer></script>
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
-  <script src="js/app.js?v=20261212-62" defer></script>
-  <script src="js/visuals.js?v=20261212-59" defer></script>
+  <script src="js/app.js?v=20261212-63" defer></script>
+  <script src="js/visuals.js?v=20261212-63" defer></script>
   <script src="js/tour.js?v=20261212-56" defer></script>
 </body>
 </html>
