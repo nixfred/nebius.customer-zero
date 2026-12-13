@@ -1562,6 +1562,19 @@ body.fred-tour-running {
   background: rgba(248, 113, 113, 0.22);
   color: #fff;
 }
+.sg-ticker-bar,
+.sg-ticker-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sg-ticker-bar {
+  overflow: hidden !important;
+}
+.sg-ticker-bar::-webkit-scrollbar,
+.sg-ticker-track::-webkit-scrollbar {
+  display: none !important;
+  height: 0 !important;
+}
 footer {
   border-top: 1px solid var(--line);
   padding: 24px;

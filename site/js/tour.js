@@ -327,8 +327,8 @@
         const ctrlX = (startX + endX) * 0.5 + (startX < endX ? -35 : 35);
         const ctrlY = (startY + endY) * 0.5 - 10;
 
-        // Only draw arrow when there is real vertical clearance (>14px) so it never scrunches
-        if (endY - startY > 10) {
+        // Only draw arrow when there is real vertical clearance (>36px) so it never scrunches into a flat stub
+        if (endY - startY > 36) {
           const d = `M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
           arrowPath.setAttribute('d', d);
           arrowGlow.setAttribute('d', d);
