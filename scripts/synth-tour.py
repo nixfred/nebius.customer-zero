@@ -58,6 +58,8 @@ def apply_pronunciation(text):
         (r"\bTTL\b", "T-T-L"),
         (r"\bCLI\b", "C-L-I"),
         (r"\bF3\b", "F-three"),
+        (r"\bF4\b", "F-four"),
+        (r"\bDLP\b", "D-L-P"),
         (r"\b3-Tier\b", "three-tier"),
         (r"\b128-gigabyte\b", "one hundred twenty-eight gigabyte"),
         (r"\b42 CFR Part 2\b", "forty-two C-F-R Part Two"),
