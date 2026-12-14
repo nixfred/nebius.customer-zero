@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Nebius Customer Zero Banner" width="100%" />
+  <img src="docs/banner.png" alt="Nebius Customer Zero Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -61,7 +61,7 @@
 Provisioned on a real `$100` prepaid Nebius AI Cloud account (`1gpu-16vcpu-200gb`, `141 GB HBM3e`, `ubuntu24.04`, `drivers_preset = "cuda13.0"`, Driver `580.196.07`, MK8s `v1.36.6`), benchmarked serving `Qwen2.5-32B-AWQ` on vLLM, verified S3 SHA-256 round-trip, and torn cleanly back down to **`$0` idle**.
 
 <p align="center">
-  <img src="docs/h200-benchmark-curve.svg" alt="Live Nebius H200 SXM Concurrency Sweep" width="100%" />
+  <img src="docs/h200-benchmark-curve.png" alt="Live Nebius H200 SXM Concurrency Sweep" width="100%" />
 </p>
 
 | Concurrency | Aggregate Throughput | Median Latency (p50) | GPU Power Draw | Effective Cost / 1M Output Tokens (`$5.40/hr` GPU-only) |
@@ -79,7 +79,7 @@ Provisioned on a real `$100` prepaid Nebius AI Cloud account (`1gpu-16vcpu-200gb
 ## Architecture: 3-Tier Hybrid AI Economics & Modular OpenTofu
 
 <p align="center">
-  <img src="docs/architecture-3tier.svg" alt="3-Tier Hybrid AI Architecture" width="100%" />
+  <img src="docs/architecture-3tier.png" alt="3-Tier Hybrid AI Architecture" width="100%" />
 </p>
 
 ### 4 Reusable OpenTofu Modules (`registry.terraform.io/nebius/nebius` v0.6.96)
@@ -96,7 +96,7 @@ OpenAI-compatible TypeScript/Bun gateway demonstrating local-first Tier 0 routin
 ## Companion Asset: Nebius SA Field Guide + Live H200-Trained `Qwen3-14B`
 
 <p align="center">
-  <img src="docs/fg-ecosystem.svg" alt="Nebius SA Field Guide & Live H200 Qwen3-14B Assistant" width="100%" />
+  <img src="docs/fg-ecosystem.png" alt="Nebius SA Field Guide & Live H200 Qwen3-14B Assistant" width="100%" />
 </p>
 
 Built around the 5 operating traits of Nebius Solutions Architects (hands-on inside Customer code, proactive 2x optimization, production-grade AI Ops, cross-functional Product loop, humble velocity):
@@ -108,7 +108,7 @@ Built around the 5 operating traits of Nebius Solutions Architects (hands-on ins
 ## 4-Layer `$100` Prepaid FinOps Guardrails (`scripts/cost-guard.sh`)
 
 <p align="center">
-  <img src="docs/finops-guardrails.svg" alt="4-Layer FinOps Guardrails" width="100%" />
+  <img src="docs/finops-guardrails.png" alt="4-Layer FinOps Guardrails" width="100%" />
 </p>
 
 1. **Mandatory `HOURS` Window:** `make apply` refuses to run without an explicit runtime ceiling.
@@ -121,7 +121,7 @@ Built around the 5 operating traits of Nebius Solutions Architects (hands-on ins
 ## Closing the Loop to Product: Customer Zero Findings (`F1-F8`)
 
 <p align="center">
-  <img src="docs/findings-quadrant.svg" alt="Customer Zero Findings Radar F1-F8" width="100%" />
+  <img src="docs/findings-quadrant.png" alt="Customer Zero Findings Radar F1-F8" width="100%" />
 </p>
 
 Every finding below was encountered during live onboarding, paired with an engineered workaround in this repo and a constructive product proposal (100% synced across this repo, [nebius.nixfred.com](https://nebius.nixfred.com/#feedback), [Field Guide Module 10](https://nebius.nixfred.com/fg/modules/10-product-feedback/), [Google Slides](https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing), and the [Google Sheet](https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing)):
