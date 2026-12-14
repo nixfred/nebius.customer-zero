@@ -282,17 +282,41 @@ a:hover { text-decoration: underline; }
 }
 @media (max-width: 1020px) { .fg-ethos-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .fg-ethos-list { grid-template-columns: 1fr; } }
+@keyframes fgEthosGlow {
+  0%, 100% {
+    border-color: rgba(163, 230, 53, 0.42);
+    box-shadow: 0 0 16px rgba(163, 230, 53, 0.14), inset 0 1px 0 rgba(163, 230, 53, 0.25);
+  }
+  50% {
+    border-color: rgba(163, 230, 53, 0.88);
+    box-shadow: 0 0 28px rgba(163, 230, 53, 0.34), 0 0 48px rgba(94, 242, 192, 0.14), inset 0 1px 0 rgba(190, 242, 100, 0.55);
+  }
+}
 .fg-ethos-item {
+  position: relative;
   padding: 15px 16px;
   border-radius: 12px;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 0%, rgba(163, 230, 53, 0.08), transparent 68%), var(--card);
+  border: 1px solid rgba(163, 230, 53, 0.45);
+  box-shadow: 0 0 18px rgba(163, 230, 53, 0.16), inset 0 1px 0 rgba(163, 230, 53, 0.28);
+  animation: fgEthosGlow 3.8s ease-in-out infinite;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.fg-ethos-item:nth-child(2) { animation-delay: 0.65s; }
+.fg-ethos-item:nth-child(3) { animation-delay: 1.3s; }
+.fg-ethos-item:nth-child(4) { animation-delay: 1.95s; }
+.fg-ethos-item:nth-child(5) { animation-delay: 2.6s; }
+.fg-ethos-item:hover {
+  transform: translateY(-3px);
+  border-color: #bef264;
+  box-shadow: 0 0 34px rgba(163, 230, 53, 0.48), 0 0 56px rgba(94, 242, 192, 0.2);
 }
 .fg-ethos-num {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--lime);
+  text-shadow: 0 0 10px rgba(163, 230, 53, 0.65);
   letter-spacing: 0.08em;
   margin-bottom: 6px;
 }

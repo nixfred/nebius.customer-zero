@@ -16,7 +16,7 @@ from fg_sources import SOURCES, MODULE_SOURCES, APPENDIX_SOURCES
 
 ROOT = Path(__file__).resolve().parent.parent
 FG_DIR = ROOT / "site" / "fg"
-VER = "20261214-6"
+VER = "20261214-7"
 
 SVG_FG_HERO_MAP = """<svg viewBox="0 0 920 196" xmlns="http://www.w3.org/2000/svg">
   <defs>
