@@ -2143,3 +2143,9 @@ footer {
   position: relative;
   z-index: 1;
 }
+
+@media (max-width: 720px) {
+  .topbar {
+    position: static !important;
+  }
+}

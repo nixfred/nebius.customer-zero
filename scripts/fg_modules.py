@@ -305,11 +305,11 @@ MODULES = [
 <table class="fg-table">
   <thead><tr><th>Trait</th><th>What Generic Cloud SAs Do</th><th>How Nebius SAs Operate</th></tr></thead>
   <tbody>
-    <tr><td><strong>Hands-On Depth</strong></td><td>Hand off slide decks and open support tickets.</td><td>Jump into Customer vLLM flags, PyTorch dataloaders, OpenTofu modules, and NCCL profiles directly.</td></tr>
+    <tr><td><strong>Hands-On Depth</strong></td><td>Focus primarily on high-level reference architectures and ticket escalation.</td><td>Jump into Customer vLLM flags, PyTorch dataloaders, OpenTofu modules, and NCCL profiles directly.</td></tr>
     <tr><td><strong>Proactive Optimization</strong></td><td>Wait for a Customer to complain about latency.</td><td>Audit already-happy Customers and find 2x decode wins (e.g., 350 tok/s -> 700+ tok/s).</td></tr>
     <tr><td><strong>Cross-Functional Bridge</strong></td><td>Relay vague feature requests to Product.</td><td>Pair account context with minimal reproducible bug specs, workarounds, and concrete PR/API proposals.</td></tr>
     <tr><td><strong>Production Maturity</strong></td><td>Build toy notebooks that stall in security or FinOps review.</td><td>Ship SLAs, multi-tenant isolation, Prometheus/Grafana observability, and hard GPU spend guardrails from Day 1.</td></tr>
-    <tr><td><strong>Humble Velocity</strong></td><td>Pretend to know everything; resist unfamiliar stacks.</td><td>Admit what you do not know yet, learn in public, tinker relentlessly, and pick a deep corner to own.</td></tr>
+    <tr><td><strong>Humble Velocity</strong></td><td>Stick strictly to familiar legacy playbooks.</td><td>Admit what you do not know yet, learn in public, tinker relentlessly, and pick a deep corner to own.</td></tr>
   </tbody>
 </table>
 </div>
@@ -403,7 +403,7 @@ MODULES = [
 <h2>1. MK8s Control Plane &amp; Node Group Anatomy</h2>
 <ul>
   <li><strong>Managed Control Plane:</strong> Nebius manages etcd, API server, and upgrades (v1.36.6 verified in our live run) with Cilium eBPF CNI for high-performance pod networking and Layer-3/4/7 NetworkPolicies.</li>
-  <li><strong>Separation of System vs GPU Node Pools:</strong> Always deploy a small CPU-only system pool alongside GPU node groups in production. On a 1-node GPU PoC (see Finding F6), the automatic <code>nvidia.com/gpu:NoSchedule</code> taint will stall CoreDNS, Cilium operator, and metrics pods unless you explicitly tolerate the taint or add a CPU system node.</li>
+  <li><strong>Separation of System vs GPU Node Pools:</strong> Always deploy a small CPU-only system pool alongside GPU node groups in production. On a 1-node GPU PoC (see Finding F6), applying the <code>nvidia.com/gpu=present:NoSchedule</code> taint will stall CoreDNS, Cilium operator, and metrics pods unless you omit the taint for the PoC or add a CPU system node.</li>
   <li><strong>OS + CUDA Coupling (Finding F8):</strong> Pin the exact validated Ubuntu + CUDA image preset (e.g., <code>ubuntu24.04</code> + <code>cuda13.0</code>) in OpenTofu so driver/kernel mismatches never surface mid-apply.</li>
 </ul>
 
@@ -478,7 +478,7 @@ MODULES = [
   <thead><tr><th>Concurrency</th><th>Aggregate Throughput</th><th>GPU Power</th><th>GPU-Only Cost ($5.40/hr)</th><th>Takeaway</th></tr></thead>
   <tbody>
     <tr><td><code>c=1</code></td><td>79.0 tok/s</td><td>489W</td><td>$18.99 / 1M out</td><td>Single user barely scratches H200 compute; bandwidth-limited.</td></tr>
-    <tr><td><code>c=8</code></td><td>540+ tok/s</td><td>~530W</td><td>~$2.78 / 1M out</td><td>Continuous batching amortizes weight reads 7x.</td></tr>
+    <tr><td><code>c=8</code></td><td>530.9 tok/s</td><td>527W</td><td>$2.83 / 1M out</td><td>Continuous batching amortizes weight reads ~6.7x.</td></tr>
     <tr><td><code>c=32</code></td><td><strong>1,505.2 tok/s</strong></td><td><strong>587W</strong></td><td><strong>$0.997 / 1M out</strong></td><td><strong>19x throughput jump for only +98W power draw.</strong></td></tr>
   </tbody>
 </table>
@@ -515,7 +515,7 @@ MODULES = [
   <div class="fg-diagram-cap">Latency waterfall: how prefix caching, chunked prefill, FP8, and speculative decoding cut wall time over 50%.</div>
 </div>
 
-<h2>4. Customer Code Triage: Real Before vs After SA Diff</h2>
+<h2>4. Customer Code Triage: Illustrative Before vs After SA Diff</h2>
 <div class="fg-code-wrap">
   <div class="fg-code-head"><span>diff // Customer vLLM Launch Config (350 tok/s -&gt; 700+ tok/s)</span><button class="fg-copy-btn" type="button">Copy</button></div>
   <pre><code>- vllm serve Qwen/Qwen2.5-32B-Instruct --dtype bfloat16 --max-model-len 32768
@@ -565,7 +565,7 @@ MODULES = [
 </div>
 
 <h2>2. The First-Mover Moat: Fine-Tune Once -> Serve Many Securely</h2>
-<p>Building a single-tenant datacenter for one Customer fails on unit economics (the exact dark-fiber trap of the 2000 dot-com era). The winning enterprise business model is:</p>
+<p>Outside hyperscaler anchor commitments, building a private single-tenant datacenter for one enterprise traps CapEx on idle GPUs (the dark-fiber lesson of 2000). The winning enterprise business model is:</p>
 <ol>
   <li>Start on <strong>Token Factory</strong> to benchmark open-weight families (Qwen2.5/3, Llama 3.3, DeepSeek, Nemotron) against the Customer's real eval set in 48 hours with zero idle burn.</li>
   <li>Fine-tune a compact 14B-32B domain model (or per-Customer <strong>LoRA adapters</strong>) on proprietary domain data.</li>
@@ -722,7 +722,7 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
         "tags": "observability ai ops grafana prometheus loki tempo dcgm vllm metrics troubleshooting nccl kv-cache",
         "read": "9 min read",
         "body": f"""
-<p>Traditional Cloud Ops manages stateless CPU pods and 200 OK uptime. <strong>AI Ops manages silicon physics, KV-cache state, and non-deterministic output quality.</strong> A vLLM pod can return HTTP 200 all day while P95 TTFT explodes from 195ms to 8 seconds because KV-cache hit 99% and started swapping requests.</p>
+<p>Traditional Cloud Ops manages general-purpose CPU workloads and 200 OK uptime. <strong>AI Ops manages silicon physics, KV-cache state, and non-deterministic output quality.</strong> A vLLM pod can return HTTP 200 all day while TTFT degrades from ~195ms mean to 8 seconds because KV-cache hit 99% and started swapping requests.</p>
 
 <h2>1. The Four Telemetry Streams Every Nebius Production Cluster Needs</h2>
 <div class="fg-diagram">
@@ -733,7 +733,7 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
 <table class="fg-table">
   <thead><tr><th>Layer</th><th>Exporter / Endpoint</th><th>Must-Alert Golden Signals</th></tr></thead>
   <tbody>
-    <tr><td><strong>Serving Engine</strong></td><td>vLLM / SGLang <code>/metrics</code></td><td><code>vllm:time_to_first_token_seconds</code>, <code>vllm:inter_token_latency_seconds</code>, <code>vllm:kv_cache_usage_perc</code>, <code>vllm:num_requests_waiting</code></td></tr>
+    <tr><td><strong>Serving Engine</strong></td><td>vLLM / SGLang <code>/metrics</code></td><td><code>vllm:time_to_first_token_seconds</code>, <code>vllm:inter_token_latency_seconds</code>, <code>vllm:gpu_cache_usage_perc</code>, <code>vllm:num_requests_waiting</code></td></tr>
     <tr><td><strong>GPU Silicon</strong></td><td>NVIDIA DCGM Exporter</td><td>SM utilization, HBM3e memory used, power draw (W), temperature (C), XID hardware errors, PCIe/NVLink throughput.</td></tr>
     <tr><td><strong>Interconnect</strong></td><td>InfiniBand / Cilium Hubble</td><td>RDMA port transmit/receive wait counters, packet drops, symbol errors, DNS/eBPF policy drops.</td></tr>
     <tr><td><strong>Gateway &amp; Traces</strong></td><td>Grafana Alloy -> LGTM+P</td><td>Per-tier routing ratios (Tier 0 vs 1 vs 2), token burn per tenant, end-to-end trace spans (see <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a>).</td></tr>
@@ -785,11 +785,11 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
   <tbody>
     <tr><td><strong>F1</strong></td><td>OpenTofu Registry Resolution Gap</td><td>High</td><td>Low (Quick Win)</td><td>Mirror <code>nebius/nebius</code> to <code>registry.opentofu.org</code> + document explicit source pin.</td></tr>
     <tr><td><strong>F2</strong></td><td>Spot PricingPolicy Mutability Lock</td><td>High</td><td>Medium</td><td>Support atomic policy rotation or surface plan-time dependency warnings.</td></tr>
-    <tr><td><strong>F3</strong></td><td>No Native Cloud-Side GPU Spend Cap / TTL</td><td>Critical</td><td>Medium</td><td>Add native <code>max_lifetime_hours</code> on MK8s node groups + prepaid hard-stop webhook.</td></tr>
+    <tr><td><strong>F3</strong></td><td>No Native Cloud-Side GPU Spend Cap / TTL</td><td>Critical</td><td>High</td><td>Add native <code>max_lifetime_hours</code> on MK8s node groups + prepaid hard-stop webhook.</td></tr>
     <tr><td><strong>F4</strong></td><td>Token Factory Separate Billing Flow</td><td>Medium</td><td>Medium</td><td>Unify prepaid credit pools across AI Cloud and Token Factory accounts.</td></tr>
     <tr><td><strong>F5</strong></td><td>MK8s Control Plane Endpoint Includes <code>https://</code></td><td>Medium</td><td>Low (Quick Win)</td><td>Document full HTTPS URL format in <code>mk8s_v1_cluster</code> schema so kubeconfig templates never double-prefix.</td></tr>
     <tr><td><strong>F6</strong></td><td>Single-Node GPU Taint Deadlock</td><td>High</td><td>Low (Quick Win)</td><td>Add a one-click 1-node PoC toleration template or warn when 0 CPU pools exist.</td></tr>
-    <tr><td><strong>F7</strong></td><td>Unset <code>drivers_preset</code> DX Default Surprise</td><td>Medium</td><td>Low (Quick Win)</td><td>Emit a plan-time warning when unset on GPU node groups, or require explicit <code>drivers_preset = "none"</code> for custom GPU Operator installs.</td></tr>
+    <tr><td><strong>F7</strong></td><td>Unset <code>drivers_preset</code> DX Default Surprise</td><td>High</td><td>Low (Quick Win)</td><td>Emit a plan-time warning when unset on GPU node groups, or require explicit <code>drivers_preset = "none"</code> for custom GPU Operator installs.</td></tr>
     <tr><td><strong>F8</strong></td><td>Ubuntu OS to CUDA Coupling</td><td>High</td><td>Low (Quick Win)</td><td>Validate OS + CUDA compatibility at <code>tofu plan</code> time instead of failing mid-apply.</td></tr>
   </tbody>
 </table>

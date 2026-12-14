@@ -270,7 +270,7 @@ s4.text("3D SYNAPSE Trace · App -> Router -> PII -> H200 -> S3", 5.20, 3.60, 4.
 pillars = [
     ("shield-halved", "PII FIREWALL SANDBOX", C["amber"], "Live SSN / HIPAA / API-key Tier 0 block"),
     ("chart-line", "H200 + FINOPS STUDIO", C["neon"], "Live tok/s, $/1M, VRAM & burn curves"),
-    ("volume-high", "9-CH VOICE WALKTHROUGH", C["cyan"], "Self-driving Fred audio tour + Grafana"),
+    ("volume-high", "10-CH VOICE WALKTHROUGH", C["cyan"], "Self-driving Fred audio tour + Field Guide"),
 ]
 for (x, w), (ic, head, col, desc) in zip(cols(3, 0.45, 9.1, gap=0.20), pillars):
     y, h = 4.06, 1.02
@@ -285,7 +285,7 @@ s4.notes(
     "The live showcase binds real Nebius H200 telemetry and OpenTofu architecture directly to interactive WebGL2 and Canvas visualizations: "
     "1) Interactive Patient ePHI / 42 CFR Part 2 Firewall Sandbox (#pii-sandbox): Test clinical ePHI, HIPAA, secret-key, and clean de-identified "
     "prompts live to see 2ms interception and zero-egress routing to Tier 0 Local. "
-    "2) 3D Celestial Sphere (#topology): Real-time 3D topology around the rented H200 SXM core, with live 1x -> 8x H200 HGX + 400G Quantum-2 "
+    "2) 3D Celestial Sphere (#constellation): Real-time 3D topology around the rented H200 SXM core, with live 1x -> 8x H200 HGX + 400G Quantum-2 "
     "InfiniBand cluster expansion (7 sibling H200 cores + twin 400G IB rings igniting in 3D). "
     "3) 3D SYNAPSE Trace Engine (#trace-flight) & Self-Driving Audio Walkthrough: 9 skippable chapters with synchronized visual focus and live "
     "Prometheus/Grafana metrics at https://graf.nixnet.dev/."
@@ -390,7 +390,7 @@ s6.text(
 s6.rect(6.18, 3.19, 3.37, 0.88, fill=C["card"], line=C["borderHi"], line_w=1)
 s6.rect(6.18, 3.19, 0.08, 0.88, fill=C["cyan"])
 s6.text("195.2 ms TTFT  |  14.7 ms TPOT", 6.36, 3.26, 3.05, 0.26, size=10.2, font=TITLE, bold=True, color=C["white"])
-s6.text("129.8 / 143.8 GiB HBM3e (AWQ + KV pool)", 6.36, 3.58, 3.05, 0.34, size=8.8, font=BODY, color=C["slate200"])
+s6.text("126.8 / 140.4 GiB HBM3e (AWQ + KV pool)", 6.36, 3.58, 3.05, 0.34, size=8.8, font=BODY, color=C["slate200"])
 
 s6.rect(6.18, 4.19, 3.37, 0.88, fill=C["card"], line=C["borderHi"], line_w=1)
 s6.rect(6.18, 4.19, 0.08, 0.88, fill=C["amber"])
@@ -436,7 +436,7 @@ s7.text(
     "GPU  : NVIDIA H200 SXM (00000000:8D:00.0)\n"
     "DRV  : 580.196.07  |  CUDA 13.0  |  u24.04\n"
     "VRAM : 127,739 / 143,771 MiB (vLLM PID 80)\n"
-    "LOAD : 91-95% Util | 489-587W / 700W | 34C\n"
+    "LOAD : 91-94% Util | 489-587W / 700W | 46-54C\n"
     "PROM : 62 Tier-2 reqs + demo Tier-0 router\n"
     "STOP : tofu destroy -> 0 res | 0 timers | $0",
     5.25, 3.56, 4.18, 1.44, size=8.2, font=MONO, color=C["slate200"],
@@ -711,7 +711,7 @@ FINDING_SPECS = [
         "symptom": "Editing or deleting `nebius_billing_v1_pricing_policy` while `running_vm_count > 0` throws `FAILED_PRECONDITION` at apply time with no plan-time warning.",
         "repro": "resource \"nebius_billing_v1_pricing_policy\" \"spot\" {\n  max_price = \"2.500\" # change -> 2.750 while active\n}\n# Error: FAILED_PRECONDITION (policy in use by active VMs)",
         "workaround": "Added 3-decimal USD regex validation in `modules/gpu-node-group` plus a scale-to-zero runbook before rotating or deleting a spot policy.",
-        "fix": "// PR -> terraform-provider-nebius: billing/pricing_policy.go\nif state.RunningVMCount > 0 && plan.MaxPrice != state.MaxPrice {\n  resp.Diagnostics.AddWarning(\"Policy locked\", \"Scale node group to 0\")\n} // + backend: support atomic policy_id swap on node_group",
+        "fix": "// Proposed PR -> terraform-provider-nebius: billing/pricing_policy.go\nif state.RunningVMCount > 0 && plan.MaxPrice != state.MaxPrice {\n  resp.Diagnostics.AddWarning(\"Policy locked\", \"Scale node group to 0\")\n} // + backend: support atomic policy_id swap on node_group",
         "note": "Finding F2 technical handoff: Reproduced in Nebius provider v0.6.96 schema, which enforces a strict lock on `nebius_billing_v1_pricing_policy` whenever running VMs reference the policy ID. Attempting to adjust max_price or destroy the policy mid-run fails with `FAILED_PRECONDITION` during apply rather than flagging at plan time. Adding a `ModifyPlan` check in `billing/pricing_policy.go` (and atomic policy_id rotation on the backend) prevents mid-maintenance apply failures. Full patch spec and test case are in the shared Google Sheet.",
     },
     {
@@ -741,7 +741,7 @@ FINDING_SPECS = [
         "symptom": "Provider schema describes `public_endpoint` as 'DNS name or IP', but live apply returned `https://pu.mk8scluster-...:443`, causing double-prefixing in kubeconfig templates.",
         "repro": "endpoint = nebius_mk8s_v1_cluster.main.status.control_plane.endpoints.public_endpoint\n# Returns: https://pu.mk8scluster-...:443 (already has https://)\n# Naive template: https://${endpoint} -> https://https://...",
         "workaround": "Patched `outputs.tf` with `startswith(..., \"https://\")` so kubeconfig generation never double-prefixes the scheme.",
-        "fix": "// PR -> terraform-provider-nebius: mk8s/cluster_schema.go\n// Update public_endpoint description: 'Full HTTPS URL including\n// https:// scheme and port (e.g. https://pu.mk8scluster-...:443)'\n// Test: kubeconfig template parses cleanly with zero double-prefix",
+        "fix": "// Proposed PR -> terraform-provider-nebius: mk8s/cluster_schema.go\n// Update public_endpoint description: 'Full HTTPS URL including\n// https:// scheme and port (e.g. https://pu.mk8scluster-...:443)'\n// Test: kubeconfig template parses cleanly with zero double-prefix",
         "note": "Finding F5 technical handoff: During live MK8s apply on `customer-zero-mk8s`, `public_endpoint` returned a full HTTPS URL (`https://pu.mk8scluster-...:443`) even though the provider schema describes it as a DNS name or IP. We patched `outputs.tf` with `startswith(..., \"https://\")` so kubeconfig templates never double-prefix. Updating the schema description in `mk8s/cluster_schema.go` is a fast, high-leverage DX win. Full diff spec is in the shared Google Sheet.",
     },
     {
@@ -761,7 +761,7 @@ FINDING_SPECS = [
         "symptom": "Nebius intentionally allows omitting `drivers_preset` for custom GPU Operator installs, but first-time OpenTofu users boot 0 allocatable GPUs with zero plan warning.",
         "repro": "template {\n  resources { platform = \"gpu-h200-sxm\"; preset = \"1gpu-16vcpu-200gb\" }\n  # gpu_settings omitted -> boots cleanly with 0 allocatable GPUs\n}",
         "workaround": "Pinned `os = \"ubuntu24.04\"` + `drivers_preset = \"cuda13.0\"`; node booted Ready in 1m54s with `nvidia.com/gpu: 1`.",
-        "fix": "// PR -> terraform-provider-nebius: mk8s/node_group_validate.go\nif strings.HasPrefix(platform, \"gpu-\") && driversPreset == \"\" {\n  resp.Diagnostics.AddWarning(\"No drivers_preset\", \"Set cuda13.0 or none\")\n} // Preserves custom GPU Operator opt-out without silent surprise",
+        "fix": "// Proposed PR -> terraform-provider-nebius: mk8s/node_group_validate.go\nif strings.HasPrefix(platform, \"gpu-\") && driversPreset == \"\" {\n  resp.Diagnostics.AddWarning(\"No drivers_preset\", \"Set cuda13.0 or none\")\n} // Preserves custom GPU Operator opt-out without silent surprise",
         "note": "Finding F7 technical handoff: Nebius docs intentionally allow omitting `drivers_preset` when Customers install the NVIDIA GPU Operator themselves. However, during Run #1 on live us-central1, omitting it in OpenTofu gave zero plan-time warning and booted an H200 node with `Insufficient nvidia.com/gpu` (0 allocatable GPUs). Pinning `os = \"ubuntu24.04\"` + `drivers_preset = \"cuda13.0\"` brought Driver 580.196.07 and `nvidia.com/gpu: 1` online in 1m54s. Emitting a plan-time warning (or requiring explicit `drivers_preset = \"none\"`) keeps custom GPU Operator support intact while eliminating the first-time surprise. Full Go diff is in the shared Google Sheet.",
     },
     {
@@ -771,7 +771,7 @@ FINDING_SPECS = [
         "symptom": "Setting `drivers_preset = \"cuda12.8\"` without `template.os` failed with `INVALID_ARGUMENT`, and K8s 1.36 requires `ubuntu24.04` + `cuda13.0`.",
         "repro": "template {\n  gpu_settings { drivers_preset = \"cuda12.8\" } # template.os omitted\n}\n# Apply Error: INVALID_ARGUMENT (K8s 1.36 requires ubuntu24.04 + cuda13.0)",
         "workaround": "Exposed `gpu_node_os = \"ubuntu24.04\"` + `gpu_drivers_preset = \"cuda13.0\"` (Driver 580.196.07, CUDA 13.0, 1,505 tok/s proven).",
-        "fix": "// PR -> terraform-provider-nebius: mk8s/node_group_validate.go\nvar validOsCuda = map[string][]string{\n  \"ubuntu24.04\": {\"cuda13.0\"}, \"ubuntu22.04\": {\"cuda12.8\"},\n} // ValidateConfig -> auto-select OS or fail fast at `tofu plan`",
+        "fix": "// Proposed PR -> terraform-provider-nebius: mk8s/node_group_validate.go\nvar validOsCuda = map[string][]string{\n  \"ubuntu24.04\": {\"cuda13.0\"}, \"ubuntu22.04\": {\"cuda12.8\"},\n} // ValidateConfig -> auto-select OS or fail fast at `tofu plan`",
         "note": "Finding F8 technical handoff: In Run #2, setting `drivers_preset = \"cuda12.8\"` without `template.os` passed `tofu plan` and failed mid-apply with `INVALID_ARGUMENT` (K8s 1.36 requires `ubuntu24.04` + `cuda13.0`) — proving our failure-safe auto-destroy guardrail works under real failure. Exposing `gpu_node_os = \"ubuntu24.04\"` + `gpu_drivers_preset = \"cuda13.0\"` booted Ready in 1m54s. Adding a `ValidateConfig` matrix check in `mk8s/node_group_validate.go` catches invalid OS+CUDA pairs at plan time before provisioning a single cloud resource. Full Go validator spec is in the shared Google Sheet.",
     },
 ]
@@ -821,7 +821,7 @@ for idx_f, f in enumerate(FINDING_SPECS):
     # Bottom Dev Handoff Tracker Banner
     sf.rect(0.45, 4.64, 9.10, 0.48, fill=C["cardAlt"], line=f["col"], line_w=1.0)
     sf.text(
-        "DEV HANDOFF TRACKER: Full repro, workaround & fix spec are in the shared Google Sheet for Nebius devs to update & merge.",
+        "DEV HANDOFF TRACKER: Full repro, workaround & proposed patch spec are in the shared Google Sheet (view-only) for Nebius engineering review.",
         0.58, 4.72, 8.84, 0.32, size=8.6, font=MONO, bold=True, color=f["col"], align="center", anchor="middle",
     )
     sf.notes(
@@ -936,7 +936,7 @@ s22.text(
     0.65, 1.62, 8.70, 0.26, size=9.2, font=BODY, color=C["slate200"],
 )
 s22.text(
-    "frednix@gmail.com   |   linkedin.com/in/nixfred   |   github.com/nixfred   |   @nixfred",
+    "frednix@gmail.com | in/nixfred | github.com/nixfred/nebius.customer-zero",
     3.25, 1.24, 6.10, 0.30, size=9.0, font=MONO, bold=True, color=C["white"], align="right", anchor="middle",
 )
 
@@ -977,7 +977,7 @@ s22.notes(
     "3) Live Observability Stack: https://graf.nixnet.dev/ (real-time Prometheus, Loki, Tempo, and Pyroscope telemetry). "
     "4) Sovereign AI Advisory: https://nixfred.cloud (enterprise AI architecture and hybrid on-prem to cloud GPU landing zones). "
     "5) NIX/FM 24/7 Live AI Radio: https://radio.nixfred.com (multi-host AI talk radio running on local bare-metal GPU silicon). "
-    "6) Direct Connect: https://www.linkedin.com/in/nixfred/ | https://github.com/nixfred | frednix@gmail.com."
+    "6) Direct Connect & Source Repo: https://github.com/nixfred/nebius.customer-zero | https://www.linkedin.com/in/nixfred/ | frednix@gmail.com."
 )
 
 out_path = ROOT / "nebius-customer-zero-demo-playbook.pptx"

@@ -2,7 +2,7 @@
 /**
  * Nebius Customer Zero — 3-Tier Hybrid AI OpenAI-Compatible Router + Prometheus Exporter
  *
- * Tier 0 (Sovereign Local): hex (https://hex.tail0940f.ts.net/v1) — $0 egress, PII hard-locked
+ * Tier 0 (Sovereign Local): local OpenAI-compatible GPU box ($0 egress, demo policy routing)
  * Tier 1 (Serverless Burst): Nebius Token Factory (api.tokenfactory.nebius.com) — parked unless key set
  * Tier 2 (Dedicated Silicon): Nebius MK8s H200 vLLM (NEBIUS_VLLM_URL) — 141 GB HBM3e
  *
@@ -18,7 +18,7 @@ const BIND = process.env.ROUTER_BIND ?? "127.0.0.1";
 const UPSTREAM_TIMEOUT_MS = Number(process.env.UPSTREAM_TIMEOUT_MS ?? 45_000);
 const PROBE_INTERVAL_MS = Number(process.env.PROBE_INTERVAL_MS ?? 15_000);
 
-const HEX_BASE_URL = (process.env.HEX_BASE_URL ?? "https://hex.tail0940f.ts.net/v1").replace(/\/$/, "");
+const HEX_BASE_URL = (process.env.HEX_BASE_URL ?? "http://127.0.0.1:11434/v1").replace(/\/$/, "");
 const HEX_DEFAULT_MODEL = process.env.HEX_DEFAULT_MODEL ?? "gemma4:26b-a4b-it-qat";
 
 const NEBIUS_VLLM_URL = (process.env.NEBIUS_VLLM_URL ?? "").replace(/\/$/, "");

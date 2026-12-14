@@ -89,7 +89,7 @@
     <text x="24" y="30" fill="#38bdf8" font-weight="700">1x NVIDIA H200 SXM MEMORY MAP (141 GB HBM3e | 92% USABLE = 129.7 GB)</text>
 
     <text x="24" y="54" fill="#a3e635">Qwen2.5-32B AWQ (1,505 tok/s proven)</text>
-    <rect x="24" y="60" width="112" height="24" rx="4" fill="#1e3a5f" stroke="#38bdf8"/><text x="80" y="76" text-anchor="middle" font-size="9">Weights 21 GB</text>
+    <rect x="24" y="60" width="112" height="24" rx="4" fill="#1e3a5f" stroke="#38bdf8"/><text x="80" y="76" text-anchor="middle" font-size="9">Weights 18 GB</text>
     <rect x="140" y="60" width="584" height="24" rx="4" fill="#172c0c" stroke="#a3e635"/><text x="432" y="76" text-anchor="middle" fill="#a3e635" font-weight="700">Free KV-Cache Pool: ~109 GB (Massive c=32+ Concurrency)</text>
     <rect x="728" y="60" width="64" height="24" rx="4" fill="#1e293b" stroke="#64748b"/><text x="760" y="76" text-anchor="middle" font-size="8.5">8% Safe</text>
 
@@ -131,7 +131,7 @@
 <table class="fg-table">
   <thead><tr><th>Model &amp; Precision</th><th>Weights + Overhead</th><th>Free KV Pool (at 0.92 util)</th><th>Target Node Tier</th></tr></thead>
   <tbody>
-    <tr><td><strong>Qwen2.5-32B AWQ</strong></td><td>~21 GB</td><td>~109 GB</td><td>1x H200 SXM (proven 1,505 tok/s @ c=32)</td></tr>
+    <tr><td><strong>Qwen2.5-32B AWQ</strong></td><td>~18 GB</td><td>~109 GB</td><td>1x H200 SXM (proven 1,505 tok/s @ c=32)</td></tr>
     <tr><td><strong>Qwen2.5-32B FP8</strong></td><td>~36 GB</td><td>~94 GB</td><td>1x H200 SXM (high quality + high batch)</td></tr>
     <tr><td><strong>Llama-3.3-70B FP8</strong></td><td>~78 GB</td><td>~52 GB</td><td>1x H200 SXM (moderate batch) or 2x-4x TP for low latency</td></tr>
     <tr><td><strong>Llama-3.1-405B FP8</strong></td><td>~454 GB</td><td>~580 GB (on 8x)</td><td>8x H200 HGX (1,128 GB pool, 900 GB/s NVSwitch)</td></tr>

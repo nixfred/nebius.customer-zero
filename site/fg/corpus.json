@@ -30,7 +30,7 @@
         "/proofs/h200-full-telemetry.json",
         "https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing"
       ],
-      "text": "1. The Five Operating Traits of a Nebius SA Trait What Generic Cloud SAs Do How Nebius SAs Operate Hands-On Depth Hand off slide decks and open support tickets. Jump into Customer vLLM flags, PyTorch dataloaders, OpenTofu modules, and NCCL profiles directly. Proactive Optimization Wait for a Customer to complain about latency. Audit already-happy Customers and find 2x decode wins (e.g., 350 tok/s -> 700+ tok/s). Cross-Functional Bridge Relay vague feature requests to Product. Pair account context with minimal reproducible bug specs, workarounds, and concrete PR/API proposals. Production Maturity Build toy notebooks that stall in security or FinOps review. Ship SLAs, multi-tenant isolation, Prometheus/Grafana observability, and hard GPU spend guardrails from Day 1. Humble Velocity Pretend to know everything; resist unfamiliar stacks. Admit what you do not know yet, learn in public, tinker relentlessly, and pick a deep corner to own."
+      "text": "1. The Five Operating Traits of a Nebius SA Trait What Generic Cloud SAs Do How Nebius SAs Operate Hands-On Depth Focus primarily on high-level reference architectures and ticket escalation. Jump into Customer vLLM flags, PyTorch dataloaders, OpenTofu modules, and NCCL profiles directly. Proactive Optimization Wait for a Customer to complain about latency. Audit already-happy Customers and find 2x decode wins (e.g., 350 tok/s -> 700+ tok/s). Cross-Functional Bridge Relay vague feature requests to Product. Pair account context with minimal reproducible bug specs, workarounds, and concrete PR/API proposals. Production Maturity Build toy notebooks that stall in security or FinOps review. Ship SLAs, multi-tenant isolation, Prometheus/Grafana observability, and hard GPU spend guardrails from Day 1. Humble Velocity Stick strictly to familiar legacy playbooks. Admit what you do not know yet, learn in public, tinker relentlessly, and pick a deep corner to own."
     },
     {
       "id": "mod-01-2",
@@ -172,7 +172,7 @@
         "https://docs.cilium.io/en/stable/security/policy/",
         "/proofs/cluster-snapshot.txt"
       ],
-      "text": "1. MK8s Control Plane & Node Group Anatomy Managed Control Plane: Nebius manages etcd, API server, and upgrades (v1.36.6 verified in our live run) with Cilium eBPF CNI for high-performance pod networking and Layer-3/4/7 NetworkPolicies. Separation of System vs GPU Node Pools: Always deploy a small CPU-only system pool alongside GPU node groups in production. On a 1-node GPU PoC (see Finding F6), the automatic nvidia.com/gpu:NoSchedule taint will stall CoreDNS, Cilium operator, and metrics pods unless you explicitly tolerate the taint or add a CPU system node. OS + CUDA Coupling (Finding F8): Pin the exact validated Ubuntu + CUDA image preset (e.g., ubuntu24.04 + cuda13.0 ) in OpenTofu so driver/kernel mismatches never surface mid-apply. hcl // modules/gpu-node-group/main.tf (verified pattern) Copy resource \"nebius_mk8s_v1_node_group\" \"h200\" { parent_id = var.cluster_id name = \"h200-sxm-pool\" fixed_node_count = var.node_count template { resources { platform = \"gpu-h200-sxm\" preset = var.gpu_preset # \"1gpu-16vcpu-200gb\" or \"8gpu-128vcpu-1600gb\" } gpu_settings { drivers_preset = \"cuda13.0\" } os = \"ubuntu24.04\" network_interfaces { subnet_id = var.subnet_id } } }"
+      "text": "1. MK8s Control Plane & Node Group Anatomy Managed Control Plane: Nebius manages etcd, API server, and upgrades (v1.36.6 verified in our live run) with Cilium eBPF CNI for high-performance pod networking and Layer-3/4/7 NetworkPolicies. Separation of System vs GPU Node Pools: Always deploy a small CPU-only system pool alongside GPU node groups in production. On a 1-node GPU PoC (see Finding F6), applying the nvidia.com/gpu=present:NoSchedule taint will stall CoreDNS, Cilium operator, and metrics pods unless you omit the taint for the PoC or add a CPU system node. OS + CUDA Coupling (Finding F8): Pin the exact validated Ubuntu + CUDA image preset (e.g., ubuntu24.04 + cuda13.0 ) in OpenTofu so driver/kernel mismatches never surface mid-apply. hcl // modules/gpu-node-group/main.tf (verified pattern) Copy resource \"nebius_mk8s_v1_node_group\" \"h200\" { parent_id = var.cluster_id name = \"h200-sxm-pool\" fixed_node_count = var.node_count template { resources { platform = \"gpu-h200-sxm\" preset = var.gpu_preset # \"1gpu-16vcpu-200gb\" or \"8gpu-128vcpu-1600gb\" } gpu_settings { drivers_preset = \"cuda13.0\" } os = \"ubuntu24.04\" network_interfaces { subnet_id = var.subnet_id } } }"
     },
     {
       "id": "mod-03-2",
@@ -260,7 +260,7 @@
         "https://www.nvidia.com/en-us/data-center/h200/",
         "/proofs/h200-full-telemetry.json"
       ],
-      "text": "2. Our Live H200 SXM Benchmark Proof (Qwen2.5-32B-AWQ on vLLM) Concurrency Aggregate Throughput GPU Power GPU-Only Cost ($5.40/hr) Takeaway c=1 79.0 tok/s 489W $18.99 / 1M out Single user barely scratches H200 compute; bandwidth-limited. c=8 540+ tok/s ~530W ~$2.78 / 1M out Continuous batching amortizes weight reads 7x. c=32 1,505.2 tok/s 587W $0.997 / 1M out 19x throughput jump for only +98W power draw."
+      "text": "2. Our Live H200 SXM Benchmark Proof (Qwen2.5-32B-AWQ on vLLM) Concurrency Aggregate Throughput GPU Power GPU-Only Cost ($5.40/hr) Takeaway c=1 79.0 tok/s 489W $18.99 / 1M out Single user barely scratches H200 compute; bandwidth-limited. c=8 530.9 tok/s 527W $2.83 / 1M out Continuous batching amortizes weight reads ~6.7x. c=32 1,505.2 tok/s 587W $0.997 / 1M out 19x throughput jump for only +98W power draw."
     },
     {
       "id": "mod-04-3",
@@ -284,7 +284,7 @@
       "id": "mod-04-4",
       "kind": "Module 04",
       "title": "Blazing-Fast Inference Tuning: The 350 -> 700+ tok/s Playbook",
-      "section": "4. Customer Code Triage: Real Before vs After SA Diff",
+      "section": "4. Customer Code Triage: Illustrative Before vs After SA Diff",
       "url": "/fg/modules/04-inference-tuning/",
       "tags": "inference tuning vllm sglang tensorrt-llm fp8 awq kv-cache pagedattention speculative decoding prefix caching chunked prefill ttft tpot 350 700 1505",
       "sources": [
@@ -296,7 +296,7 @@
         "https://www.nvidia.com/en-us/data-center/h200/",
         "/proofs/h200-full-telemetry.json"
       ],
-      "text": "4. Customer Code Triage: Real Before vs After SA Diff diff // Customer vLLM Launch Config (350 tok/s -> 700+ tok/s) Copy - vllm serve Qwen/Qwen2.5-32B-Instruct --dtype bfloat16 --max-model-len 32768 + vllm serve Qwen/Qwen2.5-32B-Instruct-FP8 + --quantization fp8 + --kv-cache-dtype fp8 + --gpu-memory-utilization 0.92 + --enable-prefix-caching + --enable-chunked-prefill + --max-num-batched-tokens 8192 + --speculative-config '{\"method\": \"ngram\", \"num_speculative_tokens\": 5, \"prompt_lookup_max\": 4}' Try It Live in Lab 2 Open the 350 -> 700+ tok/s Bottleneck Diagnoser to plug in a Customer's observed TTFT, TPOT, GPU util, and VRAM % and get tailored vLLM/SGLang tuning flags instantly."
+      "text": "4. Customer Code Triage: Illustrative Before vs After SA Diff diff // Customer vLLM Launch Config (350 tok/s -> 700+ tok/s) Copy - vllm serve Qwen/Qwen2.5-32B-Instruct --dtype bfloat16 --max-model-len 32768 + vllm serve Qwen/Qwen2.5-32B-Instruct-FP8 + --quantization fp8 + --kv-cache-dtype fp8 + --gpu-memory-utilization 0.92 + --enable-prefix-caching + --enable-chunked-prefill + --max-num-batched-tokens 8192 + --speculative-config '{\"method\": \"ngram\", \"num_speculative_tokens\": 5, \"prompt_lookup_max\": 4}' Try It Live in Lab 2 Open the 350 -> 700+ tok/s Bottleneck Diagnoser to plug in a Customer's observed TTFT, TPOT, GPU util, and VRAM % and get tailored vLLM/SGLang tuning flags instantly."
     },
     {
       "id": "mod-05-0",
@@ -341,7 +341,7 @@
         "https://docs.nebius.com/",
         "https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing"
       ],
-      "text": "2. The First-Mover Moat: Fine-Tune Once -> Serve Many Securely Building a single-tenant datacenter for one Customer fails on unit economics (the exact dark-fiber trap of the 2000 dot-com era). The winning enterprise business model is: Start on Token Factory to benchmark open-weight families (Qwen2.5/3, Llama 3.3, DeepSeek, Nemotron) against the Customer's real eval set in 48 hours with zero idle burn. Fine-tune a compact 14B-32B domain model (or per-Customer LoRA adapters ) on proprietary domain data. Graduate steady volume onto shared multi-tenant Nebius MK8s H200s with Cilium isolation + vLLM multi-LoRA serving for compounding software-grade gross margin. Customer Zero Field Note (Finding F4) Nebius Token Factory currently uses a separate billing onboarding flow from core Nebius AI Cloud prepaid credits. Flag this early in discovery so Customer procurement sets up both billing scopes cleanly instead of hitting a surprise wall on Day 1."
+      "text": "2. The First-Mover Moat: Fine-Tune Once -> Serve Many Securely Outside hyperscaler anchor commitments, building a private single-tenant datacenter for one enterprise traps CapEx on idle GPUs (the dark-fiber lesson of 2000). The winning enterprise business model is: Start on Token Factory to benchmark open-weight families (Qwen2.5/3, Llama 3.3, DeepSeek, Nemotron) against the Customer's real eval set in 48 hours with zero idle burn. Fine-tune a compact 14B-32B domain model (or per-Customer LoRA adapters ) on proprietary domain data. Graduate steady volume onto shared multi-tenant Nebius MK8s H200s with Cilium isolation + vLLM multi-LoRA serving for compounding software-grade gross margin. Customer Zero Field Note (Finding F4) Nebius Token Factory currently uses a separate billing onboarding flow from core Nebius AI Cloud prepaid credits. Flag this early in discovery so Customer procurement sets up both billing scopes cleanly instead of hitting a surprise wall on Day 1."
     },
     {
       "id": "mod-06-0",
@@ -513,7 +513,7 @@
         "https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/index.html",
         "https://graf.nixnet.dev/"
       ],
-      "text": "Traditional Cloud Ops manages stateless CPU pods and 200 OK uptime. AI Ops manages silicon physics, KV-cache state, and non-deterministic output quality. A vLLM pod can return HTTP 200 all day while P95 TTFT explodes from 195ms to 8 seconds because KV-cache hit 99% and started swapping requests."
+      "text": "Traditional Cloud Ops manages general-purpose CPU workloads and 200 OK uptime. AI Ops manages silicon physics, KV-cache state, and non-deterministic output quality. A vLLM pod can return HTTP 200 all day while TTFT degrades from ~195ms mean to 8 seconds because KV-cache hit 99% and started swapping requests."
     },
     {
       "id": "mod-09-1",
@@ -528,7 +528,7 @@
         "https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/index.html",
         "https://graf.nixnet.dev/"
       ],
-      "text": "1. The Four Telemetry Streams Every Nebius Production Cluster Needs End-to-end AI Ops observability pipeline from vLLM, DCGM, and InfiniBand into Grafana Alloy and LGTM+P. Layer Exporter / Endpoint Must-Alert Golden Signals Serving Engine vLLM / SGLang /metrics vllm:time_to_first_token_seconds , vllm:inter_token_latency_seconds , vllm:kv_cache_usage_perc , vllm:num_requests_waiting GPU Silicon NVIDIA DCGM Exporter SM utilization, HBM3e memory used, power draw (W), temperature (C), XID hardware errors, PCIe/NVLink throughput. Interconnect InfiniBand / Cilium Hubble RDMA port transmit/receive wait counters, packet drops, symbol errors, DNS/eBPF policy drops. Gateway & Traces Grafana Alloy -> LGTM+P Per-tier routing ratios (Tier 0 vs 1 vs 2), token burn per tenant, end-to-end trace spans (see graf.nixnet.dev )."
+      "text": "1. The Four Telemetry Streams Every Nebius Production Cluster Needs End-to-end AI Ops observability pipeline from vLLM, DCGM, and InfiniBand into Grafana Alloy and LGTM+P. Layer Exporter / Endpoint Must-Alert Golden Signals Serving Engine vLLM / SGLang /metrics vllm:time_to_first_token_seconds , vllm:inter_token_latency_seconds , vllm:gpu_cache_usage_perc , vllm:num_requests_waiting GPU Silicon NVIDIA DCGM Exporter SM utilization, HBM3e memory used, power draw (W), temperature (C), XID hardware errors, PCIe/NVLink throughput. Interconnect InfiniBand / Cilium Hubble RDMA port transmit/receive wait counters, packet drops, symbol errors, DNS/eBPF policy drops. Gateway & Traces Grafana Alloy -> LGTM+P Per-tier routing ratios (Tier 0 vs 1 vs 2), token burn per tenant, end-to-end trace spans (see graf.nixnet.dev )."
     },
     {
       "id": "mod-09-2",
@@ -588,7 +588,7 @@
         "https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing",
         "https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing"
       ],
-      "text": "2. Live Customer Zero Findings Summary (F1-F8) Customer Zero F1-F8 prioritization matrix: 5 fast Quick Wins ready this sprint + 3 strategic platform investments. ID Finding Impact Effort Proposed Product Fix F1 OpenTofu Registry Resolution Gap High Low (Quick Win) Mirror nebius/nebius to registry.opentofu.org + document explicit source pin. F2 Spot PricingPolicy Mutability Lock High Medium Support atomic policy rotation or surface plan-time dependency warnings. F3 No Native Cloud-Side GPU Spend Cap / TTL Critical Medium Add native max_lifetime_hours on MK8s node groups + prepaid hard-stop webhook. F4 Token Factory Separate Billing Flow Medium Medium Unify prepaid credit pools across AI Cloud and Token Factory accounts. F5 MK8s Control Plane Endpoint Includes https:// Medium Low (Quick Win) Document full HTTPS URL format in mk8s_v1_cluster schema so kubeconfig templates never double-prefix. F6 Single-Node GPU Taint Deadlock High Low (Quick Win) Add a one-click 1-node PoC toleration template or warn when 0 CPU pools exist. F7 Unset drivers_preset DX Default Surprise Medium Low (Quick Win) Emit a plan-time warning when unset on GPU node groups, or require explicit drivers_preset = \"none\" for custom GPU Operator installs. F8 Ubuntu OS to CUDA Coupling High Low (Quick Win) Validate OS + CUDA compatibility at tofu plan time instead of failing mid-apply. Full Engineering Handoff Artif"
+      "text": "2. Live Customer Zero Findings Summary (F1-F8) Customer Zero F1-F8 prioritization matrix: 5 fast Quick Wins ready this sprint + 3 strategic platform investments. ID Finding Impact Effort Proposed Product Fix F1 OpenTofu Registry Resolution Gap High Low (Quick Win) Mirror nebius/nebius to registry.opentofu.org + document explicit source pin. F2 Spot PricingPolicy Mutability Lock High Medium Support atomic policy rotation or surface plan-time dependency warnings. F3 No Native Cloud-Side GPU Spend Cap / TTL Critical High Add native max_lifetime_hours on MK8s node groups + prepaid hard-stop webhook. F4 Token Factory Separate Billing Flow Medium Medium Unify prepaid credit pools across AI Cloud and Token Factory accounts. F5 MK8s Control Plane Endpoint Includes https:// Medium Low (Quick Win) Document full HTTPS URL format in mk8s_v1_cluster schema so kubeconfig templates never double-prefix. F6 Single-Node GPU Taint Deadlock High Low (Quick Win) Add a one-click 1-node PoC toleration template or warn when 0 CPU pools exist. F7 Unset drivers_preset DX Default Surprise High Low (Quick Win) Emit a plan-time warning when unset on GPU node groups, or require explicit drivers_preset = \"none\" for custom GPU Operator installs. F8 Ubuntu OS to CUDA Coupling High Low (Quick Win) Validate OS + CUDA compatibility at tofu plan time instead of failing mid-apply. Full Engineering Handoff Artifacts"
     },
     {
       "id": "app-a-0",
@@ -667,7 +667,7 @@
         "/proofs/h200-full-telemetry.json",
         "https://www.law.cornell.edu/cfr/text/45/part-164"
       ],
-      "text": "1. \"We already have an enterprise commit with AWS / Azure / GCP.\" Response: Keep your core apps and data warehouse right where they are. Most Customers use Nebius specifically as their dedicated AI GPU and inference engine because on-demand H200/B200 availability, non-blocking 400G Quantum-2 IB, and $0.997/1M burst unit economics deliver 40-70% lower AI compute cost than hyperscaler GPU instances, while our SAs actively tune your workloads."
+      "text": "1. \"We already have an enterprise commit with AWS / Azure / GCP.\" Response: Keep your core apps and data warehouse right where they are. Most Customers use Nebius specifically as their dedicated AI GPU and inference engine because on-demand H200/B200 availability, non-blocking 400G Quantum-2 IB, and $0.997/1M burst unit economics deliver compelling AI compute TCO vs. general-purpose hyperscaler GPU instances, while our SAs actively tune your workloads."
     },
     {
       "id": "app-d-2",
@@ -798,7 +798,7 @@
         "https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/",
         "/proofs/h200-full-telemetry.json"
       ],
-      "text": "3. Quick Whiteboard Reference for 1x H200 SXM (141 GB HBM3e) Model & Precision Weights + Overhead Free KV Pool (at 0.92 util) Target Node Tier Qwen2.5-32B AWQ ~21 GB ~109 GB 1x H200 SXM (proven 1,505 tok/s @ c=32) Qwen2.5-32B FP8 ~36 GB ~94 GB 1x H200 SXM (high quality + high batch) Llama-3.3-70B FP8 ~78 GB ~52 GB 1x H200 SXM (moderate batch) or 2x-4x TP for low latency Llama-3.1-405B FP8 ~454 GB ~580 GB (on 8x) 8x H200 HGX (1,128 GB pool, 900 GB/s NVSwitch) DeepSeek-V3/R1 671B FP8 ~750 GB ~288 GB (on 8x) 8x H200 HGX (or 8x B200 HGX for higher batch headroom)"
+      "text": "3. Quick Whiteboard Reference for 1x H200 SXM (141 GB HBM3e) Model & Precision Weights + Overhead Free KV Pool (at 0.92 util) Target Node Tier Qwen2.5-32B AWQ ~18 GB ~109 GB 1x H200 SXM (proven 1,505 tok/s @ c=32) Qwen2.5-32B FP8 ~36 GB ~94 GB 1x H200 SXM (high quality + high batch) Llama-3.3-70B FP8 ~78 GB ~52 GB 1x H200 SXM (moderate batch) or 2x-4x TP for low latency Llama-3.1-405B FP8 ~454 GB ~580 GB (on 8x) 8x H200 HGX (1,128 GB pool, 900 GB/s NVSwitch) DeepSeek-V3/R1 671B FP8 ~750 GB ~288 GB (on 8x) 8x H200 HGX (or 8x B200 HGX for higher batch headroom)"
     },
     {
       "id": "app-f-0",
@@ -980,7 +980,7 @@
         "https://developer.nvidia.com/cuda-q",
         "https://docs.cilium.io/en/stable/security/policy/"
       ],
-      "text": "Blueprint 5: Containerized Quantum Simulation (NVIDIA cuQuantum + CUDA-Q) Running 30 to 40+ qubit state-vector and tensor-network simulations on Nebius H200 clusters today via standard MK8s containers. Why It Wins Executive Rooms: Fault-tolerant cryogenic QPUs are still years away from enterprise SLAs, but containerized NVIDIA cuQuantum and CUDA-Q workloads on Nebius 8x H200 HGX (1.1 TB HBM3e + 400G IB) let FSI, Pharma, Manufacturing, and Logistics teams run noise-free quantum-inspired optimization right now."
+      "text": "Blueprint 5: Containerized Quantum Simulation (NVIDIA cuQuantum + CUDA-Q) Running 33 to 36 qubit full state-vector (1x to 8x H200) and 40+ qubit tensor-network simulations on Nebius H200 clusters today via standard MK8s containers. Why It Wins Executive Rooms: Fault-tolerant cryogenic QPUs are still years away from enterprise SLAs, but containerized NVIDIA cuQuantum and CUDA-Q workloads on Nebius 8x H200 HGX (1.1 TB HBM3e + 400G IB) let FSI, Pharma, Manufacturing, and Logistics teams run noise-free quantum-inspired optimization right now."
     },
     {
       "id": "app-h-0",

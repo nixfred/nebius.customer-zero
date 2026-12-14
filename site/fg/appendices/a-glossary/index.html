@@ -103,7 +103,7 @@
     <tr data-filter-item><td><strong>FP8 / AWQ</strong></td><td>Smart weight compression that speeds up AI 2x-4x.</td><td>8-bit float (native on H200) or 4-bit Activation-Aware Weight Quantization with minimal quality drop.</td></tr>
     <tr data-filter-item><td><strong>Speculative Decoding</strong></td><td>Draft-and-verify trick to double single-stream decode speed.</td><td>Small draft head guesses 3-5 tokens; main model verifies all in one parallel H200 pass.</td></tr>
     <tr data-filter-item><td><strong>LoRA Adapter</strong></td><td>Tiny domain-specific weight patch on top of a base model.</td><td>Lets one shared H200 GPU fleet serve dozens of isolated Customer fine-tunes concurrently.</td></tr>
-    <tr data-filter-item><td><strong>cuQuantum / CUDA-Q</strong></td><td>NVIDIA GPU containers for simulating quantum circuits.</td><td>Simulates 30 to 40+ qubit state-vector and tensor-network workloads on standard H200 clusters today.</td></tr>
+    <tr data-filter-item><td><strong>cuQuantum / CUDA-Q</strong></td><td>NVIDIA GPU containers for simulating quantum circuits.</td><td>Simulates 33 to 36 qubit full state-vector (1x to 8x H200) and 40+ qubit tensor-network workloads on standard H200 clusters today.</td></tr>
     <tr data-filter-item><td><strong>HIPAA / 42 CFR Part 2</strong></td><td>US federal healthcare and substance-use privacy regulations.</td><td>Regulated AI workloads require formal DLP, signed BAAs/QSOAs, and strict data segmentation.</td></tr>
     <tr data-filter-item><td><strong>PricingPolicy</strong></td><td>Nebius billing resource capping preemptible spot GPU rates.</td><td>Immutable while attached to running VMs (Finding F2); version with <code>create_before_destroy</code>.</td></tr>
   </tbody>

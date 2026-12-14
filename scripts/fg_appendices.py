@@ -14,7 +14,7 @@ SVG_COMPETITIVE_WEDGE = """<svg viewBox="0 0 820 170" xmlns="http://www.w3.org/2
 
     <path d="M318 85 L432 85" stroke="#a3e635" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="375" y="75" text-anchor="middle" fill="#a3e635" font-size="9">OpenAI API / S3</text>
-    <text x="375" y="102" text-anchor="middle" fill="#5ef2c0" font-size="9">40-70% Lower AI TCO</text>
+    <text x="375" y="102" text-anchor="middle" fill="#5ef2c0" font-size="9">Lower GPU TCO + IB</text>
 
     <rect x="436" y="28" width="360" height="114" rx="10" fill="#0e2214" stroke="#a3e635" stroke-width="1.6"/>
     <text x="616" y="52" text-anchor="middle" fill="#a3e635" font-weight="700">NEBIUS AI GPU LANDING ZONE</text>
@@ -86,7 +86,7 @@ SVG_VRAM_BUDGET = """<svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/sv
     <text x="24" y="30" fill="#38bdf8" font-weight="700">1x NVIDIA H200 SXM MEMORY MAP (141 GB HBM3e | 92% USABLE = 129.7 GB)</text>
 
     <text x="24" y="54" fill="#a3e635">Qwen2.5-32B AWQ (1,505 tok/s proven)</text>
-    <rect x="24" y="60" width="112" height="24" rx="4" fill="#1e3a5f" stroke="#38bdf8"/><text x="80" y="76" text-anchor="middle" font-size="9">Weights 21 GB</text>
+    <rect x="24" y="60" width="112" height="24" rx="4" fill="#1e3a5f" stroke="#38bdf8"/><text x="80" y="76" text-anchor="middle" font-size="9">Weights 18 GB</text>
     <rect x="140" y="60" width="584" height="24" rx="4" fill="#172c0c" stroke="#a3e635"/><text x="432" y="76" text-anchor="middle" fill="#a3e635" font-weight="700">Free KV-Cache Pool: ~109 GB (Massive c=32+ Concurrency)</text>
     <rect x="728" y="60" width="64" height="24" rx="4" fill="#1e293b" stroke="#64748b"/><text x="760" y="76" text-anchor="middle" font-size="8.5">8% Safe</text>
 
@@ -187,7 +187,7 @@ APPENDICES = [
     <tr data-filter-item><td><strong>FP8 / AWQ</strong></td><td>Smart weight compression that speeds up AI 2x-4x.</td><td>8-bit float (native on H200) or 4-bit Activation-Aware Weight Quantization with minimal quality drop.</td></tr>
     <tr data-filter-item><td><strong>Speculative Decoding</strong></td><td>Draft-and-verify trick to double single-stream decode speed.</td><td>Small draft head guesses 3-5 tokens; main model verifies all in one parallel H200 pass.</td></tr>
     <tr data-filter-item><td><strong>LoRA Adapter</strong></td><td>Tiny domain-specific weight patch on top of a base model.</td><td>Lets one shared H200 GPU fleet serve dozens of isolated Customer fine-tunes concurrently.</td></tr>
-    <tr data-filter-item><td><strong>cuQuantum / CUDA-Q</strong></td><td>NVIDIA GPU containers for simulating quantum circuits.</td><td>Simulates 30 to 40+ qubit state-vector and tensor-network workloads on standard H200 clusters today.</td></tr>
+    <tr data-filter-item><td><strong>cuQuantum / CUDA-Q</strong></td><td>NVIDIA GPU containers for simulating quantum circuits.</td><td>Simulates 33 to 36 qubit full state-vector (1x to 8x H200) and 40+ qubit tensor-network workloads on standard H200 clusters today.</td></tr>
     <tr data-filter-item><td><strong>HIPAA / 42 CFR Part 2</strong></td><td>US federal healthcare and substance-use privacy regulations.</td><td>Regulated AI workloads require formal DLP, signed BAAs/QSOAs, and strict data segmentation.</td></tr>
     <tr data-filter-item><td><strong>PricingPolicy</strong></td><td>Nebius billing resource capping preemptible spot GPU rates.</td><td>Immutable while attached to running VMs (Finding F2); version with <code>create_before_destroy</code>.</td></tr>
   </tbody>
@@ -224,7 +224,7 @@ APPENDICES = [
 
 <div class="fg-callout lime">
   <div class="fg-callout-title">Winning Co-Existence Framing</div>
-  <p style="margin:0;">Never ask an enterprise Customer to rip out AWS or Azure. Position Nebius as their <strong>dedicated AI GPU &amp; inference landing zone</strong> connected cleanly to their existing enterprise data plane, beating hyperscaler GPU TCO by 40-70% while giving them hands-on AI Solutions Architects.</p>
+  <p style="margin:0;">Never ask an enterprise Customer to rip out AWS or Azure. Position Nebius as their <strong>dedicated AI GPU &amp; inference landing zone</strong> connected cleanly to their existing enterprise data plane, delivering competitive GPU unit economics while giving them hands-on AI Solutions Architects.</p>
 </div>
 """,
     },
@@ -265,7 +265,7 @@ APPENDICES = [
         "slug": "d-objections",
         "title": "Appendix D: Field Objection Handling Playbook",
         "short": "D. Objection Handling",
-        "desc": "Credible, evidence-backed SA responses to the 8 toughest Customer objections without hype or hand-waving.",
+        "desc": "Credible, evidence-backed SA responses to the 6 toughest Customer objections without hype or hand-waving.",
         "tags": "objection handling aws lock-in compliance slurm open source budget idle gpu",
         "body": f"""
 <p>Every objection below is real and comes up in enterprise AI evaluations. Answer with architecture and verifiable numbers, never sales fluff.</p>
@@ -276,7 +276,7 @@ APPENDICES = [
 </div>
 
 <h2>1. "We already have an enterprise commit with AWS / Azure / GCP."</h2>
-<p><strong>Response:</strong> Keep your core apps and data warehouse right where they are. Most Customers use Nebius specifically as their <strong>dedicated AI GPU and inference engine</strong> because on-demand H200/B200 availability, non-blocking 400G Quantum-2 IB, and $0.997/1M burst unit economics deliver 40-70% lower AI compute cost than hyperscaler GPU instances, while our SAs actively tune your workloads.</p>
+<p><strong>Response:</strong> Keep your core apps and data warehouse right where they are. Most Customers use Nebius specifically as their <strong>dedicated AI GPU and inference engine</strong> because on-demand H200/B200 availability, non-blocking 400G Quantum-2 IB, and $0.997/1M burst unit economics deliver compelling AI compute TCO vs. general-purpose hyperscaler GPU instances, while our SAs actively tune your workloads.</p>
 
 <h2>2. "Our Legal and CISO teams won't let patient or financial data hit a new cloud."</h2>
 <p><strong>Response:</strong> Do not start with regulated raw data on Day 1. Use a <strong>3-Tier Hybrid architecture</strong>: keep sensitive prompts routed locally on Tier 0 while moving de-identified, synthetic, or public workloads to Nebius H200s immediately. In parallel, pair the gateway pattern with your audited DLP and formal BAA/security review before expanding scope.</p>
@@ -332,7 +332,7 @@ APPENDICES = [
 <table class="fg-table">
   <thead><tr><th>Model &amp; Precision</th><th>Weights + Overhead</th><th>Free KV Pool (at 0.92 util)</th><th>Target Node Tier</th></tr></thead>
   <tbody>
-    <tr><td><strong>Qwen2.5-32B AWQ</strong></td><td>~21 GB</td><td>~109 GB</td><td>1x H200 SXM (proven 1,505 tok/s @ c=32)</td></tr>
+    <tr><td><strong>Qwen2.5-32B AWQ</strong></td><td>~18 GB</td><td>~109 GB</td><td>1x H200 SXM (proven 1,505 tok/s @ c=32)</td></tr>
     <tr><td><strong>Qwen2.5-32B FP8</strong></td><td>~36 GB</td><td>~94 GB</td><td>1x H200 SXM (high quality + high batch)</td></tr>
     <tr><td><strong>Llama-3.3-70B FP8</strong></td><td>~78 GB</td><td>~52 GB</td><td>1x H200 SXM (moderate batch) or 2x-4x TP for low latency</td></tr>
     <tr><td><strong>Llama-3.1-405B FP8</strong></td><td>~454 GB</td><td>~580 GB (on 8x)</td><td>8x H200 HGX (1,128 GB pool, 900 GB/s NVSwitch)</td></tr>
@@ -435,7 +435,7 @@ nebius storage bucket list         # Confirm 0 unexpected buckets</code></pre>
 <h2>Blueprint 5: Containerized Quantum Simulation (NVIDIA cuQuantum + CUDA-Q)</h2>
 <div class="fg-diagram">
   {SVG_REF_QUANTUM}
-  <div class="fg-diagram-cap">Running 30 to 40+ qubit state-vector and tensor-network simulations on Nebius H200 clusters today via standard MK8s containers.</div>
+  <div class="fg-diagram-cap">Running 33 to 36 qubit full state-vector (1x to 8x H200) and 40+ qubit tensor-network simulations on Nebius H200 clusters today via standard MK8s containers.</div>
 </div>
 <ul>
   <li><strong>Why It Wins Executive Rooms:</strong> Fault-tolerant cryogenic QPUs are still years away from enterprise SLAs, but containerized NVIDIA <code>cuQuantum</code> and <code>CUDA-Q</code> workloads on Nebius 8x H200 HGX (1.1 TB HBM3e + 400G IB) let FSI, Pharma, Manufacturing, and Logistics teams run noise-free quantum-inspired optimization right now.</li>

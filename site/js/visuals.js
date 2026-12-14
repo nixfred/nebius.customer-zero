@@ -381,7 +381,7 @@
         ctx.textAlign = 'left';
         ctx.fillStyle = '#9eb0c9';
         ctx.font = '700 11px "JetBrains Mono", monospace';
-        ctx.fillText('LIVE POD VRAM ALLOCATION (Driver 580.196.07 · CUDA 13.0)', lx, 34);
+        ctx.fillText('POD VRAM ALLOCATION (~18 GB AWQ + ~109 GB vLLM KV POOL)', lx, 34);
         for (const seg of segments) {
           ctx.fillStyle = seg.color;
           ctx.fillRect(lx, ly - 10, 12, 12);
@@ -1040,9 +1040,10 @@
     if (!piiInput) return;
     const text = piiInput.value || '';
     let hit = null;
-    if (/\b(MRN[-#:\s]?\d+|42\s*CFR\s*Part\s*2|ePHI|SUD\s+clinical|\d{3}-\d{2}-\d{4}|opioid|substance\s+use|alcohol\s+use\s+disorder|rehab|detox|methadone|buprenorphine|suboxone|naloxone|overdose|addiction)\b/i.test(text)) hit = 'ephi_part2_data_segmentation_lock';
+    if (/\b(MRN[-#:\s]?\d+|medical\s+record\s+number|42\s*CFR\s*Part\s*2|ePHI|SUD\s+clinical|opioid|substance\s+use|alcohol\s+use\s+disorder|rehab|detox|methadone|buprenorphine|suboxone|naloxone|overdose|addiction)\b/i.test(text)) hit = 'ephi_part2_data_segmentation_lock';
+    else if (/\b\d{3}[-\s]\d{2}[-\s]\d{4}\b/.test(text)) hit = 'pii_ssn_local_policy_lock';
     else if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(text) || /\b(HIPAA|EHR|PHI|admitted\s+for|medical\s+record|diagnosis|DOB)\b/i.test(text) || /\bborn\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}/i.test(text)) hit = 'ephi_hipaa_baa_hard_lock';
-    else if (/\b(sk-[A-Za-z0-9_-]{12,}|BEGIN.*PRIVATE KEY)\b/.test(text)) hit = 'pii_hard_lock_secret_key';
+    else if (/\b(sk-[A-Za-z0-9_-]{12,}|AKIA[0-9A-Z]{16}|BEGIN.*PRIVATE KEY)\b/.test(text)) hit = 'pii_hard_lock_secret_key';
 
     if (hit) {
       piiVerdict.classList.add('blocked');
@@ -1183,7 +1184,7 @@
     );
     const dnaFleet = [
       { id: 'h200-sxm',     tier: 'core',        accent: '#a3e635', cpuPct: 91, memPct: 90, latencyMs: 0.0,  meshRxBps: 420_000_000, meshTxBps: 680_000_000 },
-      { id: 'vllm-h200',    tier: 'workstation', accent: '#5ef2c0', cpuPct: 94, memPct: 90, latencyMs: 0.19, meshRxBps: 310_000_000, meshTxBps: 540_000_000 },
+      { id: 'vllm-h200',    tier: 'workstation', accent: '#5ef2c0', cpuPct: 94, memPct: 90, latencyMs: 195, meshRxBps: 310_000_000, meshTxBps: 540_000_000 },
       { id: 'ib-fabric',    tier: 'hex-guest',   accent: '#5ef2c0', cpuPct: 88, memPct: 50, latencyMs: 0.42, meshRxBps: 950_000_000, meshTxBps: 950_000_000 },
       { id: 'mk8s-cp',      tier: 'hex-guest',   accent: '#38bdf8', cpuPct: 64, memPct: 54, latencyMs: 0.65, meshRxBps: 210_000_000, meshTxBps: 175_000_000 },
       { id: 'tier0-hex',    tier: 'workstation', accent: '#c084fc', cpuPct: 72, memPct: 68, latencyMs: 1.20, meshRxBps: 165_000_000, meshTxBps: 195_000_000 },

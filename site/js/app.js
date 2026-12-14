@@ -663,7 +663,7 @@
         accent: '#5ef2c0',
         cpuPct: 94,
         memPct: 90,
-        latencyMs: 0.19,
+        latencyMs: 195,
         meshRxBps: 310_000_000 * mult * wave,
         meshTxBps: 540_000_000 * mult * wave,
       },
@@ -770,7 +770,7 @@
     if (!webglTopo) return;
     const is8x = state.gpus === 8;
     const powerW = is8x ? 4696 : 587;
-    const tempC = is8x ? 62 : 35;
+    const tempC = is8x ? 62 : 52;
     const unifiGate = {
       available: true,
       wan: {

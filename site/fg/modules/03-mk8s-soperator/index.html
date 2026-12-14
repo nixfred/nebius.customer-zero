@@ -107,7 +107,7 @@
 <h2>1. MK8s Control Plane &amp; Node Group Anatomy</h2>
 <ul>
   <li><strong>Managed Control Plane:</strong> Nebius manages etcd, API server, and upgrades (v1.36.6 verified in our live run) with Cilium eBPF CNI for high-performance pod networking and Layer-3/4/7 NetworkPolicies.</li>
-  <li><strong>Separation of System vs GPU Node Pools:</strong> Always deploy a small CPU-only system pool alongside GPU node groups in production. On a 1-node GPU PoC (see Finding F6), the automatic <code>nvidia.com/gpu:NoSchedule</code> taint will stall CoreDNS, Cilium operator, and metrics pods unless you explicitly tolerate the taint or add a CPU system node.</li>
+  <li><strong>Separation of System vs GPU Node Pools:</strong> Always deploy a small CPU-only system pool alongside GPU node groups in production. On a 1-node GPU PoC (see Finding F6), applying the <code>nvidia.com/gpu=present:NoSchedule</code> taint will stall CoreDNS, Cilium operator, and metrics pods unless you omit the taint for the PoC or add a CPU system node.</li>
   <li><strong>OS + CUDA Coupling (Finding F8):</strong> Pin the exact validated Ubuntu + CUDA image preset (e.g., <code>ubuntu24.04</code> + <code>cuda13.0</code>) in OpenTofu so driver/kernel mismatches never surface mid-apply.</li>
 </ul>
 

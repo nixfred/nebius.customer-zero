@@ -129,7 +129,7 @@
   <thead><tr><th>Concurrency</th><th>Aggregate Throughput</th><th>GPU Power</th><th>GPU-Only Cost ($5.40/hr)</th><th>Takeaway</th></tr></thead>
   <tbody>
     <tr><td><code>c=1</code></td><td>79.0 tok/s</td><td>489W</td><td>$18.99 / 1M out</td><td>Single user barely scratches H200 compute; bandwidth-limited.</td></tr>
-    <tr><td><code>c=8</code></td><td>540+ tok/s</td><td>~530W</td><td>~$2.78 / 1M out</td><td>Continuous batching amortizes weight reads 7x.</td></tr>
+    <tr><td><code>c=8</code></td><td>530.9 tok/s</td><td>527W</td><td>$2.83 / 1M out</td><td>Continuous batching amortizes weight reads ~6.7x.</td></tr>
     <tr><td><code>c=32</code></td><td><strong>1,505.2 tok/s</strong></td><td><strong>587W</strong></td><td><strong>$0.997 / 1M out</strong></td><td><strong>19x throughput jump for only +98W power draw.</strong></td></tr>
   </tbody>
 </table>
@@ -177,7 +177,7 @@
   <div class="fg-diagram-cap">Latency waterfall: how prefix caching, chunked prefill, FP8, and speculative decoding cut wall time over 50%.</div>
 </div>
 
-<h2>4. Customer Code Triage: Real Before vs After SA Diff</h2>
+<h2>4. Customer Code Triage: Illustrative Before vs After SA Diff</h2>
 <div class="fg-code-wrap">
   <div class="fg-code-head"><span>diff // Customer vLLM Launch Config (350 tok/s -&gt; 700+ tok/s)</span><button class="fg-copy-btn" type="button">Copy</button></div>
   <pre><code>- vllm serve Qwen/Qwen2.5-32B-Instruct --dtype bfloat16 --max-model-len 32768

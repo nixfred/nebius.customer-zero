@@ -80,7 +80,7 @@
       <h1>Production AI Ops, Observability & Troubleshooting</h1>
       <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">Why AI Ops is not Cloud Ops: scraping vLLM metrics, DCGM GPU telemetry, InfiniBand counters into Prometheus/Grafana, and diagnosing real latency and memory failures.</p>
       
-<p>Traditional Cloud Ops manages stateless CPU pods and 200 OK uptime. <strong>AI Ops manages silicon physics, KV-cache state, and non-deterministic output quality.</strong> A vLLM pod can return HTTP 200 all day while P95 TTFT explodes from 195ms to 8 seconds because KV-cache hit 99% and started swapping requests.</p>
+<p>Traditional Cloud Ops manages general-purpose CPU workloads and 200 OK uptime. <strong>AI Ops manages silicon physics, KV-cache state, and non-deterministic output quality.</strong> A vLLM pod can return HTTP 200 all day while TTFT degrades from ~195ms mean to 8 seconds because KV-cache hit 99% and started swapping requests.</p>
 
 <h2>1. The Four Telemetry Streams Every Nebius Production Cluster Needs</h2>
 <div class="fg-diagram">
@@ -116,7 +116,7 @@
 <table class="fg-table">
   <thead><tr><th>Layer</th><th>Exporter / Endpoint</th><th>Must-Alert Golden Signals</th></tr></thead>
   <tbody>
-    <tr><td><strong>Serving Engine</strong></td><td>vLLM / SGLang <code>/metrics</code></td><td><code>vllm:time_to_first_token_seconds</code>, <code>vllm:inter_token_latency_seconds</code>, <code>vllm:kv_cache_usage_perc</code>, <code>vllm:num_requests_waiting</code></td></tr>
+    <tr><td><strong>Serving Engine</strong></td><td>vLLM / SGLang <code>/metrics</code></td><td><code>vllm:time_to_first_token_seconds</code>, <code>vllm:inter_token_latency_seconds</code>, <code>vllm:gpu_cache_usage_perc</code>, <code>vllm:num_requests_waiting</code></td></tr>
     <tr><td><strong>GPU Silicon</strong></td><td>NVIDIA DCGM Exporter</td><td>SM utilization, HBM3e memory used, power draw (W), temperature (C), XID hardware errors, PCIe/NVLink throughput.</td></tr>
     <tr><td><strong>Interconnect</strong></td><td>InfiniBand / Cilium Hubble</td><td>RDMA port transmit/receive wait counters, packet drops, symbol errors, DNS/eBPF policy drops.</td></tr>
     <tr><td><strong>Gateway &amp; Traces</strong></td><td>Grafana Alloy -> LGTM+P</td><td>Per-tier routing ratios (Tier 0 vs 1 vs 2), token burn per tenant, end-to-end trace spans (see <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a>).</td></tr>
