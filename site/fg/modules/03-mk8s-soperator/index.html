@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-4">
 </head>
 <body>
   <header class="fg-header">
@@ -82,6 +82,28 @@
       
 <p>Enterprise AI teams split cleanly into two camps: <strong>Platform/Inference teams</strong> who live in Kubernetes, and <strong>Research/Training teams</strong> who live in Slurm. Nebius's architectural superpower is using <strong>Managed Service for Kubernetes (MK8s)</strong> as the common cloud substrate and running <strong>Soperator</strong> (Nebius's open-source Slurm-on-Kubernetes operator) directly on top when Customers want Slurm.</p>
 
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="189" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
+    <rect x="24" y="24" width="372" height="72" rx="9" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="210" y="48" text-anchor="middle" fill="#38bdf8" font-weight="700">INFERENCE &amp; APPS (KUBERNETES NATIVE)</text>
+    <text x="210" y="68" text-anchor="middle" font-size="10">vLLM / SGLang + Multi-LoRA + Cilium Policies</text>
+    <text x="210" y="84" text-anchor="middle" font-size="10" fill="#5ef2c0">MIG / DRA Multi-Tenant GPU Slicing</text>
+
+    <rect x="424" y="24" width="372" height="72" rx="9" fill="#181028" stroke="#c084fc" stroke-width="1.4"/>
+    <text x="610" y="48" text-anchor="middle" fill="#c084fc" font-weight="700">TRAINING &amp; HPC (NEBIUS SOPERATOR)</text>
+    <text x="610" y="68" text-anchor="middle" font-size="10">Native Slurm UX: sbatch / srun / Enroot / Pyxis</text>
+    <text x="610" y="84" text-anchor="middle" font-size="10" fill="#ffb347">Auto GPU Health Checks + Node Self-Healing</text>
+
+    <rect x="24" y="114" width="772" height="66" rx="9" fill="#0e2214" stroke="#a3e635" stroke-width="1.6"/>
+    <text x="410" y="138" text-anchor="middle" fill="#a3e635" font-weight="700">COMMON SUBSTRATE: NEBIUS MANAGED SERVICE FOR KUBERNETES (MK8s v1.36+)</text>
+    <text x="410" y="158" text-anchor="middle" font-size="10">CPU System Pool + H200/B200 GPU Node Groups + NVIDIA GPU/Network Operators + 400G Quantum-2 IB</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">One MK8s control plane running both Kubernetes-native vLLM inference and Slurm-native Soperator training.</div>
+</div>
+
 <h2>1. MK8s Control Plane &amp; Node Group Anatomy</h2>
 <ul>
   <li><strong>Managed Control Plane:</strong> Nebius manages etcd, API server, and upgrades (v1.36.6 verified in our live run) with Cilium eBPF CNI for high-performance pod networking and Layer-3/4/7 NetworkPolicies.</li>
@@ -144,6 +166,6 @@
     <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
     <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
   </footer>
-  <script src="/fg/fg.js?v=20261214-3" defer></script>
+  <script src="/fg/fg.js?v=20261214-4" defer></script>
 </body>
 </html>

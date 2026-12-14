@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-4">
 </head>
 <body>
   <header class="fg-header">
@@ -196,6 +196,21 @@
           </div>
         </div>
       </section>
+
+      <!-- LAB 4 -->
+      <section class="lab-card" id="lab-checklist">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div class="fg-kicker">LAB 04 // AI GROWING UP INTO PRODUCTION</div>
+            <h2 style="margin-top:4px; border:none; padding:0;">Production AI Go-Live Readiness Checklist</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="mono" style="font-size:0.82rem; color:var(--lime); font-weight:700;" id="cl-score">0/10 (0%)</span>
+            <button type="button" class="fg-btn" id="cl-copy" style="padding:6px 12px; font-size:0.74rem;">Copy Markdown Handoff</button>
+          </div>
+        </div>
+        <div id="cl-list" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:8px; margin-top:14px;"></div>
+      </section>
     </article>
   </main>
 
@@ -323,6 +338,53 @@
       document.getElementById(id)?.addEventListener('input', updateCrossover);
     });
     updateCrossover();
+
+    // LAB 4: Interactive Production Go-Live Readiness Checklist
+    const CHECK_ITEMS = [
+      'NVIDIA DCGM health check + XID error alerting verified on every GPU node',
+      'Multi-node NCCL all_reduce_perf benchmark passed over 400G Quantum-2 IB (if multi-node)',
+      'MK8s Ubuntu OS + CUDA drivers_preset explicitly pinned in OpenTofu (Finding F8)',
+      'Dedicated CPU system node pool provisioned so GPU taints never stall CoreDNS/Cilium (Finding F6)',
+      'vLLM /metrics scraped into Prometheus/Grafana (TTFT, inter_token_latency, kv_cache_usage_perc)',
+      'Preemptible Spot PricingPolicy versioned with create_before_destroy (Finding F2)',
+      'Cloud-hosted GPU auto-shutdown TTL / spend alert active (not workstation-only timer, Finding F3)',
+      'CiliumNetworkPolicy default-deny applied per tenant namespace + read-only S3 weight prefixes',
+      'Zero secrets in Git (automated preflight scan + Infisical/Vault runtime injection)',
+      'Regulated workloads (HIPAA / 42 CFR Part 2 / FSI) paired with audited DLP + signed BAA before live PHI',
+    ];
+    const clBox = document.getElementById('cl-list');
+    if (clBox) {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('nebius_fg_prod_checklist') || '{}'); } catch (_) {}
+      const renderCl = () => {
+        clBox.innerHTML = CHECK_ITEMS.map((txt, i) => `
+          <label style="display:flex; align-items:flex-start; gap:10px; padding:8px 10px; border-radius:8px; background:rgba(6,10,20,0.75); border:1px solid var(--line); cursor:pointer; font-size:0.84rem; color:var(--text-soft);">
+            <input type="checkbox" data-cl-idx="${i}" ${saved[i] ? 'checked' : ''} style="margin-top:3px; accent-color:var(--lime);">
+            <span style="${saved[i] ? 'text-decoration:line-through; color:var(--muted);' : ''}">${txt}</span>
+          </label>
+        `).join('');
+        const done = CHECK_ITEMS.filter((_, i) => saved[i]).length;
+        const pct = Math.round((done / CHECK_ITEMS.length) * 100);
+        document.getElementById('cl-score').textContent = `${done}/${CHECK_ITEMS.length} (${pct}%)`;
+        clBox.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            saved[cb.dataset.clIdx] = cb.checked;
+            try { localStorage.setItem('nebius_fg_prod_checklist', JSON.stringify(saved)); } catch (_) {}
+            renderCl();
+          });
+        });
+      };
+      renderCl();
+      document.getElementById('cl-copy')?.addEventListener('click', () => {
+        const md = '# Nebius Production AI Go-Live Readiness Checklist\n' +
+          CHECK_ITEMS.map((t, i) => `- [${saved[i] ? 'x' : ' '}] ${t}`).join('\n');
+        navigator.clipboard?.writeText(md).then(() => {
+          const b = document.getElementById('cl-copy');
+          b.textContent = 'Copied Checklist!';
+          setTimeout(() => { b.textContent = 'Copy Markdown Handoff'; }, 1500);
+        }).catch(() => {});
+      });
+    }
   })();
   </script>
   <footer class="fg-footer">
@@ -331,6 +393,6 @@
     <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
     <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
   </footer>
-  <script src="/fg/fg.js?v=20261214-3" defer></script>
+  <script src="/fg/fg.js?v=20261214-4" defer></script>
 </body>
 </html>

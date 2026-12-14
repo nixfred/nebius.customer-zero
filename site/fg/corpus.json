@@ -2,7 +2,7 @@
   "schema": "lgms-llm-rag-v1",
   "source": "https://nebius.nixfred.com/fg/",
   "target_model": "LGMS-LLM Qwen3-14B v2 (FT+RAG)",
-  "chunk_count": 66,
+  "chunk_count": 67,
   "chunks": [
     {
       "id": "mod-01-0",
@@ -155,7 +155,7 @@
         "https://docs.cilium.io/en/stable/security/policy/",
         "/proofs/cluster-snapshot.txt"
       ],
-      "text": "Enterprise AI teams split cleanly into two camps: Platform/Inference teams who live in Kubernetes, and Research/Training teams who live in Slurm. Nebius's architectural superpower is using Managed Service for Kubernetes (MK8s) as the common cloud substrate and running Soperator (Nebius's open-source Slurm-on-Kubernetes operator) directly on top when Customers want Slurm."
+      "text": "Enterprise AI teams split cleanly into two camps: Platform/Inference teams who live in Kubernetes, and Research/Training teams who live in Slurm. Nebius's architectural superpower is using Managed Service for Kubernetes (MK8s) as the common cloud substrate and running Soperator (Nebius's open-source Slurm-on-Kubernetes operator) directly on top when Customers want Slurm. One MK8s control plane running both Kubernetes-native vLLM inference and Slurm-native Soperator training."
     },
     {
       "id": "mod-03-1",
@@ -281,6 +281,24 @@
       "text": "3. The 7 Highest-Leverage Tuning Knobs (In Order) FP8 / AWQ Weight Quantization: Dropping a 32B-70B model from BF16 (2 bytes/param) to FP8 (1 byte/param) or AWQ INT4 (0.5 bytes/param) cuts HBM weight-read traffic 2x-4x immediately, boosting both decode speed and free KV-cache headroom. H200 has native FP8 Tensor Cores with negligible accuracy loss. FP8 KV-Cache ( --kv-cache-dtype fp8 ): Doubles the number of concurrent long-context sessions that fit in 141 GB HBM3e before preemption/eviction kicks in. Automatic Prefix Caching ( --enable-prefix-caching ): For system prompts, agent loops, and RAG templates, reusing cached KV blocks slashes TTFT by 50-80% and eliminates redundant prefill compute. Chunked Prefill ( --enable-chunked-prefill ): Breaks long prompts into bounded chunks interleaved with decode steps so one 32k-token prompt never freezes TPOT for 30 other users. CUDA Graphs + FlashInfer Backend: Eliminates Python/CPU launch overhead on small-batch decode steps (critical when chasing 500-700+ tok/s per stream). Speculative Decoding ( --speculative-config ): Uses a tiny draft head (draft model, EAGLE, N-gram, or MTP) to propose 3-5 tokens and verifies them in a single H200 forward pass. Ideal for code generation and structured JSON where acceptance rates exceed 70%, delivering 1.6x-2.3x single-stream decode speedups. Disaggregated Prefill & Decode (Multi-Node / Multi-GPU):"
     },
     {
+      "id": "mod-04-4",
+      "kind": "Module 04",
+      "title": "Blazing-Fast Inference Tuning: The 350 -> 700+ tok/s Playbook",
+      "section": "4. Customer Code Triage: Real Before vs After SA Diff",
+      "url": "/fg/modules/04-inference-tuning/",
+      "tags": "inference tuning vllm sglang tensorrt-llm fp8 awq kv-cache pagedattention speculative decoding prefix caching chunked prefill ttft tpot 350 700 1505",
+      "sources": [
+        "https://www.youtube.com/watch?v=_38ygwMRjIQ",
+        "https://docs.vllm.ai/en/latest/",
+        "https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/",
+        "https://docs.vllm.ai/en/latest/design/prefix_caching/",
+        "https://docs.vllm.ai/en/latest/features/spec_decode/",
+        "https://www.nvidia.com/en-us/data-center/h200/",
+        "/proofs/h200-full-telemetry.json"
+      ],
+      "text": "4. Customer Code Triage: Real Before vs After SA Diff diff // Customer vLLM Launch Config (350 tok/s -> 700+ tok/s) Copy - vllm serve Qwen/Qwen2.5-32B-Instruct --dtype bfloat16 --max-model-len 32768 + vllm serve Qwen/Qwen2.5-32B-Instruct-FP8 + --quantization fp8 + --kv-cache-dtype fp8 + --gpu-memory-utilization 0.92 + --enable-prefix-caching + --enable-chunked-prefill + --max-num-batched-tokens 8192 + --speculative-config '{\"method\": \"ngram\", \"num_speculative_tokens\": 5, \"prompt_lookup_max\": 4}' Try It Live in Lab 2 Open the 350 -> 700+ tok/s Bottleneck Diagnoser to plug in a Customer's observed TTFT, TPOT, GPU util, and VRAM % and get tailored vLLM/SGLang tuning flags instantly."
+    },
+    {
       "id": "mod-05-0",
       "kind": "Module 05",
       "title": "Nebius Token Factory & Open-Source Models",
@@ -368,7 +386,7 @@
         "https://docs.nebius.com/cli",
         "/proofs/h200-full-telemetry.json"
       ],
-      "text": "2. Eliminating GPU Starvation in Customer Workloads Symptom: Sawtooth GPU utilization (95% -> 0% -> 95%) in Grafana/DCGM every few seconds. Root Cause: Synchronous checkpoint writes, unsharded tiny files (millions of 5 KB JPEGs over POSIX), or under-provisioned PyTorch num_workers / prefetch_factor . Fix: Pack small files into WebDataset/Parquet shards in Nebius S3, stream with async prefetch, pin host memory ( pin_memory=True ), and offload checkpoints to a background thread. bash // Verified Nebius S3 Endpoint & SigV4 Round-Trip Check (Finding F5) Copy # Always include https:// scheme explicitly (Finding F5) export AWS_ENDPOINT_URL=\"https://storage.us-central1.nebius.cloud\" aws s3 cp telemetry.json s3://nixnet-customer-zero-2026/proofs/telemetry.json aws s3 cp s3://nixnet-customer-zero-2026/proofs/telemetry.json /tmp/roundtrip.json sha256sum telemetry.json /tmp/roundtrip.json aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json"
+      "text": "2. Eliminating GPU Starvation in Customer Workloads Sawtooth GPU starvation from synchronous tiny-file POSIX reads vs sustained 93% SM utilization with sharded async prefetch. Symptom: Sawtooth GPU utilization (95% -> 0% -> 95%) in Grafana/DCGM every few seconds. Root Cause: Synchronous checkpoint writes, unsharded tiny files (millions of 5 KB JPEGs over POSIX), or under-provisioned PyTorch num_workers / prefetch_factor . Fix: Pack small files into WebDataset/Parquet shards in Nebius S3, stream with async prefetch, pin host memory ( pin_memory=True ), and offload checkpoints to a background thread. diff // Customer PyTorch DataLoader Triage (22% -> 93% H200 Util) Copy - loader = DataLoader(PosixImageFolder(\"/mnt/shared/raw_jpegs\"), batch_size=32, num_workers=1) + # Sharded WebDataset streaming from Nebius S3 / local NVMe cache with pinned memory + prefetch + dataset = wds.WebDataset(\"pipe:aws s3 cp s3://bucket/shards/train-{0000..0255}.tar -\").shuffle(1000) + loader = DataLoader(dataset, batch_size=64, num_workers=8, pin_memory=True, prefetch_factor=4, persistent_workers=True) bash // Verified Nebius S3 Endpoint & SigV4 Round-Trip Check (Finding F5) Copy # Always include https:// scheme explicitly (Finding F5) export AWS_ENDPOINT_URL=\"https://storage.us-central1.nebius.cloud\" aws s3 cp telemetry.json s3://nixnet-customer-zero-2026/proofs/telemetry.json aws s3 cp s3://nixnet-cus"
     },
     {
       "id": "mod-07-0",
@@ -448,7 +466,7 @@
         "/proofs/h200-full-telemetry.json",
         "https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing"
       ],
-      "text": "1. The Core Unit Economics Formula math // GPU-Only Cost per 1M Output Tokens Copy Cost_per_1M_tokens = (Hourly_GPU_Rate / (Aggregate_Tokens_Per_Sec * 3600)) * 1,000,000 # Live H200 SXM Proof ($5.40/hr GPU-only): # At c=1 (79.0 tok/s) -> $18.99 / 1M output tokens # At c=32 (1,505.2 tok/s) -> $0.997 / 1M output tokens (19x cheaper on the exact same GPU!)"
+      "text": "1. The Core Unit Economics Formula Measured live on Nebius H200 SXM (us-central1): batching cuts GPU-only output token cost 19x on the same silicon. math // GPU-Only Cost per 1M Output Tokens Copy Cost_per_1M_tokens = (Hourly_GPU_Rate / (Aggregate_Tokens_Per_Sec * 3600)) * 1,000,000 # Live H200 SXM Proof ($5.40/hr GPU-only): # At c=1 (79.0 tok/s) -> $18.99 / 1M output tokens # At c=32 (1,505.2 tok/s) -> $0.997 / 1M output tokens (19x cheaper on the exact same GPU!)"
     },
     {
       "id": "mod-08-2",

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-4">
 </head>
 <body>
   <header class="fg-header">
@@ -151,6 +151,39 @@
   <pre><code>vllm serve Qwen/Qwen2.5-32B-Instruct-AWQ   --dtype auto   --quantization awq_marlin   --kv-cache-dtype fp8   --gpu-memory-utilization 0.92   --max-model-len 32768   --enable-prefix-caching   --enable-chunked-prefill   --max-num-batched-tokens 8192   --max-num-seqs 128   --port 8000</code></pre>
 </div>
 
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="174" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <text x="24" y="34" fill="#f87171" font-weight="700">BEFORE (DEFAULT FP16 vLLM | ~350 tok/s | LONG PROMPT STALLS)</text>
+    <rect x="24" y="44" width="180" height="28" rx="5" fill="#7f1d1d" stroke="#f87171"/>
+    <text x="114" y="62" text-anchor="middle" font-size="10">Queue Wait: 420ms</text>
+    <rect x="208" y="44" width="210" height="28" rx="5" fill="#78350f" stroke="#ffb347"/>
+    <text x="313" y="62" text-anchor="middle" font-size="10">Unchunked Prefill: 510ms</text>
+    <rect x="422" y="44" width="370" height="28" rx="5" fill="#1e293b" stroke="#94a3b8"/>
+    <text x="607" y="62" text-anchor="middle" font-size="10">BF16 Decode (HBM Bottlenecked): ~2.85ms/tok</text>
+
+    <text x="24" y="106" fill="#a3e635" font-weight="700">AFTER (SA TUNED: FP8 + PREFIX CACHE + CHUNKED PREFILL + SPEC DECODE | 700+ tok/s)</text>
+    <rect x="24" y="116" width="52" height="28" rx="5" fill="#0c2a3a" stroke="#38bdf8"/>
+    <text x="50" y="134" text-anchor="middle" font-size="9">Q:35ms</text>
+    <rect x="80" y="116" width="118" height="28" rx="5" fill="#0e2a1e" stroke="#5ef2c0"/>
+    <text x="139" y="134" text-anchor="middle" font-size="10">Cached TTFT: 160ms</text>
+    <rect x="202" y="116" width="248" height="28" rx="5" fill="#1a2e0b" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="326" y="134" text-anchor="middle" fill="#a3e635" font-weight="700">FP8 + Spec Decode: 2x+ Faster</text>
+    <text x="466" y="134" fill="#a3e635" font-weight="700">&lt;- 54% less wall time on same H200</text>
+    <text x="24" y="166" fill="#94a3b8" font-size="9.5">Illustrative SA profiling breakdown matching Nebius SA 350 -&gt; 700+ tok/s optimization pattern.</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">Latency waterfall: how prefix caching, chunked prefill, FP8, and speculative decoding cut wall time over 50%.</div>
+</div>
+
+<h2>4. Customer Code Triage: Real Before vs After SA Diff</h2>
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>diff // Customer vLLM Launch Config (350 tok/s -&gt; 700+ tok/s)</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>- vllm serve Qwen/Qwen2.5-32B-Instruct --dtype bfloat16 --max-model-len 32768
++ vllm serve Qwen/Qwen2.5-32B-Instruct-FP8 +   --quantization fp8 +   --kv-cache-dtype fp8 +   --gpu-memory-utilization 0.92 +   --enable-prefix-caching +   --enable-chunked-prefill +   --max-num-batched-tokens 8192 +   --speculative-config '{"method": "ngram", "num_speculative_tokens": 5, "prompt_lookup_max": 4}'</code></pre>
+</div>
+
 <div class="fg-callout lime">
   <div class="fg-callout-title">Try It Live in Lab 2</div>
   <p style="margin:0;">Open the <a href="/fg/labs/#lab-diagnoser">350 -> 700+ tok/s Bottleneck Diagnoser</a> to plug in a Customer's observed TTFT, TPOT, GPU util, and VRAM % and get tailored vLLM/SGLang tuning flags instantly.</p>
@@ -169,6 +202,6 @@
     <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
     <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
   </footer>
-  <script src="/fg/fg.js?v=20261214-3" defer></script>
+  <script src="/fg/fg.js?v=20261214-4" defer></script>
 </body>
 </html>

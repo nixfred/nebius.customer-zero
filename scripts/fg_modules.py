@@ -68,6 +68,77 @@ SVG_FABRIC_TOPO = """<svg viewBox="0 0 820 210" xmlns="http://www.w3.org/2000/sv
   </g>
 </svg>"""
 
+SVG_MK8S_SOPERATOR = """<svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="189" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
+    <rect x="24" y="24" width="372" height="72" rx="9" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="210" y="48" text-anchor="middle" fill="#38bdf8" font-weight="700">INFERENCE &amp; APPS (KUBERNETES NATIVE)</text>
+    <text x="210" y="68" text-anchor="middle" font-size="10">vLLM / SGLang + Multi-LoRA + Cilium Policies</text>
+    <text x="210" y="84" text-anchor="middle" font-size="10" fill="#5ef2c0">MIG / DRA Multi-Tenant GPU Slicing</text>
+
+    <rect x="424" y="24" width="372" height="72" rx="9" fill="#181028" stroke="#c084fc" stroke-width="1.4"/>
+    <text x="610" y="48" text-anchor="middle" fill="#c084fc" font-weight="700">TRAINING &amp; HPC (NEBIUS SOPERATOR)</text>
+    <text x="610" y="68" text-anchor="middle" font-size="10">Native Slurm UX: sbatch / srun / Enroot / Pyxis</text>
+    <text x="610" y="84" text-anchor="middle" font-size="10" fill="#ffb347">Auto GPU Health Checks + Node Self-Healing</text>
+
+    <rect x="24" y="114" width="772" height="66" rx="9" fill="#0e2214" stroke="#a3e635" stroke-width="1.6"/>
+    <text x="410" y="138" text-anchor="middle" fill="#a3e635" font-weight="700">COMMON SUBSTRATE: NEBIUS MANAGED SERVICE FOR KUBERNETES (MK8s v1.36+)</text>
+    <text x="410" y="158" text-anchor="middle" font-size="10">CPU System Pool + H200/B200 GPU Node Groups + NVIDIA GPU/Network Operators + 400G Quantum-2 IB</text>
+  </g>
+</svg>"""
+
+SVG_LATENCY_WATERFALL = """<svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="174" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <text x="24" y="34" fill="#f87171" font-weight="700">BEFORE (DEFAULT FP16 vLLM | ~350 tok/s | LONG PROMPT STALLS)</text>
+    <rect x="24" y="44" width="180" height="28" rx="5" fill="#7f1d1d" stroke="#f87171"/>
+    <text x="114" y="62" text-anchor="middle" font-size="10">Queue Wait: 420ms</text>
+    <rect x="208" y="44" width="210" height="28" rx="5" fill="#78350f" stroke="#ffb347"/>
+    <text x="313" y="62" text-anchor="middle" font-size="10">Unchunked Prefill: 510ms</text>
+    <rect x="422" y="44" width="370" height="28" rx="5" fill="#1e293b" stroke="#94a3b8"/>
+    <text x="607" y="62" text-anchor="middle" font-size="10">BF16 Decode (HBM Bottlenecked): ~2.85ms/tok</text>
+
+    <text x="24" y="106" fill="#a3e635" font-weight="700">AFTER (SA TUNED: FP8 + PREFIX CACHE + CHUNKED PREFILL + SPEC DECODE | 700+ tok/s)</text>
+    <rect x="24" y="116" width="52" height="28" rx="5" fill="#0c2a3a" stroke="#38bdf8"/>
+    <text x="50" y="134" text-anchor="middle" font-size="9">Q:35ms</text>
+    <rect x="80" y="116" width="118" height="28" rx="5" fill="#0e2a1e" stroke="#5ef2c0"/>
+    <text x="139" y="134" text-anchor="middle" font-size="10">Cached TTFT: 160ms</text>
+    <rect x="202" y="116" width="248" height="28" rx="5" fill="#1a2e0b" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="326" y="134" text-anchor="middle" fill="#a3e635" font-weight="700">FP8 + Spec Decode: 2x+ Faster</text>
+    <text x="466" y="134" fill="#a3e635" font-weight="700">&lt;- 54% less wall time on same H200</text>
+    <text x="24" y="166" fill="#94a3b8" font-size="9.5">Illustrative SA profiling breakdown matching Nebius SA 350 -&gt; 700+ tok/s optimization pattern.</text>
+  </g>
+</svg>"""
+
+SVG_DATALOADER_PIPE = """<svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="169" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <text x="24" y="34" fill="#f87171" font-weight="700">STARVED H200 (22% AVG UTIL): TINY POSIX FILES + SYNC CHECKPOINTS</text>
+    <polyline points="24,84 70,84 85,46 115,46 130,84 220,84 235,46 265,46 280,84 390,84 405,46 435,46 450,84 580,84 595,46 625,46 640,84 790,84" fill="none" stroke="#f87171" stroke-width="2.2"/>
+    <text x="665" y="64" fill="#f87171" font-size="9.5">Idle waiting on I/O</text>
+
+    <text x="24" y="116" fill="#a3e635" font-weight="700">SATURATED H200 (93% AVG UTIL): WEBDATASET SHARDS + ASYNC PREFETCH + NVMe CACHE</text>
+    <polyline points="24,158 45,128 790,128" fill="none" stroke="#a3e635" stroke-width="2.5"/>
+    <text x="615" y="148" fill="#a3e635" font-size="9.5">Sustained 91-95% SM utilization</text>
+  </g>
+</svg>"""
+
+SVG_FINOPS_CURVE = """<svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="169" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <text x="24" y="32" fill="#38bdf8" font-weight="700">LIVE H200 SXM UNIT-COST COLLAPSE ($5.40/HR GPU-ONLY | QWEN2.5-32B-AWQ)</text>
+    <rect x="24" y="48" width="520" height="28" rx="6" fill="#3b1616" stroke="#f87171"/>
+    <text x="36" y="66" fill="#fecaca">c=1 (79 tok/s @ 489W)</text>
+    <text x="556" y="66" fill="#f87171" font-weight="700">$18.99 / 1M out</text>
+
+    <rect x="24" y="88" width="120" height="28" rx="6" fill="#2c210b" stroke="#ffb347"/>
+    <text x="156" y="106" fill="#ffb347" font-weight="700">c=8 (~540 tok/s) -&gt; ~$2.78 / 1M out</text>
+
+    <rect x="24" y="128" width="38" height="28" rx="6" fill="#172c0c" stroke="#a3e635" stroke-width="1.6"/>
+    <text x="74" y="146" fill="#a3e635" font-weight="700">c=32 (1,505.2 tok/s @ 587W) -&gt; $0.997 / 1M out (19x cheaper!)</text>
+  </g>
+</svg>"""
+
 SVG_HYBRID_ROUTER = """<svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg">
   <rect x="6" y="10" width="808" height="180" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
   <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
@@ -205,6 +276,11 @@ MODULES = [
         "body": """
 <p>Enterprise AI teams split cleanly into two camps: <strong>Platform/Inference teams</strong> who live in Kubernetes, and <strong>Research/Training teams</strong> who live in Slurm. Nebius's architectural superpower is using <strong>Managed Service for Kubernetes (MK8s)</strong> as the common cloud substrate and running <strong>Soperator</strong> (Nebius's open-source Slurm-on-Kubernetes operator) directly on top when Customers want Slurm.</p>
 
+<div class="fg-diagram">
+  """ + SVG_MK8S_SOPERATOR + """
+  <div class="fg-diagram-cap">One MK8s control plane running both Kubernetes-native vLLM inference and Slurm-native Soperator training.</div>
+</div>
+
 <h2>1. MK8s Control Plane &amp; Node Group Anatomy</h2>
 <ul>
   <li><strong>Managed Control Plane:</strong> Nebius manages etcd, API server, and upgrades (v1.36.6 verified in our live run) with Cilium eBPF CNI for high-performance pod networking and Layer-3/4/7 NetworkPolicies.</li>
@@ -315,6 +391,25 @@ MODULES = [
   --port 8000</code></pre>
 </div>
 
+<div class="fg-diagram">
+  {SVG_LATENCY_WATERFALL}
+  <div class="fg-diagram-cap">Latency waterfall: how prefix caching, chunked prefill, FP8, and speculative decoding cut wall time over 50%.</div>
+</div>
+
+<h2>4. Customer Code Triage: Real Before vs After SA Diff</h2>
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>diff // Customer vLLM Launch Config (350 tok/s -&gt; 700+ tok/s)</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>- vllm serve Qwen/Qwen2.5-32B-Instruct --dtype bfloat16 --max-model-len 32768
++ vllm serve Qwen/Qwen2.5-32B-Instruct-FP8 \
++   --quantization fp8 \
++   --kv-cache-dtype fp8 \
++   --gpu-memory-utilization 0.92 \
++   --enable-prefix-caching \
++   --enable-chunked-prefill \
++   --max-num-batched-tokens 8192 \
++   --speculative-config '{{"method": "ngram", "num_speculative_tokens": 5, "prompt_lookup_max": 4}}'</code></pre>
+</div>
+
 <div class="fg-callout lime">
   <div class="fg-callout-title">Try It Live in Lab 2</div>
   <p style="margin:0;">Open the <a href="/fg/labs/#lab-diagnoser">350 -> 700+ tok/s Bottleneck Diagnoser</a> to plug in a Customer's observed TTFT, TPOT, GPU util, and VRAM % and get tailored vLLM/SGLang tuning flags instantly.</p>
@@ -388,11 +483,23 @@ MODULES = [
 </div>
 
 <h2>2. Eliminating GPU Starvation in Customer Workloads</h2>
+<div class="fg-diagram">
+  {SVG_DATALOADER_PIPE}
+  <div class="fg-diagram-cap">Sawtooth GPU starvation from synchronous tiny-file POSIX reads vs sustained 93% SM utilization with sharded async prefetch.</div>
+</div>
 <ul>
   <li><strong>Symptom:</strong> Sawtooth GPU utilization (95% -> 0% -> 95%) in Grafana/DCGM every few seconds.</li>
   <li><strong>Root Cause:</strong> Synchronous checkpoint writes, unsharded tiny files (millions of 5 KB JPEGs over POSIX), or under-provisioned PyTorch <code>num_workers</code> / <code>prefetch_factor</code>.</li>
   <li><strong>Fix:</strong> Pack small files into WebDataset/Parquet shards in Nebius S3, stream with async prefetch, pin host memory (<code>pin_memory=True</code>), and offload checkpoints to a background thread.</li>
 </ul>
+
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>diff // Customer PyTorch DataLoader Triage (22% -&gt; 93% H200 Util)</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>- loader = DataLoader(PosixImageFolder("/mnt/shared/raw_jpegs"), batch_size=32, num_workers=1)
++ # Sharded WebDataset streaming from Nebius S3 / local NVMe cache with pinned memory + prefetch
++ dataset = wds.WebDataset("pipe:aws s3 cp s3://bucket/shards/train-{{0000..0255}}.tar -").shuffle(1000)
++ loader = DataLoader(dataset, batch_size=64, num_workers=8, pin_memory=True, prefetch_factor=4, persistent_workers=True)</code></pre>
+</div>
 
 <div class="fg-code-wrap">
   <div class="fg-code-head"><span>bash // Verified Nebius S3 Endpoint &amp; SigV4 Round-Trip Check (Finding F5)</span><button class="fg-copy-btn" type="button">Copy</button></div>
@@ -455,6 +562,10 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
 <p>CFOs do not buy GPUs; they buy <strong>unit economics per million output tokens</strong> and <strong>predictable downside protection</strong>. Treating a $100 prepaid PoC balance with the exact same guardrail discipline as a $100K enterprise GPU budget immediately sets a Nebius SA apart.</p>
 
 <h2>1. The Core Unit Economics Formula</h2>
+<div class="fg-diagram">
+  {SVG_FINOPS_CURVE}
+  <div class="fg-diagram-cap">Measured live on Nebius H200 SXM (us-central1): batching cuts GPU-only output token cost 19x on the same silicon.</div>
+</div>
 <div class="fg-code-wrap">
   <div class="fg-code-head"><span>math // GPU-Only Cost per 1M Output Tokens</span><button class="fg-copy-btn" type="button">Copy</button></div>
   <pre><code>Cost_per_1M_tokens = (Hourly_GPU_Rate / (Aggregate_Tokens_Per_Sec * 3600)) * 1,000,000

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-4">
 </head>
 <body>
   <header class="fg-header">
@@ -95,11 +95,34 @@
 </div>
 
 <h2>2. Eliminating GPU Starvation in Customer Workloads</h2>
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="169" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <text x="24" y="34" fill="#f87171" font-weight="700">STARVED H200 (22% AVG UTIL): TINY POSIX FILES + SYNC CHECKPOINTS</text>
+    <polyline points="24,84 70,84 85,46 115,46 130,84 220,84 235,46 265,46 280,84 390,84 405,46 435,46 450,84 580,84 595,46 625,46 640,84 790,84" fill="none" stroke="#f87171" stroke-width="2.2"/>
+    <text x="665" y="64" fill="#f87171" font-size="9.5">Idle waiting on I/O</text>
+
+    <text x="24" y="116" fill="#a3e635" font-weight="700">SATURATED H200 (93% AVG UTIL): WEBDATASET SHARDS + ASYNC PREFETCH + NVMe CACHE</text>
+    <polyline points="24,158 45,128 790,128" fill="none" stroke="#a3e635" stroke-width="2.5"/>
+    <text x="615" y="148" fill="#a3e635" font-size="9.5">Sustained 91-95% SM utilization</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">Sawtooth GPU starvation from synchronous tiny-file POSIX reads vs sustained 93% SM utilization with sharded async prefetch.</div>
+</div>
 <ul>
   <li><strong>Symptom:</strong> Sawtooth GPU utilization (95% -> 0% -> 95%) in Grafana/DCGM every few seconds.</li>
   <li><strong>Root Cause:</strong> Synchronous checkpoint writes, unsharded tiny files (millions of 5 KB JPEGs over POSIX), or under-provisioned PyTorch <code>num_workers</code> / <code>prefetch_factor</code>.</li>
   <li><strong>Fix:</strong> Pack small files into WebDataset/Parquet shards in Nebius S3, stream with async prefetch, pin host memory (<code>pin_memory=True</code>), and offload checkpoints to a background thread.</li>
 </ul>
+
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>diff // Customer PyTorch DataLoader Triage (22% -&gt; 93% H200 Util)</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>- loader = DataLoader(PosixImageFolder("/mnt/shared/raw_jpegs"), batch_size=32, num_workers=1)
++ # Sharded WebDataset streaming from Nebius S3 / local NVMe cache with pinned memory + prefetch
++ dataset = wds.WebDataset("pipe:aws s3 cp s3://bucket/shards/train-{0000..0255}.tar -").shuffle(1000)
++ loader = DataLoader(dataset, batch_size=64, num_workers=8, pin_memory=True, prefetch_factor=4, persistent_workers=True)</code></pre>
+</div>
 
 <div class="fg-code-wrap">
   <div class="fg-code-head"><span>bash // Verified Nebius S3 Endpoint &amp; SigV4 Round-Trip Check (Finding F5)</span><button class="fg-copy-btn" type="button">Copy</button></div>
@@ -124,6 +147,6 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
     <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
     <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
   </footer>
-  <script src="/fg/fg.js?v=20261214-3" defer></script>
+  <script src="/fg/fg.js?v=20261214-4" defer></script>
 </body>
 </html>

@@ -16,7 +16,52 @@ from fg_sources import SOURCES, MODULE_SOURCES, APPENDIX_SOURCES
 
 ROOT = Path(__file__).resolve().parent.parent
 FG_DIR = ROOT / "site" / "fg"
-VER = "20261214-3"
+VER = "20261214-4"
+
+SVG_FG_HERO_MAP = """<svg viewBox="0 0 920 196" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fgLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="6" width="912" height="184" rx="14" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <line x1="115" y1="98" x2="805" y2="98" stroke="url(#fgLine)" stroke-width="2" stroke-dasharray="6 5" opacity="0.65"/>
+  <g font-family="JetBrains Mono, monospace">
+    <rect x="22" y="28" width="198" height="140" rx="11" fill="#0d172b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="38" y="52" font-size="10" fill="#38bdf8" font-weight="700">01 // DISCOVER &amp; SIZE</text>
+    <text x="38" y="74" font-size="12" fill="#f1f5f9" font-weight="700">Silicon &amp; Economics</text>
+    <text x="38" y="98" font-size="10" fill="#94a3b8">H200/B200 HBM3e Math</text>
+    <text x="38" y="116" font-size="10" fill="#94a3b8">3-Tier Hybrid Routing</text>
+    <text x="38" y="134" font-size="10" fill="#94a3b8">Token Factory Crossover</text>
+    <text x="38" y="154" font-size="9.5" fill="#5ef2c0">Mods 01, 02, 05, 08</text>
+
+    <rect x="246" y="28" width="198" height="140" rx="11" fill="#0e2017" stroke="#a3e635" stroke-width="1.6"/>
+    <text x="262" y="52" font-size="10" fill="#a3e635" font-weight="700">02 // BUILD IN 48h</text>
+    <text x="262" y="74" font-size="12" fill="#f1f5f9" font-weight="700">Customer Zero Proof</text>
+    <text x="262" y="98" font-size="10" fill="#94a3b8">OpenTofu + MK8s v1.36</text>
+    <text x="262" y="116" font-size="10" fill="#94a3b8">Soperator (Slurm-on-K8s)</text>
+    <text x="262" y="134" font-size="10" fill="#94a3b8">S3 + VirtioFS + FinOps</text>
+    <text x="262" y="154" font-size="9.5" fill="#a3e635">Mods 03, 06, 07 + App H</text>
+
+    <rect x="470" y="28" width="198" height="140" rx="11" fill="#1b1409" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="486" y="52" font-size="10" fill="#ffb347" font-weight="700">03 // OPTIMIZE 2x</text>
+    <text x="486" y="74" font-size="12" fill="#f1f5f9" font-weight="700">Inside Customer Code</text>
+    <text x="486" y="98" font-size="10" fill="#94a3b8">350 -&gt; 700+ tok/s vLLM</text>
+    <text x="486" y="116" font-size="10" fill="#94a3b8">FP8, Prefix Cache, Spec</text>
+    <text x="486" y="134" font-size="10" fill="#94a3b8">DCGM + Grafana AI Ops</text>
+    <text x="486" y="154" font-size="9.5" fill="#ffb347">Mods 04, 09 + Labs 1-3</text>
+
+    <rect x="694" y="28" width="204" height="140" rx="11" fill="#170f28" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="710" y="52" font-size="10" fill="#c084fc" font-weight="700">04 // PRODUCT LOOP</text>
+    <text x="710" y="74" font-size="12" fill="#f1f5f9" font-weight="700">Account -&gt; Engineering</text>
+    <text x="710" y="98" font-size="10" fill="#94a3b8">Repro + Workaround</text>
+    <text x="710" y="116" font-size="10" fill="#94a3b8">Mergeable PR Patch Specs</text>
+    <text x="710" y="134" font-size="10" fill="#94a3b8">Findings F1-F8 Tracked</text>
+    <text x="710" y="154" font-size="9.5" fill="#c084fc">Mod 10 + 33 Verified Refs</text>
+  </g>
+</svg>"""
 
 
 def page_head(title, desc, canonical_path):
@@ -158,6 +203,9 @@ def build_front_page():
         <a class="fg-btn" href="/fg/sources/">Verified Sources Ledger (33) &rarr;</a>
         <a class="fg-btn" href="/">Back to Customer Zero Portal</a>
       </div>
+      <div class="fg-diagram" style="margin:22px 0 0; padding:12px;">
+        {SVG_FG_HERO_MAP}
+      </div>
     </section>
 
     <!-- 5 PILLARS FROM THE NEBIUS SA TEAM VIDEO -->
@@ -193,6 +241,10 @@ def build_front_page():
           <p>Admit what you do not know yet in a field changing every week. Tinker deeply, pick a corner, and go as big as you want.</p>
         </div>
       </div>
+      <div class="fg-callout cyan" style="margin-top:16px;">
+        <div class="fg-callout-title">In That Spirit: What I Have Not Run Yet (My First 30 Days on the Team)</div>
+        <p style="margin:0;">On my own $100 prepaid Nebius balance, I proved single-node <strong>1x H200 SXM</strong> (1,505.2 tok/s at c=32, 1m54s MK8s boot, S3 SigV4, and Findings F1-F8). I have <strong>not yet</strong> run multi-node 8x B200 / GB200 NVL72 clusters, live Soperator + 400G Quantum-2 InfiniBand NCCL sweeps, or live Token Factory Fast-flavor benchmarks. Those three are at the top of my first-30-days hands-on lab list once inside the team.</p>
+      </div>
     </section>
 
     <!-- INTERACTIVE SA LABS -->
@@ -225,6 +277,14 @@ def build_front_page():
             <div class="fg-dir-desc">Model active duty cycle and monthly output tokens to pinpoint the exact crossover between $0-idle Token Factory, On-Demand H200, and Preemptible Spot.</div>
           </div>
           <div class="fg-dir-arrow">Launch Lab &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/labs/#lab-checklist">
+          <div class="fg-dir-code violet">LAB 04</div>
+          <div>
+            <div class="fg-dir-title">Production AI Go-Live Readiness Checklist (Interactive + Copyable)</div>
+            <div class="fg-dir-desc">10-point Customer handoff checklist covering DCGM/NCCL preflight, GPU taints, KV-cache alerts, Spot policy versioning, cloud TTL, and security gates.</div>
+          </div>
+          <div class="fg-dir-arrow">Open Checklist &rarr;</div>
         </a>
       </div>
     </section>
@@ -495,6 +555,53 @@ def build_labs():
       document.getElementById(id)?.addEventListener('input', updateCrossover);
     });
     updateCrossover();
+
+    // LAB 4: Interactive Production Go-Live Readiness Checklist
+    const CHECK_ITEMS = [
+      'NVIDIA DCGM health check + XID error alerting verified on every GPU node',
+      'Multi-node NCCL all_reduce_perf benchmark passed over 400G Quantum-2 IB (if multi-node)',
+      'MK8s Ubuntu OS + CUDA drivers_preset explicitly pinned in OpenTofu (Finding F8)',
+      'Dedicated CPU system node pool provisioned so GPU taints never stall CoreDNS/Cilium (Finding F6)',
+      'vLLM /metrics scraped into Prometheus/Grafana (TTFT, inter_token_latency, kv_cache_usage_perc)',
+      'Preemptible Spot PricingPolicy versioned with create_before_destroy (Finding F2)',
+      'Cloud-hosted GPU auto-shutdown TTL / spend alert active (not workstation-only timer, Finding F3)',
+      'CiliumNetworkPolicy default-deny applied per tenant namespace + read-only S3 weight prefixes',
+      'Zero secrets in Git (automated preflight scan + Infisical/Vault runtime injection)',
+      'Regulated workloads (HIPAA / 42 CFR Part 2 / FSI) paired with audited DLP + signed BAA before live PHI',
+    ];
+    const clBox = document.getElementById('cl-list');
+    if (clBox) {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('nebius_fg_prod_checklist') || '{}'); } catch (_) {}
+      const renderCl = () => {
+        clBox.innerHTML = CHECK_ITEMS.map((txt, i) => `
+          <label style="display:flex; align-items:flex-start; gap:10px; padding:8px 10px; border-radius:8px; background:rgba(6,10,20,0.75); border:1px solid var(--line); cursor:pointer; font-size:0.84rem; color:var(--text-soft);">
+            <input type="checkbox" data-cl-idx="${i}" ${saved[i] ? 'checked' : ''} style="margin-top:3px; accent-color:var(--lime);">
+            <span style="${saved[i] ? 'text-decoration:line-through; color:var(--muted);' : ''}">${txt}</span>
+          </label>
+        `).join('');
+        const done = CHECK_ITEMS.filter((_, i) => saved[i]).length;
+        const pct = Math.round((done / CHECK_ITEMS.length) * 100);
+        document.getElementById('cl-score').textContent = `${done}/${CHECK_ITEMS.length} (${pct}%)`;
+        clBox.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            saved[cb.dataset.clIdx] = cb.checked;
+            try { localStorage.setItem('nebius_fg_prod_checklist', JSON.stringify(saved)); } catch (_) {}
+            renderCl();
+          });
+        });
+      };
+      renderCl();
+      document.getElementById('cl-copy')?.addEventListener('click', () => {
+        const md = '# Nebius Production AI Go-Live Readiness Checklist\\n' +
+          CHECK_ITEMS.map((t, i) => `- [${saved[i] ? 'x' : ' '}] ${t}`).join('\\n');
+        navigator.clipboard?.writeText(md).then(() => {
+          const b = document.getElementById('cl-copy');
+          b.textContent = 'Copied Checklist!';
+          setTimeout(() => { b.textContent = 'Copy Markdown Handoff'; }, 1500);
+        }).catch(() => {});
+      });
+    }
   })();
   </script>
 """
@@ -622,6 +729,21 @@ def build_labs():
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- LAB 4 -->
+      <section class="lab-card" id="lab-checklist">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div class="fg-kicker">LAB 04 // AI GROWING UP INTO PRODUCTION</div>
+            <h2 style="margin-top:4px; border:none; padding:0;">Production AI Go-Live Readiness Checklist</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="mono" style="font-size:0.82rem; color:var(--lime); font-weight:700;" id="cl-score">0/10 (0%)</span>
+            <button type="button" class="fg-btn" id="cl-copy" style="padding:6px 12px; font-size:0.74rem;">Copy Markdown Handoff</button>
+          </div>
+        </div>
+        <div id="cl-list" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:8px; margin-top:14px;"></div>
       </section>
     </article>
   </main>

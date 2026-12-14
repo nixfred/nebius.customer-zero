@@ -154,7 +154,7 @@
     fab.type = 'button';
     fab.id = 'fg-chat-fab';
     fab.className = 'fg-chat-fab';
-    fab.innerHTML = '<span class="fg-chat-dot" aria-hidden="true"></span>Ask SA Guide (LGMS-LLM)';
+    fab.innerHTML = '<span class="fg-chat-dot" aria-hidden="true"></span>Ask SA Guide (RAG Search)';
 
     const panel = document.createElement('div');
     panel.id = 'fg-chat-panel';
@@ -164,13 +164,13 @@
       <div class="fg-chat-head">
         <div>
           <div class="fg-chat-title">Ask Nebius SA Field Guide</div>
-          <div class="fg-chat-sub">Powered by LGMS-LLM Qwen3-14B v2 (FT+RAG) &bull; Grounded Corpus</div>
+          <div class="fg-chat-sub">Grounded Corpus Search (66 Chunks) &bull; LGMS-LLM Qwen3-14B v2 Ready</div>
         </div>
         <button type="button" class="fg-chat-close" id="fg-chat-close">ESC</button>
       </div>
       <div class="fg-chat-log" id="fg-chat-log">
         <div class="fg-msg bot">
-          Ask anything about Nebius H200/B200 silicon, 350 &rarr; 700+ tok/s vLLM tuning, Soperator, Token Factory, FinOps, or Findings F1-F8. Answers stay strictly grounded in this Field Guide corpus (zero hallucination).
+          Instant grounded search over all 66 verified Field Guide chunks (pre-wired for our local <strong>LGMS-LLM Qwen3-14B v2</strong> model once training completes). Ask about H200/B200 silicon, vLLM 2x tuning, Soperator, Token Factory, FinOps, or Findings F1-F8.
         </div>
       </div>
       <form class="fg-chat-form" id="fg-chat-form">

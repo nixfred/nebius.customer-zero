@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-4">
 </head>
 <body>
   <header class="fg-header">
@@ -83,6 +83,24 @@
 <p>CFOs do not buy GPUs; they buy <strong>unit economics per million output tokens</strong> and <strong>predictable downside protection</strong>. Treating a $100 prepaid PoC balance with the exact same guardrail discipline as a $100K enterprise GPU budget immediately sets a Nebius SA apart.</p>
 
 <h2>1. The Core Unit Economics Formula</h2>
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="169" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <text x="24" y="32" fill="#38bdf8" font-weight="700">LIVE H200 SXM UNIT-COST COLLAPSE ($5.40/HR GPU-ONLY | QWEN2.5-32B-AWQ)</text>
+    <rect x="24" y="48" width="520" height="28" rx="6" fill="#3b1616" stroke="#f87171"/>
+    <text x="36" y="66" fill="#fecaca">c=1 (79 tok/s @ 489W)</text>
+    <text x="556" y="66" fill="#f87171" font-weight="700">$18.99 / 1M out</text>
+
+    <rect x="24" y="88" width="120" height="28" rx="6" fill="#2c210b" stroke="#ffb347"/>
+    <text x="156" y="106" fill="#ffb347" font-weight="700">c=8 (~540 tok/s) -&gt; ~$2.78 / 1M out</text>
+
+    <rect x="24" y="128" width="38" height="28" rx="6" fill="#172c0c" stroke="#a3e635" stroke-width="1.6"/>
+    <text x="74" y="146" fill="#a3e635" font-weight="700">c=32 (1,505.2 tok/s @ 587W) -&gt; $0.997 / 1M out (19x cheaper!)</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">Measured live on Nebius H200 SXM (us-central1): batching cuts GPU-only output token cost 19x on the same silicon.</div>
+</div>
 <div class="fg-code-wrap">
   <div class="fg-code-head"><span>math // GPU-Only Cost per 1M Output Tokens</span><button class="fg-copy-btn" type="button">Copy</button></div>
   <pre><code>Cost_per_1M_tokens = (Hourly_GPU_Rate / (Aggregate_Tokens_Per_Sec * 3600)) * 1,000,000
@@ -119,6 +137,6 @@
     <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
     <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
   </footer>
-  <script src="/fg/fg.js?v=20261214-3" defer></script>
+  <script src="/fg/fg.js?v=20261214-4" defer></script>
 </body>
 </html>
