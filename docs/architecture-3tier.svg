@@ -24,9 +24,9 @@
     <text x="16" y="28" fill="#5ef2c0" font-family="monospace" font-size="11" font-weight="700">INGRESS // POLICY</text>
     <text x="16" y="54" fill="#eef3fb" font-family="sans-serif" font-size="18" font-weight="700">NixNet AI Router</text>
     <text x="16" y="78" fill="#9eb0c9" font-family="sans-serif" font-size="12.5">Single OpenAI-compat API</text>
-    <text x="16" y="104" fill="#dce7f8" font-family="monospace" font-size="11">&bull; PII stays on-prem (T0)</text>
-    <text x="16" y="122" fill="#dce7f8" font-family="monospace" font-size="11">&bull; Spikes burst serverless (T1)</text>
-    <text x="16" y="140" fill="#dce7f8" font-family="monospace" font-size="11">&bull; Sustained -&gt; H200 MK8s (T2)</text>
+    <text x="16" y="104" fill="#dce7f8" font-family="monospace" font-size="11">• PII stays on-prem (T0)</text>
+    <text x="16" y="122" fill="#dce7f8" font-family="monospace" font-size="11">• Spikes burst serverless (T1)</text>
+    <text x="16" y="140" fill="#dce7f8" font-family="monospace" font-size="11">• Sustained -&gt; H200 MK8s (T2)</text>
   </g>
 
   <!-- Connectors -->
@@ -43,8 +43,8 @@
   <g transform="translate(404, 84)">
     <rect width="340" height="74" rx="10" fill="#0d1322" stroke="#ffb347" stroke-width="1.5"/>
     <text x="16" y="24" fill="#ffb347" font-family="monospace" font-size="10.5" font-weight="700">TIER 0 // LOCAL SOVEREIGN ($0 EGRESS)</text>
-    <text x="16" y="45" fill="#eef3fb" font-family="sans-serif" font-size="15" font-weight="700">Local AI Box (hex &mdash; 128 GB Unified)</text>
-    <text x="16" y="63" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Regulated / PII prompts never leave the building</text>
+    <text x="16" y="45" fill="#eef3fb" font-family="sans-serif" font-size="15" font-weight="700">Local AI Box (hex - 128 GB Unified)</text>
+    <text x="16" y="63" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Regulated / PII demo policy routing (prod: audited DLP + BAA)</text>
   </g>
 
   <!-- Tier 1 -->
@@ -80,7 +80,7 @@
     <text x="16" y="24" fill="#c4b5fd" font-family="monospace" font-size="10.5" font-weight="700">CONTROL PLANE // OBSERVABILITY &amp; VAULT</text>
     <text x="16" y="50" fill="#eef3fb" font-family="sans-serif" font-size="14" font-weight="700">nebius.nixfred.com (Interactive Cockpit)</text>
     <text x="16" y="70" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">3-Tier Fabric Simulator + $100 FinOps Calculator</text>
-    <text x="16" y="98" fill="#eef3fb" font-family="sans-serif" font-size="14" font-weight="700">grafana.nixfred.com (LGTM+P Stack)</text>
+    <text x="16" y="98" fill="#eef3fb" font-family="sans-serif" font-size="14" font-weight="700">graf.nixnet.dev (LGTM+P Stack)</text>
     <text x="16" y="118" fill="#9eb0c9" font-family="sans-serif" font-size="11.5">Prometheus, Loki &amp; Tempo telemetry plane</text>
     <text x="16" y="146" fill="#5ef2c0" font-family="monospace" font-size="11.5" font-weight="700">whi Infisical Vault: 12 Nebius keys SHA-256 verified</text>
   </g>
