@@ -3136,7 +3136,7 @@
         if (this.unifi && this.unifi.available) {
           gateEl.textContent = this._hgxTarget > 0.5
             ? `NEBIUS GATE: ${window.GrafCharts.fmtBytesRate(this.unifi.wan.totalBps, true)} · 400G QUANTUM-2 IB`
-            : `NEBIUS GATE: ${window.GrafCharts.fmtBytesRate(this.unifi.wan.totalBps, true)} · IB ${window.GrafCharts.fmtBytesRate(this.unifi.lan.totalBps, true)}`;
+            : `NEBIUS GATE: ${window.GrafCharts.fmtBytesRate(this.unifi.wan.totalBps, true)} · ${this.scale8x ? 'IB' : 'VPC'} ${window.GrafCharts.fmtBytesRate(this.unifi.lan.totalBps, true)}`;
         } else {
           gateEl.textContent = 'NEBIUS GATE: us-central1 LIVE';
         }
@@ -4278,7 +4278,7 @@
           const gateR = Math.max(14, (28 / Math.max(40, gpr.dist)) * pxPerUnitAt1);
           const wanTxt =
             this.unifi && this.unifi.available && window.GrafCharts
-              ? `H200 ${window.GrafCharts.fmtBytesRate(this.unifi.wan.totalBps, true)} · IB ${window.GrafCharts.fmtBytesRate(this.unifi.lan.totalBps, true)}`
+              ? `H200 ${window.GrafCharts.fmtBytesRate(this.unifi.wan.totalBps, true)} · ${this.scale8x ? 'IB' : 'VPC'} ${window.GrafCharts.fmtBytesRate(this.unifi.lan.totalBps, true)}`
               : '400G QUANTUM-2 IB';
           const isGateHover = this.hoveredId === '__unifi_gate__';
           // perf-v10: render gate badge at exact display pixel ratio and pixel-snap on blit

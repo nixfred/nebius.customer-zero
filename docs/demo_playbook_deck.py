@@ -124,7 +124,7 @@ s1.text(
     size=17.0, font=BODY, color=C["cyan"], anchor="middle",
 )
 s1.text(
-    "Modular OpenTofu landing zone  |  Live H200 SXM benchmarks  |  PII egress firewall  |  $100 FinOps guard  |  8 Product findings",
+    "Modular OpenTofu landing zone  |  Live H200 SXM benchmarks  |  Demo PII policy router  |  $100 FinOps guard  |  8 Product findings",
     0.65, 2.60, 8.7, 0.34,
     size=10.8, font=BODY, color=C["slate400"], anchor="middle",
 )
@@ -170,7 +170,7 @@ chrome(s2, "Execution Scorecard", "Five enterprise SA pillars proven on live Neb
 jd_rows = [
     ("01", "Hybrid AI Economics", C["neon"], "T0 Local PII ($0) -> T1 Token Factory -> T2 H200 ($0.997/1M)", f"S{deck.ref('story')}/S{deck.ref('bench')}"),
     ("02", "Hands-On MK8s + H200", C["cyan"], "OpenTofu v1.13 + CUDA 13.0 | 1m54s boot | 100 vLLM reqs + S3", f"S{deck.ref('arch')}/S{deck.ref('proof')}"),
-    ("03", "Security & $100 FinOps", C["amber"], "Live PII egress block | 4-layer budget cap | Infisical vault", f"S{deck.ref('spot')}/S{deck.ref('finops')}"),
+    ("03", "Security & $100 FinOps", C["amber"], "Demo PII policy route | 4-layer budget cap | Infisical vault", f"S{deck.ref('spot')}/S{deck.ref('finops')}"),
     ("04", "Product Feedback Loop", C["violet"], "8 reproducible Day-1 findings (F1-F8) | 5 Quick Wins proposed", f"Slide {deck.ref('feedback')}"),
     ("05", "Day-2 Production Rigor", C["red"], "Honest PoC -> Fortune 500 gap map (HA, S3 state, cloud TTL)", f"Slide {deck.ref('diff')}"),
 ]

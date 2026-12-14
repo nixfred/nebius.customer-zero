@@ -135,7 +135,7 @@ SVG_REF_QUANTUM = """<svg viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/sv
     <rect x="24" y="42" width="210" height="86" rx="10" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.5"/>
     <text x="129" y="72" text-anchor="middle" fill="#38bdf8" font-weight="700">CUDA-Q / cuQuantum</text>
     <text x="129" y="94" text-anchor="middle" font-size="10">Standard K8s Containers</text>
-    <text x="129" y="112" text-anchor="middle" font-size="10">30 to 40+ Qubit Circuits</text>
+    <text x="129" y="112" text-anchor="middle" font-size="10">33-36q SV / 40+q TN</text>
 
     <path d="M238 85 L286 85" stroke="#a3e635" stroke-width="2"/>
 
