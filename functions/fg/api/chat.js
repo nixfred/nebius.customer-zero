@@ -98,7 +98,7 @@ export async function onRequestPost({ request, env }) {
         ...(clientIp ? { 'X-Forwarded-For': clientIp } : {}),
       },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(28000),
+      signal: AbortSignal.timeout(55000),
     });
 
     const data = await upstream.json();
