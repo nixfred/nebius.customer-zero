@@ -710,7 +710,7 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 75.31,
+      "durationSec": 33.57,
       "beats": [
         {
           "atSec": 0,
@@ -722,7 +722,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 11.8,
+          "atSec": 11.9,
           "target": "#feedback-matrix-canvas",
           "theme": "cyan",
           "kicker": "FINDING F1 // OPENTOFU REGISTRY MIRROR",
@@ -734,7 +734,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 13.8,
+          "atSec": 13.7,
           "target": "#feedback-matrix-canvas",
           "theme": "amber",
           "kicker": "FINDING F2 // SPOT PRICINGPOLICY LOCK",
@@ -746,7 +746,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 15.6,
+          "atSec": 15.5,
           "target": "#feedback-matrix-canvas",
           "theme": "red",
           "kicker": "FINDING F6 // SINGLE-NODE GPU TAINT",
@@ -805,25 +805,16 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 29.3,
+          "atSec": 21.6,
           "target": "#fg-spotlight",
           "theme": "lime",
-          "kicker": "NEXT STOP // NEBIUS SA FIELD GUIDE (/fg)",
-          "title": "10 SA Modules \u00b7 8 Playbooks \u00b7 3 Live Labs \u00b7 LGMS-LLM Chat",
-          "note": "Heading straight into nebius.nixfred.com/fg/ as the tour wraps up.",
-          "bubblePos": "top-left"
-        },
-        {
-          "atSec": 64.5,
-          "target": "#thank-you",
-          "theme": "lime",
-          "kicker": "THANK YOU // HEADING INTO THE FIELD GUIDE",
-          "title": "nixfred.com \u00b7 graf.nixnet.dev \u00b7 nixfred.cloud \u00b7 radio.nixfred.com",
-          "note": "Reach me at frednix@gmail.com | Opening nebius.nixfred.com/fg/ next...",
+          "kicker": "HEADING INTO THE FIELD GUIDE // /fg",
+          "title": "Opening Nebius Solutions Architect Field Guide...",
+          "note": "Taking you straight to nebius.nixfred.com/fg/ next.",
           "bubblePos": "top-left"
         }
       ],
-      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. All eight findings have their own technical deep-dive slide in the Google Slides deck and full patch specs in the Google Sheet. Now I am taking you straight into the Nebius Solutions Architect Field Guide I built specifically for the Nebius SA team and my own daily work in the field. Inside, you will find ten hands-on SA modules covering NVIDIA silicon, Managed Kubernetes and Soperator, our two-x inference tuning playbook from three hundred fifty to over seven hundred tokens per second, Token Factory, security, FinOps, and Product feedback, plus eight field playbooks, three interactive GPU sizing and bottleneck labs, and a grounded SA chatbot powered by my local trained model. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough. Let us head straight into the Field Guide."
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. All eight findings have their own technical deep-dive slide in the Google Slides deck and full patch specs in the Google Sheet. Now let me take you straight into the Nebius Solutions Architect Field Guide."
     }
   ]
 }

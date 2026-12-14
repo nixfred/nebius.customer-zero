@@ -249,4 +249,41 @@
     });
   }
   mountChatDock();
+
+  // 5. Seamless 10-second Fred Walkthrough handoff outro when arriving at /fg/?tour=fg-outro
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('tour') === 'fg-outro') {
+    try {
+      window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+    } catch (_) {}
+    const bar = document.createElement('div');
+    bar.id = 'fg-tour-outro-bar';
+    bar.style.cssText = 'position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:160;display:inline-flex;align-items:center;gap:12px;padding:8px 16px;border-radius:999px;background:rgba(8,18,12,0.96);border:1px solid #a3e635;box-shadow:0 10px 28px rgba(0,0,0,0.65),0 0 18px rgba(163,230,53,0.35);font-family:var(--font-mono);font-size:0.76rem;color:#f1f5f9;';
+    bar.innerHTML = '<span class="fg-chat-dot"></span><span><strong style="color:#a3e635;">FRED NIX:</strong> Welcome to the Nebius SA Field Guide</span><button type="button" id="fg-outro-stop" style="background:none;border:1px solid rgba(148,163,184,0.3);border-radius:6px;color:#94a3b8;font-family:inherit;font-size:0.68rem;padding:2px 7px;cursor:pointer;">ESC</button>';
+    document.body.appendChild(bar);
+
+    const outroAudio = new Audio('/audio/tour-fg-outro.mp3?v=20261214-3');
+    const cleanup = () => {
+      try { outroAudio.pause(); } catch (_) {}
+      bar.remove();
+    };
+    outroAudio.onended = cleanup;
+    outroAudio.onerror = cleanup;
+    bar.querySelector('#fg-outro-stop').addEventListener('click', cleanup);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.contains(bar)) {
+        e.preventDefault();
+        cleanup();
+      }
+    });
+    outroAudio.play().catch(() => {
+      // If browser blocks autoplay after navigation, turn pill into a 1-click play button
+      const lbl = bar.querySelector('span:nth-child(2)');
+      if (lbl) lbl.innerHTML = '<strong style="color:#a3e635;cursor:pointer;">&#9654; Play 10s Field Guide Intro</strong>';
+      bar.style.cursor = 'pointer';
+      bar.addEventListener('click', () => {
+        outroAudio.play().catch(cleanup);
+      }, { once: true });
+    });
+  }
 })();

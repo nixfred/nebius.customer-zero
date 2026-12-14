@@ -15,7 +15,7 @@ from fg_appendices import APPENDICES
 
 ROOT = Path(__file__).resolve().parent.parent
 FG_DIR = ROOT / "site" / "fg"
-VER = "20261214-1"
+VER = "20261214-2"
 
 
 def page_head(title, desc, canonical_path):
