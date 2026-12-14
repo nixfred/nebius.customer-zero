@@ -143,25 +143,24 @@ Every finding below was encountered during live onboarding, paired with an engin
 
 ```text
 nebius.customer-zero/
-├── main.tf, variables.tf, outputs.tf, versions.tf   # Root OpenTofu stack (5 resources, $0 idle)
+├── main.tf, variables.tf, outputs.tf   # Root OpenTofu stack (5 res, $0 idle)
 ├── modules/
-│   ├── vpc/                 # Dedicated VPC network & subnet
-│   ├── mk8s/                # Managed Service for Kubernetes (v1.36.6)
-│   ├── gpu-node-group/      # 1x H200 SXM -> 8x H200 HGX + 400G IB + Spot support
-│   └── object-storage/      # S3-compatible bucket with 500 GiB hard cap
-├── router/server.ts         # 3-Tier OpenAI-compatible gateway + Demo PII Policy Router
+│   ├── vpc/                            # Dedicated VPC network & subnet
+│   ├── mk8s/                           # Managed Service for K8s (v1.36.6)
+│   ├── gpu-node-group/                 # 1x H200 -> 8x HGX + 400G IB + Spot
+│   └── object-storage/                 # S3 bucket with 500 GiB hard cap
+├── router/server.ts                    # 3-Tier gateway + Demo PII Router
 ├── scripts/
-│   ├── cost-guard.sh        # 4-layer $100 prepaid FinOps guardrail + auto-destroy timer
-│   ├── build-fg.py          # Static generator for nebius.nixfred.com/fg (21 pages + RAG JSON)
-│   ├── fg_modules.py        # 10 Core SA Modules + bespoke technical SVGs
-│   ├── fg_appendices.py     # 8 Playbook Appendices + bespoke technical SVGs
-│   └── synth-tour.py        # 10-chapter voice walkthrough synthesizer
-├── site/                    # Live Cloudflare Pages showpiece (nebius.nixfred.com + /fg/)
+│   ├── cost-guard.sh                   # 4-layer $100 FinOps + auto-destroy
+│   ├── build-fg.py                     # Generator for /fg/ (21 pages + RAG)
+│   ├── fg_modules.py, fg_appendices.py # 10 Modules + 8 Appendices + 19 SVGs
+│   └── synth-tour.py                   # 10-chapter voice tour synthesizer
+├── site/                               # Cloudflare Pages (portal + /fg/)
 └── docs/
-    ├── demo_playbook_deck.py                         # 22-slide super-preso deck builder (0 lint errors)
-    ├── nebius-customer-zero-findings-f1-f8.xlsx      # 3-tab engineering handoff workbook
-    ├── banner.svg, architecture-3tier.svg, ...       # Dark-mode technical SVGs
-    └── proofs/                                       # Raw H200 nvidia-smi, telemetry JSON & captures
+    ├── demo_playbook_deck.py           # 22-slide deck builder (0 lint err)
+    ├── nebius-customer-zero-findings-f1-f8.xlsx  # 3-tab handoff sheet
+    ├── banner.png, h200-benchmark-curve.png, ... # 2x Retina README visuals
+    └── proofs/                         # Raw H200 telemetry & captures
 ```
 
 - **Zero Secrets Verified:** Scanned across full git history (`gitleaks detect --source .` -> `0` leaks). Zero `.env` files, private keys, or `terraform.tfvars` committed; runtime credentials live exclusively in Infisical (`chmod 600` local token).
