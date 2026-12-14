@@ -402,40 +402,116 @@
     }
   });
 
-  // 5. Seamless 10-second Fred Walkthrough handoff outro when arriving at /fg/?tour=fg-outro
+  // 5. Seamless Fred Walkthrough handoff outro when arriving at /fg/?tour=fg-outro
   const params = new URLSearchParams(window.location.search);
   if (params.get('tour') === 'fg-outro') {
     try {
       window.history.replaceState({}, '', window.location.pathname + window.location.hash);
     } catch (_) {}
+
+    if (!document.getElementById('fg-outro-anim-style')) {
+      const st = document.createElement('style');
+      st.id = 'fg-outro-anim-style';
+      st.textContent = `
+        @keyframes fgFabPulse {
+          0%, 100% { box-shadow: 0 0 0 2px #a3e635, 0 0 24px rgba(163,230,53,0.85), 0 0 54px rgba(163,230,53,0.45); transform: scale(1.04); }
+          50% { box-shadow: 0 0 0 4px #bef264, 0 0 38px rgba(163,230,53,1), 0 0 76px rgba(94,242,192,0.6); transform: scale(1.09); }
+        }
+        @keyframes fgArrowFloat {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(5px, 5px); }
+        }
+        #fg-chat-fab.fg-spotlight-glow {
+          border-color: #a3e635 !important;
+          background: rgba(14, 34, 20, 0.98) !important;
+          animation: fgFabPulse 1.3s ease-in-out infinite;
+          z-index: 165 !important;
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
     const bar = document.createElement('div');
     bar.id = 'fg-tour-outro-bar';
     bar.style.cssText = 'position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:160;display:inline-flex;align-items:center;gap:12px;padding:8px 16px;border-radius:999px;background:rgba(8,18,12,0.96);border:1px solid #a3e635;box-shadow:0 10px 28px rgba(0,0,0,0.65),0 0 18px rgba(163,230,53,0.35);font-family:var(--font-mono);font-size:0.76rem;color:#f1f5f9;';
     bar.innerHTML = '<span class="fg-chat-dot"></span><span><strong style="color:#a3e635;">FRED NIX:</strong> Welcome to the Nebius SA Field Guide</span><button type="button" id="fg-outro-stop" style="background:none;border:1px solid rgba(148,163,184,0.3);border-radius:6px;color:#94a3b8;font-family:inherit;font-size:0.68rem;padding:2px 7px;cursor:pointer;">ESC</button>';
     document.body.appendChild(bar);
 
-    const outroAudio = new Audio('/audio/tour-fg-outro.mp3?v=20261214-3');
-    const cleanup = () => {
+    let pointerEl = null;
+    let spotlightShown = false;
+    let lingerTimer = null;
+
+    const clearSpotlight = () => {
+      if (lingerTimer) { clearTimeout(lingerTimer); lingerTimer = null; }
+      const fab = document.getElementById('fg-chat-fab');
+      if (fab) fab.classList.remove('fg-spotlight-glow');
+      if (pointerEl) { pointerEl.remove(); pointerEl = null; }
+    };
+
+    const showAskSpotlight = () => {
+      if (spotlightShown) return;
+      spotlightShown = true;
+      const fab = document.getElementById('fg-chat-fab');
+      if (!fab) return;
+      fab.classList.add('fg-spotlight-glow');
+
+      pointerEl = document.createElement('div');
+      pointerEl.id = 'fg-ask-arrow-callout';
+      pointerEl.style.cssText = 'position:fixed;right:28px;bottom:76px;z-index:164;display:flex;flex-direction:column;align-items:flex-end;pointer-events:auto;cursor:pointer;animation:fgArrowFloat 1.5s ease-in-out infinite;';
+      pointerEl.innerHTML = `
+        <div style="background:rgba(8,22,14,0.96);border:1.5px solid #a3e635;border-radius:12px;padding:8px 14px;box-shadow:0 10px 28px rgba(0,0,0,0.65),0 0 22px rgba(163,230,53,0.45);font-family:var(--font-mono);font-size:0.76rem;color:#f8fafc;white-space:nowrap;">
+          <span style="color:#a3e635;font-weight:700;">TRY IT:</span> Ask the H200-trained SA Guide a question!
+        </div>
+        <svg width="110" height="58" viewBox="0 0 110 58" style="margin-right:26px;margin-top:-2px;filter:drop-shadow(0 0 8px rgba(163,230,53,0.85));overflow:visible;">
+          <defs>
+            <marker id="fgLimeHead" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill="#a3e635"/>
+            </marker>
+          </defs>
+          <path d="M 18 4 Q 68 8, 86 48" fill="none" stroke="#a3e635" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" marker-end="url(#fgLimeHead)"/>
+        </svg>
+      `;
+      pointerEl.addEventListener('click', () => {
+        clearSpotlight();
+        fab.click();
+      });
+      fab.addEventListener('click', clearSpotlight, { once: true });
+      document.body.appendChild(pointerEl);
+    };
+
+    const outroAudio = new Audio('/audio/tour-fg-outro.mp3?v=20261214-4');
+    outroAudio.addEventListener('timeupdate', () => {
+      if (!spotlightShown && outroAudio.currentTime >= 9.5) {
+        showAskSpotlight();
+      }
+    });
+
+    const stopAll = () => {
       try { outroAudio.pause(); } catch (_) {}
       bar.remove();
+      clearSpotlight();
     };
-    outroAudio.onended = cleanup;
-    outroAudio.onerror = cleanup;
-    bar.querySelector('#fg-outro-stop').addEventListener('click', cleanup);
+    outroAudio.onended = () => {
+      bar.remove();
+      if (!spotlightShown) showAskSpotlight();
+      lingerTimer = setTimeout(clearSpotlight, 9000);
+    };
+    outroAudio.onerror = stopAll;
+    bar.querySelector('#fg-outro-stop').addEventListener('click', stopAll);
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.body.contains(bar)) {
+      if (e.key === 'Escape' && (document.body.contains(bar) || pointerEl)) {
         e.preventDefault();
-        cleanup();
+        stopAll();
       }
     });
     outroAudio.play().catch(() => {
-      // If browser blocks autoplay after navigation, turn pill into a 1-click play button
       const lbl = bar.querySelector('span:nth-child(2)');
-      if (lbl) lbl.innerHTML = '<strong style="color:#a3e635;cursor:pointer;">&#9654; Play 10s Field Guide Intro</strong>';
+      if (lbl) lbl.innerHTML = '<strong style="color:#a3e635;cursor:pointer;">&#9654; Play Field Guide Intro</strong>';
       bar.style.cursor = 'pointer';
       bar.addEventListener('click', () => {
-        outroAudio.play().catch(cleanup);
+        outroAudio.play().catch(stopAll);
       }, { once: true });
+      showAskSpotlight();
     });
   }
 })();
