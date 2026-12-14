@@ -1,0 +1,46 @@
+<svg viewBox="0 0 1000 300" width="1000" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1000" height="300" rx="14" fill="#070c18" stroke="rgba(148,163,184,0.24)" stroke-width="1.4"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" fill="#e2e8f0">
+    <text x="28" y="34" font-size="13" font-weight="700" fill="#ffb347">CUSTOMER ZERO PRODUCT FEEDBACK RADAR (F1-F8) // 5 QUICK WINS + 3 STRATEGIC</text>
+
+    <!-- Quick Wins Zone -->
+    <rect x="74" y="52" width="428" height="118" rx="10" fill="rgba(163,230,53,0.08)" stroke="rgba(163,230,53,0.5)" stroke-dasharray="5 4"/>
+    <text x="90" y="74" font-size="11" font-weight="700" fill="#a3e635">5 QUICK WINS (HIGH IMPACT / LOW EFFORT)</text>
+
+    <!-- Strategic Zone -->
+    <rect x="516" y="52" width="456" height="118" rx="10" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.35)" stroke-dasharray="5 4"/>
+    <text x="532" y="74" font-size="11" font-weight="700" fill="#38bdf8">STRATEGIC PRODUCT INVESTMENTS (HIGH IMPACT)</text>
+
+    <!-- Axes -->
+    <line x1="74" y1="258" x2="972" y2="258" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="74" y1="52" x2="74" y2="258" stroke="#64748b" stroke-width="1.5"/>
+    <text x="523" y="280" text-anchor="middle" font-size="10.5" fill="#94a3b8">ENGINEERING EFFORT (LOW -&gt; HIGH)</text>
+    <text x="36" y="156" text-anchor="middle" font-size="10.5" fill="#94a3b8" transform="rotate(-90 36 156)">CUSTOMER IMPACT</text>
+
+    <!-- Quick Win Beacons -->
+    <circle cx="136" cy="114" r="17" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="136" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#a3e635">F1</text>
+    <text x="136" y="148" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Tofu Reg</text>
+
+    <circle cx="216" cy="128" r="17" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="216" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#a3e635">F5</text>
+    <text x="216" y="158" text-anchor="middle" font-size="9.5" fill="#cbd5e1">MK8s URL</text>
+
+    <circle cx="296" cy="108" r="17" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="296" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#a3e635">F6</text>
+    <text x="296" y="142" text-anchor="middle" font-size="9.5" fill="#cbd5e1">GPU Taint</text>
+
+    <circle cx="376" cy="128" r="17" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="376" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#a3e635">F7</text>
+    <text x="376" y="158" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Drivers DX</text>
+
+    <circle cx="454" cy="108" r="17" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="454" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#a3e635">F8</text>
+    <text x="454" y="142" text-anchor="middle" font-size="9.5" fill="#cbd5e1">OS + CUDA</text>
+
+    <!-- Strategic Beacons -->
+    <circle cx="640" cy="112" r="18" fill="#1e1509" stroke="#ffb347" stroke-width="2"/><text x="640" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#ffb347">F2</text>
+    <text x="640" y="148" text-anchor="middle" font-size="9.5" fill="#fde68a">Spot Policy Lock</text>
+
+    <circle cx="820" cy="100" r="19" fill="#2d1010" stroke="#f87171" stroke-width="2.2"/><text x="820" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f87171">F3</text>
+    <text x="820" y="136" text-anchor="middle" font-size="9.5" fill="#fca5a5">Cloud GPU TTL Cap</text>
+
+    <circle cx="720" cy="206" r="17" fill="#0f1b33" stroke="#38bdf8" stroke-width="2"/><text x="720" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">F4</text>
+    <text x="720" y="240" text-anchor="middle" font-size="9.5" fill="#bae6fd">Token Factory Ledger + CLI</text>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg viewBox="0 0 1000 250" width="1000" height="250" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1000" height="250" rx="14" fill="#070c18" stroke="rgba(148,163,184,0.24)" stroke-width="1.4"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" fill="#e2e8f0">
+    <text x="28" y="34" font-size="13" font-weight="700" fill="#c084fc">NEBIUS SA FIELD GUIDE (nebius.nixfred.com/fg) + LIVE H200-TRAINED ASSISTANT</text>
+    <text x="28" y="54" font-size="10.5" fill="#94a3b8">Built around the 5 operating traits of Nebius Solutions Architects + custom Qwen3-14B QLoRA trained on Nebius H200 SXM</text>
+
+    <!-- Card 1 -->
+    <rect x="28" y="76" width="220" height="148" rx="10" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="46" y="102" font-size="11" font-weight="700" fill="#38bdf8">10 CORE MODULES</text>
+    <text x="46" y="126" font-size="10" fill="#cbd5e1">01-02: SA Craft &amp; Silicon</text>
+    <text x="46" y="146" font-size="10" fill="#cbd5e1">03-04: MK8s/Soperator/vLLM</text>
+    <text x="46" y="166" font-size="10" fill="#cbd5e1">05-07: Routing &amp; Security</text>
+    <text x="46" y="186" font-size="10" fill="#cbd5e1">08-10: FinOps, Obs &amp; F1-F8</text>
+    <text x="46" y="210" font-size="10" font-weight="700" fill="#5ef2c0">19 Custom Tech SVGs</text>
+
+    <!-- Card 2 -->
+    <rect x="268" y="76" width="220" height="148" rx="10" fill="#0e2214" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="286" y="102" font-size="11" font-weight="700" fill="#a3e635">8 PLAYBOOK APPENDICES</text>
+    <text x="286" y="126" font-size="10" fill="#cbd5e1">A-B: Glossary &amp; Wedge</text>
+    <text x="286" y="146" font-size="10" fill="#cbd5e1">C-D: Discovery &amp; 6 Obj.</text>
+    <text x="286" y="166" font-size="10" fill="#cbd5e1">E-F: HBM3e &amp; Tofu CLI</text>
+    <text x="286" y="186" font-size="10" fill="#cbd5e1">G-H: Blueprints &amp; 48h PoC</text>
+    <text x="286" y="210" font-size="10" font-weight="700" fill="#a3e635">33 Live-Verified Sources</text>
+
+    <!-- Card 3 -->
+    <rect x="508" y="76" width="220" height="148" rx="10" fill="#1e1509" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="526" y="102" font-size="11" font-weight="700" fill="#ffb347">4 INTERACTIVE LABS</text>
+    <text x="526" y="126" font-size="10" fill="#cbd5e1">Lab 1: H200 Sizer ($1/1M)</text>
+    <text x="526" y="146" font-size="10" fill="#cbd5e1">Lab 2: 2x vLLM Diagnoser</text>
+    <text x="526" y="166" font-size="10" fill="#cbd5e1">Lab 3: TF vs H200 TCO</text>
+    <text x="526" y="186" font-size="10" fill="#cbd5e1">Lab 4: Prod Go-Live Gate</text>
+    <text x="526" y="210" font-size="10" font-weight="700" fill="#ffb347">100% Browser-Local</text>
+
+    <!-- Card 4 -->
+    <rect x="748" y="76" width="224" height="148" rx="10" fill="#170f28" stroke="#c084fc" stroke-width="1.6"/>
+    <text x="766" y="102" font-size="11" font-weight="700" fill="#c084fc">LIVE H200 Qwen3-14B</text>
+    <text x="766" y="126" font-size="10" fill="#cbd5e1">Trained on Nebius H200</text>
+    <text x="766" y="146" font-size="10" fill="#cbd5e1">183-Chunk Hybrid RAG</text>
+    <text x="766" y="166" font-size="10" fill="#cbd5e1">83.7% #1 Overall Eval</text>
+    <text x="766" y="186" font-size="10" fill="#cbd5e1">100% (15/15) Trap Pass</text>
+    <text x="766" y="210" font-size="10" font-weight="700" fill="#c084fc">Live on /fg/api/chat</text>
+  </g>
+</svg>

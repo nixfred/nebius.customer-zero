@@ -1,0 +1,55 @@
+<svg viewBox="0 0 1000 320" width="1000" height="320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1000" height="320" rx="14" fill="#070c18" stroke="rgba(148,163,184,0.24)" stroke-width="1.4"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" fill="#e2e8f0">
+    <text x="28" y="34" font-size="13" font-weight="700" fill="#a3e635">LIVE DEC 12 NEBIUS H200 SXM CONCURRENCY SWEEP (us-central1 // Qwen2.5-32B-AWQ on vLLM)</text>
+    <text x="28" y="54" font-size="10.5" fill="#94a3b8">1x NVIDIA H200 SXM (141 GB HBM3e, Driver 580.196.07, CUDA 13.0) | $5.40/hr GPU-only | Raw telemetry in docs/proofs/</text>
+
+    <!-- Left panel: Aggregate Throughput Bars -->
+    <rect x="28" y="72" width="464" height="222" rx="10" fill="#0c1528" stroke="rgba(163,230,53,0.35)"/>
+    <text x="46" y="96" font-size="11" font-weight="700" fill="#a3e635">AGGREGATE THROUGHPUT (tok/s) // 19.0x GAIN</text>
+
+    <text x="46" y="132" font-size="11" fill="#cbd5e1">c=1</text>
+    <rect x="92" y="117" width="16" height="20" rx="4" fill="#334155" stroke="#94a3b8"/>
+    <text x="118" y="132" font-size="10.5" fill="#cbd5e1">79.0 tok/s (489W)</text>
+
+    <text x="46" y="168" font-size="11" fill="#cbd5e1">c=4</text>
+    <rect x="92" y="153" width="46" height="20" rx="4" fill="#164e63" stroke="#38bdf8"/>
+    <text x="148" y="168" font-size="10.5" fill="#cbd5e1">226.0 tok/s (510W)</text>
+
+    <text x="46" y="204" font-size="11" fill="#cbd5e1">c=8</text>
+    <rect x="92" y="189" width="108" height="20" rx="4" fill="#1e3a5f" stroke="#38bdf8"/>
+    <text x="210" y="204" font-size="10.5" fill="#cbd5e1">530.9 tok/s (527W)</text>
+
+    <text x="46" y="240" font-size="11" fill="#cbd5e1">c=16</text>
+    <rect x="92" y="225" width="200" height="20" rx="4" fill="#0f3d2e" stroke="#5ef2c0"/>
+    <text x="302" y="240" font-size="10.5" fill="#5ef2c0">984.0 tok/s (546W)</text>
+
+    <text x="46" y="276" font-size="11" font-weight="700" fill="#a3e635">c=32</text>
+    <rect x="92" y="261" width="305" height="20" rx="4" fill="#1d3b0c" stroke="#a3e635" stroke-width="1.6"/>
+    <text x="405" y="276" font-size="10.5" font-weight="700" fill="#a3e635">1,505.2</text>
+
+    <!-- Right panel: Unit Cost Collapse -->
+    <rect x="508" y="72" width="464" height="222" rx="10" fill="#0c1528" stroke="rgba(56,189,248,0.35)"/>
+    <text x="526" y="96" font-size="11" font-weight="700" fill="#38bdf8">GPU UNIT COST ($ / 1M OUT) // 19.0x DROP</text>
+
+    <text x="526" y="132" font-size="11" fill="#fca5a5">c=1</text>
+    <rect x="572" y="117" width="286" height="20" rx="4" fill="#451a1a" stroke="#f87171"/>
+    <text x="866" y="132" font-size="10.5" font-weight="700" fill="#f87171">$18.99</text>
+
+    <text x="526" y="168" font-size="11" fill="#cbd5e1">c=4</text>
+    <rect x="572" y="153" width="102" height="20" rx="4" fill="#3b260b" stroke="#ffb347"/>
+    <text x="684" y="168" font-size="10.5" fill="#ffb347">$6.64 / 1M out</text>
+
+    <text x="526" y="204" font-size="11" fill="#cbd5e1">c=8</text>
+    <rect x="572" y="189" width="44" height="20" rx="4" fill="#1e3a5f" stroke="#38bdf8"/>
+    <text x="626" y="204" font-size="10.5" fill="#38bdf8">$2.83 / 1M out</text>
+
+    <text x="526" y="240" font-size="11" fill="#cbd5e1">c=16</text>
+    <rect x="572" y="225" width="24" height="20" rx="4" fill="#0f3d2e" stroke="#5ef2c0"/>
+    <text x="606" y="240" font-size="10.5" fill="#5ef2c0">$1.52 / 1M out</text>
+
+    <text x="526" y="276" font-size="11" font-weight="700" fill="#a3e635">c=32</text>
+    <rect x="572" y="261" width="16" height="20" rx="4" fill="#1d3b0c" stroke="#a3e635" stroke-width="1.6"/>
+    <text x="598" y="276" font-size="10.5" font-weight="700" fill="#a3e635">$0.997 / 1M out (3.99s p50 | 587W)</text>
+  </g>
+</svg>
