@@ -600,7 +600,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261214-3');
+      const res = await fetch('tour/chapters.json?v=20261214-4');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }
