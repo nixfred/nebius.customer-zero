@@ -710,7 +710,7 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 90.04,
+      "durationSec": 75.31,
       "beats": [
         {
           "atSec": 0,
@@ -758,7 +758,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 18.0,
+          "atSec": 17.9,
           "target": "#feedback-matrix-canvas",
           "theme": "violet",
           "kicker": "FINDING F8 // OS-TO-CUDA COUPLING",
@@ -770,7 +770,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 20.0,
+          "atSec": 19.9,
           "target": "#feedback-matrix-canvas",
           "theme": "lime",
           "kicker": "5 QUICK WINS READY THIS SPRINT",
@@ -786,70 +786,44 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.7,
-          "target": "#btn-live-slides",
-          "theme": "lime",
-          "kicker": "CHECK OUT THE PRESENTATION",
-          "title": "Click Open Live Google Slides Deck (v2.2)",
-          "note": "22 dark slides (incl. 1 technical slide per finding + live sites) \u00b7 nixfred.com",
-          "bubblePos": "top-left"
-        },
-        {
-          "atSec": 35.8,
-          "target": "#btn-hero-findings-sheet",
+          "atSec": 22.5,
+          "target": "#btn-findings-sheet",
           "theme": "cyan",
-          "kicker": "ENGINEERING HANDOFF // 8 FINDINGS SHEET",
-          "title": "Click 8 Findings Sheet (F1-F8) Right Beside the Slides",
-          "note": "3-tab Google Sheet with repro steps, dev PR patch specs & live H200 proof.",
+          "kicker": "FULL ENGINEERING HANDOFF // SLIDES + SHEET",
+          "title": "1 Technical Slide Per Finding + 3-Tab Dev Patch Sheet",
+          "note": "Google Slides (v2.2) + F1-F8 Sheet ready for Nebius Product & Engineering.",
+          "radarBeacons": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7",
+            "F8"
+          ],
           "bubblePos": "top-left"
         },
         {
-          "atSec": 44.4,
-          "target": "#btn-field-guide",
+          "atSec": 29.3,
+          "target": "#fg-spotlight",
           "theme": "lime",
-          "kicker": "COMPANION OPERATING MANUAL // /fg",
-          "title": "Nebius Solutions Architect Field Guide (/fg)",
-          "note": "10 SA modules, 8 field playbooks, 3 live GPU/vLLM labs & LGMS-LLM chat dock.",
+          "kicker": "NEXT STOP // NEBIUS SA FIELD GUIDE (/fg)",
+          "title": "10 SA Modules \u00b7 8 Playbooks \u00b7 3 Live Labs \u00b7 LGMS-LLM Chat",
+          "note": "Heading straight into nebius.nixfred.com/fg/ as the tour wraps up.",
           "bubblePos": "top-left"
         },
         {
-          "atSec": 63.6,
-          "target": "#topo-fullscreen-btn",
-          "theme": "violet",
-          "kicker": "TRY THIS #1 // 3D H200 & QUANTUM-2 IB UNIVERSE FULL-SCREEN",
-          "title": "Launch the 3D Universe Full-Screen & Ignite 8x H200 IB",
-          "note": "Click Fullscreen here and ignite 7 sibling H200 cores + 400G IB rings.",
-          "bubblePos": "top-left"
-        },
-        {
-          "atSec": 69.7,
-          "target": "#pii-sandbox",
-          "theme": "red",
-          "kicker": "TRY THIS #2 // DEMO PII POLICY ROUTER",
-          "title": "Drop a Test Patient Record or API Key Right Here",
-          "note": "Watch demo policy route flagged payloads locally to Tier 0 in 2ms.",
-          "bubblePos": "top-right"
-        },
-        {
-          "atSec": 77.4,
-          "target": "#btn-sim-reboot-fin",
-          "theme": "cyan",
-          "kicker": "TRY THIS #3 // $100 FINOPS SLIDERS + REBOOT SIM",
-          "title": "Drag the FinOps Sliders & Click Simulate Host Reboot",
-          "note": "Compare the guarded burn curve vs an unguarded host reboot breach.",
-          "bubblePos": "top-left"
-        },
-        {
-          "atSec": 81.5,
+          "atSec": 64.5,
           "target": "#thank-you",
           "theme": "lime",
-          "kicker": "THANK YOU // CONNECT WITH FRED NIX",
+          "kicker": "THANK YOU // HEADING INTO THE FIELD GUIDE",
           "title": "nixfred.com \u00b7 graf.nixnet.dev \u00b7 nixfred.cloud \u00b7 radio.nixfred.com",
-          "note": "Reach me directly at frednix@gmail.com or explore all 4 live properties.",
+          "note": "Reach me at frednix@gmail.com | Opening nebius.nixfred.com/fg/ next...",
           "bubblePos": "top-left"
         }
       ],
-      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. Before you go, check out the full presentation right here: click the Google Slides button I am pointing to for the architecture infographics, per-finding dev slides, live H200 benchmarks, and Day-2 roadmap. Right beside it is the 8 Findings Google Sheet, tracking every reproduction step and engineering patch spec for Nebius devs to review and merge. And next to that is the Nebius Solutions Architect Field Guide I built specifically for the Nebius SA team at slash F-G, packed with ten hands-on modules, eight field playbooks, and three interactive GPU sizing and two-x inference tuning labs. After this tour wraps up, try three things yourself on the page: launch the 3D planet universe full-screen and flip the eight-GPU InfiniBand scale switch, drop a test patient record or API key into the demo privacy policy router to watch it route locally in two milliseconds, and drag the hundred-dollar FinOps sliders to simulate a host reboot. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. All eight findings have their own technical deep-dive slide in the Google Slides deck and full patch specs in the Google Sheet. Now I am taking you straight into the Nebius Solutions Architect Field Guide I built specifically for the Nebius SA team and my own daily work in the field. Inside, you will find ten hands-on SA modules covering NVIDIA silicon, Managed Kubernetes and Soperator, our two-x inference tuning playbook from three hundred fifty to over seven hundred tokens per second, Token Factory, security, FinOps, and Product feedback, plus eight field playbooks, three interactive GPU sizing and bottleneck labs, and a grounded SA chatbot powered by my local trained model. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough. Let us head straight into the Field Guide."
     }
   ]
 }
