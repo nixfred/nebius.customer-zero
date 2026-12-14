@@ -4,30 +4,35 @@
 (() => {
   'use strict';
 
-  // 1. Copy-to-clipboard on every code block
-  document.querySelectorAll('.fg-copy-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const pre = btn.closest('.fg-code-wrap')?.querySelector('pre');
-      if (!pre) return;
-      navigator.clipboard?.writeText(pre.textContent || '').then(() => {
-        const orig = btn.textContent;
-        btn.textContent = 'Copied';
-        setTimeout(() => { btn.textContent = orig; }, 1400);
-      }).catch(() => {});
-    });
-  });
-
-  // 2. Live Glossary / Table filter (Appendix A & C)
-  const filterInput = document.getElementById('fg-filter-input');
-  if (filterInput) {
-    filterInput.addEventListener('input', () => {
-      const q = filterInput.value.trim().toLowerCase();
-      document.querySelectorAll('[data-filter-item]').forEach((el) => {
-        const hay = (el.textContent || '').toLowerCase();
-        el.hidden = Boolean(q && !hay.includes(q));
+  // 1 & 2. Re-bindable per-page widgets (Copy Code + Glossary/Table Filter)
+  function bindPageWidgets() {
+    document.querySelectorAll('.fg-copy-btn').forEach((btn) => {
+      if (btn.dataset.fgBound) return;
+      btn.dataset.fgBound = '1';
+      btn.addEventListener('click', () => {
+        const pre = btn.closest('.fg-code-wrap')?.querySelector('pre');
+        if (!pre) return;
+        navigator.clipboard?.writeText(pre.textContent || '').then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        }).catch(() => {});
       });
     });
+
+    const filterInput = document.getElementById('fg-filter-input');
+    if (filterInput && !filterInput.dataset.fgBound) {
+      filterInput.dataset.fgBound = '1';
+      filterInput.addEventListener('input', () => {
+        const q = filterInput.value.trim().toLowerCase();
+        document.querySelectorAll('[data-filter-item]').forEach((el) => {
+          const hay = (el.textContent || '').toLowerCase();
+          el.hidden = Boolean(q && !hay.includes(q));
+        });
+      });
+    }
   }
+  bindPageWidgets();
 
   // 3. Global Ctrl+K Search Modal
   let searchIndex = null;
@@ -191,14 +196,53 @@
     document.body.appendChild(fab);
     document.body.appendChild(panel);
 
+    const CHAT_STORE_KEY = 'nebius_fg_chat_state_v1';
+    const chatHistory = [];
+    const savedMsgs = [];
+
+    function saveChatState() {
+      try {
+        sessionStorage.setItem(CHAT_STORE_KEY, JSON.stringify({
+          open: !panel.hidden,
+          history: chatHistory.slice(-12),
+          msgs: savedMsgs.slice(-24),
+        }));
+      } catch (_) {}
+    }
+
     const toggle = () => {
       panel.hidden = !panel.hidden;
+      saveChatState();
       if (!panel.hidden) panel.querySelector('#fg-chat-input')?.focus();
     };
     fab.addEventListener('click', toggle);
-    panel.querySelector('#fg-chat-close').addEventListener('click', () => { panel.hidden = true; });
+    panel.querySelector('#fg-chat-close').addEventListener('click', () => {
+      panel.hidden = true;
+      saveChatState();
+    });
 
-    const chatHistory = [];
+    // Restore persisted conversation & open state across reloads/portal hops
+    try {
+      const raw = sessionStorage.getItem(CHAT_STORE_KEY);
+      if (raw) {
+        const st = JSON.parse(raw);
+        if (Array.isArray(st.history)) chatHistory.push(...st.history);
+        if (Array.isArray(st.msgs) && st.msgs.length) {
+          const log = panel.querySelector('#fg-chat-log');
+          for (const m of st.msgs) {
+            const el = document.createElement('div');
+            el.className = 'fg-msg ' + (m.role === 'user' ? 'user' : 'bot');
+            if (m.role === 'user') el.textContent = m.content || '';
+            else el.innerHTML = m.html || '';
+            log.appendChild(el);
+            savedMsgs.push(m);
+          }
+          log.scrollTop = log.scrollHeight;
+        }
+        if (st.open) panel.hidden = false;
+      }
+    } catch (_) {}
+
     const escHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const formatAnswer = (s) => escHtml(s)
       .replace(/`([^`]+)`/g, '<code>$1</code>')
@@ -214,6 +258,8 @@
       uEl.className = 'fg-msg user';
       uEl.textContent = q;
       log.appendChild(uEl);
+      savedMsgs.push({ role: 'user', content: q });
+      saveChatState();
       log.scrollTop = log.scrollHeight;
 
       const apiUrl = window.NEBIUS_FG_CHAT_API || localStorage.getItem('nebius_fg_chat_api') || '/fg/api/chat';
@@ -223,7 +269,7 @@
       log.appendChild(bEl);
 
       if (apiUrl) {
-        bEl.innerHTML = '<span style="color:var(--muted);font-family:var(--font-mono);font-size:0.74rem;">Querying nebius-fg-sa (Qwen3-14B FT+RAG)...</span>';
+        bEl.innerHTML = '<span style="color:var(--muted);font-family:var(--font-mono);font-size:0.74rem;">Querying nebius-fg-sa (Qwen3-14B FT+RAG)... you can browse other pages while it answers.</span>';
         const t0 = performance.now();
         try {
           const payloadMessages = [...chatHistory.slice(-4), { role: 'user', content: q }];
@@ -250,6 +296,8 @@
               : '';
             const metaLine = `<div style="margin-top:6px;font-family:var(--font-mono);font-size:0.64rem;color:var(--muted);">nebius-fg-sa (H200 Qwen3-14B FT+RAG) &bull; ${sec}s${data.tok_s ? ` &bull; ${data.tok_s} tok/s` : ''}</div>`;
             bEl.innerHTML = formatAnswer(ans) + citeHtml + metaLine;
+            savedMsgs.push({ role: 'bot', html: bEl.innerHTML });
+            saveChatState();
             log.scrollTop = log.scrollHeight;
             return;
           }
@@ -268,6 +316,8 @@
         bEl.innerHTML = `<strong>${escHtml(lead.kind)} (${escHtml(lead.section)}):</strong> ${escHtml(snippet)}` +
           '<div>' + top.map((c) => `<a class="fg-msg-cite" href="${escHtml(c.url)}">${escHtml(c.kind)}: ${escHtml(c.section)} &rarr;</a>`).join('') + '</div>';
       }
+      savedMsgs.push({ role: 'bot', html: bEl.innerHTML });
+      saveChatState();
       log.scrollTop = log.scrollHeight;
     }
 
@@ -285,6 +335,72 @@
     });
   }
   mountChatDock();
+
+  // 4b. Soft PJAX Navigation across /fg/* so in-flight Ask SA Guide requests & chat dock persist seamlessly
+  async function softNavigate(urlStr, push = true) {
+    try {
+      const target = new URL(urlStr, window.location.origin);
+      const res = await fetch(target.pathname + target.search, { headers: { 'X-FG-Soft-Nav': '1' } });
+      if (!res.ok) { window.location.href = target.href; return; }
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const nextMain = doc.querySelector('main');
+      const curMain = document.querySelector('main');
+      if (!nextMain || !curMain) { window.location.href = target.href; return; }
+
+      curMain.className = nextMain.className;
+      curMain.innerHTML = nextMain.innerHTML;
+
+      const nextNav = doc.querySelector('nav.fg-nav');
+      const curNav = document.querySelector('nav.fg-nav');
+      if (nextNav && curNav) curNav.innerHTML = nextNav.innerHTML;
+
+      if (doc.title) document.title = doc.title;
+      if (push) window.history.pushState({ fgPjax: true }, '', target.pathname + target.search + target.hash);
+
+      // Close search modal if open
+      const modal = document.getElementById('fg-search-modal');
+      if (modal) modal.hidden = true;
+
+      bindPageWidgets();
+
+      // Re-run inline scripts (e.g. /fg/labs/ interactive calculators)
+      doc.querySelectorAll('body script:not([src])').forEach((sc) => {
+        try { new Function(sc.textContent || '')(); } catch (_) {}
+      });
+
+      if (target.hash) {
+        const anchor = document.getElementById(target.hash.slice(1));
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    } catch (_) {
+      window.location.href = urlStr;
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    if (a.target && a.target !== '_self') return;
+    if (a.hasAttribute('download')) return;
+    let u;
+    try { u = new URL(a.getAttribute('href'), window.location.href); } catch (_) { return; }
+    if (u.origin !== window.location.origin) return;
+    if (!u.pathname.startsWith('/fg/')) return;
+    if (u.pathname === window.location.pathname && u.search === window.location.search && u.hash) return;
+    e.preventDefault();
+    softNavigate(u.href, true);
+  });
+
+  window.addEventListener('popstate', () => {
+    if (window.location.pathname.startsWith('/fg/')) {
+      softNavigate(window.location.href, false);
+    }
+  });
 
   // 5. Seamless 10-second Fred Walkthrough handoff outro when arriving at /fg/?tour=fg-outro
   const params = new URLSearchParams(window.location.search);
