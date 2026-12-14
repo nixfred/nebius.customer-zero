@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/fg/fg.css?v=20261214-2">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
 </head>
 <body>
   <header class="fg-header">
@@ -32,6 +32,7 @@
         <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
         <a href="/fg/appendices/a-glossary/">8 Appendices</a>
         <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/fg/sources/">Sources</a>
         <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
       </nav>
       <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
@@ -43,8 +44,9 @@
   <main class="fg-doc-shell">
     <aside class="fg-sidebar" aria-label="Field Guide sections">
       <div class="fg-sb-group">
-        <div class="fg-sb-label">Interactive SA Labs</div>
+        <div class="fg-sb-label">Interactive SA Labs &amp; Sources</div>
         <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+        <a class="fg-sb-link" href="/fg/sources/">Verified Sources Ledger (33)</a>
       </div>
       <div class="fg-sb-group">
         <div class="fg-sb-label">10 Core Modules</div>
@@ -140,7 +142,7 @@
   <li><strong>Automatic Prefix Caching (<code>--enable-prefix-caching</code>):</strong> For system prompts, agent loops, and RAG templates, reusing cached KV blocks slashes TTFT by 50-80% and eliminates redundant prefill compute.</li>
   <li><strong>Chunked Prefill (<code>--enable-chunked-prefill</code>):</strong> Breaks long prompts into bounded chunks interleaved with decode steps so one 32k-token prompt never freezes TPOT for 30 other users.</li>
   <li><strong>CUDA Graphs + FlashInfer Backend:</strong> Eliminates Python/CPU launch overhead on small-batch decode steps (critical when chasing 500-700+ tok/s per stream).</li>
-  <li><strong>Speculative Decoding (Eagle / Draft Model / N-gram):</strong> Uses a tiny draft head to propose 3-5 tokens and verifies them in a single H200 forward pass. Ideal for code generation and structured JSON where acceptance rates exceed 70%, delivering 1.6x-2.3x single-stream decode speedups.</li>
+  <li><strong>Speculative Decoding (<code>--speculative-config</code>):</strong> Uses a tiny draft head (draft model, EAGLE, N-gram, or MTP) to propose 3-5 tokens and verifies them in a single H200 forward pass. Ideal for code generation and structured JSON where acceptance rates exceed 70%, delivering 1.6x-2.3x single-stream decode speedups.</li>
   <li><strong>Disaggregated Prefill &amp; Decode (Multi-Node / Multi-GPU):</strong> Separates prefill-heavy GPUs from decode-heavy GPUs over NVLink or 400G InfiniBand so TTFT and TPOT SLAs never fight each other.</li>
 </ol>
 
@@ -154,6 +156,7 @@
   <p style="margin:0;">Open the <a href="/fg/labs/#lab-diagnoser">350 -> 700+ tok/s Bottleneck Diagnoser</a> to plug in a Customer's observed TTFT, TPOT, GPU util, and VRAM % and get tailored vLLM/SGLang tuning flags instantly.</p>
 </div>
 
+      <section class="fg-callout cyan" style="margin-top:26px;"><div class="fg-callout-title">Verified Sources &amp; References (Live-Checked Dec 14, 2026)</div><ul style="margin:0; padding-left:18px; font-size:0.84rem;"><li><span class="mono" style="font-size:0.70rem; color:var(--lime);">[PRIMARY PROOF]</span> <a href="https://www.youtube.com/watch?v=_38ygwMRjIQ" target="_blank" rel="noopener"><strong>Nebius Official Video: What does a Solutions Architect do at Nebius? (Dec 10, 2026)</strong></a>: Primary transcript source for the 5 Nebius SA traits, 350 -> 700+ tok/s decode optimization story, and Token Factory momentum.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener"><strong>vLLM Official Documentation</strong></a>: Official PagedAttention, continuous batching, chunked prefill, and OpenAI-compatible serving docs.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/" target="_blank" rel="noopener"><strong>vLLM FP8 Quantized KV-Cache Docs</strong></a>: Official --kv-cache-dtype fp8 (fp8_e4m3 / fp8_e5m2) configuration and calibration reference.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://docs.vllm.ai/en/latest/design/prefix_caching/" target="_blank" rel="noopener"><strong>vLLM Automatic Prefix Caching (APC) Design Docs</strong></a>: Official --enable-prefix-caching KV block reuse reference for system prompts and RAG.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://docs.vllm.ai/en/latest/features/spec_decode/" target="_blank" rel="noopener"><strong>vLLM Speculative Decoding Docs</strong></a>: Official --speculative-config reference (draft models, EAGLE, N-gram, MTP).</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://www.nvidia.com/en-us/data-center/h200/" target="_blank" rel="noopener"><strong>NVIDIA H200 Tensor Core GPU Official Datasheet</strong></a>: Official H200 hardware specs: 141 GB HBM3e, 4.8 TB/s memory bandwidth, Hopper FP8 Tensor Cores.</li><li><span class="mono" style="font-size:0.70rem; color:var(--lime);">[PRIMARY PROOF]</span> <a href="/proofs/h200-full-telemetry.json"><strong>Customer Zero Live Proof: 5,631-Byte H200 Telemetry & Benchmark JSON (Dec 12, 2026)</strong></a>: Primary live benchmark dataset: c=1 (79 tok/s, 489W) to c=32 (1,505.2 tok/s, 587W, $0.997/1M GPU-only), mean TTFT 195.2ms.</li></ul><div class="mono" style="font-size:0.70rem; color:var(--muted); margin-top:8px;">Full verification ledger: <a href="/fg/sources/">/fg/sources/</a></div></section>
       <nav class="fg-pager" aria-label="Module pagination">
         <a href="/fg/modules/03-mk8s-soperator/"><div class="fg-pager-k">&larr; Previous Module</div><div class="fg-pager-t">03. MK8s & Soperator</div></a>
         <a class="next" href="/fg/modules/05-token-factory/"><div class="fg-pager-k">Next Module &rarr;</div><div class="fg-pager-t">05. Token Factory</div></a>
@@ -166,6 +169,6 @@
     <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
     <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
   </footer>
-  <script src="/fg/fg.js?v=20261214-2" defer></script>
+  <script src="/fg/fg.js?v=20261214-3" defer></script>
 </body>
 </html>

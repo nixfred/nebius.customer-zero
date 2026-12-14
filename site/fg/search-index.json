@@ -28,6 +28,13 @@
     "url": "/fg/labs/#lab-crossover"
   },
   {
+    "kind": "VERIFICATION LEDGER",
+    "title": "Sources & Verification Ledger (33 Verified Citations)",
+    "desc": "All live primary proofs, official Nebius/vLLM/NVIDIA/Cilium docs, and regulatory references checked HTTP 200.",
+    "tags": "sources citations references docs nebius vllm nvidia soperator proofs ledger",
+    "url": "/fg/sources/"
+  },
+  {
     "kind": "MODULE 01",
     "title": "The Nebius SA Craft & Proactive Optimization",
     "desc": "How Nebius Solutions Architects operate: digging into Customer code, chasing 2x inference speedups, bridging accounts to Product, and staying humble in a fast-moving AI field.",

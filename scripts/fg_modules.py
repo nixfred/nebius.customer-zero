@@ -296,7 +296,7 @@ MODULES = [
   <li><strong>Automatic Prefix Caching (<code>--enable-prefix-caching</code>):</strong> For system prompts, agent loops, and RAG templates, reusing cached KV blocks slashes TTFT by 50-80% and eliminates redundant prefill compute.</li>
   <li><strong>Chunked Prefill (<code>--enable-chunked-prefill</code>):</strong> Breaks long prompts into bounded chunks interleaved with decode steps so one 32k-token prompt never freezes TPOT for 30 other users.</li>
   <li><strong>CUDA Graphs + FlashInfer Backend:</strong> Eliminates Python/CPU launch overhead on small-batch decode steps (critical when chasing 500-700+ tok/s per stream).</li>
-  <li><strong>Speculative Decoding (Eagle / Draft Model / N-gram):</strong> Uses a tiny draft head to propose 3-5 tokens and verifies them in a single H200 forward pass. Ideal for code generation and structured JSON where acceptance rates exceed 70%, delivering 1.6x-2.3x single-stream decode speedups.</li>
+  <li><strong>Speculative Decoding (<code>--speculative-config</code>):</strong> Uses a tiny draft head (draft model, EAGLE, N-gram, or MTP) to propose 3-5 tokens and verifies them in a single H200 forward pass. Ideal for code generation and structured JSON where acceptance rates exceed 70%, delivering 1.6x-2.3x single-stream decode speedups.</li>
   <li><strong>Disaggregated Prefill &amp; Decode (Multi-Node / Multi-GPU):</strong> Separates prefill-heavy GPUs from decode-heavy GPUs over NVLink or 400G InfiniBand so TTFT and TPOT SLAs never fight each other.</li>
 </ol>
 
@@ -345,7 +345,7 @@ MODULES = [
     <tr><td><strong>Traffic Pattern</strong></td><td>Spiky, bursty, off-hours quiet, pilot/eval runs.</td><td>Steady production concurrency (c=8 to c=32+).</td></tr>
     <tr><td><strong>Idle Economics</strong></td><td><strong>$0 idle</strong> (strictly pay-per-token).</td><td>~$5.40/hr on-demand (~$2.50/hr spot cap) while lit.</td></tr>
     <tr><td><strong>Unit Cost at Scale</strong></td><td>Fixed per-1M token list rate.</td><td>Collapses down to <strong>$0.997/1M</strong> (GPU-only) at c=32.</td></tr>
-    <tr><td><strong>Customization</strong></td><td>Fastest path to top open-weight models + hosted fine-tunes.</td><td>Full kernel control, custom LoRA routers, Cilium isolation, Soperator.</td></tr>
+    <tr><td><strong>Customization</strong></td><td>Base &amp; low-latency Fast flavors (speculative decoding, PagedAttention) + hosted SFT &amp; LoRA post-training.</td><td>Full kernel control, custom LoRA routers, Cilium isolation, Soperator.</td></tr>
   </tbody>
 </table>
 </div>
@@ -381,7 +381,7 @@ MODULES = [
   <thead><tr><th>Storage Layer</th><th>Best Used For</th><th>SA Design Rule</th></tr></thead>
   <tbody>
     <tr><td><strong>Local NVMe Scratch</strong></td><td>Model weights cache, active training shards, fast temp scratch.</td><td>Pre-warm weights from S3 into local NVMe via initContainer so vLLM cold-start drops from minutes to seconds.</td></tr>
-    <tr><td><strong>Nebius Shared Filesystem</strong></td><td>Multi-node POSIX checkpoints, shared datasets, Soperator home dirs.</td><td>Size throughput tier to match aggregate checkpoint burst (write 70B+ checkpoints asynchronously so training never stalls).</td></tr>
+    <tr><td><strong>Nebius Shared Filesystem (VirtioFS)</strong></td><td>Multi-node POSIX checkpoints, shared datasets, Soperator home dirs.</td><td>Backed by VirtioFS for concurrent multi-node access; size throughput tier to match aggregate checkpoint burst and write 70B+ checkpoints asynchronously.</td></tr>
     <tr><td><strong>Nebius Object Storage (S3)</strong></td><td>Durable datasets, raw telemetry artifacts, model registry, audit logs.</td><td>Always set explicit bucket quota caps (e.g., 500 GiB in PoCs) and verify SigV4 SHA-256 round-trips.</td></tr>
   </tbody>
 </table>
@@ -495,7 +495,7 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
 <table class="fg-table">
   <thead><tr><th>Layer</th><th>Exporter / Endpoint</th><th>Must-Alert Golden Signals</th></tr></thead>
   <tbody>
-    <tr><td><strong>Serving Engine</strong></td><td>vLLM / SGLang <code>/metrics</code></td><td><code>vllm:time_to_first_token_seconds</code>, <code>vllm:time_per_output_token_seconds</code>, <code>vllm:gpu_cache_usage_perc</code>, <code>vllm:num_requests_waiting</code></td></tr>
+    <tr><td><strong>Serving Engine</strong></td><td>vLLM / SGLang <code>/metrics</code></td><td><code>vllm:time_to_first_token_seconds</code>, <code>vllm:inter_token_latency_seconds</code>, <code>vllm:kv_cache_usage_perc</code>, <code>vllm:num_requests_waiting</code></td></tr>
     <tr><td><strong>GPU Silicon</strong></td><td>NVIDIA DCGM Exporter</td><td>SM utilization, HBM3e memory used, power draw (W), temperature (C), XID hardware errors, PCIe/NVLink throughput.</td></tr>
     <tr><td><strong>Interconnect</strong></td><td>InfiniBand / Cilium Hubble</td><td>RDMA port transmit/receive wait counters, packet drops, symbol errors, DNS/eBPF policy drops.</td></tr>
     <tr><td><strong>Gateway &amp; Traces</strong></td><td>Grafana Alloy -> LGTM+P</td><td>Per-tier routing ratios (Tier 0 vs 1 vs 2), token burn per tenant, end-to-end trace spans (see <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a>).</td></tr>

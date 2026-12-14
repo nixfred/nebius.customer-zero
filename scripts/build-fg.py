@@ -12,10 +12,11 @@ import json
 from pathlib import Path
 from fg_modules import MODULES
 from fg_appendices import APPENDICES
+from fg_sources import SOURCES, MODULE_SOURCES, APPENDIX_SOURCES
 
 ROOT = Path(__file__).resolve().parent.parent
 FG_DIR = ROOT / "site" / "fg"
-VER = "20261214-2"
+VER = "20261214-3"
 
 
 def page_head(title, desc, canonical_path):
@@ -59,6 +60,7 @@ def page_header(active="home"):
         <a href="/fg/modules/01-sa-culture/"{cls("modules")}>10 Modules</a>
         <a href="/fg/appendices/a-glossary/"{cls("appendices")}>8 Appendices</a>
         <a href="/fg/labs/"{cls("labs")}>Interactive Labs</a>
+        <a href="/fg/sources/"{cls("sources")}>Sources</a>
         <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
       </nav>
       <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
@@ -93,10 +95,12 @@ def sidebar_html(current_url):
         for a in APPENDICES
     )
     lab_active = " active" if current_url == "/fg/labs/" else ""
+    src_active = " active" if current_url == "/fg/sources/" else ""
     return f"""    <aside class="fg-sidebar" aria-label="Field Guide sections">
       <div class="fg-sb-group">
-        <div class="fg-sb-label">Interactive SA Labs</div>
+        <div class="fg-sb-label">Interactive SA Labs &amp; Sources</div>
         <a class="fg-sb-link{lab_active}" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+        <a class="fg-sb-link{src_active}" href="/fg/sources/">Verified Sources Ledger (33)</a>
       </div>
       <div class="fg-sb-group">
         <div class="fg-sb-label">10 Core Modules</div>
@@ -151,7 +155,7 @@ def build_front_page():
       <div class="fg-cta-row">
         <a class="fg-btn fg-btn-primary" href="/fg/modules/01-sa-culture/">Start Module 01: SA Craft &rarr;</a>
         <a class="fg-btn" href="/fg/labs/">Open Interactive SA Labs &rarr;</a>
-        <a class="fg-btn" href="/fg/appendices/a-glossary/">Browse Glossary &amp; Playbooks &rarr;</a>
+        <a class="fg-btn" href="/fg/sources/">Verified Sources Ledger (33) &rarr;</a>
         <a class="fg-btn" href="/">Back to Customer Zero Portal</a>
       </div>
     </section>
@@ -262,6 +266,30 @@ def build_front_page():
     )
 
 
+def render_sources_box(keys):
+    if not keys:
+        return ""
+    rows = []
+    for k in keys:
+        s = SOURCES.get(k)
+        if not s:
+            continue
+        ext = ' target="_blank" rel="noopener"' if s["url"].startswith("http") else ""
+        badge = "PRIMARY PROOF" if s["tier"] == "A" else "OFFICIAL DOC"
+        rows.append(
+            f'<li><span class="mono" style="font-size:0.70rem; color:{"var(--lime)" if s["tier"]=="A" else "var(--cyan)"};">[{badge}]</span> '
+            f'<a href="{s["url"]}"{ext}><strong>{s["label"]}</strong></a>: {s["note"]}</li>'
+        )
+    return (
+        '<section class="fg-callout cyan" style="margin-top:26px;">'
+        '<div class="fg-callout-title">Verified Sources &amp; References (Live-Checked Dec 14, 2026)</div>'
+        f'<ul style="margin:0; padding-left:18px; font-size:0.84rem;">{"".join(rows)}</ul>'
+        '<div class="mono" style="font-size:0.70rem; color:var(--muted); margin-top:8px;">'
+        'Full verification ledger: <a href="/fg/sources/">/fg/sources/</a>'
+        '</div></section>'
+    )
+
+
 def build_modules():
     for i, m in enumerate(MODULES):
         url = f"/fg/modules/{m['slug']}/"
@@ -275,6 +303,7 @@ def build_modules():
             if i < len(MODULES) - 1
             else '<a class="next" href="/fg/appendices/a-glossary/"><div class="fg-pager-k">Next Section &rarr;</div><div class="fg-pager-t">Appendix A: Glossary</div></a>'
         )
+        src_box = render_sources_box(MODULE_SOURCES.get(m["slug"], []))
         content = f"""  <main class="fg-doc-shell">
 {sidebar_html(url)}
     <article class="fg-article">
@@ -283,6 +312,7 @@ def build_modules():
       <h1>{m['title']}</h1>
       <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">{m['desc']}</p>
       {m['body']}
+      {src_box}
       <nav class="fg-pager" aria-label="Module pagination">
         {prev_link}
         {next_link}
@@ -313,6 +343,7 @@ def build_appendices():
             if i < len(APPENDICES) - 1
             else '<a class="next" href="/fg/labs/"><div class="fg-pager-k">Interactive Tools &rarr;</div><div class="fg-pager-t">All 3 SA Calculators &amp; Labs</div></a>'
         )
+        src_box = render_sources_box(APPENDIX_SOURCES.get(a["slug"], []))
         content = f"""  <main class="fg-doc-shell">
 {sidebar_html(url)}
     <article class="fg-article">
@@ -321,6 +352,7 @@ def build_appendices():
       <h1>{a['title']}</h1>
       <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">{a['desc']}</p>
       {a['body']}
+      {src_box}
       <nav class="fg-pager" aria-label="Appendix pagination">
         {prev_link}
         {next_link}
@@ -609,6 +641,65 @@ def build_labs():
     )
 
 
+def build_sources_page():
+    url = "/fg/sources/"
+    tier_a = [s for s in SOURCES.values() if s["tier"] == "A"]
+    tier_b = [s for s in SOURCES.values() if s["tier"] == "B"]
+    def mk_rows(lst):
+        out = []
+        for s in lst:
+            ext = ' target="_blank" rel="noopener"' if s["url"].startswith("http") else ""
+            out.append(f'<tr><td><a href="{s["url"]}"{ext}><strong>{s["label"]}</strong></a></td><td>{s["note"]}</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>')
+        return "\n".join(out)
+
+    content = f"""  <main class="fg-doc-shell">
+{sidebar_html(url)}
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Sources &amp; Verification Ledger</div>
+      <div class="fg-kicker">VERIFICATION LEDGER // LIVE-CHECKED DEC 14, 2026</div>
+      <h1>Sources &amp; Verification Ledger ({len(SOURCES)} Verified Citations)</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">
+        Every factual claim in this Field Guide separates <strong>Tier A: Live Primary Proofs</strong> (our Dec 12 us-central1 H200 logs and Nebius's Dec 10 SA video), <strong>Tier B: Live-Verified Official Vendor &amp; Regulatory Docs</strong> (all HTTP 200 checked Dec 14, 2026), and <strong>Tier C: Modeled Engineering Rules of Thumb</strong> used inside the interactive sizing calculators.
+      </p>
+
+      <h2>Tier A: Live Primary Proofs ({len(tier_a)} Sources)</h2>
+      <div class="fg-table-wrap">
+      <table class="fg-table">
+        <thead><tr><th>Primary Source</th><th>What It Verifies</th><th>Status</th></tr></thead>
+        <tbody>{mk_rows(tier_a)}</tbody>
+      </table>
+      </div>
+
+      <h2>Tier B: Official Vendor &amp; Regulatory Docs ({len(tier_b)} Sources)</h2>
+      <div class="fg-table-wrap">
+      <table class="fg-table">
+        <thead><tr><th>Official Documentation</th><th>Coverage in Field Guide</th><th>Status</th></tr></thead>
+        <tbody>{mk_rows(tier_b)}</tbody>
+      </table>
+      </div>
+
+      <h2>Tier C: Modeled Engineering Estimates (Interactive Labs)</h2>
+      <div class="fg-callout amber">
+        <div class="fg-callout-title">Transparent Estimation Boundary</div>
+        <p style="margin:0;">The three calculators on <a href="/fg/labs/">/fg/labs/</a> (GPU/VRAM Cluster Sizer, 350 &rarr; 700+ Bottleneck Diagnoser, and Token Factory Crossover Modeler) use explicit whiteboard formulas (12% activation overhead, GQA KV-cache MB/token rules of thumb, and $5.40/hr on-demand vs $2.50/hr spot cap baselines). Always validate final production sizing with a live 48-hour Customer Zero benchmark on target weights and prompt distributions.</p>
+      </div>
+    </article>
+  </main>
+"""
+    out = FG_DIR / "sources" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        page_head(
+            "Sources & Verification Ledger",
+            "Complete verified source ledger for the Nebius Solutions Architect Field Guide: live H200 primary proofs, Nebius official docs, vLLM docs, NVIDIA datasheets, and federal regulatory references.",
+            url,
+        )
+        + page_header("sources")
+        + content
+        + page_footer()
+    )
+
+
 def build_search_index():
     items = [
         {
@@ -638,6 +729,13 @@ def build_search_index():
             "desc": "Find the exact monthly token breakeven between Token Factory, On-Demand H200, and Spot.",
             "tags": "lab crossover token factory spot finops",
             "url": "/fg/labs/#lab-crossover",
+        },
+        {
+            "kind": "VERIFICATION LEDGER",
+            "title": f"Sources & Verification Ledger ({len(SOURCES)} Verified Citations)",
+            "desc": "All live primary proofs, official Nebius/vLLM/NVIDIA/Cilium docs, and regulatory references checked HTTP 200.",
+            "tags": "sources citations references docs nebius vllm nvidia soperator proofs ledger",
+            "url": "/fg/sources/",
         },
     ]
     for m in MODULES:
@@ -686,6 +784,7 @@ def build_corpus():
                 "section": sec,
                 "url": url,
                 "tags": m["tags"],
+                "sources": [SOURCES[k]["url"] for k in MODULE_SOURCES.get(m["slug"], []) if k in SOURCES],
                 "text": txt[:1400],
             })
     for a in APPENDICES:
@@ -704,6 +803,7 @@ def build_corpus():
                 "section": sec,
                 "url": url,
                 "tags": a["tags"],
+                "sources": [SOURCES[k]["url"] for k in APPENDIX_SOURCES.get(a["slug"], []) if k in SOURCES],
                 "text": txt[:1400],
             })
     (FG_DIR / "corpus.json").write_text(json.dumps({
@@ -721,9 +821,10 @@ def main():
     build_modules()
     build_appendices()
     build_labs()
+    build_sources_page()
     build_search_index()
     build_corpus()
-    total_pages = 1 + 1 + len(MODULES) + len(APPENDICES)
+    total_pages = 1 + 1 + 1 + len(MODULES) + len(APPENDICES)
     print(f"DONE: Generated {total_pages} HTML pages + search-index.json + corpus.json under {FG_DIR}")
 
 

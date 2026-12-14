@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/fg/fg.css?v=20261214-2">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
 </head>
 <body>
   <header class="fg-header">
@@ -32,6 +32,7 @@
         <a href="/fg/modules/01-sa-culture/">10 Modules</a>
         <a href="/fg/appendices/a-glossary/" class="active">8 Appendices</a>
         <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/fg/sources/">Sources</a>
         <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
       </nav>
       <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
@@ -43,8 +44,9 @@
   <main class="fg-doc-shell">
     <aside class="fg-sidebar" aria-label="Field Guide sections">
       <div class="fg-sb-group">
-        <div class="fg-sb-label">Interactive SA Labs</div>
+        <div class="fg-sb-label">Interactive SA Labs &amp; Sources</div>
         <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+        <a class="fg-sb-link" href="/fg/sources/">Verified Sources Ledger (33)</a>
       </div>
       <div class="fg-sb-group">
         <div class="fg-sb-label">10 Core Modules</div>
@@ -112,6 +114,7 @@
 </table>
 </div>
 
+      <section class="fg-callout cyan" style="margin-top:26px;"><div class="fg-callout-title">Verified Sources &amp; References (Live-Checked Dec 14, 2026)</div><ul style="margin:0; padding-left:18px; font-size:0.84rem;"><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://www.nvidia.com/en-us/data-center/h200/" target="_blank" rel="noopener"><strong>NVIDIA H200 Tensor Core GPU Official Datasheet</strong></a>: Official H200 hardware specs: 141 GB HBM3e, 4.8 TB/s memory bandwidth, Hopper FP8 Tensor Cores.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/" target="_blank" rel="noopener"><strong>vLLM FP8 Quantized KV-Cache Docs</strong></a>: Official --kv-cache-dtype fp8 (fp8_e4m3 / fp8_e5m2) configuration and calibration reference.</li><li><span class="mono" style="font-size:0.70rem; color:var(--lime);">[PRIMARY PROOF]</span> <a href="/proofs/h200-full-telemetry.json"><strong>Customer Zero Live Proof: 5,631-Byte H200 Telemetry & Benchmark JSON (Dec 12, 2026)</strong></a>: Primary live benchmark dataset: c=1 (79 tok/s, 489W) to c=32 (1,505.2 tok/s, 587W, $0.997/1M GPU-only), mean TTFT 195.2ms.</li></ul><div class="mono" style="font-size:0.70rem; color:var(--muted); margin-top:8px;">Full verification ledger: <a href="/fg/sources/">/fg/sources/</a></div></section>
       <nav class="fg-pager" aria-label="Appendix pagination">
         <a href="/fg/appendices/d-objections/"><div class="fg-pager-k">&larr; Previous Appendix</div><div class="fg-pager-t">D. Objection Handling</div></a>
         <a class="next" href="/fg/appendices/f-cli-opentofu/"><div class="fg-pager-k">Next Appendix &rarr;</div><div class="fg-pager-t">F. CLI & OpenTofu</div></a>
@@ -124,6 +127,6 @@
     <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
     <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
   </footer>
-  <script src="/fg/fg.js?v=20261214-2" defer></script>
+  <script src="/fg/fg.js?v=20261214-3" defer></script>
 </body>
 </html>

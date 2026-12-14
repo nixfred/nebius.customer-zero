@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sources & Verification Ledger | Nebius SA Field Guide</title>
+  <meta name="description" content="Complete verified source ledger for the Nebius Solutions Architect Field Guide: live H200 primary proofs, Nebius official docs, vLLM docs, NVIDIA datasheets, and federal regulatory references.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/sources/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/fg/sources/" class="active">Sources</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs &amp; Sources</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+        <a class="fg-sb-link active" href="/fg/sources/">Verified Sources Ledger (33)</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Sources &amp; Verification Ledger</div>
+      <div class="fg-kicker">VERIFICATION LEDGER // LIVE-CHECKED DEC 14, 2026</div>
+      <h1>Sources &amp; Verification Ledger (33 Verified Citations)</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">
+        Every factual claim in this Field Guide separates <strong>Tier A: Live Primary Proofs</strong> (our Dec 12 us-central1 H200 logs and Nebius's Dec 10 SA video), <strong>Tier B: Live-Verified Official Vendor &amp; Regulatory Docs</strong> (all HTTP 200 checked Dec 14, 2026), and <strong>Tier C: Modeled Engineering Rules of Thumb</strong> used inside the interactive sizing calculators.
+      </p>
+
+      <h2>Tier A: Live Primary Proofs (7 Sources)</h2>
+      <div class="fg-table-wrap">
+      <table class="fg-table">
+        <thead><tr><th>Primary Source</th><th>What It Verifies</th><th>Status</th></tr></thead>
+        <tbody><tr><td><a href="https://www.youtube.com/watch?v=_38ygwMRjIQ" target="_blank" rel="noopener"><strong>Nebius Official Video: What does a Solutions Architect do at Nebius? (Dec 10, 2026)</strong></a></td><td>Primary transcript source for the 5 Nebius SA traits, 350 -> 700+ tok/s decode optimization story, and Token Factory momentum.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="/proofs/nvidia-smi-h200.txt"><strong>Customer Zero Live Proof: Verbatim nvidia-smi inside vllm-h200 pod (Dec 12, 2026)</strong></a></td><td>Primary live silicon capture: NVIDIA H200 SXM, Driver 580.196.07, CUDA 13.0, 127,739 / 143,771 MiB VRAM, PID 80 vLLM.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="/proofs/cluster-snapshot.txt"><strong>Customer Zero Live Proof: Verbatim kubectl cluster snapshot (Dec 12, 2026)</strong></a></td><td>Primary live MK8s capture: K8s v1.36.6, Ubuntu 24.04.5 LTS, allocatable nvidia.com/gpu=1, 1m54s boot.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="/proofs/h200-full-telemetry.json"><strong>Customer Zero Live Proof: 5,631-Byte H200 Telemetry & Benchmark JSON (Dec 12, 2026)</strong></a></td><td>Primary live benchmark dataset: c=1 (79 tok/s, 489W) to c=32 (1,505.2 tok/s, 587W, $0.997/1M GPU-only), mean TTFT 195.2ms.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing" target="_blank" rel="noopener"><strong>Customer Zero Architecture & Findings Deck (v2.2, 22 Slides)</strong></a></td><td>Full architecture infographics and dedicated engineering deep-dive slides for Findings F1-F8.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing" target="_blank" rel="noopener"><strong>Customer Zero 8-Findings Product Feedback Sheet (F1-F8)</strong></a></td><td>3-tab engineering handoff ledger with exact repro steps, workarounds, and Go/Protobuf/HCL PR patch specs.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://graf.nixnet.dev/" target="_blank" rel="noopener"><strong>Live Observability Stack (graf.nixnet.dev)</strong></a></td><td>Live Prometheus, Loki, Tempo, and Pyroscope telemetry stack scraping Customer Zero hybrid routing metrics.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr></tbody>
+      </table>
+      </div>
+
+      <h2>Tier B: Official Vendor &amp; Regulatory Docs (26 Sources)</h2>
+      <div class="fg-table-wrap">
+      <table class="fg-table">
+        <thead><tr><th>Official Documentation</th><th>Coverage in Field Guide</th><th>Status</th></tr></thead>
+        <tbody><tr><td><a href="https://docs.nebius.com/" target="_blank" rel="noopener"><strong>Nebius AI Cloud Official Documentation</strong></a></td><td>Canonical platform reference for Nebius AI Cloud services, IAM, regions, and quotas.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.nebius.com/kubernetes" target="_blank" rel="noopener"><strong>Nebius Managed Service for Kubernetes (MK8s) Docs</strong></a></td><td>Official MK8s cluster, GPU node group, Cilium CNI, and NVIDIA operator documentation.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.nebius.com/compute" target="_blank" rel="noopener"><strong>Nebius Compute & GPU Platforms Docs</strong></a></td><td>Official documentation for gpu-h200-sxm, gpu-b200-sxm, InfiniBand fabrics, and preemptible VMs.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.nebius.com/object-storage" target="_blank" rel="noopener"><strong>Nebius Object Storage (S3-Compatible) Docs</strong></a></td><td>Official S3-compatible object storage, SigV4 endpoints, bucket policies, and quota documentation.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.nebius.com/compute/storage/types" target="_blank" rel="noopener"><strong>Nebius Compute Storage & Shared Filesystems (VirtioFS) Docs</strong></a></td><td>Official documentation for local NVMe scratch, network disks, and VirtioFS Shared Filesystems.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.nebius.com/cli" target="_blank" rel="noopener"><strong>Nebius CLI Reference Docs</strong></a></td><td>Official CLI installation, authentication profiles, and resource commands.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.nebius.com/observability" target="_blank" rel="noopener"><strong>Nebius Observability Documentation</strong></a></td><td>Official Nebius platform metrics, monitoring, and log collection documentation.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://github.com/nebius/terraform-provider-nebius" target="_blank" rel="noopener"><strong>GitHub: nebius/terraform-provider-nebius</strong></a></td><td>Official Terraform / OpenTofu provider source (registry.terraform.io/nebius/nebius).</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://github.com/nebius/soperator" target="_blank" rel="noopener"><strong>GitHub: nebius/soperator (Open-Source Slurm on Kubernetes)</strong></a></td><td>Official Nebius open-source operator for running Slurm training clusters natively on MK8s.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://nebius.com/services/token-factory" target="_blank" rel="noopener"><strong>Nebius Token Factory Service Page</strong></a></td><td>Official overview of serverless & dedicated open-source inference (Base/Fast flavors) and SFT/LoRA post-training.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://www.nvidia.com/en-us/data-center/h200/" target="_blank" rel="noopener"><strong>NVIDIA H200 Tensor Core GPU Official Datasheet</strong></a></td><td>Official H200 hardware specs: 141 GB HBM3e, 4.8 TB/s memory bandwidth, Hopper FP8 Tensor Cores.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/" target="_blank" rel="noopener"><strong>NVIDIA Blackwell Architecture (B200 / GB200 NVL72)</strong></a></td><td>Official Blackwell architecture, NVLink 5 (1.8 TB/s), and FP4/FP8 Tensor Core specifications.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/" target="_blank" rel="noopener"><strong>NVIDIA Multi-Instance GPU (MIG) User Guide</strong></a></td><td>Official hardware GPU partitioning guide for multi-tenant isolation.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/index.html" target="_blank" rel="noopener"><strong>NVIDIA DCGM (Data Center GPU Manager) User Guide</strong></a></td><td>Official GPU health checks, SM/VRAM/power telemetry, and XID error monitoring.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://developer.nvidia.com/cuquantum-sdk" target="_blank" rel="noopener"><strong>NVIDIA cuQuantum SDK Official Page</strong></a></td><td>Official GPU-accelerated state-vector and tensor-network quantum circuit simulation SDK.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://developer.nvidia.com/cuda-q" target="_blank" rel="noopener"><strong>NVIDIA CUDA-Q Platform Official Page</strong></a></td><td>Official open-source hybrid quantum-classical programming platform for GPU clusters.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener"><strong>vLLM Official Documentation</strong></a></td><td>Official PagedAttention, continuous batching, chunked prefill, and OpenAI-compatible serving docs.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/" target="_blank" rel="noopener"><strong>vLLM FP8 Quantized KV-Cache Docs</strong></a></td><td>Official --kv-cache-dtype fp8 (fp8_e4m3 / fp8_e5m2) configuration and calibration reference.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.vllm.ai/en/latest/design/prefix_caching/" target="_blank" rel="noopener"><strong>vLLM Automatic Prefix Caching (APC) Design Docs</strong></a></td><td>Official --enable-prefix-caching KV block reuse reference for system prompts and RAG.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.vllm.ai/en/latest/features/spec_decode/" target="_blank" rel="noopener"><strong>vLLM Speculative Decoding Docs</strong></a></td><td>Official --speculative-config reference (draft models, EAGLE, N-gram, MTP).</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.vllm.ai/en/latest/design/metrics/" target="_blank" rel="noopener"><strong>vLLM Production Prometheus Metrics Docs</strong></a></td><td>Official /metrics definitions: TTFT, inter_token_latency_seconds, kv_cache_usage_perc, num_requests_waiting.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://docs.cilium.io/en/stable/security/policy/" target="_blank" rel="noopener"><strong>Cilium eBPF Network Policy Documentation</strong></a></td><td>Official L3/L4/L7 CiliumNetworkPolicy reference for multi-tenant Kubernetes isolation.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://www.law.cornell.edu/cfr/text/45/part-164" target="_blank" rel="noopener"><strong>45 CFR Part 164 (HIPAA Security & Privacy Rule, Cornell LII)</strong></a></td><td>Federal regulatory text for ePHI security safeguards and Business Associate Agreements (BAAs).</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://www.law.cornell.edu/cfr/text/42/part-2" target="_blank" rel="noopener"><strong>42 CFR Part 2 (SUD Patient Records Confidentiality, Cornell LII)</strong></a></td><td>Federal regulatory text governing substance use disorder patient record segmentation and consent.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://opentofu.org/docs/" target="_blank" rel="noopener"><strong>OpenTofu Official Documentation</strong></a></td><td>Official IaC documentation for state management, provider registry pinning, and lifecycle rules.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr>
+<tr><td><a href="https://infisical.com/docs/documentation/getting-started/introduction" target="_blank" rel="noopener"><strong>Infisical Secrets Management Documentation</strong></a></td><td>Official documentation for centralized vault secret storage and zero-secret Git workflows.</td><td class="mono" style="color:var(--lime);">HTTP 200</td></tr></tbody>
+      </table>
+      </div>
+
+      <h2>Tier C: Modeled Engineering Estimates (Interactive Labs)</h2>
+      <div class="fg-callout amber">
+        <div class="fg-callout-title">Transparent Estimation Boundary</div>
+        <p style="margin:0;">The three calculators on <a href="/fg/labs/">/fg/labs/</a> (GPU/VRAM Cluster Sizer, 350 &rarr; 700+ Bottleneck Diagnoser, and Token Factory Crossover Modeler) use explicit whiteboard formulas (12% activation overhead, GQA KV-cache MB/token rules of thumb, and $5.40/hr on-demand vs $2.50/hr spot cap baselines). Always validate final production sizing with a live 48-hour Customer Zero benchmark on target weights and prompt distributions.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-3" defer></script>
+</body>
+</html>

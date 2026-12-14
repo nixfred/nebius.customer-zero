@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/fg/fg.css?v=20261214-2">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-3">
 </head>
 <body>
   <header class="fg-header">
@@ -32,6 +32,7 @@
         <a href="/fg/modules/01-sa-culture/">10 Modules</a>
         <a href="/fg/appendices/a-glossary/" class="active">8 Appendices</a>
         <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/fg/sources/">Sources</a>
         <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
       </nav>
       <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
@@ -43,8 +44,9 @@
   <main class="fg-doc-shell">
     <aside class="fg-sidebar" aria-label="Field Guide sections">
       <div class="fg-sb-group">
-        <div class="fg-sb-label">Interactive SA Labs</div>
+        <div class="fg-sb-label">Interactive SA Labs &amp; Sources</div>
         <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+        <a class="fg-sb-link" href="/fg/sources/">Verified Sources Ledger (33)</a>
       </div>
       <div class="fg-sb-group">
         <div class="fg-sb-label">10 Core Modules</div>
@@ -108,6 +110,7 @@
 </table>
 </div>
 
+      <section class="fg-callout cyan" style="margin-top:26px;"><div class="fg-callout-title">Verified Sources &amp; References (Live-Checked Dec 14, 2026)</div><ul style="margin:0; padding-left:18px; font-size:0.84rem;"><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://www.nvidia.com/en-us/data-center/h200/" target="_blank" rel="noopener"><strong>NVIDIA H200 Tensor Core GPU Official Datasheet</strong></a>: Official H200 hardware specs: 141 GB HBM3e, 4.8 TB/s memory bandwidth, Hopper FP8 Tensor Cores.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://docs.nebius.com/kubernetes" target="_blank" rel="noopener"><strong>Nebius Managed Service for Kubernetes (MK8s) Docs</strong></a>: Official MK8s cluster, GPU node group, Cilium CNI, and NVIDIA operator documentation.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://github.com/nebius/soperator" target="_blank" rel="noopener"><strong>GitHub: nebius/soperator (Open-Source Slurm on Kubernetes)</strong></a>: Official Nebius open-source operator for running Slurm training clusters natively on MK8s.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://nebius.com/services/token-factory" target="_blank" rel="noopener"><strong>Nebius Token Factory Service Page</strong></a>: Official overview of serverless & dedicated open-source inference (Base/Fast flavors) and SFT/LoRA post-training.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener"><strong>vLLM Official Documentation</strong></a>: Official PagedAttention, continuous batching, chunked prefill, and OpenAI-compatible serving docs.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://developer.nvidia.com/cuquantum-sdk" target="_blank" rel="noopener"><strong>NVIDIA cuQuantum SDK Official Page</strong></a>: Official GPU-accelerated state-vector and tensor-network quantum circuit simulation SDK.</li><li><span class="mono" style="font-size:0.70rem; color:var(--cyan);">[OFFICIAL DOC]</span> <a href="https://www.law.cornell.edu/cfr/text/42/part-2" target="_blank" rel="noopener"><strong>42 CFR Part 2 (SUD Patient Records Confidentiality, Cornell LII)</strong></a>: Federal regulatory text governing substance use disorder patient record segmentation and consent.</li></ul><div class="mono" style="font-size:0.70rem; color:var(--muted); margin-top:8px;">Full verification ledger: <a href="/fg/sources/">/fg/sources/</a></div></section>
       <nav class="fg-pager" aria-label="Appendix pagination">
         <a href="/fg/modules/10-product-feedback/"><div class="fg-pager-k">&larr; Back to Modules</div><div class="fg-pager-t">10. Product Feedback Loop</div></a>
         <a class="next" href="/fg/appendices/b-competitive-matrix/"><div class="fg-pager-k">Next Appendix &rarr;</div><div class="fg-pager-t">B. Competitive Matrix</div></a>
@@ -120,6 +123,6 @@
     <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
     <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
   </footer>
-  <script src="/fg/fg.js?v=20261214-2" defer></script>
+  <script src="/fg/fg.js?v=20261214-3" defer></script>
 </body>
 </html>
