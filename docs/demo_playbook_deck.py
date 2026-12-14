@@ -215,7 +215,7 @@ s3.text("Policy-driven routing\nper prompt", 0.58, 3.72, 2.00, 0.50, size=9.0, f
 # Three Horizontal Tier Lanes on Right with visual throughput meters
 tier_lanes = [
     ("T0", "LOCAL SOVEREIGN AI", C["amber"], "55 tok/s", "$0 egress", 0.14,
-     "PII hard-locked on-prem (gemma4:26b) · zero bytes leave site"),
+     "Demo PII policy router (gemma4:26b) · prod uses audited DLP + BAA"),
     ("T1", "NEBIUS TOKEN FACTORY", C["cyan"], "Serverless", "$0 idle", 0.42,
      "Spiky non-sensitive burst · pay/token · wired (parked per F4)"),
     ("T2", "DEDICATED MK8s H200 SXM", C["neon"], "1,505 tok/s", "$0.997 / 1M", 1.00,
@@ -245,7 +245,7 @@ s3.notes(
     "Regulated healthcare and enterprise Customers rarely move 100% of inference traffic to the cloud on Day 1. A single OpenAI-compatible router "
     "solves both data sovereignty and unit economics cleanly: "
     "Tier 0 (Local Sovereign AI): 128 GB unified-memory local box serving at 55 tok/s with $0 cloud egress. Any prompt containing Patient ePHI, "
-    "MRN identifiers, 42 CFR Part 2 clinical data, or secret keys is intercepted in 2ms and hard-locked on-prem inside the BAA boundary even if the "
+    "MRN identifiers, 42 CFR Part 2 clinical data, or secret keys is intercepted in 2ms by the demo regex policy router and routed locally to Tier 0 (production pairs this pattern with audited DLP and a signed BAA) even if the "
     "caller explicitly requests H200. "
     "Tier 1 (Nebius Token Factory): Serverless burst layer ($0 idle, pay-per-token) for spiky, de-identified workloads cleared by data protection policy. "
     "Tier 2 (Nebius MK8s + NVIDIA H200 SXM): Dedicated GPU serving (141 GB HBM3e @ 4.8 TB/s) delivering 1,505.2 tok/s at c=32, with a 3-line "
@@ -508,7 +508,7 @@ for i, (k, v, f) in enumerate(hgx_specs):
 
 s8.rect(5.40, 3.98, 3.95, 0.88, fill=C["cardAlt"], line=C["borderHi"], line_w=0.8)
 s8.text(
-    'gpu_preset = "8gpu-128vcpu-1600gb"\ngpu_node_count = 2\nenable_infiniband_gpu_cluster = true',
+    'gpu_preset = "8gpu-128vcpu-1600gb"\ngpu_node_count = 1\nenable_infiniband_gpu_cluster = true',
     5.53, 4.08, 3.70, 0.70, size=8.4, font=MONO, color=C["cyan"],
 )
 
@@ -684,8 +684,8 @@ s11.notes(
     "Eight real, reproducible onboarding findings captured directly from live OpenTofu + H200 MK8s runs on us-central1, each paired with an "
     "engineered workaround and a constructive product proposal. Five are high-impact, low-effort Quick Wins (F1, F5, F6, F7, F8): "
     "F1 OpenTofu registry mirror | F2 Spot PricingPolicy mutability lock | F3 Cloud-side GPU node-group TTL | F4 Unified Token Factory billing & "
-    "CLI packaging | F5 S3 endpoint https:// scheme standardization | F6 Single-node GPU taint guidance | F7 Default `drivers_preset` on GPU node "
-    "groups | F8 Implicit Ubuntu OS-to-CUDA matrix validation at plan time. "
+    "CLI packaging | F5 MK8s public_endpoint https:// scheme docs | F6 Single-node GPU taint guidance | F7 Unset `drivers_preset` DX default "
+    "warning | F8 Implicit Ubuntu OS-to-CUDA matrix validation at plan time. "
     "Full detailed table with repro steps, workarounds, and product proposals: https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit."
 )
 
@@ -712,7 +712,7 @@ FINDING_SPECS = [
         "repro": "resource \"nebius_billing_v1_pricing_policy\" \"spot\" {\n  max_price = \"2.500\" # change -> 2.750 while active\n}\n# Error: FAILED_PRECONDITION (policy in use by active VMs)",
         "workaround": "Added 3-decimal USD regex validation in `modules/gpu-node-group` plus a scale-to-zero runbook before rotating or deleting a spot policy.",
         "fix": "// PR -> terraform-provider-nebius: billing/pricing_policy.go\nif state.RunningVMCount > 0 && plan.MaxPrice != state.MaxPrice {\n  resp.Diagnostics.AddWarning(\"Policy locked\", \"Scale node group to 0\")\n} // + backend: support atomic policy_id swap on node_group",
-        "note": "Finding F2 technical handoff: Nebius provider v0.6.96 enforces a strict lock on `nebius_billing_v1_pricing_policy` whenever running VMs reference the policy ID. Attempting to adjust max_price or destroy the policy mid-run fails with `FAILED_PRECONDITION` during apply rather than flagging at plan time. Adding a `ModifyPlan` check in `billing/pricing_policy.go` (and atomic policy_id rotation on the backend) prevents mid-maintenance apply failures. Full patch spec and test case are in the shared Google Sheet.",
+        "note": "Finding F2 technical handoff: Reproduced in Nebius provider v0.6.96 schema, which enforces a strict lock on `nebius_billing_v1_pricing_policy` whenever running VMs reference the policy ID. Attempting to adjust max_price or destroy the policy mid-run fails with `FAILED_PRECONDITION` during apply rather than flagging at plan time. Adding a `ModifyPlan` check in `billing/pricing_policy.go` (and atomic policy_id rotation on the backend) prevents mid-maintenance apply failures. Full patch spec and test case are in the shared Google Sheet.",
     },
     {
         "id": "F3", "col": C["amber"], "quad": "STRATEGIC", "sev": "CRITICAL", "eff": "HIGH",
@@ -736,43 +736,43 @@ FINDING_SPECS = [
     },
     {
         "id": "F5", "col": C["red"], "quad": "QUICK WIN", "sev": "LOW-MED", "eff": "LOW",
-        "resource": "nebius_storage_v1_bucket / S3 SDK Docs",
-        "title": "Object Storage Endpoint Scheme Ambiguity",
-        "symptom": "S3-compatible endpoint docs and outputs mix bare hostnames with `https://` prefixes; boto3 and AWS SDKs reject bare hostnames without an explicit scheme.",
-        "repro": "endpoint_url = \"storage.us-central1.nebius.cloud\"\n# ValueError: Invalid endpoint: missing https:// scheme\n# Expected: https://storage.us-central1.nebius.cloud:443",
-        "workaround": "Normalized `https://storage.us-central1.nebius.cloud:443` in preflight and S3 verification scripts (PUT 200 / GET 200 / DELETE 204 SHA-256 verified).",
-        "fix": "// PR -> terraform-provider-nebius + docs/object-storage\n// Expose computed attribute: s3_endpoint_url =\n//   fmt.Sprintf(\"https://storage.%s.nebius.cloud:443\", region)\n// Test: boto3.client(\"s3\", endpoint_url=output) -> PUT/GET 200",
-        "note": "Finding F5 technical handoff: During live S3 SigV4 verification against `nixnet-customer-zero-2026`, mixing bare hostnames with full HTTPS URLs caused immediate client validation errors in standard S3 SDKs. Explicitly normalizing `https://storage.us-central1.nebius.cloud:443` passed a 5,631-byte PUT/GET/DELETE SHA-256 round-trip cleanly. Exposing a canonical `s3_endpoint_url` with `https://` in provider outputs and SDK docs is a fast, high-leverage DX win. Full diff spec is in the shared Google Sheet.",
+        "resource": "nebius_mk8s_v1_cluster.status.control_plane",
+        "title": "MK8s Control Plane Endpoint Already Includes https:// Scheme",
+        "symptom": "Provider schema describes `public_endpoint` as 'DNS name or IP', but live apply returned `https://pu.mk8scluster-...:443`, causing double-prefixing in kubeconfig templates.",
+        "repro": "endpoint = nebius_mk8s_v1_cluster.main.status.control_plane.endpoints.public_endpoint\n# Returns: https://pu.mk8scluster-...:443 (already has https://)\n# Naive template: https://${endpoint} -> https://https://...",
+        "workaround": "Patched `outputs.tf` with `startswith(..., \"https://\")` so kubeconfig generation never double-prefixes the scheme.",
+        "fix": "// PR -> terraform-provider-nebius: mk8s/cluster_schema.go\n// Update public_endpoint description: 'Full HTTPS URL including\n// https:// scheme and port (e.g. https://pu.mk8scluster-...:443)'\n// Test: kubeconfig template parses cleanly with zero double-prefix",
+        "note": "Finding F5 technical handoff: During live MK8s apply on `customer-zero-mk8s`, `public_endpoint` returned a full HTTPS URL (`https://pu.mk8scluster-...:443`) even though the provider schema describes it as a DNS name or IP. We patched `outputs.tf` with `startswith(..., \"https://\")` so kubeconfig templates never double-prefix. Updating the schema description in `mk8s/cluster_schema.go` is a fast, high-leverage DX win. Full diff spec is in the shared Google Sheet.",
     },
     {
         "id": "F6", "col": C["red"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
-        "resource": "nebius_mk8s_v1_node_group (taints / PDBs)",
-        "title": "Single-Node GPU Taint Deadlock on System Pods",
-        "symptom": "On a 1-node GPU PoC cluster, default `nvidia.com/gpu:NoSchedule` taints block Cilium/CoreDNS/metrics pods; removing taints causes kube-system PDBs to stall node drain.",
-        "repro": "# 1x GPU node + default GPU taint -> CoreDNS Pending\n# taints = [] -> pods schedule, but `tofu destroy` hangs\n# draining 6 kube-system PodDisruptionBudgets",
-        "workaround": "Scheduled PoC with `taints = []`, cleared system PDBs before teardown, and documented a dedicated CPU system pool for production.",
-        "fix": "// PR -> nebius-solutions-library: mk8s/variables.tf\nvariable \"enable_system_cpu_pool\" { default = true }\n// + resource nebius_mk8s_v1_node_group.system (2x cpu-d3)\n// Test: GPU pool stays tainted; tofu destroy drains cleanly <90s",
-        "note": "Finding F6 technical handoff: Most enterprise evaluations start with a single GPU node before scaling to 8x H200 clusters. On `customer-zero-mk8s` v1.36.6, default GPU taints prevented system pods from scheduling until removed, which in turn caused 6 kube-system PDBs to stall node drain during destroy. Adding an `enable_system_cpu_pool` toggle in Nebius Solutions Library MK8s modules keeps GPU pools cleanly tainted and guarantees fast teardown. Full HCL patch is in the shared Google Sheet.",
+        "resource": "mk8s_v1_node_group (Cilium/CoreDNS)",
+        "title": "Single-Node GPU Taint Deadlocks Cilium Operator & CoreDNS",
+        "symptom": "Applying `nvidia.com/gpu=present:NoSchedule` on a 1-node GPU-only PoC cluster leaves `cilium-operator` and `coredns` Pending.",
+        "repro": "# 1x GPU node + nvidia.com/gpu=present:NoSchedule taint\n# cilium-operator & coredns stay Pending (0 CPU system nodes)\n# Removing taint schedules pods cleanly on the single GPU node",
+        "workaround": "Defaulted `taints = []` for single-node demos; keep the GPU taint whenever pairing with a dedicated CPU system pool in production.",
+        "fix": "// PR -> nebius-solutions-library: mk8s/variables.tf\nvariable \"enable_system_cpu_pool\" { default = true }\n// + plan-time warning if GPU taint set with 0 CPU system pools\n// Test: single-node PoC boots Ready; prod keeps GPU pool tainted",
+        "note": "Finding F6 technical handoff: Most enterprise evaluations start with a single GPU node before scaling to 8x H200 clusters. On `customer-zero-mk8s` v1.36.6, applying `nvidia.com/gpu=present:NoSchedule` with zero CPU nodes left `cilium-operator` and `coredns` Pending. Defaulting `taints = []` for single-node PoCs (and keeping the GPU taint when paired with a CPU system pool) resolves it cleanly. Adding a preflight warning or `enable_system_cpu_pool` toggle prevents first-time deadlocks. Full HCL patch is in the shared Google Sheet.",
     },
     {
         "id": "F7", "col": C["neon"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
         "resource": "nebius_mk8s_v1_node_group.gpu_settings",
-        "title": "Driverless Default on MK8s GPU Node Groups",
-        "symptom": "Omitting `gpu_settings.drivers_preset` boots an H200 SXM node without NVIDIA drivers, leaving `nvidia-smi` missing and `nvidia.com/gpu: 0` unallocatable.",
-        "repro": "template {\n  resources { platform = \"gpu-h200-sxm\"; preset = \"1gpu-16vcpu-200gb\" }\n  # gpu_settings omitted -> node boots with 0 allocatable GPUs!\n}",
-        "workaround": "Explicitly pinned `gpu_settings { drivers_preset = \"cuda13.0\" }` with variable validation in `modules/gpu-node-group/main.tf`.",
-        "fix": "// PR -> terraform-provider-nebius: mk8s/node_group_schema.go\nif strings.HasPrefix(platform, \"gpu-\") && driversPreset == \"\" {\n  driversPreset = recommendedCudaForK8s(cluster.Version)\n} // + opt-out: drivers_preset = \"none\" for custom GPU images",
-        "note": "Finding F7 technical handoff: During Run #1 on live Nebius us-central1, omitting `drivers_preset` provisioned a healthy-looking H200 SXM node that had zero allocatable GPUs in Kubernetes because no NVIDIA driver stack was installed. Pinning `drivers_preset = \"cuda13.0\"` brought Driver 580.196.07 and `nvidia.com/gpu: 1` online in 1 minute 54 seconds. Defaulting `drivers_preset` on `gpu-*` platforms in `mk8s/node_group_schema.go` (with an explicit `\"none\"` opt-out) eliminates a guaranteed first-time trap. Full Go diff is in the shared Google Sheet.",
+        "title": "Unset drivers_preset DX Default Surprise (Implicit Opt-In)",
+        "symptom": "Nebius intentionally allows omitting `drivers_preset` for custom GPU Operator installs, but first-time OpenTofu users boot 0 allocatable GPUs with zero plan warning.",
+        "repro": "template {\n  resources { platform = \"gpu-h200-sxm\"; preset = \"1gpu-16vcpu-200gb\" }\n  # gpu_settings omitted -> boots cleanly with 0 allocatable GPUs\n}",
+        "workaround": "Pinned `os = \"ubuntu24.04\"` + `drivers_preset = \"cuda13.0\"`; node booted Ready in 1m54s with `nvidia.com/gpu: 1`.",
+        "fix": "// PR -> terraform-provider-nebius: mk8s/node_group_validate.go\nif strings.HasPrefix(platform, \"gpu-\") && driversPreset == \"\" {\n  resp.Diagnostics.AddWarning(\"No drivers_preset\", \"Set cuda13.0 or none\")\n} // Preserves custom GPU Operator opt-out without silent surprise",
+        "note": "Finding F7 technical handoff: Nebius docs intentionally allow omitting `drivers_preset` when Customers install the NVIDIA GPU Operator themselves. However, during Run #1 on live us-central1, omitting it in OpenTofu gave zero plan-time warning and booted an H200 node with `Insufficient nvidia.com/gpu` (0 allocatable GPUs). Pinning `os = \"ubuntu24.04\"` + `drivers_preset = \"cuda13.0\"` brought Driver 580.196.07 and `nvidia.com/gpu: 1` online in 1m54s. Emitting a plan-time warning (or requiring explicit `drivers_preset = \"none\"`) keeps custom GPU Operator support intact while eliminating the first-time surprise. Full Go diff is in the shared Google Sheet.",
     },
     {
         "id": "F8", "col": C["neon"], "quad": "QUICK WIN", "sev": "HIGH", "eff": "LOW",
         "resource": "mk8s_v1_node_group (os + cuda)",
-        "title": "Implicit Ubuntu OS to CUDA Version Coupling",
-        "symptom": "Run #2 failed mid-apply when pairing `ubuntu24.04` with `cuda12.8`; the valid OS-to-CUDA matrix for K8s 1.36 is only surfaced at apply time via API error.",
-        "repro": "template {\n  os = \"ubuntu24.04\"\n  gpu_settings { drivers_preset = \"cuda12.8\" }\n}\n# Apply Error: incompatible OS + drivers_preset on K8s 1.36",
-        "workaround": "Pinned `template.os = \"ubuntu24.04\"` + `drivers_preset = \"cuda13.0\"` explicitly; failure-safe guard still armed auto-destroy on partial apply.",
-        "fix": "// PR -> terraform-provider-nebius: mk8s/node_group_validate.go\nvar validOsCuda = map[string][]string{\n  \"ubuntu24.04\": {\"cuda13.0\"}, \"ubuntu22.04\": {\"cuda12.8\"},\n} // ValidateConfig -> fail fast at `tofu plan` before apply!",
-        "note": "Finding F8 technical handoff: In Run #2, pairing `ubuntu24.04` with `cuda12.8` passed `tofu plan` cleanly and only failed mid-apply after VPC and MK8s cluster creation — proving our failure-safe auto-destroy guardrail works under real failure. Switching to `ubuntu24.04` + `cuda13.0` booted Ready in 1m54s. Adding a `ValidateConfig` matrix check in `mk8s/node_group_validate.go` catches invalid OS+CUDA pairs at plan time before provisioning a single cloud resource. Full Go validator spec is in the shared Google Sheet.",
+        "title": "drivers_preset Needs Explicit template.os & CUDA 13.0",
+        "symptom": "Setting `drivers_preset = \"cuda12.8\"` without `template.os` failed with `INVALID_ARGUMENT`, and K8s 1.36 requires `ubuntu24.04` + `cuda13.0`.",
+        "repro": "template {\n  gpu_settings { drivers_preset = \"cuda12.8\" } # template.os omitted\n}\n# Apply Error: INVALID_ARGUMENT (K8s 1.36 requires ubuntu24.04 + cuda13.0)",
+        "workaround": "Exposed `gpu_node_os = \"ubuntu24.04\"` + `gpu_drivers_preset = \"cuda13.0\"` (Driver 580.196.07, CUDA 13.0, 1,505 tok/s proven).",
+        "fix": "// PR -> terraform-provider-nebius: mk8s/node_group_validate.go\nvar validOsCuda = map[string][]string{\n  \"ubuntu24.04\": {\"cuda13.0\"}, \"ubuntu22.04\": {\"cuda12.8\"},\n} // ValidateConfig -> auto-select OS or fail fast at `tofu plan`",
+        "note": "Finding F8 technical handoff: In Run #2, setting `drivers_preset = \"cuda12.8\"` without `template.os` passed `tofu plan` and failed mid-apply with `INVALID_ARGUMENT` (K8s 1.36 requires `ubuntu24.04` + `cuda13.0`) — proving our failure-safe auto-destroy guardrail works under real failure. Exposing `gpu_node_os = \"ubuntu24.04\"` + `gpu_drivers_preset = \"cuda13.0\"` booted Ready in 1m54s. Adding a `ValidateConfig` matrix check in `mk8s/node_group_validate.go` catches invalid OS+CUDA pairs at plan time before provisioning a single cloud resource. Full Go validator spec is in the shared Google Sheet.",
     },
 ]
 

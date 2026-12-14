@@ -375,15 +375,15 @@ computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.
       <div class="sec-kicker">Business Thesis &amp; Executive Workbench // Beyond Graphics to P&amp;L</div>
       <h2 class="sec-title">First-Mover Advantage: Fine-Tune &rarr; Multi-Tenant Inference-as-a-Service</h2>
       <p class="sec-lead">
-        Building an entire datacenter for a single Customer fails on unit economics: the exact dot-com lesson from 2000 when companies paid for dark fiber while the real winners ran <strong style="color:var(--text);">multi-tenant infrastructure</strong>. The next wave isn&apos;t just training foundation models; it&apos;s taking a domain fine-tuned model and unleashing <strong style="color:var(--lime);">secure, multi-tenant Inference-as-a-Service</strong> across teams and Customers on shared Nebius H200 silicon.
+        Hyperscaler anchor deals (like Microsoft) justify bespoke dedicated builds, but for 99% of enterprises, building a private datacenter-for-one traps CapEx on idle GPUs: the exact dot-com lesson from 2000 when companies paid for dark fiber while the real winners ran <strong style="color:var(--text);">multi-tenant infrastructure</strong>. The next wave isn&apos;t just training foundation models; it&apos;s taking a domain fine-tuned model and unleashing <strong style="color:var(--lime);">secure, multi-tenant Inference-as-a-Service</strong> across teams and Customers on shared Nebius H200 silicon.
       </p>
 
       <!-- 1. FIRST-MOVER THESIS + DOT-COM LESSON -->
       <div class="exec-thesis-grid">
         <div class="glass-panel exec-card dead">
-          <div class="exec-k red">DEAD MODEL // DOT-COM DARK FIBER TRAP</div>
-          <h3>Single-Tenant Datacenter-for-One</h3>
-          <p>Dedicated single-customer clusters sit idle between training runs, burn CapEx on stranded power, and lock capital into wires instead of scalable margin. Many providers sell raw training capacity; few build a repeatable multi-tenant inference business.</p>
+          <div class="exec-k red">ENTERPRISE CAPEX TRAP // DARK FIBER LESSON</div>
+          <h3>Private Single-Tenant Datacenter-for-One</h3>
+          <p>Outside hyperscaler anchor commitments, enterprise single-tenant GPU builds sit idle between training runs, burn CapEx on stranded power, and lock capital into wires instead of scalable margin. Many providers sell raw capacity; few help enterprises run a repeatable multi-tenant inference business.</p>
         </div>
         <div class="glass-panel exec-card win">
           <div class="exec-k lime">FIRST-MOVER MOAT // NEBIUS MULTI-TENANT IAAS</div>
@@ -421,7 +421,7 @@ computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.
             <div class="exec-in-k">ENTER YOUR OWN NUMBERS (PRIVATE LOCAL CALC)</div>
             <label class="exec-field">
               <span>Active Users / Seats</span>
-              <input type="number" id="exec-users" min="10" max="100000" step="50" value="500">
+              <input type="number" id="exec-users" min="10" max="100000" step="50" value="1500">
             </label>
             <label class="exec-field">
               <span>Prompts / User / Day</span>
@@ -901,13 +901,13 @@ computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.
 
         <article class="fb-card">
           <div class="fb-head">
-            <span class="fb-id high">FINDING F7 // LIVE RUN // GPU DRIVERS</span>
+            <span class="fb-id high">FINDING F7 // LIVE RUN // DX DEFAULT SURPRISE</span>
             <span class="mono" style="font-size:0.74rem; color:var(--muted);">gpu_settings.drivers_preset</span>
           </div>
-          <div class="fb-title">Unset drivers_preset Boots H200 Without NVIDIA Device Plugin</div>
-          <p class="fb-row"><strong>Symptom:</strong> Omitting <span class="mono">drivers_preset</span> booted an H200 node with <span class="mono">Insufficient nvidia.com/gpu</span> (0 allocatable GPUs) and zero plan warning.</p>
+          <div class="fb-title">Omitting drivers_preset Silently Boots 0 Allocatable GPUs (Implicit Opt-In)</div>
+          <p class="fb-row"><strong>Symptom:</strong> Nebius intentionally allows omitting <span class="mono">drivers_preset</span> for Customers installing NVIDIA GPU Operator themselves, but first-time OpenTofu users get <span class="mono">Insufficient nvidia.com/gpu</span> (0 allocatable GPUs) with zero plan-time warning.</p>
           <p class="fb-row"><strong>Workaround:</strong> Pinned <span class="mono">os = "ubuntu24.04"</span> + <span class="mono">drivers_preset = "cuda13.0"</span>; node booted Ready in 1m54s with <span class="mono">nvidia.com/gpu: 1</span>.</p>
-          <p class="fb-row"><strong>Product Proposal:</strong> Default <span class="mono">drivers_preset</span> to latest compatible CUDA on GPU node groups unless DRA/custom operator is opted in.</p>
+          <p class="fb-row"><strong>Product Proposal:</strong> Emit a plan-time warning when <span class="mono">drivers_preset</span> is unset on GPU node groups, or require explicit <span class="mono">drivers_preset = "none"</span> for custom GPU Operator installs.</p>
         </article>
 
         <article class="fb-card">

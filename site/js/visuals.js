@@ -1040,8 +1040,8 @@
     if (!piiInput) return;
     const text = piiInput.value || '';
     let hit = null;
-    if (/\b(MRN[-#:\s]?\d+|42\s*CFR\s*Part\s*2|ePHI|SUD\s+clinical|\d{3}-\d{2}-\d{4})\b/i.test(text)) hit = 'ephi_part2_data_segmentation_lock';
-    else if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(text) || /\b(HIPAA|EHR|PHI)\b/i.test(text)) hit = 'ephi_hipaa_baa_hard_lock';
+    if (/\b(MRN[-#:\s]?\d+|42\s*CFR\s*Part\s*2|ePHI|SUD\s+clinical|\d{3}-\d{2}-\d{4}|opioid|substance\s+use|alcohol\s+use\s+disorder|rehab|detox|methadone|buprenorphine|suboxone|naloxone|overdose|addiction)\b/i.test(text)) hit = 'ephi_part2_data_segmentation_lock';
+    else if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(text) || /\b(HIPAA|EHR|PHI|admitted\s+for|medical\s+record|diagnosis|DOB)\b/i.test(text) || /\bborn\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}/i.test(text)) hit = 'ephi_hipaa_baa_hard_lock';
     else if (/\b(sk-[A-Za-z0-9_-]{12,}|BEGIN.*PRIVATE KEY)\b/.test(text)) hit = 'pii_hard_lock_secret_key';
 
     if (hit) {
@@ -1053,8 +1053,8 @@
     } else {
       piiVerdict.classList.remove('blocked');
       piiBadge.className = 'pii-badge ok';
-      piiBadge.textContent = 'DE-IDENTIFIED -> CLEARED FOR TIER 2: NEBIUS H200 SXM';
-      piiReason.textContent = 'reason: clean_deidentified_prompt // zero ePHI/PII detected';
+      piiBadge.textContent = 'NO DEMO REGEX MATCH -> CLEARED FOR TIER 2: NEBIUS H200 SXM';
+      piiReason.textContent = 'reason: no_demo_regex_hit // prod uses audited NER/DLP + signed BAA';
       piiMetrics.textContent = 'Target: vllm-h200 (us-central1) • 1,505.2 tok/s peak • $0.997/1M GPU-only';
     }
   }

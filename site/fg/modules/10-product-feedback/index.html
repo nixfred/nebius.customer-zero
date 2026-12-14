@@ -135,9 +135,9 @@
     <tr><td><strong>F2</strong></td><td>Spot PricingPolicy Mutability Lock</td><td>High</td><td>Medium</td><td>Support atomic policy rotation or surface plan-time dependency warnings.</td></tr>
     <tr><td><strong>F3</strong></td><td>No Native Cloud-Side GPU Spend Cap / TTL</td><td>Critical</td><td>Medium</td><td>Add native <code>max_lifetime_hours</code> on MK8s node groups + prepaid hard-stop webhook.</td></tr>
     <tr><td><strong>F4</strong></td><td>Token Factory Separate Billing Flow</td><td>Medium</td><td>Medium</td><td>Unify prepaid credit pools across AI Cloud and Token Factory accounts.</td></tr>
-    <tr><td><strong>F5</strong></td><td>S3 Endpoint Scheme Omission</td><td>Medium</td><td>Low (Quick Win)</td><td>Emit full <code>https://</code> endpoint URLs in CLI/console copy snippets.</td></tr>
+    <tr><td><strong>F5</strong></td><td>MK8s Control Plane Endpoint Includes <code>https://</code></td><td>Medium</td><td>Low (Quick Win)</td><td>Document full HTTPS URL format in <code>mk8s_v1_cluster</code> schema so kubeconfig templates never double-prefix.</td></tr>
     <tr><td><strong>F6</strong></td><td>Single-Node GPU Taint Deadlock</td><td>High</td><td>Low (Quick Win)</td><td>Add a one-click 1-node PoC toleration template or warn when 0 CPU pools exist.</td></tr>
-    <tr><td><strong>F7</strong></td><td>Implicit <code>drivers_preset</code> Discovery</td><td>Medium</td><td>Low (Quick Win)</td><td>Expose valid GPU + driver presets via <code>nebius mk8s node-group list-presets</code>.</td></tr>
+    <tr><td><strong>F7</strong></td><td>Unset <code>drivers_preset</code> DX Default Surprise</td><td>Medium</td><td>Low (Quick Win)</td><td>Emit a plan-time warning when unset on GPU node groups, or require explicit <code>drivers_preset = "none"</code> for custom GPU Operator installs.</td></tr>
     <tr><td><strong>F8</strong></td><td>Ubuntu OS to CUDA Coupling</td><td>High</td><td>Low (Quick Win)</td><td>Validate OS + CUDA compatibility at <code>tofu plan</code> time instead of failing mid-apply.</td></tr>
   </tbody>
 </table>

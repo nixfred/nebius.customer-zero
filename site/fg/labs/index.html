@@ -243,7 +243,10 @@
         ? '1x H200 SXM (1gpu-16vcpu-200gb)'
         : (gpus <= 8 ? `${gpus}x H200 SXM (8x HGX NVSwitch)` : `${gpus / 8}x 8-GPU H200 HGX + 400G IB`);
       const hourly = gpus * 5.40;
-      const estTps = Math.round((4800 * gpus * 0.62) / Math.max(8, weightsGb) * Math.min(conc, 32) * 0.85);
+      // Calibrated to live Dec 12 Nebius H200 SXM benchmark (Qwen2.5-32B-AWQ: 79 tok/s @ c=1 -> 1,505 tok/s @ c=32)
+      const baseSingleStream = 79.0 * (17.92 / Math.max(8, weightsGb)) * Math.pow(gpus, 0.85);
+      const batchScale = Math.pow(Math.min(conc, 64), 0.8505);
+      const estTps = Math.round(baseSingleStream * batchScale);
       const costPer1M = estTps > 0 ? (hourly / (estTps * 3600)) * 1e6 : 0;
 
       document.getElementById('sz-vram').textContent = `${totalVram.toFixed(1)} GB`;

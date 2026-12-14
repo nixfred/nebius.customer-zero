@@ -871,17 +871,23 @@
     const execState = { role: 'cfo', vert: 'fsi' };
 
     const renderExec = () => {
-      const users = Math.max(10, Number(document.getElementById('exec-users')?.value || 500));
+      const users = Math.max(10, Number(document.getElementById('exec-users')?.value || 1500));
       const prompts = Math.max(1, Number(document.getElementById('exec-prompts')?.value || 25));
       const tokPerPrompt = Math.max(50, Number(document.getElementById('exec-tokens')?.value || 600));
       const apiRate = Math.max(1, Number(document.getElementById('exec-api-rate')?.value || 15));
 
       const monthlyTokensM = (users * prompts * 22 * tokPerPrompt) / 1e6; // 22 business days
       const frontierMonthly = monthlyTokensM * apiRate;
-      const nebiusMonthly = Math.max(390, monthlyTokensM * 1.15); // ~$0.997/1M GPU + ~15% control plane/S3 overhead
+      const h200Nodes = Math.max(1, Math.ceil(monthlyTokensM / 1800));
+      const dedicatedH200Monthly = h200Nodes * 3942; // 24/7 H200 SXM ($5.40/hr * 730h = $3,942/mo per node)
+      const tokenFactoryMonthly = Math.max(15, monthlyTokensM * 0.90); // ~$0.90/1M blended serverless ($0 idle)
+      const useDedicated = monthlyTokensM >= 300 && dedicatedH200Monthly < frontierMonthly;
+      const nebiusMonthly = useDedicated ? dedicatedH200Monthly : tokenFactoryMonthly;
+      const recommendedTier = useDedicated
+        ? `${h200Nodes}x Dedicated H200 SXM (24/7 @ $5.40/hr)`
+        : 'Nebius Token Factory ($0 idle; below 24/7 H200 breakeven)';
       const annualSavings = Math.max(0, (frontierMonthly - nebiusMonthly) * 12);
       const pctDrop = frontierMonthly > 0 ? Math.max(0, Math.round(((frontierMonthly - nebiusMonthly) / frontierMonthly) * 100)) : 0;
-      const h200Nodes = Math.max(1, Math.ceil(monthlyTokensM / 1800));
       const v = VERTICALS[execState.vert] || VERTICALS.fsi;
 
       let cardsHtml = '';
@@ -889,14 +895,14 @@
         cardsHtml = `
           <div class="exec-horizon-grid">
             <div class="exec-horizon"><div class="eh-t">SHORT TERM (0-90 DAYS)</div><p>Pilot fine-tuned 32B model + Token Factory burst ($0 idle) with hard $100-$2k TTL caps. Zero stranded CapEx.</p></div>
-            <div class="exec-horizon"><div class="eh-t">MID TERM (3-12 MONTHS)</div><p>Graduate steady traffic onto ${h200Nodes}x Nebius H200 SXM (~$${Math.round(nebiusMonthly).toLocaleString()}/mo vs $${Math.round(frontierMonthly).toLocaleString()}/mo frontier APIs).</p></div>
+            <div class="exec-horizon"><div class="eh-t">MID TERM (3-12 MONTHS)</div><p>${useDedicated ? `Graduate steady traffic onto ${h200Nodes}x 24/7 Nebius H200 SXM ($${dedicatedH200Monthly.toLocaleString()}/mo vs $${Math.round(frontierMonthly).toLocaleString()}/mo frontier APIs).` : `Stay on Nebius Token Factory (~$${Math.round(tokenFactoryMonthly).toLocaleString()}/mo, $0 idle). A 24/7 H200 ($3,942/mo) only breaks even above ~300M+ tok/mo.`}</p></div>
             <div class="exec-horizon"><div class="eh-t">LONG TERM (12-36 MONTHS)</div><p>Multi-tenant Inference-as-a-Service across business units &amp; Customers: shared GPU fleet + LoRA adapters = compounding gross margin.</p></div>
           </div>`;
       } else if (execState.role === 'ceo') {
         cardsHtml = `
           <div class="exec-horizon-grid">
             <div class="exec-horizon"><div class="eh-t">FIRST-MOVER MOAT</div><p>Competitors renting generic chat APIs have zero moat. Fine-tuning on your proprietary data + serving on sovereign H200s builds durable IP.</p></div>
-            <div class="exec-horizon"><div class="eh-t">AVOID THE DOT-COM TRAP</div><p>Never build a single-tenant datacenter-for-one. Share one secure multi-tenant Nebius GPU fabric across every division and Customer.</p></div>
+            <div class="exec-horizon"><div class="eh-t">AVOID THE ENTERPRISE CAPEX TRAP</div><p>Hyperscalers justify bespoke dedicated builds; enterprises win by sharing one secure multi-tenant Nebius GPU fabric across every division and Customer.</p></div>
             <div class="exec-horizon"><div class="eh-t">ORG READINESS</div><p>Upskill existing K8s/Platform teams into AI Ops (vLLM, DRA, evals, FinOps TTL) in weeks instead of hiring a separate siloed team.</p></div>
           </div>`;
       } else {
@@ -918,12 +924,12 @@
           <div class="exec-kpi">
             <div class="ek-l">ANNUAL SAVINGS vs $${apiRate}/1M API</div>
             <div class="ek-v">$${Math.round(annualSavings).toLocaleString()}/yr</div>
-            <div class="ek-s">${pctDrop}% unit-cost reduction on Nebius H200</div>
+            <div class="ek-s">${pctDrop}% drop ($${Math.round(nebiusMonthly).toLocaleString()}/mo vs $${Math.round(frontierMonthly).toLocaleString()}/mo)</div>
           </div>
           <div class="exec-kpi">
-            <div class="ek-l">RIGHT-SIZED SILICON</div>
-            <div class="ek-v amber">${h200Nodes}x H200 SXM</div>
-            <div class="ek-s">Multi-tenant MK8s + LoRA isolation</div>
+            <div class="ek-l">RIGHT-SIZED NEBIUS TIER</div>
+            <div class="ek-v amber">${useDedicated ? `${h200Nodes}x H200 SXM` : 'Token Factory'}</div>
+            <div class="ek-s">${recommendedTier}</div>
           </div>
         </div>
         ${cardsHtml}
