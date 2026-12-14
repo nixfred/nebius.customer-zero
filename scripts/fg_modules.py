@@ -5,6 +5,120 @@ and Fred Nix (@nixfred) as an active, hands-on SA operating manual.
 Zero em-dashes or en-dashes. Customer / Customers capitalized.
 """
 
+SVG_SA_LOOP = """<svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="159" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <rect x="24" y="34" width="168" height="104" rx="10" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="108" y="58" text-anchor="middle" fill="#38bdf8" font-weight="700">1. DISCOVER</text>
+    <text x="108" y="80" text-anchor="middle" font-size="9.5">Token Vol &amp; SLAs</text>
+    <text x="108" y="98" text-anchor="middle" font-size="9.5">Privacy &amp; TCO</text>
+    <text x="108" y="120" text-anchor="middle" fill="#5ef2c0" font-size="9.5">Right-Size Day 1</text>
+
+    <path d="M196 86 L220 86" stroke="#a3e635" stroke-width="2"/>
+    <rect x="224" y="34" width="168" height="104" rx="10" fill="#0e2214" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="308" y="58" text-anchor="middle" fill="#a3e635" font-weight="700">2. PROVE (48h)</text>
+    <text x="308" y="80" text-anchor="middle" font-size="9.5">OpenTofu + MK8s</text>
+    <text x="308" y="98" text-anchor="middle" font-size="9.5">Live H200 Silicon</text>
+    <text x="308" y="120" text-anchor="middle" fill="#a3e635" font-size="9.5">Budget Guarded</text>
+
+    <path d="M396 86 L420 86" stroke="#ffb347" stroke-width="2"/>
+    <rect x="424" y="34" width="168" height="104" rx="10" fill="#1e1509" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="508" y="58" text-anchor="middle" fill="#ffb347" font-weight="700">3. OPTIMIZE 2x</text>
+    <text x="508" y="80" text-anchor="middle" font-size="9.5">Inside Customer Code</text>
+    <text x="508" y="98" text-anchor="middle" font-size="9.5">350 -&gt; 700+ tok/s</text>
+    <text x="508" y="120" text-anchor="middle" fill="#ffb347" font-size="9.5">Proactive Profiling</text>
+
+    <path d="M596 86 L620 86" stroke="#c084fc" stroke-width="2"/>
+    <rect x="624" y="34" width="172" height="104" rx="10" fill="#170f28" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="710" y="58" text-anchor="middle" fill="#c084fc" font-weight="700">4. PRODUCT LOOP</text>
+    <text x="710" y="80" text-anchor="middle" font-size="9.5">Repro + Workaround</text>
+    <text x="710" y="98" text-anchor="middle" font-size="9.5">PR Specs to PM/Eng</text>
+    <text x="710" y="120" text-anchor="middle" fill="#c084fc" font-size="9.5">Compound Trust</text>
+  </g>
+</svg>"""
+
+SVG_SECURITY_LAYERS = """<svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="189" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <rect x="24" y="22" width="772" height="36" rx="8" fill="#1e1509" stroke="#ffb347" stroke-width="1.3"/>
+    <text x="40" y="44" fill="#ffb347" font-weight="700">LAYER 1 // INLINE POLICY GATEWAY:</text>
+    <text x="295" y="44" font-size="10">Local-first Tier 0 routing for sensitive ePHI/MNPI (Prod: Audited DLP + Signed BAA)</text>
+
+    <rect x="24" y="66" width="772" height="36" rx="8" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="40" y="88" fill="#38bdf8" font-weight="700">LAYER 2 // CILIUM eBPF NETWORK:</text>
+    <text x="295" y="88" font-size="10">Default-deny CiliumNetworkPolicy per tenant namespace; allow-listed egress only</text>
+
+    <rect x="24" y="110" width="772" height="36" rx="8" fill="#170f28" stroke="#c084fc" stroke-width="1.3"/>
+    <text x="40" y="132" fill="#c084fc" font-weight="700">LAYER 3 // GPU COMPUTE &amp; WEIGHTS:</text>
+    <text x="295" y="132" font-size="10">NVIDIA MIG hardware slices or isolated LoRA adapters + encrypted read-only S3 prefixes</text>
+
+    <rect x="24" y="154" width="772" height="34" rx="8" fill="#0e2214" stroke="#a3e635" stroke-width="1.4"/>
+    <text x="40" y="175" fill="#a3e635" font-weight="700">LAYER 4 // SECRET HYGIENE:</text>
+    <text x="295" y="175" font-size="10">Zero secrets in Git, chmod 600 keys, Infisical / Vault runtime injection, preflight scan</text>
+  </g>
+</svg>"""
+
+SVG_OBSERVABILITY_FLOW = """<svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="174" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <rect x="24" y="24" width="218" height="42" rx="8" fill="#0f1b33" stroke="#38bdf8"/>
+    <text x="133" y="49" text-anchor="middle" fill="#38bdf8" font-weight="700">vLLM /metrics (TTFT, ITL, KV%)</text>
+    <rect x="24" y="74" width="218" height="42" rx="8" fill="#0e2214" stroke="#a3e635"/>
+    <text x="133" y="99" text-anchor="middle" fill="#a3e635" font-weight="700">NVIDIA DCGM (SM%, W, Temp, XID)</text>
+    <rect x="24" y="124" width="218" height="42" rx="8" fill="#170f28" stroke="#c084fc"/>
+    <text x="133" y="149" text-anchor="middle" fill="#c084fc" font-weight="700">InfiniBand + Cilium Hubble</text>
+
+    <path d="M246 45 L312 95 M246 95 L312 95 M246 145 L312 95" stroke="#5ef2c0" stroke-width="1.8"/>
+
+    <rect x="316" y="54" width="166" height="82" rx="10" fill="#0c2524" stroke="#5ef2c0" stroke-width="1.6"/>
+    <text x="399" y="88" text-anchor="middle" fill="#5ef2c0" font-weight="700">GRAFANA ALLOY</text>
+    <text x="399" y="108" text-anchor="middle" font-size="9.5">15s Scrape + OTLP</text>
+
+    <path d="M486 95 L532 95" stroke="#a3e635" stroke-width="2"/>
+
+    <rect x="536" y="34" width="260" height="122" rx="10" fill="#121c33" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="666" y="58" text-anchor="middle" fill="#ffb347" font-weight="700">LGTM+P STACK (graf.nixnet.dev)</text>
+    <text x="666" y="82" text-anchor="middle" font-size="9.5">Prometheus: Golden Signal Alerts</text>
+    <text x="666" y="100" text-anchor="middle" font-size="9.5">Loki: Pod &amp; NCCL Failure Logs</text>
+    <text x="666" y="118" text-anchor="middle" font-size="9.5">Tempo: Request Trace Spans</text>
+    <text x="666" y="138" text-anchor="middle" fill="#a3e635" font-size="9.5">Catch KV thrash before SLA breach</text>
+  </g>
+</svg>"""
+
+SVG_FINDINGS_QUADRANT = """<svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="209" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e2e8f0">
+    <!-- Quick Wins Highlight Zone (Top-Left) -->
+    <rect x="68" y="24" width="352" height="90" rx="8" fill="rgba(163,230,53,0.08)" stroke="rgba(163,230,53,0.45)" stroke-dasharray="4 4"/>
+    <text x="80" y="42" fill="#a3e635" font-weight="700">5 QUICK WINS (HIGH IMPACT / LOW EFFORT)</text>
+
+    <!-- Strategic Zone (Top-Right) -->
+    <rect x="430" y="24" width="364" height="90" rx="8" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.32)" stroke-dasharray="4 4"/>
+    <text x="442" y="42" fill="#38bdf8" font-weight="700">STRATEGIC PRODUCT INVESTMENTS (HIGH IMPACT)</text>
+
+    <!-- Axes -->
+    <line x1="68" y1="192" x2="794" y2="192" stroke="#64748b" stroke-width="1.4"/>
+    <line x1="68" y1="24" x2="68" y2="192" stroke="#64748b" stroke-width="1.4"/>
+    <text x="430" y="209" text-anchor="middle" fill="#94a3b8" font-size="9.5">ENGINEERING EFFORT (LOW -&gt; HIGH)</text>
+    <text x="24" y="112" fill="#94a3b8" font-size="9.5" transform="rotate(-90 24 112)" text-anchor="middle">CUSTOMER IMPACT</text>
+
+    <!-- Quick Wins Beacons -->
+    <circle cx="130" cy="70" r="14" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="130" y="74" text-anchor="middle" fill="#a3e635" font-weight="700">F1</text>
+    <circle cx="195" cy="92" r="14" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="195" y="96" text-anchor="middle" fill="#a3e635" font-weight="700">F5</text>
+    <circle cx="260" cy="64" r="14" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="260" y="68" text-anchor="middle" fill="#a3e635" font-weight="700">F6</text>
+    <circle cx="325" cy="92" r="14" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="325" y="96" text-anchor="middle" fill="#a3e635" font-weight="700">F7</text>
+    <circle cx="382" cy="66" r="14" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="382" y="70" text-anchor="middle" fill="#a3e635" font-weight="700">F8</text>
+
+    <!-- Strategic Beacons -->
+    <circle cx="545" cy="66" r="15" fill="#1e1509" stroke="#ffb347" stroke-width="2"/><text x="545" y="70" text-anchor="middle" fill="#ffb347" font-weight="700">F2</text>
+    <circle cx="655" cy="56" r="16" fill="#2d1010" stroke="#f87171" stroke-width="2"/><text x="655" y="60" text-anchor="middle" fill="#f87171" font-weight="700">F3</text>
+    <circle cx="595" cy="146" r="14" fill="#0f1b33" stroke="#38bdf8" stroke-width="2"/><text x="595" y="150" text-anchor="middle" fill="#38bdf8" font-weight="700">F4</text>
+    <text x="655" y="88" text-anchor="middle" fill="#fca5a5" font-size="9">Cloud TTL</text>
+    <text x="545" y="96" text-anchor="middle" fill="#fde68a" font-size="9">Spot Lock</text>
+    <text x="595" y="174" text-anchor="middle" fill="#bae6fd" font-size="9">TF Billing</text>
+  </g>
+</svg>"""
+
 SVG_INFERENCE_PIPE = """<svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
   <rect x="6" y="10" width="808" height="170" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
   <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
@@ -179,6 +293,11 @@ MODULES = [
 <div class="fg-callout lime">
   <div class="fg-callout-title">Core Principle from the Nebius SA Team</div>
   <p style="margin:0;">"At Nebius, we don't only care that our platform is working perfectly. We need to make sure that the Customer is solving their problem. And if an inefficiency is rooted inside their workloads or how their code is running on top of the platform, we are first to proactively come and help them solve this problem."</p>
+</div>
+
+<div class="fg-diagram">
+  {SVG_SA_LOOP}
+  <div class="fg-diagram-cap">The 4-stage Nebius SA operating loop: from Day-1 discovery to proactive 2x code optimization and Product PR handoff.</div>
 </div>
 
 <h2>1. The Five Operating Traits of a Nebius SA</h2>
@@ -529,6 +648,10 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
 </div>
 
 <h2>1. Four Layers of Multi-Tenant Isolation on Nebius MK8s</h2>
+<div class="fg-diagram">
+  {SVG_SECURITY_LAYERS}
+  <div class="fg-diagram-cap">Defense-in-depth multi-tenant isolation stack on Nebius MK8s for regulated Healthcare and FSI Customers.</div>
+</div>
 <ol>
   <li><strong>Network Isolation (Cilium eBPF):</strong> Default-deny <code>CiliumNetworkPolicy</code> per tenant namespace; allow egress only to approved inference endpoints and object storage buckets.</li>
   <li><strong>Compute Isolation (MIG / Dedicated Pools):</strong> Use NVIDIA MIG hardware partitions or dedicated node groups for strict tenants; use vLLM multi-LoRA adapters with stateless zero-retention serving for shared commercial tiers.</li>
@@ -602,6 +725,10 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
 <p>Traditional Cloud Ops manages stateless CPU pods and 200 OK uptime. <strong>AI Ops manages silicon physics, KV-cache state, and non-deterministic output quality.</strong> A vLLM pod can return HTTP 200 all day while P95 TTFT explodes from 195ms to 8 seconds because KV-cache hit 99% and started swapping requests.</p>
 
 <h2>1. The Four Telemetry Streams Every Nebius Production Cluster Needs</h2>
+<div class="fg-diagram">
+  {SVG_OBSERVABILITY_FLOW}
+  <div class="fg-diagram-cap">End-to-end AI Ops observability pipeline from vLLM, DCGM, and InfiniBand into Grafana Alloy and LGTM+P.</div>
+</div>
 <div class="fg-table-wrap">
 <table class="fg-table">
   <thead><tr><th>Layer</th><th>Exporter / Endpoint</th><th>Must-Alert Golden Signals</th></tr></thead>
@@ -648,6 +775,10 @@ aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
 </ul>
 
 <h2>2. Live Customer Zero Findings Summary (F1-F8)</h2>
+<div class="fg-diagram">
+  {SVG_FINDINGS_QUADRANT}
+  <div class="fg-diagram-cap">Customer Zero F1-F8 prioritization matrix: 5 fast Quick Wins ready this sprint + 3 strategic platform investments.</div>
+</div>
 <div class="fg-table-wrap">
 <table class="fg-table">
   <thead><tr><th>ID</th><th>Finding</th><th>Impact</th><th>Effort</th><th>Proposed Product Fix</th></tr></thead>

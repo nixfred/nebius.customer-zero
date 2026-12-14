@@ -83,6 +83,35 @@
 <p>Traditional Cloud Ops manages stateless CPU pods and 200 OK uptime. <strong>AI Ops manages silicon physics, KV-cache state, and non-deterministic output quality.</strong> A vLLM pod can return HTTP 200 all day while P95 TTFT explodes from 195ms to 8 seconds because KV-cache hit 99% and started swapping requests.</p>
 
 <h2>1. The Four Telemetry Streams Every Nebius Production Cluster Needs</h2>
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="174" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <rect x="24" y="24" width="218" height="42" rx="8" fill="#0f1b33" stroke="#38bdf8"/>
+    <text x="133" y="49" text-anchor="middle" fill="#38bdf8" font-weight="700">vLLM /metrics (TTFT, ITL, KV%)</text>
+    <rect x="24" y="74" width="218" height="42" rx="8" fill="#0e2214" stroke="#a3e635"/>
+    <text x="133" y="99" text-anchor="middle" fill="#a3e635" font-weight="700">NVIDIA DCGM (SM%, W, Temp, XID)</text>
+    <rect x="24" y="124" width="218" height="42" rx="8" fill="#170f28" stroke="#c084fc"/>
+    <text x="133" y="149" text-anchor="middle" fill="#c084fc" font-weight="700">InfiniBand + Cilium Hubble</text>
+
+    <path d="M246 45 L312 95 M246 95 L312 95 M246 145 L312 95" stroke="#5ef2c0" stroke-width="1.8"/>
+
+    <rect x="316" y="54" width="166" height="82" rx="10" fill="#0c2524" stroke="#5ef2c0" stroke-width="1.6"/>
+    <text x="399" y="88" text-anchor="middle" fill="#5ef2c0" font-weight="700">GRAFANA ALLOY</text>
+    <text x="399" y="108" text-anchor="middle" font-size="9.5">15s Scrape + OTLP</text>
+
+    <path d="M486 95 L532 95" stroke="#a3e635" stroke-width="2"/>
+
+    <rect x="536" y="34" width="260" height="122" rx="10" fill="#121c33" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="666" y="58" text-anchor="middle" fill="#ffb347" font-weight="700">LGTM+P STACK (graf.nixnet.dev)</text>
+    <text x="666" y="82" text-anchor="middle" font-size="9.5">Prometheus: Golden Signal Alerts</text>
+    <text x="666" y="100" text-anchor="middle" font-size="9.5">Loki: Pod &amp; NCCL Failure Logs</text>
+    <text x="666" y="118" text-anchor="middle" font-size="9.5">Tempo: Request Trace Spans</text>
+    <text x="666" y="138" text-anchor="middle" fill="#a3e635" font-size="9.5">Catch KV thrash before SLA breach</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">End-to-end AI Ops observability pipeline from vLLM, DCGM, and InfiniBand into Grafana Alloy and LGTM+P.</div>
+</div>
 <div class="fg-table-wrap">
 <table class="fg-table">
   <thead><tr><th>Layer</th><th>Exporter / Endpoint</th><th>Must-Alert Golden Signals</th></tr></thead>

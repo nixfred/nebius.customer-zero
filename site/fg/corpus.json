@@ -16,7 +16,7 @@
         "/proofs/h200-full-telemetry.json",
         "https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing"
       ],
-      "text": "In Nebius's own words from the Solutions Architect team ( \"What does a Solutions Architect do at Nebius?\" ), the line between a generic cloud pre-sales role and a Nebius Solutions Architect is sharp: Nebius SAs do not stop when the cluster is green. Platform uptime is table stakes. The job is finished only when the Customer's actual AI workload is running fast, reliably, and economically in production. Core Principle from the Nebius SA Team \"At Nebius, we don't only care that our platform is working perfectly. We need to make sure that the Customer is solving their problem. And if an inefficiency is rooted inside their workloads or how their code is running on top of the platform, we are first to proactively come and help them solve this problem.\""
+      "text": "In Nebius's own words from the Solutions Architect team ( \"What does a Solutions Architect do at Nebius?\" ), the line between a generic cloud pre-sales role and a Nebius Solutions Architect is sharp: Nebius SAs do not stop when the cluster is green. Platform uptime is table stakes. The job is finished only when the Customer's actual AI workload is running fast, reliably, and economically in production. Core Principle from the Nebius SA Team \"At Nebius, we don't only care that our platform is working perfectly. We need to make sure that the Customer is solving their problem. And if an inefficiency is rooted inside their workloads or how their code is running on top of the platform, we are first to proactively come and help them solve this problem.\" The 4-stage Nebius SA operating loop: from Day-1 discovery to proactive 2x code optimization and Product PR handoff."
     },
     {
       "id": "mod-01-1",
@@ -418,7 +418,7 @@
         "https://www.law.cornell.edu/cfr/text/42/part-2",
         "https://infisical.com/docs/documentation/getting-started/introduction"
       ],
-      "text": "1. Four Layers of Multi-Tenant Isolation on Nebius MK8s Network Isolation (Cilium eBPF): Default-deny CiliumNetworkPolicy per tenant namespace; allow egress only to approved inference endpoints and object storage buckets. Compute Isolation (MIG / Dedicated Pools): Use NVIDIA MIG hardware partitions or dedicated node groups for strict tenants; use vLLM multi-LoRA adapters with stateless zero-retention serving for shared commercial tiers. Hybrid Data Segmentation (Tier 0 Local -> Tier 2 Cloud): Route payloads flagged with sensitive identifiers (ePHI, MRNs, 42 CFR Part 2 substance-use records, FSI MNPI) to an on-prem local AI box, while sending de-identified or public workloads to Nebius H200s. Secret & Key Hygiene: Zero credentials in Git, chmod 600 local key material, automated pre-commit/preflight secret scanners, and centralized secret vaults (e.g., Infisical or HashiCorp Vault) with short-lived IAM tokens."
+      "text": "1. Four Layers of Multi-Tenant Isolation on Nebius MK8s Defense-in-depth multi-tenant isolation stack on Nebius MK8s for regulated Healthcare and FSI Customers. Network Isolation (Cilium eBPF): Default-deny CiliumNetworkPolicy per tenant namespace; allow egress only to approved inference endpoints and object storage buckets. Compute Isolation (MIG / Dedicated Pools): Use NVIDIA MIG hardware partitions or dedicated node groups for strict tenants; use vLLM multi-LoRA adapters with stateless zero-retention serving for shared commercial tiers. Hybrid Data Segmentation (Tier 0 Local -> Tier 2 Cloud): Route payloads flagged with sensitive identifiers (ePHI, MRNs, 42 CFR Part 2 substance-use records, FSI MNPI) to an on-prem local AI box, while sending de-identified or public workloads to Nebius H200s. Secret & Key Hygiene: Zero credentials in Git, chmod 600 local key material, automated pre-commit/preflight secret scanners, and centralized secret vaults (e.g., Infisical or HashiCorp Vault) with short-lived IAM tokens."
     },
     {
       "id": "mod-07-2",
@@ -528,7 +528,7 @@
         "https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/index.html",
         "https://graf.nixnet.dev/"
       ],
-      "text": "1. The Four Telemetry Streams Every Nebius Production Cluster Needs Layer Exporter / Endpoint Must-Alert Golden Signals Serving Engine vLLM / SGLang /metrics vllm:time_to_first_token_seconds , vllm:inter_token_latency_seconds , vllm:kv_cache_usage_perc , vllm:num_requests_waiting GPU Silicon NVIDIA DCGM Exporter SM utilization, HBM3e memory used, power draw (W), temperature (C), XID hardware errors, PCIe/NVLink throughput. Interconnect InfiniBand / Cilium Hubble RDMA port transmit/receive wait counters, packet drops, symbol errors, DNS/eBPF policy drops. Gateway & Traces Grafana Alloy -> LGTM+P Per-tier routing ratios (Tier 0 vs 1 vs 2), token burn per tenant, end-to-end trace spans (see graf.nixnet.dev )."
+      "text": "1. The Four Telemetry Streams Every Nebius Production Cluster Needs End-to-end AI Ops observability pipeline from vLLM, DCGM, and InfiniBand into Grafana Alloy and LGTM+P. Layer Exporter / Endpoint Must-Alert Golden Signals Serving Engine vLLM / SGLang /metrics vllm:time_to_first_token_seconds , vllm:inter_token_latency_seconds , vllm:kv_cache_usage_perc , vllm:num_requests_waiting GPU Silicon NVIDIA DCGM Exporter SM utilization, HBM3e memory used, power draw (W), temperature (C), XID hardware errors, PCIe/NVLink throughput. Interconnect InfiniBand / Cilium Hubble RDMA port transmit/receive wait counters, packet drops, symbol errors, DNS/eBPF policy drops. Gateway & Traces Grafana Alloy -> LGTM+P Per-tier routing ratios (Tier 0 vs 1 vs 2), token burn per tenant, end-to-end trace spans (see graf.nixnet.dev )."
     },
     {
       "id": "mod-09-2",
@@ -588,7 +588,7 @@
         "https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing",
         "https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing"
       ],
-      "text": "2. Live Customer Zero Findings Summary (F1-F8) ID Finding Impact Effort Proposed Product Fix F1 OpenTofu Registry Resolution Gap High Low (Quick Win) Mirror nebius/nebius to registry.opentofu.org + document explicit source pin. F2 Spot PricingPolicy Mutability Lock High Medium Support atomic policy rotation or surface plan-time dependency warnings. F3 No Native Cloud-Side GPU Spend Cap / TTL Critical Medium Add native max_lifetime_hours on MK8s node groups + prepaid hard-stop webhook. F4 Token Factory Separate Billing Flow Medium Medium Unify prepaid credit pools across AI Cloud and Token Factory accounts. F5 S3 Endpoint Scheme Omission Medium Low (Quick Win) Emit full https:// endpoint URLs in CLI/console copy snippets. F6 Single-Node GPU Taint Deadlock High Low (Quick Win) Add a one-click 1-node PoC toleration template or warn when 0 CPU pools exist. F7 Implicit drivers_preset Discovery Medium Low (Quick Win) Expose valid GPU + driver presets via nebius mk8s node-group list-presets . F8 Ubuntu OS to CUDA Coupling High Low (Quick Win) Validate OS + CUDA compatibility at tofu plan time instead of failing mid-apply. Full Engineering Handoff Artifacts Every finding above has a dedicated dark technical deep-dive slide in the Google Slides Deck (v2.2) and full Go/Protobuf/HCL patch specs in the 3-Tab Findings Google Sheet ."
+      "text": "2. Live Customer Zero Findings Summary (F1-F8) Customer Zero F1-F8 prioritization matrix: 5 fast Quick Wins ready this sprint + 3 strategic platform investments. ID Finding Impact Effort Proposed Product Fix F1 OpenTofu Registry Resolution Gap High Low (Quick Win) Mirror nebius/nebius to registry.opentofu.org + document explicit source pin. F2 Spot PricingPolicy Mutability Lock High Medium Support atomic policy rotation or surface plan-time dependency warnings. F3 No Native Cloud-Side GPU Spend Cap / TTL Critical Medium Add native max_lifetime_hours on MK8s node groups + prepaid hard-stop webhook. F4 Token Factory Separate Billing Flow Medium Medium Unify prepaid credit pools across AI Cloud and Token Factory accounts. F5 S3 Endpoint Scheme Omission Medium Low (Quick Win) Emit full https:// endpoint URLs in CLI/console copy snippets. F6 Single-Node GPU Taint Deadlock High Low (Quick Win) Add a one-click 1-node PoC toleration template or warn when 0 CPU pools exist. F7 Implicit drivers_preset Discovery Medium Low (Quick Win) Expose valid GPU + driver presets via nebius mk8s node-group list-presets . F8 Ubuntu OS to CUDA Coupling High Low (Quick Win) Validate OS + CUDA compatibility at tofu plan time instead of failing mid-apply. Full Engineering Handoff Artifacts Every finding above has a dedicated dark technical deep-dive slide in the Google Slides Deck (v2.2) and full Go/Proto"
     },
     {
       "id": "app-a-0",
@@ -622,7 +622,7 @@
         "https://nebius.com/services/token-factory",
         "https://www.youtube.com/watch?v=_38ygwMRjIQ"
       ],
-      "text": "Experienced enterprise buyers immediately tune out vendor bashing. The highest-trust SA approach is acknowledging where hyperscalers and peer GPU clouds are strong, then sharpening the exact architectural wedge where Nebius wins decisively . Dimension Nebius AI Cloud Hyperscalers (AWS / GCP / Azure) Peer Neoclouds (CoreWeave / Lambda) GPU Availability & Cost AI-native H200/B200 capacity, transparent hourly pricing, fast 1m54s MK8s GPU boot. Broad global regions, but H200/B200 often capacity-gated behind 1-3 year commitments at higher list rates. Strong GPU supply, varying levels of self-serve vs reserved contract friction. Networking Fabric Non-blocking 8x 400 Gb/s Quantum-2 InfiniBand (3.2 Tb/s RDMA/node). EFA (AWS) or proprietary Ethernet/IB depending on instance family; cross-AZ egress fees add up. InfiniBand available on flagship clusters; tooling consistency varies. Software Stack Clean MK8s + open-source Soperator (Slurm-on-K8s) + Token Factory serverless burst. Massive general-purpose service catalog (RDS, IAM, SaaS integrations) that incumbents already run. Strong bare-metal/K8s primitives; fewer integrated serverless inference tiers. SA Engagement Model Deeply hands-on inside Customer workloads (proactive 2x inference optimization, direct Product loop). Account teams split across dozens of general services; workload-level vLLM tuning rarely included. Strong infra suppo"
+      "text": "Experienced enterprise buyers immediately tune out vendor bashing. The highest-trust SA approach is acknowledging where hyperscalers and peer GPU clouds are strong, then sharpening the exact architectural wedge where Nebius wins decisively . Co-existence architecture: keep core enterprise apps on hyperscalers while routing AI GPU workloads to Nebius. Dimension Nebius AI Cloud Hyperscalers (AWS / GCP / Azure) Peer Neoclouds (CoreWeave / Lambda) GPU Availability & Cost AI-native H200/B200 capacity, transparent hourly pricing, fast 1m54s MK8s GPU boot. Broad global regions, but H200/B200 often capacity-gated behind 1-3 year commitments at higher list rates. Strong GPU supply, varying levels of self-serve vs reserved contract friction. Networking Fabric Non-blocking 8x 400 Gb/s Quantum-2 InfiniBand (3.2 Tb/s RDMA/node). EFA (AWS) or proprietary Ethernet/IB depending on instance family; cross-AZ egress fees add up. InfiniBand available on flagship clusters; tooling consistency varies. Software Stack Clean MK8s + open-source Soperator (Slurm-on-K8s) + Token Factory serverless burst. Massive general-purpose service catalog (RDS, IAM, SaaS integrations) that incumbents already run. Strong bare-metal/K8s primitives; fewer integrated serverless inference tiers. SA Engagement Model Deeply hands-on inside Customer workloads (proactive 2x inference optimization, direct Product loop). Accoun"
     },
     {
       "id": "app-c-0",
@@ -637,7 +637,7 @@
         "https://nebius.com/services/token-factory",
         "https://www.law.cornell.edu/cfr/text/45/part-164"
       ],
-      "text": "Great discovery turns a vague \"we want GPUs\" call into a scoped 48-hour Customer Zero proof with clear success criteria. Use the filter box to jump straight to the persona on your call. FILTER BY PERSONA OR TOPIC LIVE SEARCH Persona High-Signal Discovery Question Listen For Nebius Play ML / Inference Lead \"What are your current P95 TTFT, decode tok/s, and average prompt/output lengths at peak concurrency?\" Low GPU util, high TTFT spikes, FP16 defaults, no prefix caching. Proactive vLLM/SGLang 2x tuning workshop on 1x or 8x H200 SXM. ML / Training Lead \"Does your team submit jobs via Slurm or Kubernetes, and how much time is lost to node failures or checkpoint stalls?\" Manual Slurm babysitting, NCCL hangs, slow POSIX checkpoints. Nebius Soperator (Slurm-on-MK8s) + 400G Quantum-2 IB + Shared Filesystem. Platform / Infra Lead \"How do you provision GPU clusters today, and how do you isolate multiple internal teams or Customers?\" ClickOps drift, single-tenant cluster sprawl, no MIG/DRA. Modular OpenTofu + MK8s + Cilium NetworkPolicy + MIG/DRA multi-tenancy. CISO / Legal \"Which exact data classes (ePHI, Part 2, MNPI, PII) cannot leave your controlled boundary?\" All-or-nothing cloud block because nobody segmented sensitive prompts. 3-Tier Hybrid AI pattern (Tier 0 local for sensitive + Tier 2 Nebius for de-identified; prod DLP + BAA). CFO / FinOps \"What is your current monthly spend o"
+      "text": "Great discovery turns a vague \"we want GPUs\" call into a scoped 48-hour Customer Zero proof with clear success criteria. Use the filter box to jump straight to the persona on your call. Mapping every enterprise stakeholder persona to their highest-signal Nebius technical proof. FILTER BY PERSONA OR TOPIC LIVE SEARCH Persona High-Signal Discovery Question Listen For Nebius Play ML / Inference Lead \"What are your current P95 TTFT, decode tok/s, and average prompt/output lengths at peak concurrency?\" Low GPU util, high TTFT spikes, FP16 defaults, no prefix caching. Proactive vLLM/SGLang 2x tuning workshop on 1x or 8x H200 SXM. ML / Training Lead \"Does your team submit jobs via Slurm or Kubernetes, and how much time is lost to node failures or checkpoint stalls?\" Manual Slurm babysitting, NCCL hangs, slow POSIX checkpoints. Nebius Soperator (Slurm-on-MK8s) + 400G Quantum-2 IB + Shared Filesystem. Platform / Infra Lead \"How do you provision GPU clusters today, and how do you isolate multiple internal teams or Customers?\" ClickOps drift, single-tenant cluster sprawl, no MIG/DRA. Modular OpenTofu + MK8s + Cilium NetworkPolicy + MIG/DRA multi-tenancy. CISO / Legal \"Which exact data classes (ePHI, Part 2, MNPI, PII) cannot leave your controlled boundary?\" All-or-nothing cloud block because nobody segmented sensitive prompts. 3-Tier Hybrid AI pattern (Tier 0 local for sensitive + Tier 2 "
     },
     {
       "id": "app-d-0",
@@ -652,7 +652,7 @@
         "/proofs/h200-full-telemetry.json",
         "https://www.law.cornell.edu/cfr/text/45/part-164"
       ],
-      "text": "Every objection below is real and comes up in enterprise AI evaluations. Answer with architecture and verifiable numbers, never sales fluff."
+      "text": "Every objection below is real and comes up in enterprise AI evaluations. Answer with architecture and verifiable numbers, never sales fluff. Field objection resolution map: pairing the top 4 enterprise blockers with verifiable Nebius architectural answers."
     },
     {
       "id": "app-d-1",
@@ -756,7 +756,7 @@
         "https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/",
         "/proofs/h200-full-telemetry.json"
       ],
-      "text": "When a Customer asks on a live call \"How many H200s do we need for 200 concurrent users on a 70B model?\" , you should be able to do the math cleanly on the spot (and verify it in Lab 1 )."
+      "text": "When a Customer asks on a live call \"How many H200s do we need for 200 concurrent users on a 70B model?\" , you should be able to do the math cleanly on the spot (and verify it in Lab 1 ). 141 GB HBM3e memory breakdown inside a single Nebius H200 SXM across 32B AWQ, 32B FP8, and 70B FP8."
     },
     {
       "id": "app-e-1",
@@ -814,7 +814,7 @@
         "/proofs/cluster-snapshot.txt",
         "/proofs/nvidia-smi-h200.txt"
       ],
-      "text": "Every snippet below was field-tested during our live Nebius Customer Zero build in us-central1 ."
+      "text": "Every snippet below was field-tested during our live Nebius Customer Zero build in us-central1 . Budget-guarded OpenTofu execution lifecycle: preflight secret/cost check through clean $0 teardown audit."
     },
     {
       "id": "app-f-1",
@@ -996,7 +996,7 @@
         "/proofs/h200-full-telemetry.json",
         "https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing"
       ],
-      "text": "Speed plus engineering rigor closes enterprise AI deals. This is the exact 48-hour playbook behind nebius.nixfred.com ."
+      "text": "Speed plus engineering rigor closes enterprise AI deals. This is the exact 48-hour playbook behind nebius.nixfred.com . 48-hour Customer Zero PoC schedule from scope and guardrails to proactive 2x tuning and $0 teardown readout."
     },
     {
       "id": "app-h-1",

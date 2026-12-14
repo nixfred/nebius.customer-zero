@@ -3,6 +3,132 @@
 Zero em-dashes or en-dashes. Customer / Customers capitalized.
 """
 
+SVG_COMPETITIVE_WEDGE = """<svg viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="154" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <rect x="24" y="34" width="290" height="102" rx="10" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="169" y="58" text-anchor="middle" fill="#38bdf8" font-weight="700">EXISTING HYPERSCALER</text>
+    <text x="169" y="80" text-anchor="middle" font-size="9.5">AWS / Azure / GCP Core Apps</text>
+    <text x="169" y="98" text-anchor="middle" font-size="9.5">Identity, ERP, Data Warehouse</text>
+    <text x="169" y="118" text-anchor="middle" fill="#94a3b8" font-size="9.5">Keep what already works</text>
+
+    <path d="M318 85 L432 85" stroke="#a3e635" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="375" y="75" text-anchor="middle" fill="#a3e635" font-size="9">OpenAI API / S3</text>
+    <text x="375" y="102" text-anchor="middle" fill="#5ef2c0" font-size="9">40-70% Lower AI TCO</text>
+
+    <rect x="436" y="28" width="360" height="114" rx="10" fill="#0e2214" stroke="#a3e635" stroke-width="1.6"/>
+    <text x="616" y="52" text-anchor="middle" fill="#a3e635" font-weight="700">NEBIUS AI GPU LANDING ZONE</text>
+    <text x="616" y="74" text-anchor="middle" font-size="9.5">H200/B200 + 400G Quantum-2 IB + MK8s</text>
+    <text x="616" y="94" text-anchor="middle" font-size="9.5">Soperator (Slurm) + Token Factory ($0 idle)</text>
+    <text x="616" y="114" text-anchor="middle" fill="#a3e635" font-size="9.5">+ Hands-On SA 2x Workload Optimization</text>
+  </g>
+</svg>"""
+
+SVG_PERSONA_MAP = """<svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="159" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e2e8f0">
+    <rect x="20" y="30" width="148" height="114" rx="9" fill="#0f1b33" stroke="#38bdf8"/>
+    <text x="94" y="54" text-anchor="middle" fill="#38bdf8" font-weight="700">ML LEAD</text>
+    <text x="94" y="78" text-anchor="middle" font-size="9">TTFT / TPOT</text>
+    <text x="94" y="96" text-anchor="middle" font-size="9">Slurm / Soperator</text>
+    <text x="94" y="122" text-anchor="middle" fill="#a3e635" font-size="9">2x Tuning Lab</text>
+
+    <rect x="178" y="30" width="148" height="114" rx="9" fill="#0e2214" stroke="#a3e635"/>
+    <text x="252" y="54" text-anchor="middle" fill="#a3e635" font-weight="700">PLATFORM</text>
+    <text x="252" y="78" text-anchor="middle" font-size="9">OpenTofu IaC</text>
+    <text x="252" y="96" text-anchor="middle" font-size="9">MK8s + MIG/DRA</text>
+    <text x="252" y="122" text-anchor="middle" fill="#a3e635" font-size="9">1m54s Boot Proof</text>
+
+    <rect x="336" y="30" width="148" height="114" rx="9" fill="#1e1509" stroke="#ffb347"/>
+    <text x="410" y="54" text-anchor="middle" fill="#ffb347" font-weight="700">CISO / LEGAL</text>
+    <text x="410" y="78" text-anchor="middle" font-size="9">ePHI / Part 2</text>
+    <text x="410" y="96" text-anchor="middle" font-size="9">Cilium + DLP/BAA</text>
+    <text x="410" y="122" text-anchor="middle" fill="#ffb347" font-size="9">3-Tier Hybrid</text>
+
+    <rect x="494" y="30" width="148" height="114" rx="9" fill="#170f28" stroke="#c084fc"/>
+    <text x="568" y="54" text-anchor="middle" fill="#c084fc" font-weight="700">CFO / FINOPS</text>
+    <text x="568" y="78" text-anchor="middle" font-size="9">$/1M Tokens</text>
+    <text x="568" y="96" text-anchor="middle" font-size="9">Spot + Cloud TTL</text>
+    <text x="568" y="122" text-anchor="middle" fill="#c084fc" font-size="9">$100 Guardrail</text>
+
+    <rect x="652" y="30" width="148" height="114" rx="9" fill="#0c2524" stroke="#5ef2c0"/>
+    <text x="726" y="54" text-anchor="middle" fill="#5ef2c0" font-weight="700">CTO / CEO</text>
+    <text x="726" y="78" text-anchor="middle" font-size="9">Fine-Tune Moat</text>
+    <text x="726" y="96" text-anchor="middle" font-size="9">Multi-Tenant IaaS</text>
+    <text x="726" y="122" text-anchor="middle" fill="#5ef2c0" font-size="9">Gross Margin</text>
+  </g>
+</svg>"""
+
+SVG_OBJECTION_TREE = """<svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="169" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e2e8f0">
+    <rect x="24" y="24" width="280" height="30" rx="6" fill="#2d1010" stroke="#f87171"/><text x="36" y="43" fill="#fecaca">"Legal blocks cloud GPUs"</text>
+    <path d="M308 39 L378 39" stroke="#a3e635" stroke-width="1.6"/>
+    <rect x="382" y="24" width="414" height="30" rx="6" fill="#0e2214" stroke="#a3e635"/><text x="394" y="43" fill="#a3e635">3-Tier Hybrid: Tier 0 local + de-identified H200 + prod DLP/BAA</text>
+
+    <rect x="24" y="62" width="280" height="30" rx="6" fill="#2d1010" stroke="#f87171"/><text x="36" y="81" fill="#fecaca">"Our team refuses K8s (Slurm)"</text>
+    <path d="M308 77 L378 77" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="382" y="62" width="414" height="30" rx="6" fill="#0f1b33" stroke="#38bdf8"/><text x="394" y="81" fill="#38bdf8">Nebius Soperator: real sbatch/srun UX on self-healing MK8s</text>
+
+    <rect x="24" y="100" width="280" height="30" rx="6" fill="#2d1010" stroke="#f87171"/><text x="36" y="119" fill="#fecaca">"Traffic is spiky / idle burn"</text>
+    <path d="M308 115 L378 115" stroke="#c084fc" stroke-width="1.6"/>
+    <rect x="382" y="100" width="414" height="30" rx="6" fill="#170f28" stroke="#c084fc"/><text x="394" y="119" fill="#c084fc">Token Factory ($0 idle burst) + Dedicated H200 steady baseline</text>
+
+    <rect x="24" y="138" width="280" height="30" rx="6" fill="#2d1010" stroke="#f87171"/><text x="36" y="157" fill="#fecaca">"Forgotten weekend GPUs"</text>
+    <path d="M308 153 L378 153" stroke="#ffb347" stroke-width="1.6"/>
+    <rect x="382" y="138" width="414" height="30" rx="6" fill="#1e1509" stroke="#ffb347"/><text x="394" y="157" fill="#ffb347">4-Layer Budget Guard ($108 vs $100 refused) + Cloud TTL</text>
+  </g>
+</svg>"""
+
+SVG_VRAM_BUDGET = """<svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="174" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e2e8f0">
+    <text x="24" y="30" fill="#38bdf8" font-weight="700">1x NVIDIA H200 SXM MEMORY MAP (141 GB HBM3e | 92% USABLE = 129.7 GB)</text>
+
+    <text x="24" y="54" fill="#a3e635">Qwen2.5-32B AWQ (1,505 tok/s proven)</text>
+    <rect x="24" y="60" width="112" height="24" rx="4" fill="#1e3a5f" stroke="#38bdf8"/><text x="80" y="76" text-anchor="middle" font-size="9">Weights 21 GB</text>
+    <rect x="140" y="60" width="584" height="24" rx="4" fill="#172c0c" stroke="#a3e635"/><text x="432" y="76" text-anchor="middle" fill="#a3e635" font-weight="700">Free KV-Cache Pool: ~109 GB (Massive c=32+ Concurrency)</text>
+    <rect x="728" y="60" width="64" height="24" rx="4" fill="#1e293b" stroke="#64748b"/><text x="760" y="76" text-anchor="middle" font-size="8.5">8% Safe</text>
+
+    <text x="24" y="106" fill="#38bdf8">Qwen2.5-32B FP8 (Native H200)</text>
+    <rect x="24" y="112" width="194" height="24" rx="4" fill="#1e3a5f" stroke="#38bdf8"/><text x="121" y="128" text-anchor="middle" font-size="9">Weights 36 GB</text>
+    <rect x="222" y="112" width="502" height="24" rx="4" fill="#0e2a1e" stroke="#5ef2c0"/><text x="473" y="128" text-anchor="middle" fill="#5ef2c0">Free KV-Cache Pool: ~94 GB</text>
+    <rect x="728" y="112" width="64" height="24" rx="4" fill="#1e293b" stroke="#64748b"/><text x="760" y="128" text-anchor="middle" font-size="8.5">8% Safe</text>
+
+    <text x="24" y="156" fill="#ffb347">Llama-3.3-70B FP8 (Fits 1x H200!)</text>
+    <rect x="24" y="162" width="420" height="14" rx="3" fill="#3b260b" stroke="#ffb347"/>
+    <rect x="448" y="162" width="276" height="14" rx="3" fill="#172c0c" stroke="#a3e635"/>
+    <rect x="728" y="162" width="64" height="14" rx="3" fill="#1e293b" stroke="#64748b"/>
+    <text x="456" y="156" fill="#a3e635" font-size="9.5">Weights 78 GB | Free KV ~52 GB</text>
+  </g>
+</svg>"""
+
+SVG_TOFU_LIFECYCLE = """<svg viewBox="0 0 820 140" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="124" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e2e8f0">
+    <rect x="22" y="34" width="138" height="72" rx="8" fill="#0f1b33" stroke="#38bdf8"/><text x="91" y="64" text-anchor="middle" fill="#38bdf8" font-weight="700">1. PREFLIGHT</text><text x="91" y="84" text-anchor="middle" font-size="9">Secret + Cost</text>
+    <path d="M164 70 L182 70" stroke="#a3e635" stroke-width="1.8"/>
+    <rect x="186" y="34" width="138" height="72" rx="8" fill="#1e1509" stroke="#ffb347"/><text x="255" y="64" text-anchor="middle" fill="#ffb347" font-weight="700">2. GUARD</text><text x="255" y="84" text-anchor="middle" font-size="9">HOURS x CAP</text>
+    <path d="M328 70 L346 70" stroke="#a3e635" stroke-width="1.8"/>
+    <rect x="350" y="34" width="138" height="72" rx="8" fill="#0e2214" stroke="#a3e635"/><text x="419" y="64" text-anchor="middle" fill="#a3e635" font-weight="700">3. APPLY</text><text x="419" y="84" text-anchor="middle" font-size="9">1m54s H200</text>
+    <path d="M492 70 L510 70" stroke="#a3e635" stroke-width="1.8"/>
+    <rect x="514" y="34" width="138" height="72" rx="8" fill="#170f28" stroke="#c084fc"/><text x="583" y="64" text-anchor="middle" fill="#c084fc" font-weight="700">4. VERIFY</text><text x="583" y="84" text-anchor="middle" font-size="9">vLLM + S3</text>
+    <path d="M656 70 L674 70" stroke="#5ef2c0" stroke-width="1.8"/>
+    <rect x="678" y="34" width="120" height="72" rx="8" fill="#0c2524" stroke="#5ef2c0"/><text x="738" y="64" text-anchor="middle" fill="#5ef2c0" font-weight="700">5. DESTROY</text><text x="738" y="84" text-anchor="middle" font-size="9">$0 Audit</text>
+  </g>
+</svg>"""
+
+SVG_POC_TIMELINE = """<svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="159" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e2e8f0">
+    <text x="24" y="30" fill="#a3e635" font-weight="700">48-HOUR CUSTOMER ZERO PoC EXECUTION TIMELINE</text>
+    <rect x="24" y="44" width="140" height="24" rx="5" fill="#0f1b33" stroke="#38bdf8"/><text x="94" y="60" text-anchor="middle" fill="#38bdf8" font-size="9">Hr 0-4: Scope + Guard</text>
+    <rect x="168" y="74" width="190" height="24" rx="5" fill="#1e1509" stroke="#ffb347"/><text x="263" y="90" text-anchor="middle" fill="#ffb347" font-size="9">Hr 4-16: Tofu + H200 Baseline</text>
+    <rect x="362" y="104" width="250" height="24" rx="5" fill="#0e2214" stroke="#a3e635"/><text x="487" y="120" text-anchor="middle" fill="#a3e635" font-weight="700" font-size="9">Hr 16-36: Proactive 2x Tuning + Findings</text>
+    <rect x="616" y="134" width="178" height="24" rx="5" fill="#170f28" stroke="#c084fc"/><text x="705" y="150" text-anchor="middle" fill="#c084fc" font-size="9">Hr 36-48: $0 Destroy + Readout</text>
+  </g>
+</svg>"""
+
 SVG_REF_QUANTUM = """<svg viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg">
   <rect x="6" y="10" width="808" height="150" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
   <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
@@ -76,8 +202,13 @@ APPENDICES = [
         "short": "B. Competitive Matrix",
         "desc": "Credible, non-bashing SA positioning comparing Nebius against AWS, GCP, Azure, CoreWeave, and Lambda across silicon, networking, software, and SA engagement.",
         "tags": "competitive matrix aws gcp azure coreweave lambda nebius positioning differentiation",
-        "body": """
+        "body": f"""
 <p>Experienced enterprise buyers immediately tune out vendor bashing. The highest-trust SA approach is acknowledging where hyperscalers and peer GPU clouds are strong, then sharpening the exact architectural wedge where <strong>Nebius wins decisively</strong>.</p>
+
+<div class="fg-diagram">
+  {SVG_COMPETITIVE_WEDGE}
+  <div class="fg-diagram-cap">Co-existence architecture: keep core enterprise apps on hyperscalers while routing AI GPU workloads to Nebius.</div>
+</div>
 
 <div class="fg-table-wrap">
 <table class="fg-table">
@@ -104,8 +235,12 @@ APPENDICES = [
         "short": "C. Discovery Questions",
         "desc": "Persona-mapped discovery questions for CTOs, ML Leads, Platform Engineers, CISOs, and CFOs with 'Listen For' signals and recommended Nebius architectures.",
         "tags": "discovery questions cto ml platform ciso cfo persona qualification",
-        "body": """
+        "body": f"""
 <p>Great discovery turns a vague "we want GPUs" call into a scoped 48-hour Customer Zero proof with clear success criteria. Use the filter box to jump straight to the persona on your call.</p>
+<div class="fg-diagram">
+  {SVG_PERSONA_MAP}
+  <div class="fg-diagram-cap">Mapping every enterprise stakeholder persona to their highest-signal Nebius technical proof.</div>
+</div>
 <div class="lab-field" style="max-width:440px;">
   <label for="fg-filter-input"><span>FILTER BY PERSONA OR TOPIC</span><span>LIVE SEARCH</span></label>
   <input id="fg-filter-input" type="text" placeholder="Type CFO, CISO, ML, Slurm, latency, budget...">
@@ -132,8 +267,13 @@ APPENDICES = [
         "short": "D. Objection Handling",
         "desc": "Credible, evidence-backed SA responses to the 8 toughest Customer objections without hype or hand-waving.",
         "tags": "objection handling aws lock-in compliance slurm open source budget idle gpu",
-        "body": """
+        "body": f"""
 <p>Every objection below is real and comes up in enterprise AI evaluations. Answer with architecture and verifiable numbers, never sales fluff.</p>
+
+<div class="fg-diagram">
+  {SVG_OBJECTION_TREE}
+  <div class="fg-diagram-cap">Field objection resolution map: pairing the top 4 enterprise blockers with verifiable Nebius architectural answers.</div>
+</div>
 
 <h2>1. "We already have an enterprise commit with AWS / Azure / GCP."</h2>
 <p><strong>Response:</strong> Keep your core apps and data warehouse right where they are. Most Customers use Nebius specifically as their <strong>dedicated AI GPU and inference engine</strong> because on-demand H200/B200 availability, non-blocking 400G Quantum-2 IB, and $0.997/1M burst unit economics deliver 40-70% lower AI compute cost than hyperscaler GPU instances, while our SAs actively tune your workloads.</p>
@@ -161,8 +301,13 @@ APPENDICES = [
         "short": "E. Sizing Rules",
         "desc": "Back-of-the-envelope formulas every Nebius SA uses on a whiteboard to size model weights, KV-cache memory, H200 node counts, and InfiniBand requirements.",
         "tags": "sizing rules vram kv-cache hbm3e formula concurrency h200 141gb b200 whiteboard",
-        "body": """
+        "body": f"""
 <p>When a Customer asks on a live call <em>"How many H200s do we need for 200 concurrent users on a 70B model?"</em>, you should be able to do the math cleanly on the spot (and verify it in <a href="/fg/labs/#lab-sizer">Lab 1</a>).</p>
+
+<div class="fg-diagram">
+  {SVG_VRAM_BUDGET}
+  <div class="fg-diagram-cap">141 GB HBM3e memory breakdown inside a single Nebius H200 SXM across 32B AWQ, 32B FP8, and 70B FP8.</div>
+</div>
 
 <h2>1. Model Weight Memory Formula</h2>
 <div class="fg-code-wrap">
@@ -206,6 +351,11 @@ APPENDICES = [
         "tags": "cli opentofu cookbook commands nebius kubectl vllm nvidia-smi s3 sigv4 dcgm",
         "body": """
 <p>Every snippet below was field-tested during our live Nebius Customer Zero build in <code>us-central1</code>.</p>
+
+<div class="fg-diagram">
+""" + SVG_TOFU_LIFECYCLE + """
+  <div class="fg-diagram-cap">Budget-guarded OpenTofu execution lifecycle: preflight secret/cost check through clean $0 teardown audit.</div>
+</div>
 
 <h2>1. Pin the Nebius Provider Explicitly in OpenTofu (Finding F1)</h2>
 <div class="fg-code-wrap">
@@ -299,8 +449,13 @@ nebius storage bucket list         # Confirm 0 unexpected buckets</code></pre>
         "short": "H. 48h PoC Playbook",
         "desc": "Hour-by-hour execution checklist to take a prospective Customer from discovery call to live H200 benchmark readout, clean $0 teardown, and executive close in 48 hours.",
         "tags": "poc playbook 48 hour checklist customer zero benchmark readout teardown",
-        "body": """
+        "body": f"""
 <p>Speed plus engineering rigor closes enterprise AI deals. This is the exact 48-hour playbook behind <code>nebius.nixfred.com</code>.</p>
+
+<div class="fg-diagram">
+  {SVG_POC_TIMELINE}
+  <div class="fg-diagram-cap">48-hour Customer Zero PoC schedule from scope and guardrails to proactive 2x tuning and $0 teardown readout.</div>
+</div>
 
 <h2>Phase 1: Hours 0-4 (Scope, Budget Cap &amp; Preflight)</h2>
 <ol>

@@ -82,6 +82,32 @@
       
 <p>When a Customer asks on a live call <em>"How many H200s do we need for 200 concurrent users on a 70B model?"</em>, you should be able to do the math cleanly on the spot (and verify it in <a href="/fg/labs/#lab-sizer">Lab 1</a>).</p>
 
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="8" width="808" height="174" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e2e8f0">
+    <text x="24" y="30" fill="#38bdf8" font-weight="700">1x NVIDIA H200 SXM MEMORY MAP (141 GB HBM3e | 92% USABLE = 129.7 GB)</text>
+
+    <text x="24" y="54" fill="#a3e635">Qwen2.5-32B AWQ (1,505 tok/s proven)</text>
+    <rect x="24" y="60" width="112" height="24" rx="4" fill="#1e3a5f" stroke="#38bdf8"/><text x="80" y="76" text-anchor="middle" font-size="9">Weights 21 GB</text>
+    <rect x="140" y="60" width="584" height="24" rx="4" fill="#172c0c" stroke="#a3e635"/><text x="432" y="76" text-anchor="middle" fill="#a3e635" font-weight="700">Free KV-Cache Pool: ~109 GB (Massive c=32+ Concurrency)</text>
+    <rect x="728" y="60" width="64" height="24" rx="4" fill="#1e293b" stroke="#64748b"/><text x="760" y="76" text-anchor="middle" font-size="8.5">8% Safe</text>
+
+    <text x="24" y="106" fill="#38bdf8">Qwen2.5-32B FP8 (Native H200)</text>
+    <rect x="24" y="112" width="194" height="24" rx="4" fill="#1e3a5f" stroke="#38bdf8"/><text x="121" y="128" text-anchor="middle" font-size="9">Weights 36 GB</text>
+    <rect x="222" y="112" width="502" height="24" rx="4" fill="#0e2a1e" stroke="#5ef2c0"/><text x="473" y="128" text-anchor="middle" fill="#5ef2c0">Free KV-Cache Pool: ~94 GB</text>
+    <rect x="728" y="112" width="64" height="24" rx="4" fill="#1e293b" stroke="#64748b"/><text x="760" y="128" text-anchor="middle" font-size="8.5">8% Safe</text>
+
+    <text x="24" y="156" fill="#ffb347">Llama-3.3-70B FP8 (Fits 1x H200!)</text>
+    <rect x="24" y="162" width="420" height="14" rx="3" fill="#3b260b" stroke="#ffb347"/>
+    <rect x="448" y="162" width="276" height="14" rx="3" fill="#172c0c" stroke="#a3e635"/>
+    <rect x="728" y="162" width="64" height="14" rx="3" fill="#1e293b" stroke="#64748b"/>
+    <text x="456" y="156" fill="#a3e635" font-size="9.5">Weights 78 GB | Free KV ~52 GB</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">141 GB HBM3e memory breakdown inside a single Nebius H200 SXM across 32B AWQ, 32B FP8, and 70B FP8.</div>
+</div>
+
 <h2>1. Model Weight Memory Formula</h2>
 <div class="fg-code-wrap">
   <div class="fg-code-head"><span>math // Model Weights Footprint (GB)</span><button class="fg-copy-btn" type="button">Copy</button></div>
