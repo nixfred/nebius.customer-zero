@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive SA Labs | Nebius SA Field Guide</title>
+  <meta name="description" content="3 live in-browser Nebius Solutions Architect tools: GPU/VRAM cluster sizer, 350 to 700+ tok/s inference bottleneck diagnoser, and Token Factory vs Dedicated H200 crossover modeler.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/labs/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/" class="active">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link active" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Interactive SA Labs</div>
+      <div class="fg-kicker" style="color:var(--violet);">LIVE IN-BROWSER SA WORKBENCH // ZERO DATA UPLOADED</div>
+      <h1>Interactive Nebius SA Calculators &amp; Diagnosers</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:24px;">Three fast, client-side engineering tools you can run live on a Customer discovery or optimization call.</p>
+
+      <!-- LAB 1 -->
+      <section class="lab-card" id="lab-sizer">
+        <div class="fg-kicker">LAB 01 // GPU VRAM, KV-CACHE &amp; CLUSTER SIZING</div>
+        <h2 style="margin-top:4px; border:none; padding:0;">Nebius H200 SXM / HGX Cluster Sizer</h2>
+        <div class="lab-grid">
+          <div>
+            <div class="lab-field">
+              <label for="sz-model"><span>MODEL SIZE</span></label>
+              <select id="sz-model">
+                <option value="8">8B (Llama-3.1-8B / Qwen-7B)</option>
+                <option value="32" selected>32B (Qwen2.5-32B | Customer Zero)</option>
+                <option value="70">70B (Llama-3.3-70B)</option>
+                <option value="120">120B (Large Dense / MoE)</option>
+                <option value="405">405B (Llama-3.1-405B)</option>
+                <option value="671">671B (DeepSeek-V3 / R1 MoE)</option>
+              </select>
+            </div>
+            <div class="lab-field">
+              <label for="sz-prec"><span>WEIGHT PRECISION</span></label>
+              <select id="sz-prec">
+                <option value="2">BF16 / FP16 (2 bytes/param)</option>
+                <option value="1">FP8 Native H200 (1 byte/param)</option>
+                <option value="0.5" selected>AWQ / INT4 (0.5 bytes/param)</option>
+              </select>
+            </div>
+            <div class="lab-field">
+              <label for="sz-kv"><span>KV-CACHE DTYPE</span></label>
+              <select id="sz-kv">
+                <option value="2">BF16 KV-Cache</option>
+                <option value="1" selected>FP8 KV-Cache (2x concurrency)</option>
+              </select>
+            </div>
+            <div class="lab-field">
+              <label for="sz-ctx"><span>AVG ACTIVE CONTEXT (TOKENS)</span></label>
+              <select id="sz-ctx">
+                <option value="4096">4,096 tokens</option>
+                <option value="8192" selected>8,192 tokens</option>
+                <option value="16384">16,384 tokens</option>
+                <option value="32768">32,768 tokens</option>
+              </select>
+            </div>
+            <div class="lab-field">
+              <label for="sz-conc"><span>PEAK CONCURRENCY</span><span id="sz-conc-val">32 concurrent</span></label>
+              <input id="sz-conc" type="range" min="1" max="128" value="32">
+            </div>
+          </div>
+          <div>
+            <div class="lab-kpis">
+              <div class="lab-kpi"><div class="lab-kpi-k">TOTAL VRAM NEEDED</div><div class="lab-kpi-v cyan" id="sz-vram">-</div><div class="lab-kpi-s" id="sz-vram-sub">-</div></div>
+              <div class="lab-kpi"><div class="lab-kpi-k">RIGHT-SIZED SILICON</div><div class="lab-kpi-v" id="sz-gpus">-</div><div class="lab-kpi-s" id="sz-gpus-sub">-</div></div>
+              <div class="lab-kpi"><div class="lab-kpi-k">EST. GPU UNIT COST</div><div class="lab-kpi-v amber" id="sz-cost">-</div><div class="lab-kpi-s" id="sz-cost-sub">-</div></div>
+            </div>
+            <div class="fg-callout cyan" style="margin-top:8px;">
+              <div class="fg-callout-title">SA Whiteboard Rule</div>
+              <p style="margin:0;">Target <code>&lt;= 92%</code> HBM3e utilization (129.7 GB usable per H200 SXM) to avoid KV-cache eviction thrashing under bursty Customer traffic.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAB 2 -->
+      <section class="lab-card" id="lab-diagnoser">
+        <div class="fg-kicker">LAB 02 // PROACTIVE 2x OPTIMIZATION (350 &rarr; 700+ TOK/S)</div>
+        <h2 style="margin-top:4px; border:none; padding:0;">Inference Bottleneck Diagnoser</h2>
+        <div class="lab-grid">
+          <div>
+            <div class="lab-field"><label for="dg-ttft"><span>OBSERVED P95 TTFT (ms)</span></label><input id="dg-ttft" type="number" value="420" min="20" max="10000"></div>
+            <div class="lab-field"><label for="dg-tps"><span>OBSERVED DECODE (tok/s)</span></label><input id="dg-tps" type="number" value="350" min="10" max="5000"></div>
+            <div class="lab-field"><label for="dg-gpu"><span>GPU SM UTILIZATION (%)</span></label><input id="dg-gpu" type="number" value="48" min="1" max="100"></div>
+            <div class="lab-field"><label for="dg-vram"><span>HBM3e VRAM USED (%)</span></label><input id="dg-vram" type="number" value="84" min="10" max="100"></div>
+            <div class="lab-field">
+              <label for="dg-prec"><span>CURRENT WEIGHT PRECISION</span></label>
+              <select id="dg-prec">
+                <option value="bf16" selected>BF16 / FP16</option>
+                <option value="fp8">FP8</option>
+                <option value="awq">AWQ / INT4</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div class="fg-callout lime" style="margin-top:0;">
+              <div class="fg-callout-title" id="dg-title">-</div>
+              <div style="font-family:var(--font-display); font-size:1.35rem; font-weight:700; color:var(--text); margin-bottom:8px;" id="dg-gain">-</div>
+              <ul id="dg-recs" style="margin:0; padding-left:18px;"></ul>
+            </div>
+            <div class="fg-code-wrap">
+              <div class="fg-code-head"><span>bash // Recommended vLLM Tuning Profile</span><button class="fg-copy-btn" type="button">Copy</button></div>
+              <pre><code id="dg-cmd"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAB 3 -->
+      <section class="lab-card" id="lab-crossover">
+        <div class="fg-kicker">LAB 03 // FINOPS TIER CROSSOVER</div>
+        <h2 style="margin-top:4px; border:none; padding:0;">Token Factory vs Dedicated H200 Crossover Modeler</h2>
+        <div class="lab-grid">
+          <div>
+            <div class="lab-field"><label for="cr-mtok"><span>MONTHLY OUTPUT TOKENS (MILLIONS)</span></label><input id="cr-mtok" type="number" value="800" min="10" max="50000"></div>
+            <div class="lab-field"><label for="cr-hrs"><span>ACTIVE DUTY HOURS / DAY</span><span id="cr-hrs-val">12 hrs/day</span></label><input id="cr-hrs" type="range" min="1" max="24" value="12"></div>
+            <div class="lab-field"><label for="cr-tfrate"><span>TOKEN FACTORY RATE ($ / 1M OUT)</span></label><input id="cr-tfrate" type="number" step="0.10" value="1.50" min="0.20" max="20"></div>
+          </div>
+          <div>
+            <div class="lab-kpis">
+              <div class="lab-kpi"><div class="lab-kpi-k">TOKEN FACTORY ($0 IDLE)</div><div class="lab-kpi-v cyan" id="cr-tf">-</div><div class="lab-kpi-s">Serverless pay-per-token</div></div>
+              <div class="lab-kpi"><div class="lab-kpi-k">1x H200 ON-DEMAND</div><div class="lab-kpi-v" id="cr-od">-</div><div class="lab-kpi-s">$5.40/hr active window</div></div>
+              <div class="lab-kpi"><div class="lab-kpi-k">1x H200 SPOT CAP</div><div class="lab-kpi-v amber" id="cr-sp">-</div><div class="lab-kpi-s">$2.50/hr max policy</div></div>
+            </div>
+            <div class="fg-callout lime">
+              <div class="fg-callout-title" id="cr-verdict">-</div>
+              <p style="margin:0;" id="cr-note">-</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // LAB 1: GPU VRAM, KV-Cache & Nebius Cluster Sizer
+    function updateSizer() {
+      const paramsB = Number(document.getElementById('sz-model').value);
+      const bpp = Number(document.getElementById('sz-prec').value);
+      const kvB = Number(document.getElementById('sz-kv').value);
+      const ctx = Number(document.getElementById('sz-ctx').value);
+      const conc = Number(document.getElementById('sz-conc').value);
+      document.getElementById('sz-conc-val').textContent = conc + ' concurrent';
+
+      const weightsGb = paramsB * bpp * 1.12;
+      // Approximate GQA KV-cache MB per token scaled by model size & KV precision
+      const mbPerTok = (paramsB <= 14 ? 0.14 : paramsB <= 35 ? 0.25 : paramsB <= 80 ? 0.34 : 0.48) * (kvB / 2.0);
+      const kvGb = (mbPerTok * ctx * conc) / 1024;
+      const totalVram = weightsGb + kvGb;
+      const usablePerH200 = 141 * 0.92; // 129.7 GB usable
+      let gpus = Math.max(1, Math.ceil(totalVram / usablePerH200));
+      if (gpus > 1 && gpus <= 2) gpus = 2;
+      else if (gpus > 2 && gpus <= 4) gpus = 4;
+      else if (gpus > 4 && gpus <= 8) gpus = 8;
+      else if (gpus > 8) gpus = Math.ceil(gpus / 8) * 8;
+
+      const tier = gpus === 1
+        ? '1x H200 SXM (1gpu-16vcpu-200gb)'
+        : (gpus <= 8 ? `${gpus}x H200 SXM (8x HGX NVSwitch)` : `${gpus / 8}x 8-GPU H200 HGX + 400G IB`);
+      const hourly = gpus * 5.40;
+      const estTps = Math.round((4800 * gpus * 0.62) / Math.max(8, weightsGb) * Math.min(conc, 32) * 0.85);
+      const costPer1M = estTps > 0 ? (hourly / (estTps * 3600)) * 1e6 : 0;
+
+      document.getElementById('sz-vram').textContent = `${totalVram.toFixed(1)} GB`;
+      document.getElementById('sz-vram-sub').textContent = `${weightsGb.toFixed(1)} GB weights + ${kvGb.toFixed(1)} GB KV`;
+      document.getElementById('sz-gpus').textContent = `${gpus}x H200`;
+      document.getElementById('sz-gpus-sub').textContent = tier;
+      document.getElementById('sz-cost').textContent = `$${costPer1M.toFixed(2)}/1M`;
+      document.getElementById('sz-cost-sub').textContent = `~${estTps.toLocaleString()} tok/s est. @ $${hourly.toFixed(2)}/hr`;
+    }
+    ['sz-model', 'sz-prec', 'sz-kv', 'sz-ctx', 'sz-conc'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updateSizer);
+      document.getElementById(id)?.addEventListener('change', updateSizer);
+    });
+    updateSizer();
+
+    // LAB 2: 350 -> 700+ tok/s Inference Bottleneck Diagnoser
+    function updateDiag() {
+      const ttft = Number(document.getElementById('dg-ttft').value);
+      const tps = Number(document.getElementById('dg-tps').value);
+      const gpuUtil = Number(document.getElementById('dg-gpu').value);
+      const vramPct = Number(document.getElementById('dg-vram').value);
+      const prec = document.getElementById('dg-prec').value;
+
+      let diagnosis = 'MEMORY-BANDWIDTH BOUND (DECODE)';
+      let gain = '1.8x to 2.2x';
+      const recs = [];
+      const flags = ['--enable-prefix-caching', '--enable-chunked-prefill'];
+
+      if (vramPct >= 93) {
+        diagnosis = 'KV-CACHE EVICTION THRASHING';
+        gain = '1.7x to 2.5x';
+        recs.push('KV-cache is saturated (>=93% VRAM), triggering request preemptions. Enable FP8 KV-cache immediately to double free KV slots.');
+        flags.push('--kv-cache-dtype fp8', '--gpu-memory-utilization 0.94');
+      } else if (ttft >= 900) {
+        diagnosis = 'PREFILL STALL / QUEUE HEAD-OF-LINE BLOCKING';
+        gain = '2.0x to 3.5x TTFT drop';
+        recs.push('Long prompts are stalling active decode batches. Turn on chunked prefill + automatic prefix caching to reuse shared system/RAG prefixes.');
+        flags.push('--max-num-batched-tokens 8192');
+      } else if (gpuUtil < 55) {
+        diagnosis = 'CPU / PYTHON LAUNCH OVERHEAD OR UNDER-BATCHED';
+        gain = '1.5x to 2.4x';
+        recs.push('GPU SMs are under-fed (<55% util). Enable CUDA Graphs + FlashInfer attention backend and raise max concurrent sequences.');
+        flags.push('--max-num-seqs 128');
+      }
+      if (prec === 'bf16') {
+        recs.push('Model is running BF16 (2 bytes/param). Moving to native H200 FP8 or AWQ Marlin cuts HBM weight traffic 2x-4x with near-zero quality delta.');
+        flags.push('--quantization fp8');
+      }
+      if (tps < 450) {
+        recs.push('For single-stream or code-heavy decode under 450 tok/s, add Eagle/draft speculative decoding to propose 3-5 tokens per H200 forward pass.');
+      }
+      if (!recs.length) {
+        recs.push('Cluster is already well-balanced. Next frontier: disaggregated prefill/decode over 400G Quantum-2 InfiniBand or FP8 speculative decoding.');
+      }
+
+      const estNew = Math.round(tps * (prec === 'bf16' ? 2.05 : 1.55));
+      document.getElementById('dg-title').textContent = diagnosis;
+      document.getElementById('dg-gain').textContent = `${tps} -> ~${estNew} tok/s (${gain})`;
+      document.getElementById('dg-recs').innerHTML = recs.map((r) => `<li>${r}</li>`).join('');
+      document.getElementById('dg-cmd').textContent = `vllm serve <MODEL> \
+  ${flags.join(' \
+  ')}`;
+    }
+    ['dg-ttft', 'dg-tps', 'dg-gpu', 'dg-vram', 'dg-prec'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updateDiag);
+      document.getElementById(id)?.addEventListener('change', updateDiag);
+    });
+    updateDiag();
+
+    // LAB 3: Token Factory vs Dedicated H200 Crossover Modeler
+    function updateCrossover() {
+      const mTok = Number(document.getElementById('cr-mtok').value);
+      const hrsDay = Number(document.getElementById('cr-hrs').value);
+      const tfRate = Number(document.getElementById('cr-tfrate').value);
+      document.getElementById('cr-hrs-val').textContent = hrsDay + ' hrs/day';
+
+      const tfMonthly = mTok * tfRate;
+      const onDemandMonthly = hrsDay * 30 * 5.40;
+      const spotMonthly = hrsDay * 30 * 2.50;
+      const winner = tfMonthly <= spotMonthly
+        ? 'Nebius Token Factory ($0 Idle)'
+        : (tfMonthly <= onDemandMonthly ? 'Preemptible Spot H200 ($2.50/hr cap)' : 'Dedicated MK8s H200 SXM');
+
+      document.getElementById('cr-tf').textContent = `$${Math.round(tfMonthly).toLocaleString()}/mo`;
+      document.getElementById('cr-od').textContent = `$${Math.round(onDemandMonthly).toLocaleString()}/mo`;
+      document.getElementById('cr-sp').textContent = `$${Math.round(spotMonthly).toLocaleString()}/mo`;
+      document.getElementById('cr-verdict').textContent = `Recommended Tier: ${winner}`;
+      const breakevenM = Math.round(onDemandMonthly / Math.max(0.1, tfRate));
+      document.getElementById('cr-note').textContent = `At ${hrsDay} hrs/day active duty, Dedicated 1x H200 On-Demand beats $${tfRate.toFixed(2)}/1M Token Factory once monthly volume exceeds ~${breakevenM.toLocaleString()}M output tokens.`;
+    }
+    ['cr-mtok', 'cr-hrs', 'cr-tfrate'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updateCrossover);
+    });
+    updateCrossover();
+  })();
+  </script>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

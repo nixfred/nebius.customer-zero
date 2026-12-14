@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 05: Token Factory | Nebius SA Field Guide</title>
+  <meta name="description" content="When to route traffic to serverless Nebius Token Factory vs dedicated MK8s H200s, open-weight model selection, fine-tuning + LoRA adapters, and crossover economics.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/modules/05-token-factory/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link active" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Module 05</div>
+      <div class="fg-kicker">MODULE 05 // 8 MIN READ</div>
+      <h1>Nebius Token Factory & Open-Source Models</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">When to route traffic to serverless Nebius Token Factory vs dedicated MK8s H200s, open-weight model selection, fine-tuning + LoRA adapters, and crossover economics.</p>
+      
+<p>As the Nebius SA team highlighted in their Dec 10 video, <strong>Token Factory</strong> is seeing rapid product and partnership momentum. For an enterprise SA, Token Factory is not a replacement for dedicated MK8s H200 clusters: it is the <strong>serverless Tier 1 complement</strong> that removes idle GPU burn for spiky, experimental, and low-duty-cycle workloads.</p>
+
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="10" width="808" height="180" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
+    <rect x="24" y="64" width="180" height="72" rx="10" fill="#0f1b33" stroke="#5ef2c0" stroke-width="1.6"/>
+    <text x="114" y="92" text-anchor="middle" fill="#5ef2c0" font-weight="700">OPENAI-COMPAT GATEWAY</text>
+    <text x="114" y="114" text-anchor="middle" font-size="10">Policy + DLP + Telemetry</text>
+
+    <path d="M208 82 L292 46" stroke="#ffb347" stroke-width="1.8"/>
+    <path d="M208 100 L292 100" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M208 118 L292 154" stroke="#a3e635" stroke-width="2"/>
+
+    <rect x="296" y="22" width="496" height="44" rx="8" fill="#1e1409" stroke="#ffb347" stroke-width="1.3"/>
+    <text x="314" y="48" fill="#ffb347" font-weight="700">TIER 0 LOCAL</text>
+    <text x="444" y="48" font-size="10">Sensitive / ePHI / MNPI routed locally (prod: audited DLP + BAA)</text>
+
+    <rect x="296" y="78" width="496" height="44" rx="8" fill="#0c1a2e" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="314" y="104" fill="#38bdf8" font-weight="700">TIER 1 BURST</text>
+    <text x="444" y="104" font-size="10">Nebius Token Factory ($0 idle, pay-per-token spiky workloads)</text>
+
+    <rect x="296" y="134" width="496" height="44" rx="8" fill="#0e2214" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="314" y="160" fill="#a3e635" font-weight="700">TIER 2 DEDICATED</text>
+    <text x="444" y="160" font-size="10">Nebius MK8s H200 SXM (1,505 tok/s c=32 | $0.997/1M GPU-only)</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">3-Tier Hybrid AI routing: Tier 0 local policy route, Tier 1 Token Factory serverless burst, Tier 2 dedicated MK8s H200.</div>
+</div>
+
+<h2>1. The Decision Matrix: Token Factory vs Dedicated H200 SXM</h2>
+<div class="fg-table-wrap">
+<table class="fg-table">
+  <thead><tr><th>Workload Signal</th><th>Use Nebius Token Factory (Tier 1)</th><th>Use Dedicated MK8s H200 (Tier 2)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Traffic Pattern</strong></td><td>Spiky, bursty, off-hours quiet, pilot/eval runs.</td><td>Steady production concurrency (c=8 to c=32+).</td></tr>
+    <tr><td><strong>Idle Economics</strong></td><td><strong>$0 idle</strong> (strictly pay-per-token).</td><td>~$5.40/hr on-demand (~$2.50/hr spot cap) while lit.</td></tr>
+    <tr><td><strong>Unit Cost at Scale</strong></td><td>Fixed per-1M token list rate.</td><td>Collapses down to <strong>$0.997/1M</strong> (GPU-only) at c=32.</td></tr>
+    <tr><td><strong>Customization</strong></td><td>Fastest path to top open-weight models + hosted fine-tunes.</td><td>Full kernel control, custom LoRA routers, Cilium isolation, Soperator.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>2. The First-Mover Moat: Fine-Tune Once -> Serve Many Securely</h2>
+<p>Building a single-tenant datacenter for one Customer fails on unit economics (the exact dark-fiber trap of the 2000 dot-com era). The winning enterprise business model is:</p>
+<ol>
+  <li>Start on <strong>Token Factory</strong> to benchmark open-weight families (Qwen2.5/3, Llama 3.3, DeepSeek, Nemotron) against the Customer's real eval set in 48 hours with zero idle burn.</li>
+  <li>Fine-tune a compact 14B-32B domain model (or per-Customer <strong>LoRA adapters</strong>) on proprietary domain data.</li>
+  <li>Graduate steady volume onto shared multi-tenant <strong>Nebius MK8s H200s</strong> with Cilium isolation + vLLM multi-LoRA serving for compounding software-grade gross margin.</li>
+</ol>
+
+<div class="fg-callout amber">
+  <div class="fg-callout-title">Customer Zero Field Note (Finding F4)</div>
+  <p style="margin:0;">Nebius Token Factory currently uses a separate billing onboarding flow from core Nebius AI Cloud prepaid credits. Flag this early in discovery so Customer procurement sets up both billing scopes cleanly instead of hitting a surprise wall on Day 1.</p>
+</div>
+
+      <nav class="fg-pager" aria-label="Module pagination">
+        <a href="/fg/modules/04-inference-tuning/"><div class="fg-pager-k">&larr; Previous Module</div><div class="fg-pager-t">04. Inference Tuning (2x)</div></a>
+        <a class="next" href="/fg/modules/06-storage-data-pipelines/"><div class="fg-pager-k">Next Module &rarr;</div><div class="fg-pager-t">06. Storage & Data</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

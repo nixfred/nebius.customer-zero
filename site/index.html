@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/nebius.css?v=20261213-70">
+  <link rel="stylesheet" href="css/nebius.css?v=20261214-1">
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -65,6 +65,7 @@
         <a href="#trace-flight">3D Trace</a>
         <a href="#dna-strand">3D DNA</a>
         <a href="#feedback">F1-F8</a>
+        <a href="/fg/" style="color:var(--lime); font-weight:700;">Field Guide</a>
       </nav>
 
       <div class="hud-pills">
@@ -129,6 +130,9 @@
             </a>
             <a id="btn-hero-findings-sheet" class="btn" href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing" target="_blank" rel="noopener">
               8 Findings Sheet (F1-F8) &rarr;
+            </a>
+            <a id="btn-field-guide" class="btn btn-fg-glow" href="/fg/">
+              Nebius SA Field Guide (/fg) &rarr;
             </a>
             <a class="btn" href="https://graf.nixnet.dev/" target="_blank" rel="noopener">
               Open Live Grafana Stack &rarr;
@@ -919,6 +923,24 @@ computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.
       </div>
     </section>
 
+    <!-- NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE SPOTLIGHT -->
+    <section id="fg-spotlight">
+      <div class="glass-panel fg-spot-card">
+        <div class="fg-spot-copy">
+          <div class="sec-kicker" style="margin-bottom:6px;">BUILT FOR THE NEBIUS SOLUTIONS ARCHITECT TEAM // COMPANION OPERATING MANUAL</div>
+          <h2 class="sec-title" style="margin:0 0 8px;">Nebius Solutions Architect Field Guide (<span style="color:var(--lime);">/fg</span>)</h2>
+          <p class="sec-lead" style="margin:0;">
+            Ready to go deeper? Click straight into the companion Field Guide: 10 hands-on SA modules (H200/B200 silicon, MK8s &amp; Soperator, 350 &rarr; 700+ tok/s inference tuning, Token Factory, security, FinOps, and Product feedback), 8 field appendices, and 3 live browser sizing &amp; bottleneck labs.
+          </p>
+        </div>
+        <div class="fg-spot-actions">
+          <a class="btn btn-primary" href="/fg/">Open Field Guide (/fg) &rarr;</a>
+          <a class="btn" href="/fg/labs/">3 Interactive SA Labs &rarr;</a>
+          <a class="btn" href="/fg/modules/04-inference-tuning/">2x Inference Playbook &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- GLOWING THANK YOU + CONNECT + NIXFRED ECOSYSTEM CARDS -->
     <section id="thank-you">
       <div class="glass-panel ty-hero-card">
@@ -1004,6 +1026,6 @@ computeinstance-u00r71ny67egq8zkdj   Ready   v1.36.6   Ubuntu 24.04.5 LTS   7.0.
   <script src="js/dna-helix.js?v=20261212-11" defer></script>
   <script src="js/app.js?v=20261213-73" defer></script>
   <script src="js/visuals.js?v=20261213-77" defer></script>
-  <script src="js/tour.js?v=20261213-79" defer></script>
+  <script src="js/tour.js?v=20261214-1" defer></script>
 </body>
 </html>

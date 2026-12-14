@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appendix F: Nebius CLI, OpenTofu & vLLM Cookbook | Nebius SA Field Guide</title>
+  <meta name="description" content="Copy-pasteable, field-verified commands for Nebius CLI, OpenTofu provider pinning, MK8s kubeconfig, vLLM benchmarking, DCGM/nvidia-smi, and S3 SigV4 checks.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/appendices/f-cli-opentofu/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/" class="active">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link active" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Appendix F</div>
+      <div class="fg-kicker" style="color:var(--cyan);">FIELD APPENDIX F</div>
+      <h1>Appendix F: Nebius CLI, OpenTofu & vLLM Cookbook</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">Copy-pasteable, field-verified commands for Nebius CLI, OpenTofu provider pinning, MK8s kubeconfig, vLLM benchmarking, DCGM/nvidia-smi, and S3 SigV4 checks.</p>
+      
+<p>Every snippet below was field-tested during our live Nebius Customer Zero build in <code>us-central1</code>.</p>
+
+<h2>1. Pin the Nebius Provider Explicitly in OpenTofu (Finding F1)</h2>
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>hcl // versions.tf</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>terraform {
+  required_version = "&gt;= 1.8.0"
+  required_providers {
+    nebius = {
+      source  = "registry.terraform.io/nebius/nebius"
+      version = "~&gt; 0.6.96"
+    }
+  }
+}</code></pre>
+</div>
+
+<h2>2. Pull MK8s Kubeconfig &amp; Verify H200 Allocation</h2>
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>bash // MK8s Cluster Verification</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>nebius mk8s cluster get-credentials --id &lt;CLUSTER_ID&gt; --external
+kubectl get nodes -o wide
+kubectl describe nodes | grep -E "Name:|nvidia.com/gpu|Taints:"
+kubectl exec -n inference deploy/vllm-h200 -- nvidia-smi</code></pre>
+</div>
+
+<h2>3. Live GPU Power &amp; Utilization Telemetry Sampling</h2>
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>bash // 1-second GPU telemetry loop inside pod</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>nvidia-smi --query-gpu=timestamp,name,utilization.gpu,memory.used,memory.total,power.draw,temperature.gpu   --format=csv -l 1</code></pre>
+</div>
+
+<h2>4. Verify Clean $0 Teardown After PoC</h2>
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>bash // Post-Teardown Zero-Resource Audit</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>tofu destroy -auto-approve
+tofu state list                    # Must return 0 lines
+nebius mk8s cluster list           # Must return empty
+nebius compute instance list       # Must return empty
+nebius storage bucket list         # Confirm 0 unexpected buckets</code></pre>
+</div>
+
+      <nav class="fg-pager" aria-label="Appendix pagination">
+        <a href="/fg/appendices/e-sizing-rules/"><div class="fg-pager-k">&larr; Previous Appendix</div><div class="fg-pager-t">E. Sizing Rules</div></a>
+        <a class="next" href="/fg/appendices/g-reference-architectures/"><div class="fg-pager-k">Next Appendix &rarr;</div><div class="fg-pager-t">G. Reference Archs</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

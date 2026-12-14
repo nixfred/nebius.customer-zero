@@ -2106,6 +2106,33 @@ body.fred-tour-running {
   .glossary-grid { grid-template-columns: 1fr; }
 }
 
+.btn-fg-glow {
+  border-color: rgba(163, 230, 53, 0.72) !important;
+  color: var(--lime) !important;
+  background: linear-gradient(135deg, rgba(163, 230, 53, 0.16), rgba(56, 189, 248, 0.12)) !important;
+  box-shadow: 0 0 18px rgba(163, 230, 53, 0.22);
+}
+.btn-fg-glow:hover {
+  border-color: var(--lime) !important;
+  box-shadow: 0 0 26px rgba(163, 230, 53, 0.42);
+}
+.fg-spot-card {
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  border-color: rgba(163, 230, 53, 0.42);
+  background: linear-gradient(145deg, rgba(12, 22, 34, 0.92), rgba(7, 12, 22, 0.94));
+}
+.fg-spot-copy { flex: 1 1 460px; }
+.fg-spot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 footer {
   border-top: 1px solid var(--line);
   padding: 24px;

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 10: Product Feedback Loop | Nebius SA Field Guide</title>
+  <meta name="description" content="How great Solutions Architects turn Day-1 onboarding friction into crisp, mergeable engineering PR specs and high-signal Product proposals, walked through live F1-F8 examples.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/modules/10-product-feedback/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link active" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Module 10</div>
+      <div class="fg-kicker">MODULE 10 // 8 MIN READ</div>
+      <h1>Customer Zero -> Product Feedback Loop (F1-F8)</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">How great Solutions Architects turn Day-1 onboarding friction into crisp, mergeable engineering PR specs and high-signal Product proposals, walked through live F1-F8 examples.</p>
+      
+<p>In the Dec 10 SA video, the team emphasized how SAs sit cross-functionally between Customer accounts and internal Product/Engineering teams. The fastest way to earn respect from Nebius Product Managers and core engineers is to never file vague complaints like <em>"Terraform was confusing."</em> Instead, file <strong>Customer Zero Findings</strong>: exact reproduction steps, the verified workaround you shipped to unblock the Customer, and a concrete API/CLI/Docs diff ready to merge.</p>
+
+<h2>1. Anatomy of a High-Signal SA Finding</h2>
+<ul>
+  <li><strong>Exact Repro:</strong> Provider version, region, resource HCL, and verbatim error string.</li>
+  <li><strong>Customer Impact:</strong> How many minutes or dollars of friction this costs every new Customer.</li>
+  <li><strong>Unblocking Workaround:</strong> The clean patch you used so the Customer never stalls.</li>
+  <li><strong>Concrete Product Proposal:</strong> Specific schema field, CLI flag, or doc table change with acceptance criteria.</li>
+</ul>
+
+<h2>2. Live Customer Zero Findings Summary (F1-F8)</h2>
+<div class="fg-table-wrap">
+<table class="fg-table">
+  <thead><tr><th>ID</th><th>Finding</th><th>Impact</th><th>Effort</th><th>Proposed Product Fix</th></tr></thead>
+  <tbody>
+    <tr><td><strong>F1</strong></td><td>OpenTofu Registry Resolution Gap</td><td>High</td><td>Low (Quick Win)</td><td>Mirror <code>nebius/nebius</code> to <code>registry.opentofu.org</code> + document explicit source pin.</td></tr>
+    <tr><td><strong>F2</strong></td><td>Spot PricingPolicy Mutability Lock</td><td>High</td><td>Medium</td><td>Support atomic policy rotation or surface plan-time dependency warnings.</td></tr>
+    <tr><td><strong>F3</strong></td><td>No Native Cloud-Side GPU Spend Cap / TTL</td><td>Critical</td><td>Medium</td><td>Add native <code>max_lifetime_hours</code> on MK8s node groups + prepaid hard-stop webhook.</td></tr>
+    <tr><td><strong>F4</strong></td><td>Token Factory Separate Billing Flow</td><td>Medium</td><td>Medium</td><td>Unify prepaid credit pools across AI Cloud and Token Factory accounts.</td></tr>
+    <tr><td><strong>F5</strong></td><td>S3 Endpoint Scheme Omission</td><td>Medium</td><td>Low (Quick Win)</td><td>Emit full <code>https://</code> endpoint URLs in CLI/console copy snippets.</td></tr>
+    <tr><td><strong>F6</strong></td><td>Single-Node GPU Taint Deadlock</td><td>High</td><td>Low (Quick Win)</td><td>Add a one-click 1-node PoC toleration template or warn when 0 CPU pools exist.</td></tr>
+    <tr><td><strong>F7</strong></td><td>Implicit <code>drivers_preset</code> Discovery</td><td>Medium</td><td>Low (Quick Win)</td><td>Expose valid GPU + driver presets via <code>nebius mk8s node-group list-presets</code>.</td></tr>
+    <tr><td><strong>F8</strong></td><td>Ubuntu OS to CUDA Coupling</td><td>High</td><td>Low (Quick Win)</td><td>Validate OS + CUDA compatibility at <code>tofu plan</code> time instead of failing mid-apply.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="fg-callout lime">
+  <div class="fg-callout-title">Full Engineering Handoff Artifacts</div>
+  <p style="margin:0;">Every finding above has a dedicated dark technical deep-dive slide in the <a href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing" target="_blank" rel="noopener">Google Slides Deck (v2.2)</a> and full Go/Protobuf/HCL patch specs in the <a href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing" target="_blank" rel="noopener">3-Tab Findings Google Sheet</a>.</p>
+</div>
+
+      <nav class="fg-pager" aria-label="Module pagination">
+        <a href="/fg/modules/09-observability-ops/"><div class="fg-pager-k">&larr; Previous Module</div><div class="fg-pager-t">09. AI Ops & Observability</div></a>
+        <a class="next" href="/fg/appendices/a-glossary/"><div class="fg-pager-k">Next Section &rarr;</div><div class="fg-pager-t">Appendix A: Glossary</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

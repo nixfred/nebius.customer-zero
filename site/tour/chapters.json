@@ -710,7 +710,7 @@
       "title": "Closing the Loop to Product (F1-F8) & Next Steps",
       "section": "#feedback",
       "audio": "audio/tour-09.mp3",
-      "durationSec": 78.21,
+      "durationSec": 90.04,
       "beats": [
         {
           "atSec": 0,
@@ -722,7 +722,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 11.5,
+          "atSec": 11.8,
           "target": "#feedback-matrix-canvas",
           "theme": "cyan",
           "kicker": "FINDING F1 // OPENTOFU REGISTRY MIRROR",
@@ -734,7 +734,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 13.6,
+          "atSec": 13.8,
           "target": "#feedback-matrix-canvas",
           "theme": "amber",
           "kicker": "FINDING F2 // SPOT PRICINGPOLICY LOCK",
@@ -746,7 +746,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 15.4,
+          "atSec": 15.6,
           "target": "#feedback-matrix-canvas",
           "theme": "red",
           "kicker": "FINDING F6 // SINGLE-NODE GPU TAINT",
@@ -758,7 +758,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 17.9,
+          "atSec": 18.0,
           "target": "#feedback-matrix-canvas",
           "theme": "violet",
           "kicker": "FINDING F8 // OS-TO-CUDA COUPLING",
@@ -770,7 +770,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 19.8,
+          "atSec": 20.0,
           "target": "#feedback-matrix-canvas",
           "theme": "lime",
           "kicker": "5 QUICK WINS READY THIS SPRINT",
@@ -786,7 +786,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 22.4,
+          "atSec": 22.7,
           "target": "#btn-live-slides",
           "theme": "lime",
           "kicker": "CHECK OUT THE PRESENTATION",
@@ -795,7 +795,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 35.5,
+          "atSec": 35.8,
           "target": "#btn-hero-findings-sheet",
           "theme": "cyan",
           "kicker": "ENGINEERING HANDOFF // 8 FINDINGS SHEET",
@@ -804,7 +804,16 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 51.5,
+          "atSec": 44.4,
+          "target": "#btn-field-guide",
+          "theme": "lime",
+          "kicker": "COMPANION OPERATING MANUAL // /fg",
+          "title": "Nebius Solutions Architect Field Guide (/fg)",
+          "note": "10 SA modules, 8 field playbooks, 3 live GPU/vLLM labs & LGMS-LLM chat dock.",
+          "bubblePos": "top-left"
+        },
+        {
+          "atSec": 63.6,
           "target": "#topo-fullscreen-btn",
           "theme": "violet",
           "kicker": "TRY THIS #1 // 3D H200 & QUANTUM-2 IB UNIVERSE FULL-SCREEN",
@@ -813,7 +822,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 57.6,
+          "atSec": 69.7,
           "target": "#pii-sandbox",
           "theme": "red",
           "kicker": "TRY THIS #2 // DEMO PII POLICY ROUTER",
@@ -822,7 +831,7 @@
           "bubblePos": "top-right"
         },
         {
-          "atSec": 65.6,
+          "atSec": 77.4,
           "target": "#btn-sim-reboot-fin",
           "theme": "cyan",
           "kicker": "TRY THIS #3 // $100 FINOPS SLIDERS + REBOOT SIM",
@@ -831,7 +840,7 @@
           "bubblePos": "top-left"
         },
         {
-          "atSec": 69.6,
+          "atSec": 81.5,
           "target": "#thank-you",
           "theme": "lime",
           "kicker": "THANK YOU // CONNECT WITH FRED NIX",
@@ -840,7 +849,7 @@
           "bubblePos": "top-left"
         }
       ],
-      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. Before you go, check out the full presentation right here: click the Google Slides button I am pointing to for the architecture infographics, per-finding dev slides, live H200 benchmarks, and Day-2 roadmap. And right beside it is the 8 Findings Google Sheet, tracking every reproduction step and engineering patch spec for Nebius devs to review and merge, and I would be happy to send it straight over to the right folks at Nebius. After this tour wraps up, try three things yourself on the page: launch the 3D planet universe full-screen and flip the eight-GPU InfiniBand scale switch, drop a test patient record or API key into the demo privacy policy router to watch it route locally in two milliseconds, and drag the hundred-dollar FinOps sliders to simulate a host reboot. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
+      "text": "Finally, the part I care about most: closing the feedback loop back to Nebius Product. Being Customer Zero surfaced eight real, reproducible onboarding findings, from OpenTofu registry resolution and spot PricingPolicy locks to single-node GPU taint deadlocks and OS-to-CUDA coupling, with five quick wins ready right now. Before you go, check out the full presentation right here: click the Google Slides button I am pointing to for the architecture infographics, per-finding dev slides, live H200 benchmarks, and Day-2 roadmap. Right beside it is the 8 Findings Google Sheet, tracking every reproduction step and engineering patch spec for Nebius devs to review and merge. And next to that is the Nebius Solutions Architect Field Guide I built specifically for the Nebius SA team at slash F-G, packed with ten hands-on modules, eight field playbooks, and three interactive GPU sizing and two-x inference tuning labs. After this tour wraps up, try three things yourself on the page: launch the 3D planet universe full-screen and flip the eight-GPU InfiniBand scale switch, drop a test patient record or API key into the demo privacy policy router to watch it route locally in two milliseconds, and drag the hundred-dollar FinOps sliders to simulate a host reboot. See more of what I build at nixfred dot com, or reach me directly at fred nix at gmail dot com. Thanks for taking the Customer Zero walkthrough."
     }
   ]
 }

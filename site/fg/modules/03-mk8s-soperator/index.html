@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 03: MK8s & Soperator | Nebius SA Field Guide</title>
+  <meta name="description" content="Running Managed Service for Kubernetes (MK8s) with Cilium, NVIDIA GPU Operator, MIG/DRA multi-tenancy, and Nebius Soperator for Slurm-native ML teams.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/modules/03-mk8s-soperator/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link active" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Module 03</div>
+      <div class="fg-kicker">MODULE 03 // 10 MIN READ</div>
+      <h1>MK8s, GPU Operator & Soperator (Slurm-on-K8s)</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">Running Managed Service for Kubernetes (MK8s) with Cilium, NVIDIA GPU Operator, MIG/DRA multi-tenancy, and Nebius Soperator for Slurm-native ML teams.</p>
+      
+<p>Enterprise AI teams split cleanly into two camps: <strong>Platform/Inference teams</strong> who live in Kubernetes, and <strong>Research/Training teams</strong> who live in Slurm. Nebius's architectural superpower is using <strong>Managed Service for Kubernetes (MK8s)</strong> as the common cloud substrate and running <strong>Soperator</strong> (Nebius's open-source Slurm-on-Kubernetes operator) directly on top when Customers want Slurm.</p>
+
+<h2>1. MK8s Control Plane &amp; Node Group Anatomy</h2>
+<ul>
+  <li><strong>Managed Control Plane:</strong> Nebius manages etcd, API server, and upgrades (v1.36.6 verified in our live run) with Cilium eBPF CNI for high-performance pod networking and Layer-3/4/7 NetworkPolicies.</li>
+  <li><strong>Separation of System vs GPU Node Pools:</strong> Always deploy a small CPU-only system pool alongside GPU node groups in production. On a 1-node GPU PoC (see Finding F6), the automatic <code>nvidia.com/gpu:NoSchedule</code> taint will stall CoreDNS, Cilium operator, and metrics pods unless you explicitly tolerate the taint or add a CPU system node.</li>
+  <li><strong>OS + CUDA Coupling (Finding F8):</strong> Pin the exact validated Ubuntu + CUDA image preset (e.g., <code>ubuntu24.04</code> + <code>cuda13.0</code>) in OpenTofu so driver/kernel mismatches never surface mid-apply.</li>
+</ul>
+
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>hcl // modules/gpu-node-group/main.tf (verified pattern)</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>resource "nebius_mk8s_v1_node_group" "h200" {
+  parent_id = var.cluster_id
+  name      = "h200-sxm-pool"
+  fixed_node_count = var.node_count
+
+  template {
+    resources {
+      platform = "gpu-h200-sxm"
+      preset   = var.gpu_preset # "1gpu-16vcpu-200gb" or "8gpu-128vcpu-1600gb"
+    }
+    gpu_settings {
+      drivers_preset = "cuda13.0"
+    }
+    os = "ubuntu24.04"
+    network_interfaces {
+      subnet_id = var.subnet_id
+    }
+  }
+}</code></pre>
+</div>
+
+<h2>2. Soperator: Winning Slurm-Native ML Teams Without Bare-Metal Headaches</h2>
+<p>When a research lab or frontier model team says <em>"We use Slurm, not Kubernetes,"</em> Soperator is the killer answer:</p>
+<ul>
+  <li><strong>Real Slurm UX:</strong> Researchers keep their exact <code>sbatch</code>, <code>srun</code>, <code>squeue</code>, and PyTorch/Enroot/Pyxis workflows.</li>
+  <li><strong>Kubernetes Self-Healing Underneath:</strong> Automated GPU health checks (DCGM + NCCL sanity checks), automatic cordoning/draining of unhealthy nodes, and unified Prometheus/Grafana observability.</li>
+  <li><strong>Elastic Fleet Sharing:</strong> One MK8s substrate can run Slurm training via Soperator overnight and scale up vLLM inference pools during business hours, alongside Ray, SkyPilot, or Kueue.</li>
+</ul>
+
+<h2>3. Multi-Tenant GPU Sharing: MIG &amp; DRA</h2>
+<ul>
+  <li><strong>MIG (Multi-Instance GPU):</strong> Hardware-level SM and HBM3e partitioning on H200 (e.g., up to 7 isolated 1g.18gb slices or 2x 3g.71gb slices) when tenants need strict hardware fault and memory isolation.</li>
+  <li><strong>DRA (Dynamic Resource Allocation):</strong> Modern Kubernetes resource claims that let schedulers allocate exact GPU slices, NVLink topologies, and InfiniBand devices declaratively without brittle extended-resource hacks.</li>
+</ul>
+
+<div class="fg-callout cyan">
+  <div class="fg-callout-title">SA Verification Commands After MK8s Boot</div>
+  <p style="margin:0;">Run <code>kubectl get nodes -o custom-columns=NAME:.metadata.name,STATUS:.status.conditions[-1].type,GPU:.status.allocatable.nvidia\.com/gpu</code> and verify <code>nvidia-smi</code> inside a test pod before handing kubeconfig to the Customer.</p>
+</div>
+
+      <nav class="fg-pager" aria-label="Module pagination">
+        <a href="/fg/modules/02-architecture-silicon/"><div class="fg-pager-k">&larr; Previous Module</div><div class="fg-pager-t">02. Architecture & Silicon</div></a>
+        <a class="next" href="/fg/modules/04-inference-tuning/"><div class="fg-pager-k">Next Module &rarr;</div><div class="fg-pager-t">04. Inference Tuning (2x)</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 08: FinOps & TCO | Nebius SA Field Guide</title>
+  <meta name="description" content="Unit economics ($/1M tokens vs $/GPU-hr), 19x batch concurrency leverage, PricingPolicy spot caps (Finding F2), 4-layer cost guards, and cloud-side GPU TTL (Finding F3).">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/modules/08-finops-economics/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link active" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Module 08</div>
+      <div class="fg-kicker">MODULE 08 // 9 MIN READ</div>
+      <h1>FinOps, Preemptible Spot & TCO Economics</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">Unit economics ($/1M tokens vs $/GPU-hr), 19x batch concurrency leverage, PricingPolicy spot caps (Finding F2), 4-layer cost guards, and cloud-side GPU TTL (Finding F3).</p>
+      
+<p>CFOs do not buy GPUs; they buy <strong>unit economics per million output tokens</strong> and <strong>predictable downside protection</strong>. Treating a $100 prepaid PoC balance with the exact same guardrail discipline as a $100K enterprise GPU budget immediately sets a Nebius SA apart.</p>
+
+<h2>1. The Core Unit Economics Formula</h2>
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>math // GPU-Only Cost per 1M Output Tokens</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>Cost_per_1M_tokens = (Hourly_GPU_Rate / (Aggregate_Tokens_Per_Sec * 3600)) * 1,000,000
+
+# Live H200 SXM Proof ($5.40/hr GPU-only):
+# At c=1  (79.0 tok/s)    -> $18.99 / 1M output tokens
+# At c=32 (1,505.2 tok/s) -> $0.997 / 1M output tokens  (19x cheaper on the exact same GPU!)</code></pre>
+</div>
+
+<h2>2. Preemptible Spot + Max-Price Caps (and Finding F2)</h2>
+<ul>
+  <li><strong>Spot Economics:</strong> Nebius Preemptible VMs with <code>nebius_billing_v1_pricing_policy</code> let Customers cap max GPU spend (e.g., <code>$2.50/GPU-hr</code>) for batch inference, eval sweeps, and fault-tolerant checkpointed training.</li>
+  <li><strong>Finding F2 Gotcha:</strong> A <code>PricingPolicy</code> cannot be edited or deleted while active VMs reference it. Always create immutable versioned policy names in OpenTofu (<code>create_before_destroy = true</code>) so price-cap updates never deadlock a live cluster.</li>
+</ul>
+
+<h2>3. Four-Layer Pre-Apply Guardrails &amp; Finding F3</h2>
+<ol>
+  <li><strong>Mandatory <code>HOURS</code> + <code>BUDGET_USD</code> Preflight:</strong> Refuse <code>tofu apply</code> before touching the cloud if <code>hourly_rate * hours &gt; budget</code> (verified live: a $108 run against a $100 cap was refused cleanly).</li>
+  <li><strong>Anti-Bypass Lock:</strong> Block raw <code>TF_VAR_gpu_*</code> and <code>-var</code> overrides that could sneak past the cost estimator.</li>
+  <li><strong>Failure-Safe Auto-Destroy:</strong> Arm the teardown timer even if a partial apply fails halfway through with non-empty state.</li>
+  <li><strong>Cloud-Side TTL (Finding F3):</strong> Local workstation timers vanish if the engineer's laptop reboots. Production deployments must enforce auto-shutdown from a cloud-hosted controller (or native <code>max_lifetime_hours</code> on node groups).</li>
+</ol>
+
+      <nav class="fg-pager" aria-label="Module pagination">
+        <a href="/fg/modules/07-multitenant-security/"><div class="fg-pager-k">&larr; Previous Module</div><div class="fg-pager-t">07. Security & Governance</div></a>
+        <a class="next" href="/fg/modules/09-observability-ops/"><div class="fg-pager-k">Next Module &rarr;</div><div class="fg-pager-t">09. AI Ops & Observability</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

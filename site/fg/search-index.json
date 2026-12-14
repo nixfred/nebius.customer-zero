@@ -1,0 +1,156 @@
+[
+  {
+    "kind": "OVERVIEW",
+    "title": "Nebius Solutions Architect Field Guide Home",
+    "desc": "Overview, 5 Nebius SA operating traits, and full directory of 10 modules, 8 appendices, and 3 interactive labs.",
+    "tags": "home overview field guide nebius sa",
+    "url": "/fg/"
+  },
+  {
+    "kind": "INTERACTIVE LAB 01",
+    "title": "GPU VRAM, KV-Cache & Nebius Cluster Sizing Calculator",
+    "desc": "Size H200 SXM / 8x HGX nodes and $/1M token unit cost for 8B to 671B models.",
+    "tags": "lab calculator vram kv-cache h200 sizing",
+    "url": "/fg/labs/#lab-sizer"
+  },
+  {
+    "kind": "INTERACTIVE LAB 02",
+    "title": "350 -> 700+ tok/s Inference Bottleneck Diagnoser",
+    "desc": "Diagnose TTFT, TPOT, GPU util, and KV-cache thrashing and generate vLLM tuning flags.",
+    "tags": "lab diagnoser vllm sglang 350 700 tuning ttft tpot",
+    "url": "/fg/labs/#lab-diagnoser"
+  },
+  {
+    "kind": "INTERACTIVE LAB 03",
+    "title": "Token Factory vs Dedicated H200 Crossover Modeler",
+    "desc": "Find the exact monthly token breakeven between Token Factory, On-Demand H200, and Spot.",
+    "tags": "lab crossover token factory spot finops",
+    "url": "/fg/labs/#lab-crossover"
+  },
+  {
+    "kind": "MODULE 01",
+    "title": "The Nebius SA Craft & Proactive Optimization",
+    "desc": "How Nebius Solutions Architects operate: digging into Customer code, chasing 2x inference speedups, bridging accounts to Product, and staying humble in a fast-moving AI field.",
+    "tags": "solutions architect culture proactive optimization 350 700 tok/s hands-on customer obsessed cross-functional",
+    "url": "/fg/modules/01-sa-culture/"
+  },
+  {
+    "kind": "MODULE 02",
+    "title": "Nebius AI Cloud Architecture & NVIDIA Silicon",
+    "desc": "Regions, availability zones, NVIDIA H200 SXM vs 8x HGX vs B200/GB200, 141 GB HBM3e bandwidth, NVSwitch, and 400 Gb/s Quantum-2 InfiniBand fabric topology.",
+    "tags": "h200 sxm hgx b200 gb200 hbm3e infiniband quantum-2 nvlink nvswitch us-central1-a us-central1-b silicon",
+    "url": "/fg/modules/02-architecture-silicon/"
+  },
+  {
+    "kind": "MODULE 03",
+    "title": "MK8s, GPU Operator & Soperator (Slurm-on-K8s)",
+    "desc": "Running Managed Service for Kubernetes (MK8s) with Cilium, NVIDIA GPU Operator, MIG/DRA multi-tenancy, and Nebius Soperator for Slurm-native ML teams.",
+    "tags": "mk8s kubernetes soperator slurm cilium gpu operator mig dra taint ubuntu cuda opentofu",
+    "url": "/fg/modules/03-mk8s-soperator/"
+  },
+  {
+    "kind": "MODULE 04",
+    "title": "Blazing-Fast Inference Tuning: The 350 -> 700+ tok/s Playbook",
+    "desc": "The exact engineering playbook behind doubling Customer decode speeds: vLLM, SGLang, FP8/AWQ, KV-cache math, chunked prefill, prefix caching, speculative decoding, and disaggregated prefill-decode.",
+    "tags": "inference tuning vllm sglang tensorrt-llm fp8 awq kv-cache pagedattention speculative decoding prefix caching chunked prefill ttft tpot 350 700 1505",
+    "url": "/fg/modules/04-inference-tuning/"
+  },
+  {
+    "kind": "MODULE 05",
+    "title": "Nebius Token Factory & Open-Source Models",
+    "desc": "When to route traffic to serverless Nebius Token Factory vs dedicated MK8s H200s, open-weight model selection, fine-tuning + LoRA adapters, and crossover economics.",
+    "tags": "token factory serverless open source models qwen llama deepseek nemotron lora fine-tuning burst crossover f4",
+    "url": "/fg/modules/05-token-factory/"
+  },
+  {
+    "kind": "MODULE 06",
+    "title": "Storage & High-Throughput AI Data Pipelines",
+    "desc": "Nebius S3-compatible Object Storage, Shared Filesystems, checkpoint bandwidth, preventing GPU data-loader starvation, and verified SigV4 round-trip patterns.",
+    "tags": "storage s3 object storage shared filesystem lustre weka nvme checkpoints dataloader throughput sigv4",
+    "url": "/fg/modules/06-storage-data-pipelines/"
+  },
+  {
+    "kind": "MODULE 07",
+    "title": "Multi-Tenant Security & Regulated AI Patterns",
+    "desc": "Designing honest, CISO-ready multi-tenant AI architectures: Cilium network policy, LoRA isolation, local-first hybrid routing patterns for HIPAA / 42 CFR Part 2 / FSI, and blind-vault secret hygiene.",
+    "tags": "security multi-tenant cilium hipaa 42 cfr part 2 baa dlp infisical vault compliance regulated ai",
+    "url": "/fg/modules/07-multitenant-security/"
+  },
+  {
+    "kind": "MODULE 08",
+    "title": "FinOps, Preemptible Spot & TCO Economics",
+    "desc": "Unit economics ($/1M tokens vs $/GPU-hr), 19x batch concurrency leverage, PricingPolicy spot caps (Finding F2), 4-layer cost guards, and cloud-side GPU TTL (Finding F3).",
+    "tags": "finops tco economics spot preemptible pricingpolicy cost guard ttl budget cap $100 $0.997",
+    "url": "/fg/modules/08-finops-economics/"
+  },
+  {
+    "kind": "MODULE 09",
+    "title": "Production AI Ops, Observability & Troubleshooting",
+    "desc": "Why AI Ops is not Cloud Ops: scraping vLLM metrics, DCGM GPU telemetry, InfiniBand counters into Prometheus/Grafana, and diagnosing real latency and memory failures.",
+    "tags": "observability ai ops grafana prometheus loki tempo dcgm vllm metrics troubleshooting nccl kv-cache",
+    "url": "/fg/modules/09-observability-ops/"
+  },
+  {
+    "kind": "MODULE 10",
+    "title": "Customer Zero -> Product Feedback Loop (F1-F8)",
+    "desc": "How great Solutions Architects turn Day-1 onboarding friction into crisp, mergeable engineering PR specs and high-signal Product proposals, walked through live F1-F8 examples.",
+    "tags": "product feedback loop customer zero f1 f2 f3 f4 f5 f6 f7 f8 opentofu engineering handoff",
+    "url": "/fg/modules/10-product-feedback/"
+  },
+  {
+    "kind": "APPENDIX A",
+    "title": "Appendix A: Plain-English + Deep-Tech Nebius Glossary",
+    "desc": "Filterable reference translating every GPU, networking, inference, Kubernetes, and compliance acronym for both engineers and executive stakeholders.",
+    "tags": "glossary sxm hbm3e ttft tpot kv-cache pagedattention mig dra soperator token factory infiniband cuquantum cuda-q awq fp8 hipaa 42 cfr part 2 baa",
+    "url": "/fg/appendices/a-glossary/"
+  },
+  {
+    "kind": "APPENDIX B",
+    "title": "Appendix B: Honest Competitive Matrix",
+    "desc": "Credible, non-bashing SA positioning comparing Nebius against AWS, GCP, Azure, CoreWeave, and Lambda across silicon, networking, software, and SA engagement.",
+    "tags": "competitive matrix aws gcp azure coreweave lambda nebius positioning differentiation",
+    "url": "/fg/appendices/b-competitive-matrix/"
+  },
+  {
+    "kind": "APPENDIX C",
+    "title": "Appendix C: Enterprise SA Discovery Question Bank",
+    "desc": "Persona-mapped discovery questions for CTOs, ML Leads, Platform Engineers, CISOs, and CFOs with 'Listen For' signals and recommended Nebius architectures.",
+    "tags": "discovery questions cto ml platform ciso cfo persona qualification",
+    "url": "/fg/appendices/c-discovery-questions/"
+  },
+  {
+    "kind": "APPENDIX D",
+    "title": "Appendix D: Field Objection Handling Playbook",
+    "desc": "Credible, evidence-backed SA responses to the 8 toughest Customer objections without hype or hand-waving.",
+    "tags": "objection handling aws lock-in compliance slurm open source budget idle gpu",
+    "url": "/fg/appendices/d-objections/"
+  },
+  {
+    "kind": "APPENDIX E",
+    "title": "Appendix E: GPU, VRAM & KV-Cache Sizing Rules",
+    "desc": "Back-of-the-envelope formulas every Nebius SA uses on a whiteboard to size model weights, KV-cache memory, H200 node counts, and InfiniBand requirements.",
+    "tags": "sizing rules vram kv-cache hbm3e formula concurrency h200 141gb b200 whiteboard",
+    "url": "/fg/appendices/e-sizing-rules/"
+  },
+  {
+    "kind": "APPENDIX F",
+    "title": "Appendix F: Nebius CLI, OpenTofu & vLLM Cookbook",
+    "desc": "Copy-pasteable, field-verified commands for Nebius CLI, OpenTofu provider pinning, MK8s kubeconfig, vLLM benchmarking, DCGM/nvidia-smi, and S3 SigV4 checks.",
+    "tags": "cli opentofu cookbook commands nebius kubectl vllm nvidia-smi s3 sigv4 dcgm",
+    "url": "/fg/appendices/f-cli-opentofu/"
+  },
+  {
+    "kind": "APPENDIX G",
+    "title": "Appendix G: 5 Production Reference Architectures",
+    "desc": "Five field-ready Nebius reference architectures covering Regulated Hybrid AI, Multi-Tenant Inference-as-a-Service, Soperator Training, Serverless Burst, and NVIDIA cuQuantum.",
+    "tags": "reference architectures hybrid ai multi-tenant iaas soperator training token factory cuquantum cuda-q",
+    "url": "/fg/appendices/g-reference-architectures/"
+  },
+  {
+    "kind": "APPENDIX H",
+    "title": "Appendix H: 48-Hour Customer Zero PoC Playbook",
+    "desc": "Hour-by-hour execution checklist to take a prospective Customer from discovery call to live H200 benchmark readout, clean $0 teardown, and executive close in 48 hours.",
+    "tags": "poc playbook 48 hour checklist customer zero benchmark readout teardown",
+    "url": "/fg/appendices/h-poc-playbook/"
+  }
+]

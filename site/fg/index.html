@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview | Nebius SA Field Guide</title>
+  <meta name="description" content="Nebius Solutions Architect Field Guide by Fred Nix (@nixfred): 10 deep SA modules, 8 practical field appendices, and 3 interactive GPU sizing and 2x inference tuning labs.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/" class="active">Overview</a>
+        <a href="/fg/modules/01-sa-culture/">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-container">
+    <!-- CALM, CLEAR FRONT PAGE EXPLAINING WHAT THIS FIELD GUIDE IS -->
+    <section class="fg-welcome">
+      <div class="fg-kicker">NEBIUS AI CLOUD // SOLUTIONS ARCHITECT OPERATING MANUAL</div>
+      <h1 class="fg-h1">The <span class="accent">Nebius Solutions Architect</span> Field Guide</h1>
+      <p class="fg-lead">
+        A hands-on technical operating manual built for the Nebius Solutions Architect team and for my own daily work in the field. It translates real NVIDIA H200 SXM benchmarks, OpenTofu MK8s builds, vLLM 2x inference tuning, Soperator, Token Factory economics, and Day-1 Product Feedback into a clean, searchable playbook you can use before, during, and after Customer calls.
+      </p>
+      <div class="fg-welcome-meta">
+        <span class="fg-pill lime">10 Core SA Modules</span>
+        <span class="fg-pill cyan">8 Practical Field Appendices</span>
+        <span class="fg-pill violet">3 Interactive Sizing &amp; Tuning Labs</span>
+        <span class="fg-pill">Zero Fluff &bull; Backed by Live H200 Proofs</span>
+      </div>
+      <div class="fg-cta-row">
+        <a class="fg-btn fg-btn-primary" href="/fg/modules/01-sa-culture/">Start Module 01: SA Craft &rarr;</a>
+        <a class="fg-btn" href="/fg/labs/">Open Interactive SA Labs &rarr;</a>
+        <a class="fg-btn" href="/fg/appendices/a-glossary/">Browse Glossary &amp; Playbooks &rarr;</a>
+        <a class="fg-btn" href="/">Back to Customer Zero Portal</a>
+      </div>
+    </section>
+
+    <!-- 5 PILLARS FROM THE NEBIUS SA TEAM VIDEO -->
+    <section class="fg-section">
+      <div class="fg-sec-head">
+        <h2>Built Around How Nebius Solutions Architects Actually Work</h2>
+        <span>5 core traits from the Nebius SA team</span>
+      </div>
+      <div class="fg-ethos-list">
+        <div class="fg-ethos-item">
+          <div class="fg-ethos-num">01 // HANDS-ON</div>
+          <h3>Inside Customer Code</h3>
+          <p>Platform uptime is only the start. Dig directly into Customer vLLM configs, dataloaders, and IaC when bottlenecks hide in their stack.</p>
+        </div>
+        <div class="fg-ethos-item">
+          <div class="fg-ethos-num">02 // PROACTIVE 2x</div>
+          <h3>Double Decode Speed</h3>
+          <p>Do not wait for complaints. Profile happy Customers proactively and unlock 2x inference wins (350 tok/s to 700+ tok/s).</p>
+        </div>
+        <div class="fg-ethos-item">
+          <div class="fg-ethos-num">03 // PRODUCTION</div>
+          <h3>AI Growing Up</h3>
+          <p>Move past sandbox demos into real production SLAs: multi-tenant MK8s, FinOps guards, DCGM observability, and Soperator.</p>
+        </div>
+        <div class="fg-ethos-item">
+          <div class="fg-ethos-num">04 // BRIDGE</div>
+          <h3>Account to Product</h3>
+          <p>Pair deep Customer account context with minimal reproducible bug specs and mergeable PR proposals for Nebius Product.</p>
+        </div>
+        <div class="fg-ethos-item">
+          <div class="fg-ethos-num">05 // HUMBLE</div>
+          <h3>Always Learning</h3>
+          <p>Admit what you do not know yet in a field changing every week. Tinker deeply, pick a corner, and go as big as you want.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SA LABS -->
+    <section class="fg-section">
+      <div class="fg-sec-head">
+        <h2>Interactive SA Calculators &amp; Diagnosers</h2>
+        <span>Run live during Customer discovery &amp; tuning calls (100% in-browser)</span>
+      </div>
+      <div class="fg-dir-list">
+        <a class="fg-dir-row" href="/fg/labs/#lab-sizer">
+          <div class="fg-dir-code violet">LAB 01</div>
+          <div>
+            <div class="fg-dir-title">GPU VRAM, KV-Cache &amp; Nebius Cluster Sizing Calculator</div>
+            <div class="fg-dir-desc">Select model size (8B to 671B MoE), precision (BF16/FP8/AWQ), context length, and concurrency to size H200 SXM / 8x HGX nodes and $/1M token cost.</div>
+          </div>
+          <div class="fg-dir-arrow">Launch Lab &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/labs/#lab-diagnoser">
+          <div class="fg-dir-code violet">LAB 02</div>
+          <div>
+            <div class="fg-dir-title">350 &rarr; 700+ tok/s Inference Bottleneck Diagnoser</div>
+            <div class="fg-dir-desc">Input observed TTFT, TPOT, GPU SM util, VRAM %, and batch size to diagnose the exact bottleneck and generate tailored vLLM/SGLang launch flags.</div>
+          </div>
+          <div class="fg-dir-arrow">Launch Lab &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/labs/#lab-crossover">
+          <div class="fg-dir-code violet">LAB 03</div>
+          <div>
+            <div class="fg-dir-title">Token Factory vs Dedicated H200 Crossover Modeler</div>
+            <div class="fg-dir-desc">Model active duty cycle and monthly output tokens to pinpoint the exact crossover between $0-idle Token Factory, On-Demand H200, and Preemptible Spot.</div>
+          </div>
+          <div class="fg-dir-arrow">Launch Lab &rarr;</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 10 CORE MODULES -->
+    <section class="fg-section">
+      <div class="fg-sec-head">
+        <h2>Core Curriculum (10 Modules)</h2>
+        <span>Silicon to MK8s, 2x inference tuning, Token Factory, security, FinOps &amp; Product loop</span>
+      </div>
+      <div class="fg-dir-list">
+        <a class="fg-dir-row" href="/fg/modules/01-sa-culture/">
+          <div class="fg-dir-code">MOD 01</div>
+          <div>
+            <div class="fg-dir-title">The Nebius SA Craft & Proactive Optimization</div>
+            <div class="fg-dir-desc">How Nebius Solutions Architects operate: digging into Customer code, chasing 2x inference speedups, bridging accounts to Product, and staying humble in a fast-moving AI field.</div>
+          </div>
+          <div class="fg-dir-arrow">8 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/02-architecture-silicon/">
+          <div class="fg-dir-code">MOD 02</div>
+          <div>
+            <div class="fg-dir-title">Nebius AI Cloud Architecture & NVIDIA Silicon</div>
+            <div class="fg-dir-desc">Regions, availability zones, NVIDIA H200 SXM vs 8x HGX vs B200/GB200, 141 GB HBM3e bandwidth, NVSwitch, and 400 Gb/s Quantum-2 InfiniBand fabric topology.</div>
+          </div>
+          <div class="fg-dir-arrow">10 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/03-mk8s-soperator/">
+          <div class="fg-dir-code">MOD 03</div>
+          <div>
+            <div class="fg-dir-title">MK8s, GPU Operator & Soperator (Slurm-on-K8s)</div>
+            <div class="fg-dir-desc">Running Managed Service for Kubernetes (MK8s) with Cilium, NVIDIA GPU Operator, MIG/DRA multi-tenancy, and Nebius Soperator for Slurm-native ML teams.</div>
+          </div>
+          <div class="fg-dir-arrow">10 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/04-inference-tuning/">
+          <div class="fg-dir-code">MOD 04</div>
+          <div>
+            <div class="fg-dir-title">Blazing-Fast Inference Tuning: The 350 -> 700+ tok/s Playbook</div>
+            <div class="fg-dir-desc">The exact engineering playbook behind doubling Customer decode speeds: vLLM, SGLang, FP8/AWQ, KV-cache math, chunked prefill, prefix caching, speculative decoding, and disaggregated prefill-decode.</div>
+          </div>
+          <div class="fg-dir-arrow">12 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/05-token-factory/">
+          <div class="fg-dir-code">MOD 05</div>
+          <div>
+            <div class="fg-dir-title">Nebius Token Factory & Open-Source Models</div>
+            <div class="fg-dir-desc">When to route traffic to serverless Nebius Token Factory vs dedicated MK8s H200s, open-weight model selection, fine-tuning + LoRA adapters, and crossover economics.</div>
+          </div>
+          <div class="fg-dir-arrow">8 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/06-storage-data-pipelines/">
+          <div class="fg-dir-code">MOD 06</div>
+          <div>
+            <div class="fg-dir-title">Storage & High-Throughput AI Data Pipelines</div>
+            <div class="fg-dir-desc">Nebius S3-compatible Object Storage, Shared Filesystems, checkpoint bandwidth, preventing GPU data-loader starvation, and verified SigV4 round-trip patterns.</div>
+          </div>
+          <div class="fg-dir-arrow">8 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/07-multitenant-security/">
+          <div class="fg-dir-code">MOD 07</div>
+          <div>
+            <div class="fg-dir-title">Multi-Tenant Security & Regulated AI Patterns</div>
+            <div class="fg-dir-desc">Designing honest, CISO-ready multi-tenant AI architectures: Cilium network policy, LoRA isolation, local-first hybrid routing patterns for HIPAA / 42 CFR Part 2 / FSI, and blind-vault secret hygiene.</div>
+          </div>
+          <div class="fg-dir-arrow">9 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/08-finops-economics/">
+          <div class="fg-dir-code">MOD 08</div>
+          <div>
+            <div class="fg-dir-title">FinOps, Preemptible Spot & TCO Economics</div>
+            <div class="fg-dir-desc">Unit economics ($/1M tokens vs $/GPU-hr), 19x batch concurrency leverage, PricingPolicy spot caps (Finding F2), 4-layer cost guards, and cloud-side GPU TTL (Finding F3).</div>
+          </div>
+          <div class="fg-dir-arrow">9 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/09-observability-ops/">
+          <div class="fg-dir-code">MOD 09</div>
+          <div>
+            <div class="fg-dir-title">Production AI Ops, Observability & Troubleshooting</div>
+            <div class="fg-dir-desc">Why AI Ops is not Cloud Ops: scraping vLLM metrics, DCGM GPU telemetry, InfiniBand counters into Prometheus/Grafana, and diagnosing real latency and memory failures.</div>
+          </div>
+          <div class="fg-dir-arrow">9 min read &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/modules/10-product-feedback/">
+          <div class="fg-dir-code">MOD 10</div>
+          <div>
+            <div class="fg-dir-title">Customer Zero -> Product Feedback Loop (F1-F8)</div>
+            <div class="fg-dir-desc">How great Solutions Architects turn Day-1 onboarding friction into crisp, mergeable engineering PR specs and high-signal Product proposals, walked through live F1-F8 examples.</div>
+          </div>
+          <div class="fg-dir-arrow">8 min read &rarr;</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 8 FIELD APPENDICES -->
+    <section class="fg-section">
+      <div class="fg-sec-head">
+        <h2>Field Appendices &amp; Call Playbooks (A-H)</h2>
+        <span>Fast references for live Customer meetings, whiteboards, and 48-hour PoCs</span>
+      </div>
+      <div class="fg-two-col">
+        <a class="fg-dir-row" href="/fg/appendices/a-glossary/">
+          <div class="fg-dir-code cyan">APP A</div>
+          <div>
+            <div class="fg-dir-title">Plain-English + Deep-Tech Nebius Glossary</div>
+            <div class="fg-dir-desc">Filterable reference translating every GPU, networking, inference, Kubernetes, and compliance acronym for both engineers and executive stakeholders.</div>
+          </div>
+          <div class="fg-dir-arrow">Open &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/appendices/b-competitive-matrix/">
+          <div class="fg-dir-code cyan">APP B</div>
+          <div>
+            <div class="fg-dir-title">Honest Competitive Matrix</div>
+            <div class="fg-dir-desc">Credible, non-bashing SA positioning comparing Nebius against AWS, GCP, Azure, CoreWeave, and Lambda across silicon, networking, software, and SA engagement.</div>
+          </div>
+          <div class="fg-dir-arrow">Open &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/appendices/c-discovery-questions/">
+          <div class="fg-dir-code cyan">APP C</div>
+          <div>
+            <div class="fg-dir-title">Enterprise SA Discovery Question Bank</div>
+            <div class="fg-dir-desc">Persona-mapped discovery questions for CTOs, ML Leads, Platform Engineers, CISOs, and CFOs with 'Listen For' signals and recommended Nebius architectures.</div>
+          </div>
+          <div class="fg-dir-arrow">Open &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/appendices/d-objections/">
+          <div class="fg-dir-code cyan">APP D</div>
+          <div>
+            <div class="fg-dir-title">Field Objection Handling Playbook</div>
+            <div class="fg-dir-desc">Credible, evidence-backed SA responses to the 8 toughest Customer objections without hype or hand-waving.</div>
+          </div>
+          <div class="fg-dir-arrow">Open &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/appendices/e-sizing-rules/">
+          <div class="fg-dir-code cyan">APP E</div>
+          <div>
+            <div class="fg-dir-title">GPU, VRAM & KV-Cache Sizing Rules</div>
+            <div class="fg-dir-desc">Back-of-the-envelope formulas every Nebius SA uses on a whiteboard to size model weights, KV-cache memory, H200 node counts, and InfiniBand requirements.</div>
+          </div>
+          <div class="fg-dir-arrow">Open &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/appendices/f-cli-opentofu/">
+          <div class="fg-dir-code cyan">APP F</div>
+          <div>
+            <div class="fg-dir-title">Nebius CLI, OpenTofu & vLLM Cookbook</div>
+            <div class="fg-dir-desc">Copy-pasteable, field-verified commands for Nebius CLI, OpenTofu provider pinning, MK8s kubeconfig, vLLM benchmarking, DCGM/nvidia-smi, and S3 SigV4 checks.</div>
+          </div>
+          <div class="fg-dir-arrow">Open &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/appendices/g-reference-architectures/">
+          <div class="fg-dir-code cyan">APP G</div>
+          <div>
+            <div class="fg-dir-title">5 Production Reference Architectures</div>
+            <div class="fg-dir-desc">Five field-ready Nebius reference architectures covering Regulated Hybrid AI, Multi-Tenant Inference-as-a-Service, Soperator Training, Serverless Burst, and NVIDIA cuQuantum.</div>
+          </div>
+          <div class="fg-dir-arrow">Open &rarr;</div>
+        </a>
+        <a class="fg-dir-row" href="/fg/appendices/h-poc-playbook/">
+          <div class="fg-dir-code cyan">APP H</div>
+          <div>
+            <div class="fg-dir-title">48-Hour Customer Zero PoC Playbook</div>
+            <div class="fg-dir-desc">Hour-by-hour execution checklist to take a prospective Customer from discovery call to live H200 benchmark readout, clean $0 teardown, and executive close in 48 hours.</div>
+          </div>
+          <div class="fg-dir-arrow">Open &rarr;</div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

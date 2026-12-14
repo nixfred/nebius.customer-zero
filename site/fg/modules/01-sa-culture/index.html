@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 01: SA Culture & Craft | Nebius SA Field Guide</title>
+  <meta name="description" content="How Nebius Solutions Architects operate: digging into Customer code, chasing 2x inference speedups, bridging accounts to Product, and staying humble in a fast-moving AI field.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/modules/01-sa-culture/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link active" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Module 01</div>
+      <div class="fg-kicker">MODULE 01 // 8 MIN READ</div>
+      <h1>The Nebius SA Craft & Proactive Optimization</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">How Nebius Solutions Architects operate: digging into Customer code, chasing 2x inference speedups, bridging accounts to Product, and staying humble in a fast-moving AI field.</p>
+      
+<p>In Nebius's own words from the Solutions Architect team (<em>"What does a Solutions Architect do at Nebius?"</em>), the line between a generic cloud pre-sales role and a Nebius Solutions Architect is sharp: <strong>Nebius SAs do not stop when the cluster is green.</strong> Platform uptime is table stakes. The job is finished only when the Customer's actual AI workload is running fast, reliably, and economically in production.</p>
+
+<div class="fg-callout lime">
+  <div class="fg-callout-title">Core Principle from the Nebius SA Team</div>
+  <p style="margin:0;">"At Nebius, we don't only care that our platform is working perfectly. We need to make sure that the Customer is solving their problem. And if an inefficiency is rooted inside their workloads or how their code is running on top of the platform, we are first to proactively come and help them solve this problem."</p>
+</div>
+
+<h2>1. The Five Operating Traits of a Nebius SA</h2>
+<div class="fg-table-wrap">
+<table class="fg-table">
+  <thead><tr><th>Trait</th><th>What Generic Cloud SAs Do</th><th>How Nebius SAs Operate</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Hands-On Depth</strong></td><td>Hand off slide decks and open support tickets.</td><td>Jump into Customer vLLM flags, PyTorch dataloaders, OpenTofu modules, and NCCL profiles directly.</td></tr>
+    <tr><td><strong>Proactive Optimization</strong></td><td>Wait for a Customer to complain about latency.</td><td>Audit already-happy Customers and find 2x decode wins (e.g., 350 tok/s -> 700+ tok/s).</td></tr>
+    <tr><td><strong>Cross-Functional Bridge</strong></td><td>Relay vague feature requests to Product.</td><td>Pair account context with minimal reproducible bug specs, workarounds, and concrete PR/API proposals.</td></tr>
+    <tr><td><strong>Production Maturity</strong></td><td>Build toy notebooks that stall in security or FinOps review.</td><td>Ship SLAs, multi-tenant isolation, Prometheus/Grafana observability, and hard GPU spend guardrails from Day 1.</td></tr>
+    <tr><td><strong>Humble Velocity</strong></td><td>Pretend to know everything; resist unfamiliar stacks.</td><td>Admit what you do not know yet, learn in public, tinker relentlessly, and pick a deep corner to own.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>2. The Proactive 2x Mindset: Why Happy Customers Still Need You</h2>
+<p>One of the most revealing stories from the Nebius SA team is taking a Customer who was <em>already happy</em> with their service and doubling their decode speed from <strong>350 tok/s to over 700 tok/s</strong>. Every successive optimization in GPU inference gets harder than the last, which is exactly why proactive SA engineering creates massive Customer loyalty and expands GPU footprint:</p>
+<ul>
+  <li><strong>Half the GPU cost per token</strong> lets the Customer unlock new internal use cases (agents, RAG, multi-turn copilots) that previously failed ROI review.</li>
+  <li><strong>Faster decode (TPOT) and time-to-first-token (TTFT)</strong> directly improve end-user retention in Customer-facing AI products.</li>
+  <li><strong>Trust compounds:</strong> When an SA shows up unprompted with a profiled flamegraph and a 2x patch, Nebius stops looking like a GPU landlord and becomes the Customer's AI engineering partner.</li>
+</ul>
+
+<h2>3. Weekly Operating Rhythm of an Enterprise AI SA</h2>
+<ol>
+  <li><strong>Discovery &amp; Architecture Framing:</strong> Translate vague "we want AI" goals into concrete token volumes, latency budgets (TTFT/TPOT), privacy boundaries, and 3-tier economics.</li>
+  <li><strong>48-Hour Customer Zero Proof:</strong> Stand up a real, budget-capped OpenTofu + MK8s + vLLM environment on live silicon instead of arguing over hypotheticals.</li>
+  <li><strong>Workload Profiling &amp; Tuning:</strong> Inspect GPU SM utilization, HBM3e bandwidth, KV-cache pressure, and data-loader stalls inside the Customer's actual container.</li>
+  <li><strong>Closing the Loop to Product:</strong> Document every Day-1 friction point (registry gaps, taint behavior, billing locks, OS/CUDA coupling) so Product eliminates the friction for the next 100 Customers.</li>
+</ol>
+
+<div class="fg-callout cyan">
+  <div class="fg-callout-title">Field Check for Your Next Customer Call</div>
+  <p style="margin:0;">Never ask only "Are your GPUs online?" Ask: <em>"What is your current P95 TTFT, decode tok/s, and GPU utilization at peak concurrency, and can we profile one container together for 30 minutes?"</em></p>
+</div>
+
+      <nav class="fg-pager" aria-label="Module pagination">
+        <a href="/fg/"><div class="fg-pager-k">&larr; Field Guide Home</div><div class="fg-pager-t">Overview &amp; Directory</div></a>
+        <a class="next" href="/fg/modules/02-architecture-silicon/"><div class="fg-pager-k">Next Module &rarr;</div><div class="fg-pager-t">02. Architecture & Silicon</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

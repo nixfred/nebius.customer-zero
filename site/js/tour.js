@@ -417,7 +417,7 @@
       state.audio.pause();
       state.audio.onended = null;
     }
-    const audio = new Audio(`${ch.audio}?v=20261213-78`);
+    const audio = new Audio(`${ch.audio}?v=20261214-1`);
     audio.preload = 'auto';
     audio.onended = () => {
       if (!state.active || state.pausedByUser) return;
@@ -456,6 +456,7 @@
           <div class="ft-modal-actions" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
             <a class="ft-btn" href="https://docs.google.com/presentation/d/1daNcwxuPh1UmN8UwgKjiLuijY-aBkepfqLxaO39V-og/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">Google Slides (v2.2)</a>
             <a class="ft-btn" href="https://docs.google.com/spreadsheets/d/1eTj9jzIPm7sbjkqJwLuT9fexKyJF-WnCitjo4sHHZiU/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">8-Findings Sheet</a>
+            <a class="ft-btn" href="/fg/" style="text-decoration:none; border-color:rgba(163,230,53,0.6); color:#a3e635;">SA Field Guide (/fg)</a>
             <button type="button" class="ft-btn" id="ft-pt-close">Explore Free (ESC)</button>
           </div>
         </div>
@@ -599,7 +600,7 @@
   async function startTour() {
     ensureOverlay();
     if (!state.chapters.length) {
-      const res = await fetch('tour/chapters.json?v=20261213-78');
+      const res = await fetch('tour/chapters.json?v=20261214-1');
       const data = await res.json();
       state.chapters = data.chapters || [];
     }

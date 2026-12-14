@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appendix D: Field Objection Handling Playbook | Nebius SA Field Guide</title>
+  <meta name="description" content="Credible, evidence-backed SA responses to the 8 toughest Customer objections without hype or hand-waving.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/appendices/d-objections/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/" class="active">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link active" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Appendix D</div>
+      <div class="fg-kicker" style="color:var(--cyan);">FIELD APPENDIX D</div>
+      <h1>Appendix D: Field Objection Handling Playbook</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">Credible, evidence-backed SA responses to the 8 toughest Customer objections without hype or hand-waving.</p>
+      
+<p>Every objection below is real and comes up in enterprise AI evaluations. Answer with architecture and verifiable numbers, never sales fluff.</p>
+
+<h2>1. "We already have an enterprise commit with AWS / Azure / GCP."</h2>
+<p><strong>Response:</strong> Keep your core apps and data warehouse right where they are. Most Customers use Nebius specifically as their <strong>dedicated AI GPU and inference engine</strong> because on-demand H200/B200 availability, non-blocking 400G Quantum-2 IB, and $0.997/1M burst unit economics deliver 40-70% lower AI compute cost than hyperscaler GPU instances, while our SAs actively tune your workloads.</p>
+
+<h2>2. "Our Legal and CISO teams won't let patient or financial data hit a new cloud."</h2>
+<p><strong>Response:</strong> Do not start with regulated raw data on Day 1. Use a <strong>3-Tier Hybrid architecture</strong>: keep sensitive prompts routed locally on Tier 0 while moving de-identified, synthetic, or public workloads to Nebius H200s immediately. In parallel, pair the gateway pattern with your audited DLP and formal BAA/security review before expanding scope.</p>
+
+<h2>3. "We use Slurm everywhere. Our researchers refuse to learn Kubernetes."</h2>
+<p><strong>Response:</strong> They do not have to. Nebius <strong>Soperator</strong> runs genuine Slurm on top of Managed Kubernetes. Researchers keep their exact <code>sbatch</code> and <code>srun</code> scripts while Platform gets automated GPU health checks, self-healing node replacement, and unified Grafana observability.</p>
+
+<h2>4. "What stops an engineer from leaving an 8x H200 cluster running all weekend?"</h2>
+<p><strong>Response:</strong> Four-layer FinOps guardrails from Day 1: mandatory runtime windows and budget caps enforced before OpenTofu ever applies, anti-bypass variable locks, failure-safe teardown timers, and cloud-hosted TTL controllers in production so even a laptop reboot cannot leave a GPU stranded.</p>
+
+<h2>5. "Open-source models aren't as smart as frontier closed APIs."</h2>
+<p><strong>Response:</strong> For broad general chat, keep a frontier API in your router. For narrow, high-volume enterprise workflows (coding, triage, classification, extraction, RAG synthesis), a domain fine-tuned 14B-70B open-weight model (Qwen, Llama, Nemotron) matches or beats frontier quality at <strong>1/10th to 1/15th the unit cost</strong> with full IP ownership.</p>
+
+<h2>6. "Our traffic is super spiky; dedicated GPUs will sit idle 18 hours a day."</h2>
+<p><strong>Response:</strong> That is literally why <strong>Nebius Token Factory</strong> exists. Run spiky, low-duty-cycle, and off-hours workloads on Token Factory at <strong>$0 idle</strong>, and graduate only your steady baseline traffic onto dedicated MK8s H200s once concurrency crosses the breakeven point (model it live in <a href="/fg/labs/#lab-crossover">Lab 3</a>).</p>
+
+      <nav class="fg-pager" aria-label="Appendix pagination">
+        <a href="/fg/appendices/c-discovery-questions/"><div class="fg-pager-k">&larr; Previous Appendix</div><div class="fg-pager-t">C. Discovery Questions</div></a>
+        <a class="next" href="/fg/appendices/e-sizing-rules/"><div class="fg-pager-k">Next Appendix &rarr;</div><div class="fg-pager-t">E. Sizing Rules</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

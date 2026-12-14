@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 04: Inference Tuning (2x) | Nebius SA Field Guide</title>
+  <meta name="description" content="The exact engineering playbook behind doubling Customer decode speeds: vLLM, SGLang, FP8/AWQ, KV-cache math, chunked prefill, prefix caching, speculative decoding, and disaggregated prefill-decode.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/modules/04-inference-tuning/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link active" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Module 04</div>
+      <div class="fg-kicker">MODULE 04 // 12 MIN READ</div>
+      <h1>Blazing-Fast Inference Tuning: The 350 -> 700+ tok/s Playbook</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">The exact engineering playbook behind doubling Customer decode speeds: vLLM, SGLang, FP8/AWQ, KV-cache math, chunked prefill, prefix caching, speculative decoding, and disaggregated prefill-decode.</p>
+      
+<p>This is the signature module of a Nebius Solutions Architect. In the Dec 10 SA video, the team shared how they took an already-happy Customer from <strong>350 tok/s to 700+ tok/s</strong> decode speed. Doubling inference throughput on the same GPU silicon is not magic; it is disciplined bottleneck diagnosis across memory bandwidth, KV-cache utilization, batching, and kernel efficiency.</p>
+
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="10" width="808" height="170" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
+    <rect x="24" y="48" width="150" height="86" rx="10" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="99" y="76" text-anchor="middle" fill="#38bdf8" font-weight="700">BASELINE vLLM</text>
+    <text x="99" y="96" text-anchor="middle" font-size="10">FP16 / Default Batch</text>
+    <text x="99" y="114" text-anchor="middle" fill="#ffb347" font-weight="700">~350 tok/s</text>
+
+    <path d="M178 91 L212 91" stroke="#a3e635" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="216" y="34" width="176" height="114" rx="10" fill="#0f1b33" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="304" y="58" text-anchor="middle" fill="#a3e635" font-weight="700">STEP 1: WEIGHTS + KV</text>
+    <text x="304" y="78" text-anchor="middle" font-size="10">FP8 / AWQ Quantization</text>
+    <text x="304" y="96" text-anchor="middle" font-size="10">Prefix Caching + FP8 KV</text>
+    <text x="304" y="114" text-anchor="middle" font-size="10">Chunked Prefill Enabled</text>
+    <text x="304" y="134" text-anchor="middle" fill="#5ef2c0" font-weight="700">+1.4x to 1.7x</text>
+
+    <path d="M396 91 L430 91" stroke="#a3e635" stroke-width="2"/>
+    <rect x="434" y="34" width="176" height="114" rx="10" fill="#0f1b33" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="522" y="58" text-anchor="middle" fill="#c084fc" font-weight="700">STEP 2: KERNELS + SPEC</text>
+    <text x="522" y="78" text-anchor="middle" font-size="10">FlashInfer / CUDA Graphs</text>
+    <text x="522" y="96" text-anchor="middle" font-size="10">Speculative Decoding</text>
+    <text x="522" y="114" text-anchor="middle" font-size="10">NVLink TP / Disagg Prefill</text>
+    <text x="522" y="134" text-anchor="middle" fill="#5ef2c0" font-weight="700">2x+ Decode Speed</text>
+
+    <path d="M614 91 L648 91" stroke="#a3e635" stroke-width="2"/>
+    <rect x="652" y="48" width="144" height="86" rx="10" fill="#0e2214" stroke="#a3e635" stroke-width="1.8"/>
+    <text x="724" y="74" text-anchor="middle" fill="#a3e635" font-weight="700">TUNED H200</text>
+    <text x="724" y="94" text-anchor="middle" font-size="10">700+ tok/s decode</text>
+    <text x="724" y="114" text-anchor="middle" fill="#a3e635" font-weight="700">1,505 tok/s c=32</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">Systematic 2x+ inference acceleration pipeline on NVIDIA H200 SXM (141 GB HBM3e @ 4.8 TB/s).</div>
+</div>
+
+<h2>1. Know the Two Regimes: Prefill (Compute-Bound) vs Decode (Bandwidth-Bound)</h2>
+<ul>
+  <li><strong>Prefill (TTFT - Time to First Token):</strong> Processes all prompt tokens in parallel via large matrix multiplications. Bottlenecked by Tensor Core FLOPS. Long RAG prompts (16k-64k tokens) can stall decode for every other user in the batch unless <strong>chunked prefill</strong> is enabled.</li>
+  <li><strong>Decode (TPOT - Time Per Output Token):</strong> Generates 1 token per forward pass per active sequence. Bottlenecked by <strong>HBM3e memory bandwidth (4.8 TB/s on H200)</strong>. Batching multiple concurrent requests amortizes weight reads across users, unlocking massive aggregate throughput.</li>
+</ul>
+
+<h2>2. Our Live H200 SXM Benchmark Proof (Qwen2.5-32B-AWQ on vLLM)</h2>
+<div class="fg-table-wrap">
+<table class="fg-table">
+  <thead><tr><th>Concurrency</th><th>Aggregate Throughput</th><th>GPU Power</th><th>GPU-Only Cost ($5.40/hr)</th><th>Takeaway</th></tr></thead>
+  <tbody>
+    <tr><td><code>c=1</code></td><td>79.0 tok/s</td><td>489W</td><td>$18.99 / 1M out</td><td>Single user barely scratches H200 compute; bandwidth-limited.</td></tr>
+    <tr><td><code>c=8</code></td><td>540+ tok/s</td><td>~530W</td><td>~$2.78 / 1M out</td><td>Continuous batching amortizes weight reads 7x.</td></tr>
+    <tr><td><code>c=32</code></td><td><strong>1,505.2 tok/s</strong></td><td><strong>587W</strong></td><td><strong>$0.997 / 1M out</strong></td><td><strong>19x throughput jump for only +98W power draw.</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>3. The 7 Highest-Leverage Tuning Knobs (In Order)</h2>
+<ol>
+  <li><strong>FP8 / AWQ Weight Quantization:</strong> Dropping a 32B-70B model from BF16 (2 bytes/param) to FP8 (1 byte/param) or AWQ INT4 (0.5 bytes/param) cuts HBM weight-read traffic 2x-4x immediately, boosting both decode speed and free KV-cache headroom. H200 has native FP8 Tensor Cores with negligible accuracy loss.</li>
+  <li><strong>FP8 KV-Cache (<code>--kv-cache-dtype fp8</code>):</strong> Doubles the number of concurrent long-context sessions that fit in 141 GB HBM3e before preemption/eviction kicks in.</li>
+  <li><strong>Automatic Prefix Caching (<code>--enable-prefix-caching</code>):</strong> For system prompts, agent loops, and RAG templates, reusing cached KV blocks slashes TTFT by 50-80% and eliminates redundant prefill compute.</li>
+  <li><strong>Chunked Prefill (<code>--enable-chunked-prefill</code>):</strong> Breaks long prompts into bounded chunks interleaved with decode steps so one 32k-token prompt never freezes TPOT for 30 other users.</li>
+  <li><strong>CUDA Graphs + FlashInfer Backend:</strong> Eliminates Python/CPU launch overhead on small-batch decode steps (critical when chasing 500-700+ tok/s per stream).</li>
+  <li><strong>Speculative Decoding (Eagle / Draft Model / N-gram):</strong> Uses a tiny draft head to propose 3-5 tokens and verifies them in a single H200 forward pass. Ideal for code generation and structured JSON where acceptance rates exceed 70%, delivering 1.6x-2.3x single-stream decode speedups.</li>
+  <li><strong>Disaggregated Prefill &amp; Decode (Multi-Node / Multi-GPU):</strong> Separates prefill-heavy GPUs from decode-heavy GPUs over NVLink or 400G InfiniBand so TTFT and TPOT SLAs never fight each other.</li>
+</ol>
+
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>bash // Production H200 SXM vLLM Launch Profile</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code>vllm serve Qwen/Qwen2.5-32B-Instruct-AWQ   --dtype auto   --quantization awq_marlin   --kv-cache-dtype fp8   --gpu-memory-utilization 0.92   --max-model-len 32768   --enable-prefix-caching   --enable-chunked-prefill   --max-num-batched-tokens 8192   --max-num-seqs 128   --port 8000</code></pre>
+</div>
+
+<div class="fg-callout lime">
+  <div class="fg-callout-title">Try It Live in Lab 2</div>
+  <p style="margin:0;">Open the <a href="/fg/labs/#lab-diagnoser">350 -> 700+ tok/s Bottleneck Diagnoser</a> to plug in a Customer's observed TTFT, TPOT, GPU util, and VRAM % and get tailored vLLM/SGLang tuning flags instantly.</p>
+</div>
+
+      <nav class="fg-pager" aria-label="Module pagination">
+        <a href="/fg/modules/03-mk8s-soperator/"><div class="fg-pager-k">&larr; Previous Module</div><div class="fg-pager-t">03. MK8s & Soperator</div></a>
+        <a class="next" href="/fg/modules/05-token-factory/"><div class="fg-pager-k">Next Module &rarr;</div><div class="fg-pager-t">05. Token Factory</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

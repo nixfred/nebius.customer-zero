@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 06: Storage & Data | Nebius SA Field Guide</title>
+  <meta name="description" content="Nebius S3-compatible Object Storage, Shared Filesystems, checkpoint bandwidth, preventing GPU data-loader starvation, and verified SigV4 round-trip patterns.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/modules/06-storage-data-pipelines/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link active" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Module 06</div>
+      <div class="fg-kicker">MODULE 06 // 8 MIN READ</div>
+      <h1>Storage & High-Throughput AI Data Pipelines</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">Nebius S3-compatible Object Storage, Shared Filesystems, checkpoint bandwidth, preventing GPU data-loader starvation, and verified SigV4 round-trip patterns.</p>
+      
+<p>A $43/hr 8x H200 HGX node sitting at 18% GPU utilization because its Python dataloader is waiting on storage I/O is the fastest way to burn a Customer's AI budget. Storage architecture is where hands-on SAs quietly save Customers hundreds of thousands of dollars.</p>
+
+<h2>1. Choosing the Right Nebius Storage Tier</h2>
+<div class="fg-table-wrap">
+<table class="fg-table">
+  <thead><tr><th>Storage Layer</th><th>Best Used For</th><th>SA Design Rule</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Local NVMe Scratch</strong></td><td>Model weights cache, active training shards, fast temp scratch.</td><td>Pre-warm weights from S3 into local NVMe via initContainer so vLLM cold-start drops from minutes to seconds.</td></tr>
+    <tr><td><strong>Nebius Shared Filesystem</strong></td><td>Multi-node POSIX checkpoints, shared datasets, Soperator home dirs.</td><td>Size throughput tier to match aggregate checkpoint burst (write 70B+ checkpoints asynchronously so training never stalls).</td></tr>
+    <tr><td><strong>Nebius Object Storage (S3)</strong></td><td>Durable datasets, raw telemetry artifacts, model registry, audit logs.</td><td>Always set explicit bucket quota caps (e.g., 500 GiB in PoCs) and verify SigV4 SHA-256 round-trips.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>2. Eliminating GPU Starvation in Customer Workloads</h2>
+<ul>
+  <li><strong>Symptom:</strong> Sawtooth GPU utilization (95% -> 0% -> 95%) in Grafana/DCGM every few seconds.</li>
+  <li><strong>Root Cause:</strong> Synchronous checkpoint writes, unsharded tiny files (millions of 5 KB JPEGs over POSIX), or under-provisioned PyTorch <code>num_workers</code> / <code>prefetch_factor</code>.</li>
+  <li><strong>Fix:</strong> Pack small files into WebDataset/Parquet shards in Nebius S3, stream with async prefetch, pin host memory (<code>pin_memory=True</code>), and offload checkpoints to a background thread.</li>
+</ul>
+
+<div class="fg-code-wrap">
+  <div class="fg-code-head"><span>bash // Verified Nebius S3 Endpoint &amp; SigV4 Round-Trip Check (Finding F5)</span><button class="fg-copy-btn" type="button">Copy</button></div>
+  <pre><code># Always include https:// scheme explicitly (Finding F5)
+export AWS_ENDPOINT_URL="https://storage.us-central1.nebius.cloud"
+aws s3 cp telemetry.json s3://nixnet-customer-zero-2026/proofs/telemetry.json
+aws s3 cp s3://nixnet-customer-zero-2026/proofs/telemetry.json /tmp/roundtrip.json
+sha256sum telemetry.json /tmp/roundtrip.json
+aws s3 rm s3://nixnet-customer-zero-2026/proofs/telemetry.json</code></pre>
+</div>
+
+      <nav class="fg-pager" aria-label="Module pagination">
+        <a href="/fg/modules/05-token-factory/"><div class="fg-pager-k">&larr; Previous Module</div><div class="fg-pager-t">05. Token Factory</div></a>
+        <a class="next" href="/fg/modules/07-multitenant-security/"><div class="fg-pager-k">Next Module &rarr;</div><div class="fg-pager-t">07. Security & Governance</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

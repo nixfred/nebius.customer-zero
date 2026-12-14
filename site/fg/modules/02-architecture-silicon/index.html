@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 02: Architecture & Silicon | Nebius SA Field Guide</title>
+  <meta name="description" content="Regions, availability zones, NVIDIA H200 SXM vs 8x HGX vs B200/GB200, 141 GB HBM3e bandwidth, NVSwitch, and 400 Gb/s Quantum-2 InfiniBand fabric topology.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/modules/02-architecture-silicon/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/" class="active">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link active" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Module 02</div>
+      <div class="fg-kicker">MODULE 02 // 10 MIN READ</div>
+      <h1>Nebius AI Cloud Architecture & NVIDIA Silicon</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">Regions, availability zones, NVIDIA H200 SXM vs 8x HGX vs B200/GB200, 141 GB HBM3e bandwidth, NVSwitch, and 400 Gb/s Quantum-2 InfiniBand fabric topology.</p>
+      
+<p>Nebius AI Cloud is engineered from the ground up as an AI-native cloud: bare-metal-grade NVIDIA GPU servers, non-blocking Quantum-2 InfiniBand fabrics, and a clean control plane without 15 years of legacy general-purpose cloud cruft. Understanding the physical silicon and interconnect boundaries is how an SA right-sizes every Customer workload on the first call.</p>
+
+<div class="fg-diagram">
+  <svg viewBox="0 0 820 210" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="10" width="808" height="190" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
+    <rect x="26" y="34" width="230" height="142" rx="10" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="141" y="58" text-anchor="middle" fill="#38bdf8" font-weight="700">SINGLE-NODE PoC (1x H200)</text>
+    <text x="141" y="80" text-anchor="middle" font-size="10">1gpu-16vcpu-200gb (~$5.40/hr)</text>
+    <text x="141" y="100" text-anchor="middle" font-size="10">141 GB HBM3e @ 4.8 TB/s</text>
+    <text x="141" y="120" text-anchor="middle" font-size="10">VPC / PCIe (No IB needed)</text>
+    <text x="141" y="146" text-anchor="middle" fill="#a3e635" font-weight="700">32B-70B Inference &amp; LoRA</text>
+
+    <path d="M262 105 L306 105" stroke="#a3e635" stroke-width="2"/>
+    <text x="284" y="96" text-anchor="middle" fill="#a3e635" font-size="9">3-line</text>
+    <text x="284" y="120" text-anchor="middle" fill="#a3e635" font-size="9">Tofu</text>
+
+    <rect x="312" y="34" width="230" height="142" rx="10" fill="#131630" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="427" y="58" text-anchor="middle" fill="#c084fc" font-weight="700">8x H200 HGX NODE</text>
+    <text x="427" y="80" text-anchor="middle" font-size="10">8gpu-128vcpu-1600gb (~$43.20/hr)</text>
+    <text x="427" y="100" text-anchor="middle" font-size="10">1,128 GB HBM3e Pool</text>
+    <text x="427" y="120" text-anchor="middle" font-size="10">900 GB/s NVSwitch Intra-Node</text>
+    <text x="427" y="146" text-anchor="middle" fill="#c084fc" font-weight="700">405B / 671B MoE Serving</text>
+
+    <path d="M548 105 L586 105" stroke="#ffb347" stroke-width="2"/>
+    <rect x="592" y="34" width="202" height="142" rx="10" fill="#1f150a" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="693" y="58" text-anchor="middle" fill="#ffb347" font-weight="700">MULTI-NODE IB FABRIC</text>
+    <text x="693" y="80" text-anchor="middle" font-size="10">8x 400 Gb/s Quantum-2 IB</text>
+    <text x="693" y="100" text-anchor="middle" font-size="10">3.2 Tb/s RDMA per Node</text>
+    <text x="693" y="120" text-anchor="middle" font-size="10">Rail-Optimized Non-Blocking</text>
+    <text x="693" y="146" text-anchor="middle" fill="#ffb347" font-weight="700">Pre-Training &amp; Soperator</text>
+  </g>
+</svg>
+  <div class="fg-diagram-cap">Scaling path from a single-GPU H200 SXM proof-of-concept to 8x HGX NVSwitch and multi-node 400 Gb/s Quantum-2 InfiniBand.</div>
+</div>
+
+<h2>1. NVIDIA GPU Lineup &amp; Memory Bandwidth Physics</h2>
+<p>Modern LLM inference decode is almost always <strong>memory-bandwidth bound</strong>, not FLOPS bound. Every generated token must stream the entire model's active weights from HBM into the GPU compute cores. That makes HBM capacity and HBM bandwidth the two most important hardware numbers an SA carries in their head:</p>
+
+<div class="fg-table-wrap">
+<table class="fg-table">
+  <thead><tr><th>GPU Tier</th><th>VRAM / GPU</th><th>HBM Bandwidth</th><th>Intra-Node Link</th><th>Sweet-Spot Workloads</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1x H200 SXM</strong></td><td>141 GB HBM3e</td><td>4.8 TB/s</td><td>Single GPU (PCIe/VPC)</td><td>7B-70B FP8/AWQ serving, LoRA multi-tenancy, rapid PoCs (proven 1,505 tok/s @ c=32 on 32B AWQ).</td></tr>
+    <tr><td><strong>8x H200 HGX</strong></td><td>1,128 GB pool</td><td>38.4 TB/s agg</td><td>900 GB/s NVSwitch</td><td>70B BF16, 405B FP8, 671B MoE, high-concurrency production inference, medium fine-tuning.</td></tr>
+    <tr><td><strong>8x B200 HGX</strong></td><td>1,440 GB pool</td><td>64 TB/s agg</td><td>1.8 TB/s NVLink 5</td><td>Ultra-low-latency FP4/FP8 serving, heavy RLHF/post-training, next-gen reasoning models.</td></tr>
+    <tr><td><strong>GB200 NVL72</strong></td><td>Rack-scale coherent</td><td>Coherent NVLink</td><td>Rack-scale NVLink Switch</td><td>Frontier pre-training, trillion-parameter MoE expert parallelism, massive disaggregated inference.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>2. Availability Zones &amp; Fabric Quotas (Real Field Gotcha)</h2>
+<div class="fg-callout amber">
+  <div class="fg-callout-title">Real Field Detail: us-central1 Fabric Placement</div>
+  <p style="margin:0;">In Nebius <code>us-central1</code>, H200 NVLink/InfiniBand fabrics live in specific zones (e.g., <code>us-central1-a</code> for H200 fabrics vs <code>us-central1-b</code> for B200). Always verify active project fabric quota and GPU cluster placement before writing multi-node OpenTofu presets.</p>
+</div>
+
+<h2>3. When Does a Customer Actually Need InfiniBand?</h2>
+<ul>
+  <li><strong>Single-node inference (1x or 8x H200):</strong> Traffic stays inside one GPU or across the 900 GB/s NVSwitch backplane. Standard VPC networking is plenty for HTTP/gRPC ingress.</li>
+  <li><strong>Multi-node distributed training (FSDP / Megatron / DeepSpeed):</strong> Gradient AllReduce across nodes saturates Ethernet instantly. You need <strong>8x 400 Gb/s Quantum-2 InfiniBand (3.2 Tb/s RDMA per node)</strong> with GPUDirect RDMA so GPUs stay above 85% MFU.</li>
+  <li><strong>Multi-node disaggregated prefill-decode &amp; huge MoE inference:</strong> Passing KV-cache pages between prefill nodes and decode nodes at millisecond latency requires RDMA over InfiniBand (NIXL / Mooncake / LMCache patterns).</li>
+</ul>
+
+<h2>4. Live Silicon Proof from Customer Zero</h2>
+<p>On December 12, 2026 in Project NixNet (<code>us-central1</code>), a single <code>1gpu-16vcpu-200gb</code> H200 SXM node booted Ready in <strong>1m54s</strong> with Driver <code>580.196.07</code>, CUDA <code>13.0</code>, and <code>143,771 MiB</code> HBM3e visible inside the vLLM pod. You can inspect the verbatim logs at <a href="/proofs/nvidia-smi-h200.txt" target="_blank" rel="noopener">/proofs/nvidia-smi-h200.txt</a> and <a href="/proofs/cluster-snapshot.txt" target="_blank" rel="noopener">/proofs/cluster-snapshot.txt</a>.</p>
+
+      <nav class="fg-pager" aria-label="Module pagination">
+        <a href="/fg/modules/01-sa-culture/"><div class="fg-pager-k">&larr; Previous Module</div><div class="fg-pager-t">01. SA Culture & Craft</div></a>
+        <a class="next" href="/fg/modules/03-mk8s-soperator/"><div class="fg-pager-k">Next Module &rarr;</div><div class="fg-pager-t">03. MK8s & Soperator</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>

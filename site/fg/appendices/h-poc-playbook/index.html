@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appendix H: 48-Hour Customer Zero PoC Playbook | Nebius SA Field Guide</title>
+  <meta name="description" content="Hour-by-hour execution checklist to take a prospective Customer from discovery call to live H200 benchmark readout, clean $0 teardown, and executive close in 48 hours.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://nebius.nixfred.com/fg/appendices/h-poc-playbook/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261213-80">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261213-80">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261213-80">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261213-80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fg/fg.css?v=20261214-1">
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header-inner">
+      <a class="fg-brand" href="/fg/">
+        <img src="/img/nixfred-icon.svg?v=20261213-78" alt="NixNet" width="30" height="30">
+        <div>
+          <div class="fg-brand-title">nebius.nixfred.com<span>/fg</span></div>
+          <div class="fg-brand-sub">NEBIUS SOLUTIONS ARCHITECT FIELD GUIDE</div>
+        </div>
+      </a>
+      <nav class="fg-nav" aria-label="Field Guide navigation">
+        <a href="/fg/">Overview</a>
+        <a href="/fg/modules/01-sa-culture/">10 Modules</a>
+        <a href="/fg/appendices/a-glossary/" class="active">8 Appendices</a>
+        <a href="/fg/labs/">Interactive Labs</a>
+        <a href="/" class="fg-nav-back">&larr; Customer Zero Portal</a>
+      </nav>
+      <button type="button" class="fg-search-btn" data-fg-search aria-label="Search Field Guide">
+        <span>Search Guide</span>
+        <span class="fg-kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </header>
+  <main class="fg-doc-shell">
+    <aside class="fg-sidebar" aria-label="Field Guide sections">
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">Interactive SA Labs</div>
+        <a class="fg-sb-link" href="/fg/labs/">All 3 SA Calculators &amp; Labs</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">10 Core Modules</div>
+      <a class="fg-sb-link" href="/fg/modules/01-sa-culture/">01. SA Culture & Craft</a>
+      <a class="fg-sb-link" href="/fg/modules/02-architecture-silicon/">02. Architecture & Silicon</a>
+      <a class="fg-sb-link" href="/fg/modules/03-mk8s-soperator/">03. MK8s & Soperator</a>
+      <a class="fg-sb-link" href="/fg/modules/04-inference-tuning/">04. Inference Tuning (2x)</a>
+      <a class="fg-sb-link" href="/fg/modules/05-token-factory/">05. Token Factory</a>
+      <a class="fg-sb-link" href="/fg/modules/06-storage-data-pipelines/">06. Storage & Data</a>
+      <a class="fg-sb-link" href="/fg/modules/07-multitenant-security/">07. Security & Governance</a>
+      <a class="fg-sb-link" href="/fg/modules/08-finops-economics/">08. FinOps & TCO</a>
+      <a class="fg-sb-link" href="/fg/modules/09-observability-ops/">09. AI Ops & Observability</a>
+      <a class="fg-sb-link" href="/fg/modules/10-product-feedback/">10. Product Feedback Loop</a>
+      </div>
+      <div class="fg-sb-group">
+        <div class="fg-sb-label">8 Field Appendices</div>
+      <a class="fg-sb-link" href="/fg/appendices/a-glossary/">A. Glossary</a>
+      <a class="fg-sb-link" href="/fg/appendices/b-competitive-matrix/">B. Competitive Matrix</a>
+      <a class="fg-sb-link" href="/fg/appendices/c-discovery-questions/">C. Discovery Questions</a>
+      <a class="fg-sb-link" href="/fg/appendices/d-objections/">D. Objection Handling</a>
+      <a class="fg-sb-link" href="/fg/appendices/e-sizing-rules/">E. Sizing Rules</a>
+      <a class="fg-sb-link" href="/fg/appendices/f-cli-opentofu/">F. CLI & OpenTofu</a>
+      <a class="fg-sb-link" href="/fg/appendices/g-reference-architectures/">G. Reference Archs</a>
+      <a class="fg-sb-link active" href="/fg/appendices/h-poc-playbook/">H. 48h PoC Playbook</a>
+      </div>
+    </aside>
+
+    <article class="fg-article">
+      <div class="fg-crumb"><a href="/">nebius.nixfred.com</a> / <a href="/fg/">Field Guide</a> / Appendix H</div>
+      <div class="fg-kicker" style="color:var(--cyan);">FIELD APPENDIX H</div>
+      <h1>Appendix H: 48-Hour Customer Zero PoC Playbook</h1>
+      <p style="font-size:1.02rem; color:var(--text-soft); margin-bottom:22px;">Hour-by-hour execution checklist to take a prospective Customer from discovery call to live H200 benchmark readout, clean $0 teardown, and executive close in 48 hours.</p>
+      
+<p>Speed plus engineering rigor closes enterprise AI deals. This is the exact 48-hour playbook behind <code>nebius.nixfred.com</code>.</p>
+
+<h2>Phase 1: Hours 0-4 (Scope, Budget Cap &amp; Preflight)</h2>
+<ol>
+  <li>Lock 3 measurable success criteria with the Customer (e.g., P95 TTFT &lt; 300ms, aggregate throughput &gt; 1,000 tok/s, unit cost &lt; $1.50/1M out).</li>
+  <li>Confirm data classification: use de-identified or synthetic prompts for the 48-hour PoC so Legal review never delays Day-1 silicon proof.</li>
+  <li>Set hard budget cap + runtime window (<code>HOURS=2 BUDGET_USD=100</code>) and run <code>make preflight</code> secret + cost checks.</li>
+</ol>
+
+<h2>Phase 2: Hours 4-16 (Provision &amp; Baseline)</h2>
+<ol>
+  <li>Apply modular OpenTofu (VPC, MK8s, 1x H200 SXM with pinned Ubuntu 24.04 + CUDA 13.0, 500 GiB capped S3 bucket).</li>
+  <li>Verify node Ready time, <code>nvidia-smi</code>, and S3 SigV4 SHA-256 round-trip; archive raw outputs to <code>proofs/</code>.</li>
+  <li>Deploy baseline vLLM container and run a clean <code>c=1 -> c=32</code> concurrency sweep.</li>
+</ol>
+
+<h2>Phase 3: Hours 16-36 (Proactive 2x Optimization Pass)</h2>
+<ol>
+  <li>Profile TTFT, TPOT, KV-cache usage, and GPU power/util via Prometheus/Grafana.</li>
+  <li>Apply FP8/AWQ, FP8 KV-cache, prefix caching, chunked prefill, and CUDA graphs; re-run sweep and record before/after deltas.</li>
+  <li>Capture any platform friction as structured Findings (repro + workaround + Product proposal).</li>
+</ol>
+
+<h2>Phase 4: Hours 36-48 (Clean $0 Teardown &amp; Executive Readout)</h2>
+<ol>
+  <li>Run <code>tofu destroy</code> and verify <code>0</code> active clusters, <code>0</code> VMs, <code>0</code> idle spend.</li>
+  <li>Deliver the live readout: interactive benchmark curves, verbatim raw silicon proof logs, CFO unit-economics model, and the 3-line Terraform scale plan from 1x H200 to 8x HGX + 400G IB.</li>
+</ol>
+
+      <nav class="fg-pager" aria-label="Appendix pagination">
+        <a href="/fg/appendices/g-reference-architectures/"><div class="fg-pager-k">&larr; Previous Appendix</div><div class="fg-pager-t">G. Reference Archs</div></a>
+        <a class="next" href="/fg/labs/"><div class="fg-pager-k">Interactive Tools &rarr;</div><div class="fg-pager-t">All 3 SA Calculators &amp; Labs</div></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="fg-footer">
+    nebius.nixfred.com/fg // Built by Fred Nix (<a href="https://www.linkedin.com/in/nixfred/" target="_blank" rel="noopener">@nixfred</a>) for the Nebius Solutions Architect Team //
+    <a href="/">Customer Zero Portal</a> &bull;
+    <a href="https://graf.nixnet.dev/" target="_blank" rel="noopener">graf.nixnet.dev</a> &bull;
+    <a href="https://nixfred.com" target="_blank" rel="noopener">nixfred.com</a>
+  </footer>
+  <script src="/fg/fg.js?v=20261214-1" defer></script>
+</body>
+</html>
