@@ -242,8 +242,8 @@ def build_front_page():
         </div>
       </div>
       <div class="fg-callout cyan" style="margin-top:16px;">
-        <div class="fg-callout-title">In That Spirit: What I Have Not Run Yet (My First 30 Days on the Team)</div>
-        <p style="margin:0;">On my own $100 prepaid Nebius balance, I proved single-node <strong>1x H200 SXM</strong> (1,505.2 tok/s at c=32, 1m54s MK8s boot, S3 SigV4, and Findings F1-F8). I have <strong>not yet</strong> run multi-node 8x B200 / GB200 NVL72 clusters, live Soperator + 400G Quantum-2 InfiniBand NCCL sweeps, or live Token Factory Fast-flavor benchmarks. Those three are at the top of my first-30-days hands-on lab list once inside the team.</p>
+        <div class="fg-callout-title">In That Spirit: What I Have Not Run Yet (If I Make the Team)</div>
+        <p style="margin:0;">On my own $100 prepaid Nebius balance, I proved single-node <strong>1x H200 SXM</strong> (1,505.2 tok/s at c=32, 1m54s MK8s boot, S3 SigV4, and Findings F1-F8). I have <strong>not yet</strong> run multi-node 8x B200 / GB200 NVL72 clusters, live Soperator + 400G Quantum-2 InfiniBand NCCL sweeps, or live Token Factory Fast-flavor benchmarks. Those three are at the top of my first-30-days hands-on lab list if I make the team.</p>
       </div>
     </section>
 
