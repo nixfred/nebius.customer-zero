@@ -154,7 +154,14 @@
     fab.type = 'button';
     fab.id = 'fg-chat-fab';
     fab.className = 'fg-chat-fab';
-    fab.innerHTML = '<span class="fg-chat-dot" aria-hidden="true"></span>Ask SA Guide (RAG Search)';
+    fab.innerHTML = '<span class="fg-chat-dot" aria-hidden="true"></span>Ask SA Guide (Live H200 LLM)';
+
+    const starters = [
+      'How do we double vLLM decode speed from 350 to 700+ tok/s?',
+      'Summarize Customer Zero Findings F1-F8',
+      'When should an SA pick MK8s vs Soperator vs Serverless AI?',
+      'What is Nebius Echo and what are its two modes?',
+    ];
 
     const panel = document.createElement('div');
     panel.id = 'fg-chat-panel';
@@ -164,13 +171,16 @@
       <div class="fg-chat-head">
         <div>
           <div class="fg-chat-title">Ask Nebius SA Field Guide</div>
-          <div class="fg-chat-sub">Grounded Corpus Search (66 Chunks) &bull; LGMS-LLM Qwen3-14B v2 Ready</div>
+          <div class="fg-chat-sub">Qwen3-14B Trained on Nebius H200 SXM &bull; Live FT+RAG (183 Chunks)</div>
         </div>
         <button type="button" class="fg-chat-close" id="fg-chat-close">ESC</button>
       </div>
       <div class="fg-chat-log" id="fg-chat-log">
         <div class="fg-msg bot">
-          Instant grounded search over all 66 verified Field Guide chunks (pre-wired for our local <strong>LGMS-LLM Qwen3-14B v2</strong> model once training completes). Ask about H200/B200 silicon, vLLM 2x tuning, Soperator, Token Factory, FinOps, or Findings F1-F8.
+          Live <strong>nebius-fg-sa</strong> (<code>Qwen3-14B</code> QLoRA trained on a Nebius <strong>NVIDIA H200 SXM 141 GB</strong> + 183-chunk Field Guide &amp; official <code>docs.nebius.com</code> RAG, anti-hallucination calibrated). Click a starter or ask anything:
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            ${starters.map((s) => `<button type="button" class="fg-starter-chip" data-q="${s.replace(/"/g, '&quot;')}" style="text-align:left;background:rgba(163,230,53,0.08);border:1px solid rgba(163,230,53,0.35);color:var(--lime);border-radius:8px;padding:5px 8px;font-family:var(--font-mono);font-size:0.68rem;cursor:pointer;line-height:1.35;">${s}</button>`).join('')}
+          </div>
         </div>
       </div>
       <form class="fg-chat-form" id="fg-chat-form">
@@ -188,13 +198,17 @@
     fab.addEventListener('click', toggle);
     panel.querySelector('#fg-chat-close').addEventListener('click', () => { panel.hidden = true; });
 
-    panel.querySelector('#fg-chat-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const inp = panel.querySelector('#fg-chat-input');
+    const chatHistory = [];
+    const escHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const formatAnswer = (s) => escHtml(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+
+    async function submitQuestion(rawQ) {
       const log = panel.querySelector('#fg-chat-log');
-      const q = (inp.value || '').trim();
+      const q = (rawQ || '').trim();
       if (!q) return;
-      inp.value = '';
 
       const uEl = document.createElement('div');
       uEl.className = 'fg-msg user';
@@ -202,50 +216,72 @@
       log.appendChild(uEl);
       log.scrollTop = log.scrollHeight;
 
-      const chunks = await loadCorpus();
-      const top = rankChunks(chunks, q);
-      const apiUrl = window.NEBIUS_FG_CHAT_API || localStorage.getItem('nebius_fg_chat_api') || '';
+      const apiUrl = window.NEBIUS_FG_CHAT_API || localStorage.getItem('nebius_fg_chat_api') || '/fg/api/chat';
 
       const bEl = document.createElement('div');
       bEl.className = 'fg-msg bot';
       log.appendChild(bEl);
 
       if (apiUrl) {
-        bEl.textContent = 'Querying LGMS-LLM (Qwen3-14B v2 FT+RAG)...';
+        bEl.innerHTML = '<span style="color:var(--muted);font-family:var(--font-mono);font-size:0.74rem;">Querying nebius-fg-sa (Qwen3-14B FT+RAG)...</span>';
+        const t0 = performance.now();
         try {
-          const ctxText = top.map((c) => `[${c.kind}: ${c.title} / ${c.section}] ${c.text}`).join('\n\n');
+          const payloadMessages = [...chatHistory.slice(-4), { role: 'user', content: q }];
           const res = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              model: 'lgms-qwen3-14b-v2',
-              messages: [
-                { role: 'system', content: 'You are the Nebius Solutions Architect Field Guide assistant. Answer concisely using ONLY the provided Field Guide context. If not covered, say you do not have verified coverage in the guide.' },
-                { role: 'user', content: `Context:\n${ctxText}\n\nQuestion: ${q}` },
-              ],
-              temperature: 0.2,
+              model: 'nebius-fg-sa:latest',
+              messages: payloadMessages,
             }),
           });
           const data = await res.json();
-          const ans = data?.choices?.[0]?.message?.content || 'No response from LGMS-LLM endpoint.';
-          bEl.innerHTML = `${ans.replace(/</g, '&lt;').replace(/\n/g, '<br>')}` +
-            (top.length ? '<div>' + top.map((c) => `<a class="fg-msg-cite" href="${c.url}">${c.kind}: ${c.section} &rarr;</a>`).join('') + '</div>' : '');
-          log.scrollTop = log.scrollHeight;
-          return;
+          const ans = data?.choices?.[0]?.message?.content;
+          if (res.ok && ans && !data?.fallback) {
+            chatHistory.push({ role: 'user', content: q }, { role: 'assistant', content: ans });
+            const sec = ((performance.now() - t0) / 1000).toFixed(1);
+            const cites = Array.isArray(data.citations) ? data.citations : [];
+            const citeHtml = cites.length
+              ? '<div style="margin-top:6px;">' + cites.map((c) => {
+                  const ext = String(c.url || '').startsWith('http');
+                  const attrs = ext ? ' target="_blank" rel="noopener"' : '';
+                  return `<a class="fg-msg-cite" href="${escHtml(c.url || '/fg/')}"${attrs}>${escHtml(c.kind || 'Guide')}: ${escHtml(c.section || c.title || 'Ref')} &rarr;</a>`;
+                }).join('') + '</div>'
+              : '';
+            const metaLine = `<div style="margin-top:6px;font-family:var(--font-mono);font-size:0.64rem;color:var(--muted);">nebius-fg-sa (H200 Qwen3-14B FT+RAG) &bull; ${sec}s${data.tok_s ? ` &bull; ${data.tok_s} tok/s` : ''}</div>`;
+            bEl.innerHTML = formatAnswer(ans) + citeHtml + metaLine;
+            log.scrollTop = log.scrollHeight;
+            return;
+          }
         } catch (_) {
-          // Fall back cleanly to grounded corpus retrieval
+          // Fall back cleanly to local grounded corpus retrieval
         }
       }
 
+      const chunks = await loadCorpus();
+      const top = rankChunks(chunks, q);
       if (!top.length) {
-        bEl.innerHTML = 'I do not have verified coverage for that exact topic in the Nebius SA Field Guide corpus yet (abstained per Law 13). Try asking about <strong>H200 SXM</strong>, <strong>vLLM 2x tuning</strong>, <strong>Soperator</strong>, <strong>Token Factory</strong>, <strong>FinOps</strong>, or <strong>F1-F8</strong>.';
+        bEl.innerHTML = 'I do not have verified coverage for that exact topic in the Nebius SA Field Guide corpus yet. Try asking about <strong>H200 SXM</strong>, <strong>vLLM 2x tuning</strong>, <strong>Soperator</strong>, <strong>Token Factory</strong>, <strong>FinOps</strong>, or <strong>F1-F8</strong>.';
       } else {
         const lead = top[0];
         const snippet = lead.text.length > 320 ? lead.text.slice(0, 320).trim() + '...' : lead.text;
-        bEl.innerHTML = `<strong>${lead.kind} (${lead.section}):</strong> ${snippet.replace(/</g, '&lt;')}` +
-          '<div>' + top.map((c) => `<a class="fg-msg-cite" href="${c.url}">${c.kind}: ${c.section} &rarr;</a>`).join('') + '</div>';
+        bEl.innerHTML = `<strong>${escHtml(lead.kind)} (${escHtml(lead.section)}):</strong> ${escHtml(snippet)}` +
+          '<div>' + top.map((c) => `<a class="fg-msg-cite" href="${escHtml(c.url)}">${escHtml(c.kind)}: ${escHtml(c.section)} &rarr;</a>`).join('') + '</div>';
       }
       log.scrollTop = log.scrollHeight;
+    }
+
+    panel.querySelectorAll('.fg-starter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => submitQuestion(btn.getAttribute('data-q') || ''));
+    });
+
+    panel.querySelector('#fg-chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = panel.querySelector('#fg-chat-input');
+      const q = (inp.value || '').trim();
+      if (!q) return;
+      inp.value = '';
+      await submitQuestion(q);
     });
   }
   mountChatDock();
