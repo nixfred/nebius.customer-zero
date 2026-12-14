@@ -39,22 +39,22 @@ SVG_SA_LOOP = """<svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
 
 SVG_SECURITY_LAYERS = """<svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg">
   <rect x="6" y="8" width="808" height="189" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
-  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e2e8f0">
     <rect x="24" y="22" width="772" height="36" rx="8" fill="#1e1509" stroke="#ffb347" stroke-width="1.3"/>
-    <text x="40" y="44" fill="#ffb347" font-weight="700">LAYER 1 // INLINE POLICY GATEWAY:</text>
-    <text x="295" y="44" font-size="10">Local-first Tier 0 routing for sensitive ePHI/MNPI (Prod: Audited DLP + Signed BAA)</text>
+    <text x="38" y="44" fill="#ffb347" font-weight="700">LAYER 1 // INLINE POLICY GATEWAY:</text>
+    <text x="276" y="44" font-size="9.5">Local-first Tier 0 routing for ePHI/MNPI (Prod: Audited DLP + Signed BAA)</text>
 
     <rect x="24" y="66" width="772" height="36" rx="8" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.3"/>
-    <text x="40" y="88" fill="#38bdf8" font-weight="700">LAYER 2 // CILIUM eBPF NETWORK:</text>
-    <text x="295" y="88" font-size="10">Default-deny CiliumNetworkPolicy per tenant namespace; allow-listed egress only</text>
+    <text x="38" y="88" fill="#38bdf8" font-weight="700">LAYER 2 // CILIUM eBPF NETWORK:</text>
+    <text x="276" y="88" font-size="9.5">Default-deny CiliumNetworkPolicy per tenant namespace; allow-listed egress</text>
 
     <rect x="24" y="110" width="772" height="36" rx="8" fill="#170f28" stroke="#c084fc" stroke-width="1.3"/>
-    <text x="40" y="132" fill="#c084fc" font-weight="700">LAYER 3 // GPU COMPUTE &amp; WEIGHTS:</text>
-    <text x="295" y="132" font-size="10">NVIDIA MIG hardware slices or isolated LoRA adapters + encrypted read-only S3 prefixes</text>
+    <text x="38" y="132" fill="#c084fc" font-weight="700">LAYER 3 // GPU COMPUTE &amp; WEIGHTS:</text>
+    <text x="276" y="132" font-size="9.5">NVIDIA MIG slices or isolated LoRA adapters + encrypted read-only S3</text>
 
     <rect x="24" y="154" width="772" height="34" rx="8" fill="#0e2214" stroke="#a3e635" stroke-width="1.4"/>
-    <text x="40" y="175" fill="#a3e635" font-weight="700">LAYER 4 // SECRET HYGIENE:</text>
-    <text x="295" y="175" font-size="10">Zero secrets in Git, chmod 600 keys, Infisical / Vault runtime injection, preflight scan</text>
+    <text x="38" y="175" fill="#a3e635" font-weight="700">LAYER 4 // SECRET HYGIENE:</text>
+    <text x="276" y="175" font-size="9.5">Zero secrets in Git, chmod 600 creds, Infisical or Vault runtime injection</text>
   </g>
 </svg>"""
 
@@ -100,7 +100,7 @@ SVG_FINDINGS_QUADRANT = """<svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2
     <line x1="68" y1="192" x2="794" y2="192" stroke="#64748b" stroke-width="1.4"/>
     <line x1="68" y1="24" x2="68" y2="192" stroke="#64748b" stroke-width="1.4"/>
     <text x="430" y="209" text-anchor="middle" fill="#94a3b8" font-size="9.5">ENGINEERING EFFORT (LOW -&gt; HIGH)</text>
-    <text x="24" y="112" fill="#94a3b8" font-size="9.5" transform="rotate(-90 24 112)" text-anchor="middle">CUSTOMER IMPACT</text>
+    <text x="34" y="112" fill="#94a3b8" font-size="9.5" transform="rotate(-90 34 112)" text-anchor="middle">CUSTOMER IMPACT</text>
 
     <!-- Quick Wins Beacons -->
     <circle cx="130" cy="70" r="14" fill="#0e2214" stroke="#a3e635" stroke-width="2"/><text x="130" y="74" text-anchor="middle" fill="#a3e635" font-weight="700">F1</text>
@@ -127,7 +127,7 @@ SVG_INFERENCE_PIPE = """<svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000
     <text x="99" y="96" text-anchor="middle" font-size="10">FP16 / Default Batch</text>
     <text x="99" y="114" text-anchor="middle" fill="#ffb347" font-weight="700">~350 tok/s</text>
 
-    <path d="M178 91 L212 91" stroke="#a3e635" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M178 91 L212 91" stroke="#a3e635" stroke-width="2"/>
     <rect x="216" y="34" width="176" height="114" rx="10" fill="#0f1b33" stroke="#a3e635" stroke-width="1.5"/>
     <text x="304" y="58" text-anchor="middle" fill="#a3e635" font-weight="700">STEP 1: WEIGHTS + KV</text>
     <text x="304" y="78" text-anchor="middle" font-size="10">FP8 / AWQ Quantization</text>
@@ -255,26 +255,26 @@ SVG_FINOPS_CURVE = """<svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/s
 
 SVG_HYBRID_ROUTER = """<svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg">
   <rect x="6" y="10" width="808" height="180" rx="12" fill="#070c18" stroke="rgba(148,163,184,0.22)"/>
-  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">
-    <rect x="24" y="64" width="180" height="72" rx="10" fill="#0f1b33" stroke="#5ef2c0" stroke-width="1.6"/>
-    <text x="114" y="92" text-anchor="middle" fill="#5ef2c0" font-weight="700">OPENAI-COMPAT GATEWAY</text>
-    <text x="114" y="114" text-anchor="middle" font-size="10">Policy + DLP + Telemetry</text>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e2e8f0">
+    <rect x="20" y="64" width="168" height="72" rx="10" fill="#0f1b33" stroke="#5ef2c0" stroke-width="1.6"/>
+    <text x="104" y="92" text-anchor="middle" fill="#5ef2c0" font-weight="700">OPENAI GATEWAY</text>
+    <text x="104" y="114" text-anchor="middle" font-size="9.5">Policy + DLP + Logs</text>
 
-    <path d="M208 82 L292 46" stroke="#ffb347" stroke-width="1.8"/>
-    <path d="M208 100 L292 100" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4"/>
-    <path d="M208 118 L292 154" stroke="#a3e635" stroke-width="2"/>
+    <path d="M192 82 L248 44" stroke="#ffb347" stroke-width="1.8"/>
+    <path d="M192 100 L248 100" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M192 118 L248 156" stroke="#a3e635" stroke-width="2"/>
 
-    <rect x="296" y="22" width="496" height="44" rx="8" fill="#1e1409" stroke="#ffb347" stroke-width="1.3"/>
-    <text x="314" y="48" fill="#ffb347" font-weight="700">TIER 0 LOCAL</text>
-    <text x="444" y="48" font-size="10">Sensitive / ePHI / MNPI routed locally (prod: audited DLP + BAA)</text>
+    <rect x="252" y="22" width="544" height="44" rx="8" fill="#1e1409" stroke="#ffb347" stroke-width="1.3"/>
+    <text x="268" y="48" fill="#ffb347" font-weight="700">TIER 0 LOCAL</text>
+    <text x="394" y="48" font-size="9.5">Sensitive ePHI/MNPI routed locally (Prod: Audited DLP + BAA)</text>
 
-    <rect x="296" y="78" width="496" height="44" rx="8" fill="#0c1a2e" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="5 4"/>
-    <text x="314" y="104" fill="#38bdf8" font-weight="700">TIER 1 BURST</text>
-    <text x="444" y="104" font-size="10">Nebius Token Factory ($0 idle, pay-per-token spiky workloads)</text>
+    <rect x="252" y="78" width="544" height="44" rx="8" fill="#0c1a2e" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="268" y="104" fill="#38bdf8" font-weight="700">TIER 1 BURST</text>
+    <text x="394" y="104" font-size="9.5">Nebius Token Factory ($0 idle, pay-per-token spiky traffic)</text>
 
-    <rect x="296" y="134" width="496" height="44" rx="8" fill="#0e2214" stroke="#a3e635" stroke-width="1.5"/>
-    <text x="314" y="160" fill="#a3e635" font-weight="700">TIER 2 DEDICATED</text>
-    <text x="444" y="160" font-size="10">Nebius MK8s H200 SXM (1,505 tok/s c=32 | $0.997/1M GPU-only)</text>
+    <rect x="252" y="134" width="544" height="44" rx="8" fill="#0e2214" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="268" y="160" fill="#a3e635" font-weight="700">TIER 2 DEDICATED</text>
+    <text x="394" y="160" font-size="9.5">Nebius MK8s H200 SXM (1,505 tok/s c=32 | $0.997/1M GPU-only)</text>
   </g>
 </svg>"""
 
